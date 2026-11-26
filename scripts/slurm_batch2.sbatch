@@ -16,7 +16,7 @@
 # account. Downloads ~30-80 GB; caches ~250 GB: keep HF and the caches on /scratch (PRISM_BULK).
 #SBATCH --job-name=prism-b2
 #SBATCH --nodelist=gnode066
-#SBATCH --gres=gpu:4
+#SBATCH --gres=gpu:3
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G
 #SBATCH --time=96:00:00

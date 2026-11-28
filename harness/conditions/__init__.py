@@ -247,6 +247,21 @@ def _need(x, what):
     return x
 
 
+POSITION_CONDITIONS = ("feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx")
+
+
+def row_mask(sp: Spans, where: str) -> torch.Tensor:
+    """[M, 1] float mask of the rows of each pair's patched span: `last` = the final token's row, `ctx` = every other row. The model
+    reads the answer at the final token, the variable may sit in context rows (batch-3 mechanism review): capture per row group."""
+    last = torch.zeros(len(sp.x_A), 1)
+    last[torch.as_tensor(sp.row_ptr[1:] - 1, dtype=torch.long)] = 1.0
+    if where == "last":
+        return last
+    if where == "ctx":
+        return 1.0 - last
+    raise ValueError(where)
+
+
 def build(name: str, sp: Spans, U: Optional[torch.Tensor] = None, eps_mean_pos: Optional[torch.Tensor] = None,
           eps_mean_task: Optional[torch.Tensor] = None, eps_C: Optional[torch.Tensor] = None,
           eta: Optional[torch.Tensor] = None, codes_A=None, sae=None, alpha: Optional[float] = None,
@@ -288,6 +303,11 @@ def build(name: str, sp: Spans, U: Optional[torch.Tensor] = None, eps_mean_pos: 
         return xh_B + _need(eps_C, "code-level difference rows") + e_B
     if name == "full_along_U":
         return sp.x_B + proj(U, sp.x_A - sp.x_B)
+    if name in POSITION_CONDITIONS:                                      # batch 3: the same write-back on ONE group of rows
+        base_name, _, where = name.rpartition("_")
+        m = row_mask(sp, where)
+        d = proj(U, (xh_A - xh_B) if base_name == "feat_A_along_U" else (sp.x_A - sp.x_B))
+        return (xh_B + e_B if base_name == "feat_A_along_U" else sp.x_B) + m * d
     if name == "subthresh":
         return xh_A + subthreshold_addback(_need(codes_A, "codes_A"), _need(sae, "sae"), _need(alpha, "alpha"), latents) \
             + (e_B if slot_error == "B" else _need(eps_mean_pos, "eps_mean_pos"))
@@ -400,6 +420,7 @@ def select_latents_along_U(codes_A, codes_B, dec, U: torch.Tensor, coverage: flo
 CONDITIONS = ["clean_B", "full_A", "full_B", "feat_A_errB", "feat_B_errA", "feat_B_noise", "feat_A_zero",
               "feat_A_meanTask", "feat_A_meanPos", "feat_A_resampC_sameAns", "feat_A_resampC_diffAns", "feat_A_noise",
               "feat_A_covnoise", "repair", "repair_mean", "feat_A_along_U", "full_along_U", "subthresh",
+              "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx",
               "steer_x1", "steer_x2", "steer_x4", "resampU_sameAns", "resampU_diffAns", "feat_codes_along_U"]
 PILOT_NAMES = {"feat_A_errB": "sae_only", "feat_B_errA": "error_only", "feat_B_noise": "noise_control",
                "feat_A_zero": "sae_splice", "full_A": "clean_full"}

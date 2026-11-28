@@ -314,3 +314,26 @@ def test_select_cells_selectors():
     assert len(select_cells(d, ["gs2_1b_all_L13_"])) == 6 and len(select_cells(d, ["gs2_1b_all_L0_", "gs2_1b_all_L25_"])) == 12
     with pytest.raises(ValueError):
         select_cells(c, ["bogus=1"])
+
+
+def test_position_conditions_partition_the_along_u_write_back():
+    """last + ctx = the unrestricted write-back (linear in the rows); each touches only its own rows."""
+    import torch
+    from harness import conditions as C
+    g = torch.Generator().manual_seed(0)
+    n, d = 11, 8
+    ptr = np.array([0, 4, 7, 11])
+    sp = C.Spans(["a", "b", "c"], ptr, torch.zeros(n, dtype=torch.long), torch.zeros(n, dtype=torch.long),
+                 torch.randn(n, d, generator=g), torch.randn(n, d, generator=g))
+    sp.xh_A, sp.xh_B = sp.x_A * 0.7, sp.x_B * 0.7
+    sp.e_A, sp.e_B = sp.x_A - sp.xh_A, sp.x_B - sp.xh_B
+    U = torch.linalg.qr(torch.randn(d, 3, generator=g))[0]
+    for base in ("feat_A_along_U", "full_along_U"):
+        whole = C.build(base, sp, U)
+        last, ctx = C.build(f"{base}_last", sp, U), C.build(f"{base}_ctx", sp, U)
+        b = sp.x_B
+        assert torch.allclose(last + ctx - b, whole, atol=1e-5)
+        lastrows = torch.as_tensor(ptr[1:] - 1)
+        mask = torch.zeros(n, dtype=torch.bool)
+        mask[lastrows] = True
+        assert torch.allclose(last[~mask], b[~mask], atol=1e-6) and torch.allclose(ctx[mask], b[mask], atol=1e-6)

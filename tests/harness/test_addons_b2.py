@@ -29,7 +29,7 @@ def test_parse_addon_grammar():
     assert Dct.parse_addon("lin")["kind"] == "lin" and Dct.parse_addon("clin")["needs_codes"]
     s = Dct.parse_addon("osens32")
     assert (s["kind"], s["k"], s["oracle"], s["needs_F"]) == ("sens", 32, True, True)
-    assert Dct.parse_addon("var8") == {"kind": "var", "k": 8, "oracle": False, "needs_F": False, "needs_codes": False}
+    assert Dct.parse_addon("var8") == {"kind": "var", "k": 8, "oracle": False, "needs_F": False, "needs_codes": False, "draw": 0}
     assert Dct.parse_addon("pcx24")["oracle"] and Dct.parse_addon("cmlp128")["needs_codes"]
     for bad in ("", "sens", "sens0", "xvar8", "mlp", "ovarx", "oclin", "pcx0"):
         with pytest.raises(ValueError):
@@ -112,7 +112,7 @@ def test_clin_equals_an_independent_least_squares_on_the_codes(base):
 @pytest.mark.parametrize("mode", ["mlp32", "cmlp32"])
 def test_mlp_addons_fit_and_stay_exact(base, mode):
     fit = Dct.fit_addon(base, chunks(n=2500), mode, seed=1)
-    assert fit["info"]["r2_heldout"] > -0.05 and set(fit["extra"]) == {"b1", "W2", "b2", "scale_in", "scale_out"}
+    assert fit["info"]["r2_heldout"] > -0.05 and set(fit["extra"]) == {"b1", "W2", "b2", "scale_in", "scale_out"} | ({"Wl", "cl"} if mode == "mlp32" else set())
     a = Dct.AddonDict(base, mode, fit["W"], fit["c"], fit["info"], fit["extra"])
     x = chunks(seed=8, n=400)[0]
     xh, eps, _ = a.decompose_rows(x)
@@ -157,3 +157,78 @@ def test_tiny_run_with_batch2_addons_end_to_end(tmp_path):
     ref = pp[(pp.condition == "full_A") & pp.sae.str.endswith("__osens64")].set_index("pair_id")
     got = pp[(pp.condition == "feat_A_errB") & pp.sae.str.endswith("__osens64")].set_index("pair_id").loc[ref.index]
     assert np.allclose(ref.logit_A.to_numpy(), got.logit_A.to_numpy(), atol=1e-3)
+
+
+# --------------------------------------------------------------------------- batch 3 additions
+def test_batch3_grammar():
+    g = Dct.parse_addon("rnd32s3")
+    assert (g["kind"], g["k"], g["draw"], g["oracle"]) == ("rnd", 32, 3, False)
+    assert Dct.parse_addon("wsens8")["needs_F"] and Dct.parse_addon("owsens8")["oracle"]
+    assert Dct.parse_addon("gain")["kind"] == "gain" and Dct.parse_addon("gaind")["kind"] == "gaind"
+    for bad in ("var8s1", "gain3", "wsens", "rnd8s", "ogain"):
+        with pytest.raises(ValueError):
+            Dct.parse_addon(bad)
+
+
+def test_wsens_is_a_psd_objective_and_beats_sens_on_an_unaligned_case():
+    """The batch-2 review: sym(C F) is indefinite and can remove NEGATIVE cost; F^1/2 C F^1/2 is PSD. Cost removed by an oracle projection
+    P is E[e^T F e] - E[(e - Pe)^T F (e - Pe)] = 2 tr(P C F) - tr(P C P F)."""
+    g = torch.Generator().manual_seed(0)
+    d = 24
+    A, B = torch.randn(d, d, generator=g, dtype=torch.float64), torch.randn(d, d, generator=g, dtype=torch.float64)
+    C = (A @ A.T) / d * torch.linspace(5, 0.05, d, dtype=torch.float64)           # an error covariance and a Fisher that do not share axes
+    C = 0.5 * (C + C.T) + 1e-3 * torch.eye(d, dtype=torch.float64)
+    F = (B @ B.T) / d
+
+    def removed(kind, k):
+        P = (lambda U: U @ U.T)(Dct.error_subspace(kind, k, C, F))
+        return float(2 * torch.trace(P @ C @ F) - torch.trace(P @ C @ P @ F)) / float(torch.trace(C @ F))
+    for k in (2, 8):
+        assert removed("wsens", k) > removed("sens", k)
+        assert removed("wsens", k) > 0
+    assert removed("wsens", d) > 0.999                                            # the full space removes all of it
+    ev = torch.linalg.eigvalsh(Dct.error_subspace("wsens", 3, C, F).T @ C @ Dct.error_subspace("wsens", 3, C, F))
+    assert float(ev.min()) > 0
+
+
+def test_gain_addons_recover_a_planted_scale(base):
+    """A dictionary whose reconstruction is shrunk by 0.8 about its mean has gain 1.25 on tokens and on differences."""
+    class Shrunk:
+        W_enc_T, kind = base.W_enc_T, "jumprelu"
+        layer, width = 0, "t"
+        def decompose_rows(self, X, block_latents=None, device=None):
+            x = X.reshape(-1, X.shape[-1]).float()
+            m = x.mean(0)
+            xh = m + 0.8 * (x - m)
+            return xh, x - xh, torch.zeros(len(x), dtype=torch.long)
+    xs = chunks(n=4000)
+    for mode in ("gain", "gaind"):
+        fit = Dct.fit_addon(Shrunk(), xs, mode)
+        assert abs(fit["info"]["gain_token"] - 1.25) < 0.02 and abs(fit["info"]["gain_diff"] - 1.25) < 0.02
+        a = Dct.AddonDict(Shrunk(), mode, fit["W"], fit["c"], fit["info"])
+        x = chunks(seed=5, n=800)[0]
+        xh, eps, _ = a.decompose_rows(x)
+        assert torch.allclose(xh + eps, x, atol=1e-4)
+        assert float(eps.pow(2).mean()) < 0.05 * float((x - x.mean(0)).pow(2).mean())        # the shrunken error is (almost) gone
+
+
+def test_clin_matches_the_reference_after_the_host_solve(base):
+    xs = chunks(n=3000)
+    fit = Dct.fit_addon(base, xs, "clin", lam=1e-9)
+    a = Dct.AddonDict(base, "clin", fit["W"], fit["c"], fit["info"])
+    X = torch.cat(xs)
+    _, E, _ = __import__("harness.sae", fromlist=["decompose"]).decompose(base, X)
+    assert float((E - a.addon(X, E)).pow(2).sum()) < float(E.pow(2).sum())
+
+
+def test_mlp_with_linear_skip_is_at_least_as_good_as_lin(base):
+    xs = chunks(n=3000)
+    lin = Dct.fit_addon(base, xs, "lin")
+    mlp = Dct.fit_addon(base, chunks(n=3000), "mlp32", seed=1)
+    assert mlp["info"].get("linear_skip") and "Wl" in mlp["extra"]
+    X = torch.cat(chunks(seed=9, n=1500))
+    _, E, _ = __import__("harness.sae", fromlist=["decompose"]).decompose(base, X)
+    a_lin = Dct.AddonDict(base, "lin", lin["W"], lin["c"], lin["info"])
+    a_mlp = Dct.AddonDict(base, "mlp32", mlp["W"], mlp["c"], mlp["info"], mlp["extra"])
+    e_lin, e_mlp = float((E - a_lin.addon(X, E)).pow(2).sum()), float((E - a_mlp.addon(X, E)).pow(2).sum())
+    assert e_mlp <= 1.05 * e_lin

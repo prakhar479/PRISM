@@ -15,7 +15,8 @@ from harness.tasks import FILTERS
 
 ESTIMATORS = ("pca_pooled", "answer_sep", "pca_pos_centered", "pca_slot_centered_pairdiff", "das1", "das2", "das4", "das8")
 U_CONDITIONS = ("repair", "repair_mean", "feat_A_along_U", "full_along_U", "steer_x1", "steer_x2", "steer_x4",
-                "resampU_sameAns", "resampU_diffAns", "feat_codes_along_U")
+                "resampU_sameAns", "resampU_diffAns", "feat_codes_along_U",
+                "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx")
 CODE_CONDITIONS = ("feat_codes_along_U",)        # need stage-2 active codes of A and B (P0 write-back operator)
 DAS_DEFAULTS = {"epochs": 3, "lr": 1e-2}          # E9/E10/E16 rotations (cache keys unchanged for plain das<k>)
 _DAS_RE = re.compile(r"^das(\d+)(?:_e(\d+))?(?:_lr([0-9.]+e-?\d+|[0-9.]+))?(?:_s(\d+))?$")

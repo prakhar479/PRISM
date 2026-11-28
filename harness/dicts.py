@@ -47,26 +47,37 @@ KINDS = ("jumprelu", "topk", "gated")
 
 
 # --------------------------------------------------------------------------- add-on names
-_ADDON_RE = re.compile(r"^(?:(lin)|(clin)|(mlp|cmlp)(\d+)|(o?)(var|fis|sens|rnd|pcx)(\d+))$")
-SUBSPACE_KINDS = ("var", "fis", "sens", "rnd")
+_ADDON_RE = re.compile(r"^(?:(lin)|(clin)|(gaind?)|(mlp|cmlp)(\d+)|(o?)(var|fis|wsens|sens|rnd|pcx)(\d+)(?:s(\d+))?)$")
+SUBSPACE_KINDS = ("var", "fis", "sens", "wsens", "rnd")
+GAIN_KINDS = ("gain", "gaind")
 
 
 def parse_addon(mode: str) -> dict:
-    """'lin' | 'clin' | 'mlp<h>' | 'cmlp<h>' | '[o](var|fis|sens|rnd)<k>' | 'pcx<r>' -> {kind, k, oracle, needs_F, needs_codes}.
-    pcx is an oracle projection (eps P_r) by construction; k >= 1."""
+    """'lin' | 'clin' | 'gain' | 'gaind' | 'mlp<h>' | 'cmlp<h>' | '[o](var|fis|sens|wsens|rnd)<k>' | 'rnd<k>s<draw>' | 'pcx<r>' ->
+    {kind, k, oracle, needs_F, needs_codes, draw}. pcx is an oracle projection (eps P_r) by construction; k >= 1; `s<draw>` (random
+    subspaces only) is another independent draw: rnd32s1 .. rnd32s4 are the null's replicates.
+    gain / gaind: a SCALAR gain g on the reconstruction about its generic mean, x_hat' = x_hat + (g - 1)(x_hat - m): g fitted by regression of
+    x on x_hat over generic tokens (gain) or of generic differences between two tokens (gaind): the minimal 'the reconstruction is too short'
+    correction (batch 3: the mid-depth capture dip is largely a gain deficit on small differences)."""
     m = _ADDON_RE.match(mode or "")
-    if not m or (m.group(7) is not None and int(m.group(7)) < 1) or (m.group(4) is not None and int(m.group(4)) < 1):
-        raise ValueError(f"unknown addon {mode!r} (lin | clin | mlp<h> | cmlp<h> | [o]var|fis|sens|rnd<k> | pcx<r>)")
+    bad = (not m or (m.group(8) is not None and int(m.group(8)) < 1) or (m.group(5) is not None and int(m.group(5)) < 1)
+           or (m.group(9) is not None and m.group(7) != "rnd"))
+    if bad:
+        raise ValueError(f"unknown addon {mode!r} (lin | clin | gain | gaind | mlp<h> | cmlp<h> | [o]var|fis|sens|wsens|rnd<k> | rnd<k>s<draw> | pcx<r>)")
+    draw = int(m.group(9) or 0)
     if m.group(1):
         kind, k, oracle = "lin", 0, False
     elif m.group(2):
         kind, k, oracle = "clin", 0, False
     elif m.group(3):
-        kind, k, oracle = m.group(3), int(m.group(4)), False
+        kind, k, oracle = m.group(3), 0, False
+    elif m.group(4):
+        kind, k, oracle = m.group(4), int(m.group(5)), False
     else:
-        kind, k = m.group(6), int(m.group(7))
-        oracle = bool(m.group(5)) or kind == "pcx"
-    return {"kind": kind, "k": k, "oracle": oracle, "needs_F": kind in ("fis", "sens"), "needs_codes": kind in ("clin", "cmlp")}
+        kind, k = m.group(7), int(m.group(8))
+        oracle = bool(m.group(6)) or kind == "pcx"
+    return {"kind": kind, "k": k, "oracle": oracle, "needs_F": kind in ("fis", "sens", "wsens"),
+            "needs_codes": kind in ("clin", "cmlp"), "draw": draw}
 
 
 # --------------------------------------------------------------------------- identifiers
@@ -300,8 +311,11 @@ class AddonDict:
         sp, W = self.spec, self.W.to(x32.device)
         if sp["oracle"]:
             return eps @ W                                # pcx / o<kind><k>: W = U U^T applied to the TRUE error
+        if sp["kind"] in GAIN_KINDS:
+            xh = x32 - eps                                # a scalar gain about the generic mean of the reconstruction (W = [[g]], c = m)
+            return (W[0, 0] - 1.0) * (xh - self.c.to(x32.device))
         if sp["kind"] in ("lin",) + SUBSPACE_KINDS:
-            return x32 @ W + self.c.to(x32.device)        # lin: W d x d; var / fis / sens / rnd: W = W_lin U U^T (predictor)
+            return x32 @ W + self.c.to(x32.device)        # lin: W d x d; var / fis / sens / wsens / rnd: W = W_lin U U^T (predictor)
         out = torch.empty_like(x32)
         step = self._rows_step()
         for a in range(0, len(x32), step):
@@ -313,6 +327,8 @@ class AddonDict:
                 e = {k: v.to(x32.device) for k, v in self.extra.items()}
                 h = torch.nn.functional.gelu((f / e["scale_in"]) @ W + e["b1"])
                 out[a:a + step] = (h @ e["W2"] + e["b2"]) * e["scale_out"]
+                if "Wl" in e:                              # mlp: the linear skip the network was trained on top of
+                    out[a:a + step] += xs @ e["Wl"] + e["cl"]
         return out
 
     @torch.inference_mode()
@@ -354,7 +370,8 @@ def _top_eigvecs(M: torch.Tensor, k: int) -> torch.Tensor:
 
 
 def error_subspace(kind: str, k: int, Cee: torch.Tensor, F: Optional[torch.Tensor], seed: int = 0) -> torch.Tensor:
-    """U [d, k] orthonormal: var = top eigenvectors of Cov(eps); fis = of the Fisher F; sens = of sym(Cov(eps) F); rnd = Haar."""
+    """U [d, k] orthonormal: var = top eigenvectors of Cov(eps); fis = of the Fisher F; sens = of sym(Cov(eps) F) (indefinite: the batch-2
+    review showed it can remove NEGATIVE cost); wsens = of F^1/2 Cov(eps) F^1/2; rnd = Haar (`seed` selects the draw)."""
     d = Cee.shape[0]
     k = min(k, d)
     if kind == "var":
@@ -364,6 +381,10 @@ def error_subspace(kind: str, k: int, Cee: torch.Tensor, F: Optional[torch.Tenso
     if kind == "sens":
         S = Cee.cpu().double() @ F.cpu().double()
         return _top_eigvecs(0.5 * (S + S.T), k)
+    if kind == "wsens":                       # eigenvectors of the PSD matrix F^1/2 Cov(eps) F^1/2 (the review's replacement for `sens`)
+        ev, V = torch.linalg.eigh(F.cpu().double())
+        Fh = (V * ev.clamp_min(0).sqrt()) @ V.T
+        return _top_eigvecs(Fh @ Cee.cpu().double() @ Fh, k)
     g = torch.Generator().manual_seed(int(seed))
     Q, _ = torch.linalg.qr(torch.randn(d, k, generator=g, dtype=torch.float64))
     return Q
@@ -385,6 +406,8 @@ def fit_addon(base, chunks: Iterable[torch.Tensor], mode: str, lam: float = ADDO
     kind, k = sp["kind"], sp["k"]
     if sp["needs_F"] and F is None:
         raise ValueError(f"add-on {mode} needs the generic-text Fisher (scripts/fit_sensitivity.py) for layer {getattr(base, 'layer', '?')}")
+    if kind in GAIN_KINDS:
+        return _fit_gain(base, chunks, mode, device)
     if kind == "pcx":
         XtX = None
         n = 0
@@ -428,9 +451,43 @@ def fit_addon(base, chunks: Iterable[torch.Tensor], mode: str, lam: float = ADDO
     return {"W": (W.cpu().double() @ P).float(), "c": (c.cpu().double() @ P).float(), "info": info}
 
 
+def _fit_gain(base, chunks, mode: str, device) -> dict:
+    """Scalar gain g and the reconstruction mean m over generic tokens. gain: g = <x - mx, xh - mxh> / |xh - mxh|^2 (token level; the usual
+    shrinkage). gaind: the same on differences of two tokens (row i against row i + n/2 of the chunk: different documents), i.e. the gain on
+    the SMALL DIFFERENCES that minimal-pair patching moves. Both are stored in the info; `mode` picks the one used."""
+    from harness.sae import decompose
+    num_t = den_t = num_d = den_d = 0.0
+    sx = sxh = None
+    n = 0
+    for X in chunks:
+        x = X.reshape(-1, X.shape[-1]).float()
+        xh, _, _ = decompose(base, x, device=device)
+        x, xh = x.to(xh.device).double(), xh.double()
+        sx = x.sum(0) if sx is None else sx + x.sum(0)
+        sxh = xh.sum(0) if sxh is None else sxh + xh.sum(0)
+        n += len(x)
+        h = len(x) // 2
+        if h:
+            dx, dxh = x[:h] - x[h:2 * h], xh[:h] - xh[h:2 * h]
+            num_d += float((dx * dxh).sum())
+            den_d += float((dxh * dxh).sum())
+        num_t += float((x * xh).sum())
+        den_t += float((xh * xh).sum())
+    if n == 0:
+        raise ValueError("fit_addon: no rows")
+    mx, mxh = sx / n, sxh / n
+    # token level on centered data: sum (x - mx)(xh - mxh) = sum x xh - n mx . mxh
+    g_t = (num_t - n * float(mx @ mxh)) / max(1e-12, den_t - n * float(mxh @ mxh))
+    g_d = num_d / max(1e-12, den_d)
+    g = g_t if mode == "gain" else g_d
+    return {"W": torch.tensor([[g]], dtype=torch.float32), "c": mxh.float().cpu(),
+            "info": {"mode": mode, "n_rows": n, "gain": float(g), "gain_token": float(g_t), "gain_diff": float(g_d)}}
+
+
 @torch.inference_mode(False)                        # the networks train with autograd (fit_addon itself runs in inference mode)
 def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, seed: int) -> dict:
     """clin (ridge on codes) and mlp / cmlp (network on x / codes). The base must be JumpReLU for the codes-based ones."""
+    from harness.device import empty_cache
     from harness.sae import decompose
     dev = torch.device(device) if device is not None else base.W_enc_T.device
     tmp = AddonDict(base, mode, torch.zeros(1, 1))                # only for .codes()
@@ -438,30 +495,35 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
     kind = sp["kind"]
     if kind == "clin":
         n = int(base.W_enc_T.shape[0])
-        FtF = FtE = sf = se = None
+        FtF = torch.zeros(n, n, dtype=torch.float64, device=dev)          # accumulated in place: no n x n float64 temporaries
+        FtE = sf = se = None
         rows = 0
         for X in chunks:
             x = X.reshape(-1, X.shape[-1]).float().to(dev)
             _, eps, _ = decompose(base, x, device=dev)
-            step = max(1, (256 * 2 ** 20) // max(1, n * 4 * 3))
+            step = max(1, (128 * 2 ** 20) // max(1, n * 4 * 3))
             for a in range(0, len(x), step):
                 f = tmp.codes(x[a:a + step])
                 e = eps[a:a + step]
-                ftf, fte = (f.T @ f).double(), (f.T @ e).double()
-                FtF = ftf if FtF is None else FtF + ftf
+                FtF.add_(f.T @ f)                                          # float32 product, added into the float64 accumulator
+                fte = (f.T @ e).double()
                 FtE = fte if FtE is None else FtE + fte
                 sf = f.double().sum(0) if sf is None else sf + f.double().sum(0)
                 se = e.double().sum(0) if se is None else se + e.double().sum(0)
             rows += len(x)
         mf, me = sf / rows, se / rows
-        C = FtF / rows - torch.outer(mf, mf)
-        Ce = FtE / rows - torch.outer(mf, me)
+        C = FtF.cpu()                                                      # the O(n^3) solve runs on the host: no 2-3 x n^2 GPU peak
+        del FtF
+        empty_cache()
+        C.div_(rows).addr_(mf.cpu(), mf.cpu(), alpha=-1.0)
+        Ce = FtE.cpu() / rows - torch.outer(mf.cpu(), me.cpu())
         reg = lam * float(torch.diagonal(C).mean())
         C.diagonal().add_(reg)
         L = torch.linalg.cholesky(C)
+        del C
         W2 = torch.cholesky_solve(Ce, L)
-        c2 = me - mf @ W2
-        return {"W": W2.float().cpu(), "c": c2.float().cpu(), "info": {"mode": mode, "n_rows": rows, "lam": lam, "reg": reg, "n_codes": n}}
+        c2 = me.cpu() - mf.cpu() @ W2
+        return {"W": W2.float(), "c": c2.float(), "info": {"mode": mode, "n_rows": rows, "lam": lam, "reg": reg, "n_codes": n}}
     # mlp / cmlp: materialise (x, eps) on the CPU, train on the device
     xs, es = [], []
     for X in chunks:
@@ -470,7 +532,12 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
         xs.append(x.cpu())
         es.append(eps.cpu())
     x, e = torch.cat(xs).clone(), torch.cat(es).clone()          # plain tensors: inference tensors cannot be saved for backward
+    del xs, es                                                   # the per-chunk copies are never needed again (host RAM)
     N, d = x.shape
+    e_full, skip = e, None
+    if kind == "mlp":                                            # the network learns what the ridge predictor of x leaves: it can only improve on `lin`
+        skip = _ridge_xe(x, e, lam, dev)
+        e = e_full - (x @ skip[0] + skip[1])
     g = torch.Generator().manual_seed(int(seed))
     perm = torch.randperm(N, generator=g)
     n_val = max(1, N // 10)
@@ -488,7 +555,7 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
     b2 = e[tr].mean(0).to(dev).div(s_out).clone().requires_grad_(True)
     params = [W1, b1, W2, b2]
     opt = torch.optim.Adam(params, lr=1e-3)
-    epochs, bs = 6, 2048
+    epochs, bs = (12 if kind == "mlp" else 20), 2048
     steps = epochs * max(1, (len(tr) + bs - 1) // bs)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
 
@@ -508,15 +575,44 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
                 sched.step()
     with torch.no_grad():
         num = den = 0.0
+        mu = e_full[tr].mean(0).to(dev)
         for a in range(0, len(va), 4096):
             idx = va[a:a + 4096]
-            ev_ = e[idx].to(dev)
-            num += float(((fwd(x[idx].to(dev)) * s_out - ev_) ** 2).sum())
-            den += float(((ev_ - e[tr].mean(0).to(dev)) ** 2).sum())
+            xb, ev_ = x[idx].to(dev), e_full[idx].to(dev)
+            pred = fwd(xb) * s_out
+            if skip is not None:
+                pred = pred + xb @ skip[0].to(dev) + skip[1].to(dev)
+            num += float(((pred - ev_) ** 2).sum())
+            den += float(((ev_ - mu) ** 2).sum())
     info = {"mode": mode, "n_rows": int(N), "hidden": h, "epochs": epochs, "r2_heldout": 1.0 - num / den, "scale_in": s_in, "scale_out": s_out}
     extra = {"b1": b1.detach().cpu(), "W2": W2.detach().cpu(), "b2": b2.detach().cpu(),
              "scale_in": torch.tensor(s_in), "scale_out": torch.tensor(s_out)}
+    if skip is not None:
+        extra.update({"Wl": skip[0], "cl": skip[1]})
+        info["linear_skip"] = True
     return {"W": W1.detach().cpu(), "c": None, "extra": extra, "info": info}
+
+
+def _ridge_xe(x: torch.Tensor, e: torch.Tensor, lam: float, dev, step: int = 32768):
+    """(W [d, d], c [d]) float32 on the CPU: the ridge fit of e on x (as fit_addon's `lin`), accumulated in chunks on `dev`."""
+    d = x.shape[1]
+    XtX = torch.zeros(d, d, dtype=torch.float64, device=dev)
+    XtE = torch.zeros(d, d, dtype=torch.float64, device=dev)
+    sx = torch.zeros(d, dtype=torch.float64, device=dev)
+    se = torch.zeros(d, dtype=torch.float64, device=dev)
+    for a in range(0, len(x), step):
+        xb, eb = x[a:a + step].to(dev).double(), e[a:a + step].to(dev).double()
+        XtX += xb.T @ xb
+        XtE += xb.T @ eb
+        sx += xb.sum(0)
+        se += eb.sum(0)
+    n = len(x)
+    mx, me = sx / n, se / n
+    C = XtX / n - torch.outer(mx, mx)
+    Ce = XtE / n - torch.outer(mx, me)
+    reg = lam * float(torch.diagonal(C).mean())
+    W = torch.linalg.solve(C + reg * torch.eye(d, dtype=C.dtype, device=dev), Ce)
+    return W.float().cpu(), (me - mx @ W).float().cpu()
 
 
 # --------------------------------------------------------------------------- loading

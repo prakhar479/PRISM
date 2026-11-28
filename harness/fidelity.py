@@ -44,7 +44,17 @@ def summarize(per_doc: Dict[str, np.ndarray], n_scored: int, n_boot: int = 2000,
                     "perturb_delta": (per_doc["nll_perturb"][ix].sum() - per_doc["nll_clean"][ix].sum()) / p,
                     "splice_over_noise": (s - c) / ((per_doc["nll_noise"][ix].sum() / p) - c)
                     if abs((per_doc["nll_noise"][ix].sum() / p) - c) > 1e-12 else float("nan")}
-                   if "nll_noise" in per_doc else {})}
+                   if "nll_noise" in per_doc else {}),
+                **({"shuffle_delta": (per_doc["nll_shuffle"][ix].sum() - per_doc["nll_clean"][ix].sum()) / p,
+                    "perturb_half_delta": (per_doc["nll_perturb_half"][ix].sum() - per_doc["nll_clean"][ix].sum()) / p,
+                    "perturb_double_delta": (per_doc["nll_perturb_double"][ix].sum() - per_doc["nll_clean"][ix].sum()) / p,
+                    # splice cost / cost of random noise ALONE (x + eta) at equal norm: Gurnee's comparison (> 1: the error is worse than noise).
+                    # NOT splice_over_noise, which divides by the cost of splice PLUS noise and is < 1 by construction.
+                    "splice_over_perturb": (s - c) / ((per_doc["nll_perturb"][ix].sum() - per_doc["nll_clean"][ix].sum()) / p)
+                    if abs(per_doc["nll_perturb"][ix].sum() - per_doc["nll_clean"][ix].sum()) > 1e-12 else float("nan"),
+                    "splice_over_shuffle": (s - c) / ((per_doc["nll_shuffle"][ix].sum() - per_doc["nll_clean"][ix].sum()) / p)
+                    if abs(per_doc["nll_shuffle"][ix].sum() - per_doc["nll_clean"][ix].sum()) > 1e-12 else float("nan")}
+                   if "nll_shuffle" in per_doc else {})}
     point = stats(np.arange(n))
     rng = np.random.default_rng(seed)
     boots = [stats(rng.integers(0, n, n)) for _ in range(n_boot)]
@@ -90,7 +100,7 @@ def norm_matched_noise(eps: torch.Tensor, gen: torch.Generator) -> torch.Tensor:
 
 @torch.inference_mode()
 def measure(model, sae, layer: int, ids: Sequence[Sequence[int]], skip: int, budget, device, log=print,
-            extras: bool = False, tokens: bool = False, seed: int = 0) -> Dict[str, np.ndarray]:
+            extras: bool = False, tokens: bool = False, seed: int = 0, protocol: bool = False) -> Dict[str, np.ndarray]:
     """Per-window arrays described in `summarize` for one SAE at one layer.
 
     extras (E23, exploratory 2026-11-18): two norm-matched controls per window, to separate "how big the SAE error is" from
@@ -124,6 +134,8 @@ def measure(model, sae, layer: int, ids: Sequence[Sequence[int]], skip: int, bud
     out = {k: z() for k in ("nll_clean", "nll_splice", "nll_mean", "nll_zero", "pred", "fvu_num", "fvu_den", "eps_ratio_sum", "l0_sum", "pos")}
     if extras:
         out.update({k: z() for k in ("nll_noise", "nll_perturb")})
+    if protocol:                                   # batch 3: the controls that settle 'is the error worse than noise?' (see summarize)
+        out.update({k: z() for k in ("nll_shuffle", "nll_perturb_half", "nll_perturb_double")})
     tok_names = (["clean", "splice"] + (["noise", "perturb"] if extras else [])) if tokens else []
     for k in tok_names:
         out["tok_" + k] = np.zeros((N, T - 1 - skip), dtype=np.float32)
@@ -193,6 +205,24 @@ def measure(model, sae, layer: int, ids: Sequence[Sequence[int]], skip: int, bud
                 out["nll_" + name][sl] = tx.sum(1).numpy()
                 if tokens:
                     out["tok_" + name][sl] = tx.numpy()
+        if protocol:
+            def variant(kind):
+                def f(act, hook):
+                    act = act.clone()
+                    x = act[:, skip:]
+                    x2 = x.reshape(-1, x.shape[-1])
+                    xh, eps, _ = decompose(sae, x2, device=device)
+                    gen = torch.Generator(device=eps.device).manual_seed(seed * 1_000_003 + a + 17)
+                    if kind == "shuffle":          # each token keeps its reconstruction and gets ANOTHER token's error: same norms, wrong direction content
+                        new = xh + eps[torch.randperm(len(eps), generator=gen, device=eps.device)]
+                    else:                          # x + c * eta: random noise alone at 0.5x / 2x the error's norm (the dose-response)
+                        c = {"perturb_half": 0.5, "perturb_double": 2.0}[kind]
+                        new = x2.float() + c * norm_matched_noise(eps, gen)
+                    act[:, skip:] = new.reshape(x.shape).to(act.device, act.dtype)
+                    return act
+                return f
+            for kind in ("shuffle", "perturb_half", "perturb_double"):
+                out["nll_" + kind][sl] = _tok_nll(model, runtime, t, [(hn, variant(kind))], skip).sum(1).numpy()
         out["nll_mean"][sl] = _doc_nll(model, runtime, t, [(hn, ablate(mean_d))], skip).numpy()
         out["nll_zero"][sl] = _doc_nll(model, runtime, t, [(hn, ablate(zero))], skip).numpy()
         out["fvu_num"][sl], out["fvu_den"][sl] = st["num"].numpy(), st["den"].numpy()

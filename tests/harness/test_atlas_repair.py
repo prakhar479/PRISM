@@ -227,3 +227,32 @@ def test_gain_probe_on_the_placebo_set_tiny(tmp_path):
     t = pd.read_csv(run / "gain_probe.csv")
     assert set(t.group) == {"all", "ctx", "last"} and set(t.layer) == {1, 2} and np.isfinite(t[t.group == "all"].gamma_whole).all()
     assert abs(t[t.group == "ctx"].dx_energy_share.values[0] + t[t.group == "last"].dx_energy_share.values[0] - 1.0) < 1e-6
+
+
+def test_fidelity_protocol_controls_vanish_for_a_perfect_dictionary_and_separate_splice_from_noise():
+    import torch
+    from harness import fidelity as Fd
+    from harness.batching import Budget
+    from harness.model import tiny_gemma2
+    m = tiny_gemma2(300, n_layers=4, seed=0)
+    ids = [list(map(int, np.random.default_rng(i).integers(3, 300, 24))) for i in range(6)]
+
+    class Exact:
+        kind, layer, width = "custom", 1, "t"
+        b_dec = torch.zeros(64)
+        def to_device(self, d):
+            return self
+        def decompose_rows(self, X, block_latents=None, device=None):
+            x = X.reshape(-1, X.shape[-1]).float()
+            return x.clone(), torch.zeros_like(x), torch.zeros(len(x), dtype=torch.long)
+
+    per = Fd.measure(m, Exact(), 1, ids, 2, Budget(max_tokens=64, max_rows=3), torch.device("cpu"), extras=True, protocol=True)
+    s = Fd.summarize(per, 6 * 21, n_boot=5)
+    for k in ("ce_delta", "perturb_delta", "shuffle_delta", "perturb_half_delta", "perturb_double_delta"):
+        assert abs(s[k]) < 1e-5, k                       # no error: splice, noise and shuffle all equal the clean run
+    from harness import dicts as Dct
+    sae = Dct.random_dict(64, 128, "jumprelu", seed=1, thr=0.3, layer=1)
+    per = Fd.measure(m, sae, 1, ids, 2, Budget(max_tokens=64, max_rows=3), torch.device("cpu"), extras=True, protocol=True)
+    s = Fd.summarize(per, 6 * 21, n_boot=5)
+    assert s["perturb_double_delta"] != s["perturb_half_delta"] and np.isfinite(s["splice_over_perturb"]) and np.isfinite(s["splice_over_shuffle"])
+    assert abs(s["splice_over_perturb"] - s["ce_delta"] / s["perturb_delta"]) < 1e-6

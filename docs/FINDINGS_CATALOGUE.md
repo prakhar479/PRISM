@@ -51,13 +51,26 @@ Corrections to S16-S20 (the rows above stay as written; read them through these)
 
 Open from the reviews: DAS fit pairs vs test pairs disjointness (not verified); Gemma Scope 2 technical report may already publish per-layer fidelity; P21 (Gemma 2 atlas) finished 3 of 4 workers, finalize pending.
 
+## A3. Correction found while building batch 3 (2026-11-28): S5 and S6 were wrong
+
+`splice_over_noise` in the E23 / PF tables is (splice cost) / (cost of splice PLUS norm-matched noise, x_hat + eta): below 1 by construction. It is
+NOT the comparison of Gurnee / Engels (splice cost / cost of equal-norm random noise ALONE, x + eta), which is `ce_delta / perturb_delta` and was in the same table.
+
+| id | corrected finding | evidence |
+|---|---|---|
+| S5' | **Gemma 2 2B (E23): the SAE error is 1.9-5.4x MORE damaging than equal-norm isotropic noise** (English L12 2.8x, L18 2.2x; French 4.0x / 2.6x; Hindi 3.4-5.4x at L12), which is Gurnee's result (2.2-4.5x). The earlier "0.56-0.71, the error is less harmful than noise" (S5) is retracted. **Gemma 3 1B (P20): the error is LESS harmful than noise at every layer** (splice / noise-alone 0.09 at L0, 0.91 at L9, 0.31-0.35 at L18-24, 0.24 at L25) because noise alone is expensive there (0.12-1.7 nats). The sign is model dependent; the dose-response and shuffled-error controls (batch 3, `--protocol`) are needed to say why. | E23 table, P20 PF table (this section) |
+| S6' | **The native-script excess is NOT explained by generic fragility.** Noise alone costs Hindi (Devanagari) 1.3-1.5x English at L12 (0.052 / 0.060 vs 0.041) but the splice costs 2.5x (0.281 / 0.285 vs 0.114); splice / noise-alone is 5.4 / 4.8 vs 2.8 (ratio of ratios 1.7-2.0, above the pre-set 1.3 bar at L12; 1.3-1.4 at L18). The multilingual line (R3) is reopened, as a modest effect. | E23 table |
+| S18'' | The depth association with the cost ratio survives with the right ratio: Spearman(capture, splice / noise-alone) = -0.79 over 52 dictionaries (layer level -0.74, n = 26; the effective n is smaller, see the stats review), FVU -0.54, CE-delta -0.50, noise-alone cost +0.30. The ratio is 0.09 -> 0.91 (L9) -> 0.33 (L18+): it peaks at L8-11, before the capture minimum (L13-15). | P20 + PF |
+
+Consequence: R3 ("multilingual is an error-direction effect: closed") is reopened; C3 of the literature review is a protocol question we now answer (same sign as Gurnee on Gemma 2, opposite on Gemma 3).
+
 ## B. Closed directions (R): do not spend compute here
 
 | id | claim we expected | what the data said | evidence |
 |---|---|---|---|
 | R1 | **Binding is a blind spot** (content kept, relations lost) | no: content, binding-swap and query-swap capture agree within +-0.04 (query is higher) at L8/12/16, 16k and 65k | BP P1 (18 cells) |
 | R2 | **Magnitude goes dark** (the dense value axis lives in the error, the periodic digit code in the features) | no: the value line is captured as well as the period-10 plane (0.62-0.85 vs 0.53-0.77) and carries <= 0.13 of the resampled-error effect | BP P5 (7 cells; untagged commit, donor status backfilled) |
-| R3 | Multilingual SAE failure is an error-direction effect | no: generic fragility (S6) | BP E23 |
+| R3 | Multilingual SAE failure is an error-direction effect | **reopened (A3: S6' )**: the earlier 'closed' used a mislabelled ratio | BP E23 |
 | R4 | Cross-lingual CE-recovered is a comparable fidelity metric | no: the mean-ablation baseline spans 2.4-9.7 nats; script/language/corpus not separable | PRISM P5 |
 | R5 | One steering vector can pass a 50% criterion on an ordinal variable | no: the one-vector ceiling is 0.353 by construction | PRISM P3 |
 | R6 | Error PCA finds the missing variable | no below rank 32 (S4) | PRISM R2, BP P7 |

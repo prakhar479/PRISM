@@ -18,11 +18,12 @@ def families() -> Dict[str, dict]:
     from harness import families as F
     from harness import langfamilies as LF
     pc = LF.PC["pc_en"]
-    out_pc = {fid: dataclasses.replace(pc, id=fid, cf=cf) for fid, cf in (("pc_en_swap", "swap"), ("pc_en_query", "query"))}
+    out_pc = {fid: dataclasses.replace(pc, id=fid, cf=cf) for fid, cf in (("pc_en_swap", "swap"), ("pc_en_query", "query"), ("pc_en_placebo", "placebo"))}
     base_ot = {k: F.OT_FAMILIES[k] for k in ("ot_placed", "ot_bin", "ot_drawer")}
     out_ot = {f"{k}_dest": dataclasses.replace(v, id=f"{k}_dest", cf="dest") for k, v in base_ot.items()}
     return {"people_cities": out_pc, "entity_track": out_ot}
 
 
 P1_FAMILIES = ("pc_en", "pc_en_swap", "pc_en_query")
+PLACEBO_FAMILIES = ("pc_en_placebo",)             # batch 3: same answer in both runs (gain control); never a task
 P11_FAMILIES = ("ot_placed_dest", "ot_bin_dest", "ot_drawer_dest")

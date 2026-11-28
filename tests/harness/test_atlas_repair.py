@@ -184,3 +184,46 @@ def test_grid_effects_separate_width_and_sparsity():
                 rows.append({"task": "t", "layer": L, "sae": f"L{L}_gs2_1b_L{L}_{w}_{l0}", "capture": 0.6 + dw + dl})
     g = ma.grid_effects(pd.DataFrame(rows)).set_index(["factor", "level"]).capture_dev
     assert abs(g[("l0v", "big")] - 0.1) < 1e-9 and abs(g[("l0v", "small")] + 0.1) < 1e-9 and abs(g[("width", "262k")] - 0.05) < 1e-9
+
+
+def test_gain_probe_statistics_on_planted_gains():
+    import torch
+    import gain_probe as gp
+    g = torch.Generator().manual_seed(0)
+    dx = torch.randn(400, 32, generator=g)
+    mask = torch.ones(400, dtype=torch.bool)
+    s = gp.gamma_stats(dx, 0.7 * dx, mask, 12, 8, seed=1)
+    assert abs(s["gamma_whole"] - 0.7) < 1e-6 and abs(s["gamma_rand_mean"] - 0.7) < 1e-6 and s["gamma_rand_sd"] < 1e-6
+    assert abs(s["cos_err_dx"] - 1.0) < 1e-6 and abs(s["rel_dx_err"] - 0.3) < 1e-6              # the error is attenuated signal
+    noise = torch.randn(400, 32, generator=g)
+    t = gp.gamma_stats(dx, 0.9 * dx + 0.5 * noise, mask, 12, 8, seed=1)
+    assert abs(t["gamma_whole"] - 0.9) < 0.05 and t["cos_err_dx"] < 0.5                          # error that is mostly NOT signal
+    half = torch.zeros(400, dtype=torch.bool)
+    half[:200] = True
+    assert gp.gamma_stats(dx, torch.cat([0.5 * dx[:200], 1.0 * dx[200:]]), half, 4, 8, seed=1)["gamma_whole"] == pytest.approx(0.5, abs=1e-6)
+    assert np.isnan(gp.gamma_stats(dx, dx, torch.zeros(400, dtype=torch.bool), 4, 8, seed=1)["gamma_whole"])
+
+
+@pytest.mark.slow
+def test_gain_probe_on_the_placebo_set_tiny(tmp_path):
+    import yaml
+    from harness import run as R
+    d = yaml.safe_load((ROOT / "configs" / "batch2" / "P23.yaml").read_text())
+    base = [c for c in d["cells"] if c["task"] == "people_cities" and not c["sae"].get("addon")][0]
+    d["cells"] = [{**base, "layer": L, "sae": {"width": "16k", "l0": {1: 40, 2: 53}[L], "rule": "explicit"}, "fit_families": ["pc_en_placebo"],
+                   "eval_families": ["pc_en_placebo"]} for L in (1, 2)]
+    d["prompt_sets"] = {"people_cities": "prompt_sets/people_cities_placebo.jsonl.gz"}
+    d.pop("generic", None)
+    d.update(bootstrap=20, smoke_pairs=5, conditions=["feat_A_errB"])
+    d["directions"].update(estimators=["das8v2_kl_s0"], random_seeds=2)
+    cfg = tmp_path / "PG_tiny.yaml"
+    cfg.write_text(yaml.safe_dump(d))
+    for st in ("1", "2"):
+        assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty", "--stage", st]) == 0
+    rc = subprocess.run([sys.executable, "scripts/gain_probe.py", "--config", str(cfg), "--tiny", "--smoke", "--all-test", "--n-random", "4"],
+                        cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stderr[-1000:]
+    run = sorted((ROOT / "tests" / "_tiny_runs" / "PG").glob("*/manifest.json"), key=lambda q: q.stat().st_mtime)[-1].parent
+    t = pd.read_csv(run / "gain_probe.csv")
+    assert set(t.group) == {"all", "ctx", "last"} and set(t.layer) == {1, 2} and np.isfinite(t[t.group == "all"].gamma_whole).all()
+    assert abs(t[t.group == "ctx"].dx_energy_share.values[0] + t[t.group == "last"].dx_energy_share.values[0] - 1.0) < 1e-6

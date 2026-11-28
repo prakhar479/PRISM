@@ -32,7 +32,8 @@ def sha256(p: Path) -> str:
 
 
 SCRIPT_EXPS = {"scripts/run_fidelity.py": ("E12", "fidelity_by_language"), "scripts/run_behaviour.py": ("E13", "behaviour_by_language"),
-               "scripts/run_dict_fidelity.py": ("PF", "dict_fidelity"), "scripts/train_dictionary.py": ("PD", "trained_dictionary")}
+               "scripts/run_dict_fidelity.py": ("PF", "dict_fidelity"), "scripts/train_dictionary.py": ("PD", "trained_dictionary"),
+               "scripts/gain_probe.py": ("PG", "gain_probe"), "scripts/run_noise_protocol.py": ("PN", "noise_protocol")}
 
 
 def queue_scope(queue_path):

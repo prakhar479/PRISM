@@ -1,0 +1,42 @@
+{
+ "task": "people_cities",
+ "kind": "pilot_counterfactual_families",
+ "settings": {
+  "n_train": 300,
+  "n_test": 150,
+  "seed": 0,
+  "candidate_multiplier": 1,
+  "n_shots": 8,
+  "answer_format": "auto",
+  "filter_mode": "strict",
+  "min_logit_diff": 2.0,
+  "gen_kwargs": {
+   "depth": 3
+  }
+ },
+ "tokenizer": {
+  "name": "google/gemma-2-2b",
+  "revision": "c5ebcd40d208330abc697524c919956e692655cf"
+ },
+ "families": {
+  "pc_en_placebo": {
+   "generated": {
+    "train": 300,
+    "test": 150
+   },
+   "kept": {
+    "train": 300,
+    "test": 150
+   },
+   "length_matching_success": {
+    "train": 1.0,
+    "test": 1.0
+   }
+  }
+ },
+ "source": "harness.tasks.build_family_candidates over harness.pilotfamilies (pilot tasks: build_pilot_candidates)",
+ "created": "2026-11-28 09:46:18 UTC",
+ "n": 450,
+ "hash": "c33ed63d990a0b86",
+ "file": "people_cities_placebo.jsonl.gz"
+}

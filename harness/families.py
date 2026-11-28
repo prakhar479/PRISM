@@ -237,7 +237,7 @@ def _gen_ot_dest(f: OTFamily, rng: np.random.Generator, depth: int = 2) -> Optio
 
 
 def _gen_pc(f: PCFamily, rng: np.random.Generator, depth: int = 3) -> Optional[st.CounterfactualPair]:
-    if f.cf in ("swap", "query"):
+    if f.cf in ("swap", "query", "placebo"):
         return _gen_pc_variant(f, rng, depth)
     n = depth
     people = [f.people[i] for i in rng.permutation(len(f.people))[:n]]
@@ -276,6 +276,18 @@ def _gen_pc_variant(f: PCFamily, rng: np.random.Generator, depth: int = 3) -> Op
         ccs = list(own)
         ccs[qi], ccs[j] = own[j], own[qi]
         clean, corrupt, step = prompt(own, qi), prompt(ccs, qi), min(qi, j)
+    elif f.cf == "placebo":
+        # batch 3: a PLACEBO minimal pair: another person's city changes, the queried person's does not, so the ANSWER IS THE SAME in
+        # both runs. Same positions, same kind of token edit as the real pairs; used only to measure the reconstruction's gain on
+        # differences that carry no answer-relevant variable (scripts/gain_probe.py). Not a task: never fitted, never patched.
+        other = [c for c in f.cities if c not in own]
+        ccs = list(own)
+        ccs[j] = str(other[int(rng.integers(0, len(other)))])
+        clean, corrupt, step = prompt(own, qi), prompt(ccs, qi), j
+        a = own[qi]
+        return st.CounterfactualPair("people_cities", "", clean, corrupt, f" {a}", f" {a}", f.cities.index(a), f.cities.index(a), [],
+                                     {"heur": {"query_position": str(qi), "other_position": str(j)}, "corrupt_step": step,
+                                      "family": f.id, "cf": f.cf, "other_position": j})
     else:
         clean, corrupt, step = prompt(own, qi), prompt(own, j), n
     a, ca = own[qi], own[j]
@@ -346,7 +358,7 @@ def generate_pairs(task: str, family: str, n: int, seed: int, exclude: Optional[
             break
         p = gen(rng)
         misses += 1
-        if p is None or p.clean_state_id == p.corrupt_state_id:
+        if p is None or (p.clean_state_id == p.corrupt_state_id and p.meta.get("cf") != "placebo"):
             continue
         key = (p.clean_prompt, p.corrupt_prompt)
         if key in seen or p.clean_prompt in exclude or p.corrupt_prompt in exclude:

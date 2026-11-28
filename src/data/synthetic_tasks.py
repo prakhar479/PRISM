@@ -518,7 +518,7 @@ def tokenize_pairs(tok, pairs: Sequence[CounterfactualPair], answer_format: str 
                 continue
             ca = answer_token_id(tok, p.clean_prompt, p.clean_target_str)
             ka = answer_token_id(tok, p.corrupt_prompt, p.corrupt_target_str)
-            if ca is None or ka is None or ca == ka:
+            if ca is None or ka is None or (ca == ka and p.meta.get("cf") != "placebo"):      # placebo pairs keep the answer
                 continue
             got = TokenizedPair(p, list(c), list(k), ca, ka)
             break

@@ -232,3 +232,29 @@ def test_mlp_with_linear_skip_is_at_least_as_good_as_lin(base):
     a_mlp = Dct.AddonDict(base, "mlp32", mlp["W"], mlp["c"], mlp["info"], mlp["extra"])
     e_lin, e_mlp = float((E - a_lin.addon(X, E)).pow(2).sum()), float((E - a_mlp.addon(X, E)).pow(2).sum())
     assert e_mlp <= 1.05 * e_lin
+
+
+def test_pca_dictionary_is_the_rank_r_projection(tmp_path):
+    """scripts/fit_pca_dict.py: the stored dictionary reconstructs mean + (x - mean) U U^T and its FVU equals 1 - explained share."""
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(root / "scripts"))
+    import fit_pca_dict as fp
+    import json
+    assert fp.main(["--tiny", "--layers", "1", "--ranks", "8", "32", "--prefix", "pca_unit"]) == 0
+    from harness.sae import decompose
+    cache = root / "tests" / "_tiny_cache"
+    outs = {}
+    for r in (8, 32):
+        did = Dct.DictId(1, "16k", 0, repo="", revision=None, source="trained", name=f"pca_unit_L1_r{r}", arch="npz")
+        sae = Dct.load_trained(cache, did)
+        info = json.loads((Dct.trained_dir(cache, did.name) / "info.json").read_text())
+        x = torch.randn(500, sae.W_dec.shape[1]) * 3 + 1.0
+        xh, eps, l0 = decompose(sae, x)
+        U = sae.W_dec.T                                           # [d, r], orthonormal columns
+        m = sae.b_dec
+        assert torch.allclose(xh, m + (x - m) @ U @ U.T, atol=1e-3) and torch.allclose(U.T @ U, torch.eye(r), atol=1e-4)
+        assert int(l0.min()) == r and 0.0 < info["fvu_generic"] < 1.0
+        outs[r] = info["fvu_generic"]
+    assert outs[32] < outs[8]                                      # more components explain more

@@ -15,7 +15,7 @@
 # Read docs/NEXT_BATCH_PLAN.md and docs/BATCH2_RUNBOOK.md first. Needs the Gemma 2, Gemma 3 pt and Gemma 3 it licences on the token's
 # account. Downloads ~30-80 GB; caches ~250 GB: keep HF and the caches on /scratch (PRISM_BULK).
 #SBATCH --job-name=prism-b2
-#SBATCH --nodelist=gnode074
+#SBATCH --nodelist=gnode075
 #SBATCH --gres=gpu:3
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G

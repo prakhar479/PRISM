@@ -1,0 +1,66 @@
+# Batch 3, branch batch3-mechanism (docs/NEXT_BATCH3_PLAN.md): WHY does capture dip at mid-depth? One Slurm job: scripts/slurm_batch2.sbatch
+# (it picks queue/pilot-x*-server.yaml; 4 x RTX 2080 Ti). RUN IT ON THE NODE THAT HOLDS BATCH 2's CACHES (--nodelist=<node>): the DAS rotations
+# (das8v2_kl_s0/s1/s2 at the same layers, tasks and pair sets) are cached there and shared; on a new node they are refitted (~35 extra GPU-h).
+#   P30 position-resolved capture (final-token row vs context rows), 13 layers, small L0                     39 cells
+#   P31 scalar-gain add-ons (gain, gaind) on the dip layers, small and big L0; per-dim / matrix gain at L11-17    186 cells
+#   P35 the gain at the 17 other layers (with P31: the whole depth)                                           102 cells
+#   P32 PLACEBO pairs (answer unchanged), stages 1-2 only, read by gain_probe                                  26 cells
+#   P33 PCA reconstruction (rank 64 / 256) as a dictionary-independent baseline                               30 cells
+#   GP_*  gain of the reconstruction on real vs placebo differences (CPU)   PF_*  CE / FVU / noise protocol of the dictionaries
+# Priority: P30, P31, GP, P33, then fidelity. Hypotheses and rules: docs/NEXT_BATCH3_PLAN.md; analysis: scripts/make_gain.py.
+tag: pilot-x3-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x3-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x3-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  # ---- the PCA dictionaries (one pass over generic text serves every layer and rank)
+  - {id: T_pca, kind: script, script: scripts/fit_pca_dict.py, gpu: one, priority: 9,
+     args: [--model, gemma-3-1b-pt, --revision, fcf18a2a879aab110ca39f8bffbccd5d49d8eb29, --layers, "7", "13", "15", "17", "22", --ranks, "64", "256",
+            --generic, generic/pile10k_6000x128_skip100_g3.json, --prefix, pca_g3], depends_on: [preflight]}
+
+  # ---- stage 1 (chained: one writer per cache entry; the four experiments share Gemma 3's prompt sets and layers)
+  - {id: P30_s1, config: configs/batch3/P30.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P31_s1, config: configs/batch3/P31.yaml, stage: "1", priority: 9, depends_on: [P30_s1]}
+  - {id: P33_s1, config: configs/batch3/P33.yaml, stage: "1", priority: 8, depends_on: [P31_s1]}
+  - {id: P32_s1, config: configs/batch3/P32.yaml, stage: "1", priority: 8, depends_on: [P33_s1]}
+  - {id: P35_s1, config: configs/batch3/P35.yaml, stage: "1", priority: 6, depends_on: [P32_s1]}
+
+  # ---- stage 2
+  - {id: P30_s2, config: configs/batch3/P30.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P30_s1]}
+  - {id: P31_s2, config: configs/batch3/P31.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P31_s1]}
+  - {id: P33_s2, config: configs/batch3/P33.yaml, stage: "2", slices: auto, priority: 8, depends_on: [P33_s1, T_pca]}
+  - {id: P32_s2, config: configs/batch3/P32.yaml, stage: "2", slices: auto, priority: 8, depends_on: [P32_s1]}
+  - {id: P35_s2, config: configs/batch3/P35.yaml, stage: "2", slices: auto, priority: 6, depends_on: [P35_s1]}
+
+  # ---- stage 3 (P32 has none: placebo pairs are never patched)
+  - {id: P30_s3, config: configs/batch3/P30.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P30_s2]}
+  - {id: P31_s3, config: configs/batch3/P31.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P31_s2, P30_s3]}
+  - {id: P33_s3, config: configs/batch3/P33.yaml, stage: "3", workers: auto, priority: 8, depends_on: [P33_s2]}
+  - {id: P35_s3, config: configs/batch3/P35.yaml, stage: "3", workers: auto, priority: 6, depends_on: [P35_s2, P31_s3]}
+
+  # ---- the gain probe (CPU; reads spans and reconstructions only) and fidelity
+  - {id: GP_P30, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch3/P30.yaml], depends_on: [P30_s2]}
+  - {id: GP_P32, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch3/P32.yaml, --all-test], depends_on: [P32_s2]}
+  - {id: GP_P35, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 6, args: [--config, configs/batch3/P35.yaml], depends_on: [P35_s2]}
+  - {id: PF_P30, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7,
+     args: [--config, configs/batch3/P30.yaml, --eval-set, generic/pile10k_100x128_g3.json, --protocol, --diff-pairs, "256"], depends_on: [preflight]}
+  - {id: PF_P31, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7,
+     args: [--config, configs/batch3/P31.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P31_s2]}
+  - {id: PF_P33, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 6,
+     args: [--config, configs/batch3/P33.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P33_s2]}
+
+  # ---- finalize (CPU)
+  - {id: P30_fin, config: configs/batch3/P30.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P30_s3]}
+  - {id: P31_fin, config: configs/batch3/P31.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P31_s3]}
+  - {id: P33_fin, config: configs/batch3/P33.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P33_s3]}
+  - {id: P35_fin, config: configs/batch3/P35.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P35_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x3-server, --queue, queue/pilot-x3-server.yaml],
+     after_failed: true, depends_on: [P30_fin, P31_fin, P33_fin, P35_fin, GP_P35, GP_P30, GP_P32, PF_P30, PF_P31, PF_P33, T_pca]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x3-server, --queue, queue/pilot-x3-server.yaml],
+     after_failed: true, depends_on: [bundle]}

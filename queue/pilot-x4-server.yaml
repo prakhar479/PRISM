@@ -1,0 +1,62 @@
+# Batch 3, branch batch3-repair2 (docs/NEXT_BATCH3_PLAN.md): the batch-2 repair question with the review's fixes, plus the noise protocol.
+# One Slurm job: scripts/slurm_batch2.sbatch (it picks queue/pilot-x*-server.yaml; 4 x RTX 2080 Ti). A new node is fine: nothing here reuses batch-2 caches.
+#   S_g3 / S_g2   generic-text Fisher (Gemma 3: layers 7/13/15/17/22; Gemma 2: 12/18)
+#   P34 Gemma 3 1B   repair at the dip (people-cities, object tracking; L7/13/15/17/22): var, fis, wsens, five random draws, oracles, k = d sanity, gain   180 cells
+#   P36 Gemma 2 2B   the same design at the canonical cells (RS L18, PC L12, OT L12)                                                                    54 cells
+#   P27 (RERUN of batch 2's P27, which died of a GPU OOM in the clin fit; harness/dicts.py is memory-safe since batch3-base): clin / mlp / cmlp, klft +- sens32   24 cells
+#   PF_NOISE_G3 / PF_NOISE_G2   splice vs noise alone, dose-response, shuffled error AND the generic difference fidelity (gamma_generic) for every dictionary of the batch-2 atlases (all 26 layers of Gemma 3)
+# Priority: P34, P36, then fidelity and the noise protocol. Rules: docs/NEXT_BATCH3_PLAN.md; analysis: scripts/make_repair.py (batch-3 rules).
+tag: pilot-x4-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+  saes: [[12, 16k, 82], [18, 16k, 74]]          # train_dictionary.py (klft) uses these directly
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x4-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x4-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: S_g3, kind: script, script: scripts/fit_sensitivity.py, gpu: one, priority: 10,
+     args: [--model, gemma-3-1b-pt, --revision, fcf18a2a879aab110ca39f8bffbccd5d49d8eb29, --layers, "7", "13", "15", "17", "22",
+            --generic, generic/pile10k_6000x128_skip100_g3.json], depends_on: [preflight]}
+  - {id: S_g2, kind: script, script: scripts/fit_sensitivity.py, gpu: one, priority: 9,
+     args: [--model, gemma-2-2b, --revision, c5ebcd40d208330abc697524c919956e692655cf, --layers, "12", "18",
+            --generic, generic/pile10k_6000x128_skip100.json], depends_on: [preflight]}
+
+  - {id: T_klft_L18, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 9,
+     args: [--mode, klft, --layer, "18", --width, 16k, --name, klft_L18_16k, --epochs, "1"], depends_on: [preflight]}
+  - {id: T_klft_L12, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 9,
+     args: [--mode, klft, --layer, "12", --width, 16k, --name, klft_L12_16k, --epochs, "1"], depends_on: [preflight]}
+  - {id: P27_s1, config: configs/batch2/P27.yaml, stage: "1", priority: 9, depends_on: [preflight]}
+  - {id: P27_s2, config: configs/batch2/P27.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P27_s1, S_g2, T_klft_L18, T_klft_L12]}
+  - {id: P27_s3, config: configs/batch2/P27.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P27_s2]}
+  - {id: PF_P27, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch2/P27.yaml, --extras], depends_on: [P27_s2]}
+  - {id: P27_fin, config: configs/batch2/P27.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P27_s3]}
+  - {id: P34_s1, config: configs/batch3/P34.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P36_s1, config: configs/batch3/P36.yaml, stage: "1", priority: 9, depends_on: [preflight]}
+
+  - {id: P34_s2, config: configs/batch3/P34.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P34_s1, S_g3]}
+  - {id: P36_s2, config: configs/batch3/P36.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P36_s1, S_g2]}
+
+  - {id: P34_s3, config: configs/batch3/P34.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P34_s2]}
+  - {id: P36_s3, config: configs/batch3/P36.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P36_s2]}
+
+  - {id: PF_P34, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch3/P34.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P34_s2]}
+  - {id: PF_P36, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch3/P36.yaml, --protocol, --diff-pairs, "256"], depends_on: [P36_s2]}
+  # the noise protocol on the dictionaries of the batch-2 atlases (their configs ship in this branch)
+  - {id: PF_NOISE_G3, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 6,
+     args: [--config, configs/batch2/P20.yaml, --eval-set, generic/pile10k_100x128_g3.json, --protocol, --diff-pairs, "256"], depends_on: [preflight]}
+  - {id: PF_NOISE_G2, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 6,
+     args: [--config, configs/batch2/P21.yaml, --protocol, --diff-pairs, "256"], depends_on: [preflight]}
+
+  - {id: P34_fin, config: configs/batch3/P34.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P34_s3]}
+  - {id: P36_fin, config: configs/batch3/P36.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P36_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x4-server, --queue, queue/pilot-x4-server.yaml],
+     after_failed: true, depends_on: [P34_fin, P36_fin, P27_fin, PF_P27, T_klft_L18, T_klft_L12, PF_P34, PF_P36, PF_NOISE_G3, PF_NOISE_G2, S_g3, S_g2]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x4-server, --queue, queue/pilot-x4-server.yaml],
+     after_failed: true, depends_on: [bundle]}

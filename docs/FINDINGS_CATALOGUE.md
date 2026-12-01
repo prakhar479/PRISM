@@ -90,12 +90,14 @@ dictionaries) and **E** (logit fixes do not fix state) wait for P2 / P4.
 | O2 | Is the missing part a **decoder problem** (predictable from the codes by a nonlinear map) or an **information problem** (not recoverable from codes)? | nothing: Engels et al. show linear predictability from x, not from codes, and not causally | batch 2, branch repair |
 | O3 | Does capture **dip where the variable is computed** (mid-depth)? **Answered for Gemma 3 1B (S16): yes, in all three tasks.** Open for Gemma 2 2B (P21 failed on a DAS out-of-memory bug, fixed; rerun with `ONLY=P21`), and why the recovery after L17 is abrupt | P21 rerun; batch 2 repair P25 (does the sensitivity add-on repair exactly the dip layers?) |
 | O4 | Do **standard metrics** predict task-state capture? **Partly answered (S18):** within a layer yes (relative error, CE, FVU), across depth no (only the noise-normalised cost). SAEBench architectures still untested | P2 (98 cells) never completed | P2 resubmit |
-| O5 | Does KL+MSE fine-tuning, a linear error add-on or dense low-rank add-backs restore **state** (P4)? | never completed | P4 resubmit |
+| O5 | Does KL+MSE fine-tuning, a linear error add-on or dense low-rank add-backs restore **state** (P4)? Linear / low-rank add-ons: NO (R9). Fine-tuning, and a difference loss as a control for the gain mechanism: P40 | P4 never completed; superseded by P40 | batch 4, branch train (T1-T4) |
 | O6 | Do **attribution scores** pick the features DAS finds causal? | not run | batch 2 (stretch) |
 | O7 | Do the findings hold on a **second model family** (Llama 3.2 1B) or larger Gemma (3 4B)? | Gemma 2 2B and Gemma 3 1B agree qualitatively | later |
 | O8 | P5 / P7 / PD ran on commit c566c86485, which is not in the repository | provenance gap | ask what it changed |
 
 ## D. Where the data are
+
+- Narrative record of everything to date: docs/RESEARCH_STATE.md. Batch plans: NEXT_BATCH_PLAN.md (2), NEXT_BATCH3_PLAN.md, NEXT_BATCH4_PLAN.md; analysis of batch-2 repair: `analysis/batch2_repair/` (REPAIR.md).
 
 - Batch 2 repair (Box B): `results_server/pilot-x2-server` (branch results/b2-x2-server-run-20261126-b2r2-5-g4937efa: P23-P26 + PF complete; **P27 failed** with a GPU OOM in the clin fit (FtF/rows on 16k x 16k float64 at 10 GiB); fixed in batch3-base, rerun inside queue pilot-x4).
 

@@ -523,3 +523,25 @@ def test_das_v2_oom_retry_runs_after_the_failed_batch_is_released(tiny, monkeypa
     monkeypatch.setattr(D.runtime, "last_logits_from", flaky)
     U, info = D.fit_das_v2(m, 1, rows, list(range(14)), sp, 2, objective="kl", epochs=1, seed=0, init_seed=3, step_tokens=96)
     assert info["oom_backoffs"] >= 1 and held and np.isfinite(U).all()
+
+
+@pytest.mark.slow
+def test_train_dictionary_tiny_mseft_and_difference_loss():
+    """Batch 4: the MSE-only control and the difference loss run, move the weights, and record a finite relative difference error."""
+    import json
+    import shutil
+    import subprocess
+    import sys
+    for name, extra in (("pytest_mseft", ["--mode", "mseft"]), ("pytest_klft_diff", ["--mode", "klft", "--diff-coef", "1.0"]),
+                        ("pytest_mseft_diff", ["--mode", "mseft", "--diff-coef", "1.0"])):
+        shutil.rmtree(ROOT / "tests" / "_tiny_cache" / "trained_dicts" / name, ignore_errors=True)
+        rc = subprocess.run([sys.executable, "scripts/train_dictionary.py", "--tiny", *extra, "--layer", "1", "--name", name, "--steps", "2"],
+                            cwd=ROOT, capture_output=True, text=True)
+        assert rc.returncode == 0, rc.stderr[-2000:]
+        d = Dct.trained_dir(ROOT / "tests" / "_tiny_cache", name)
+        info = json.loads((d / "info.json").read_text())
+        assert info["diff_coef"] == (1.0 if "diff" in name else 0.0)
+        last = info["losses_tail"][-1]
+        assert last["reldiff"] == last["reldiff"] and (last["reldiff"] > 0) == ("diff" in name)       # finite; computed only when asked
+        t = Dct.load_trained(ROOT / "tests" / "_tiny_cache", Dct.DictId(1, "16k", 0, repo="", source="trained", name=name))
+        assert not torch.allclose(t.W_enc_T, Dct.random_dict(64, 128, "jumprelu", seed=1, layer=1).W_enc_T)

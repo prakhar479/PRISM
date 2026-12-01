@@ -3,6 +3,7 @@
 #   branch batch2-atlas   queue/pilot-x1-server.yaml   P20 P21 P22 P28 + fidelity (H3 depth, H4 predictors, H5 two models)
 #   branch batch2-repair  queue/pilot-x2-server.yaml   S_* P23-P27 + fidelity (H1 sensitivity repair, H2, H5, H6)
 #   batch 3: batch3-mechanism queue/pilot-x3-server.yaml (P30-P33 + gain probe), batch3-repair2 queue/pilot-x4-server.yaml (P34, P36 + noise protocol)
+#   batch 4: batch4-train queue/pilot-x5-server.yaml (P40 + fine-tunes), batch4-atlas2 queue/pilot-x6-server.yaml (P42, P21, P43, P44)
 # Designed for ~36 h on 4 x RTX 2080 Ti (limit 96 h); exploratory. Resumable: resubmitting skips finished units.
 #
 #   bash   scripts/slurm_batch2.sbatch --check                          # pre-flight checks only (login node is fine)
@@ -228,6 +229,32 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
              "$PF --config configs/batch3/P36.yaml --only-sae layer=12,addon=NONE --protocol" &
       lane 2 "$PF --config configs/batch2/P20.yaml --only-sae gs2_1b_all_L13_ --eval-set generic/pile10k_100x128_g3.json --protocol" &
       lane 3 "$PF --config configs/batch2/P21.yaml --only-sae layer=12 --protocol" &
+      wait ;;
+    pilot-x5-server)
+      # phase 1: the fine-tunes P40 reads (layer 18 only in the smoke: 3 optimizer steps each, the real models)
+      T="$H scripts/train_dictionary.py --steps 3 --layer 18 --width 16k"
+      lane 0 "$T --mode klft --name klft_L18_16k" "$T --mode klft --diff-coef 3 --name klftd3_L18_16k" &
+      lane 1 "$T --mode mseft --name mseft_L18_16k" &
+      lane 2 "$T --mode klft --diff-coef 1 --name klftd1_L18_16k" &
+      lane 3 "$T --mode mseft --diff-coef 1 --name mseftd1_L18_16k" &
+      wait
+      # phase 2: every dictionary of the experiment, plain and with the gain; the gain probe and the fidelity job
+      lane 0 "$R configs/batch4/P40.yaml --only-sae task=add_chain,layer=18" &
+      lane 1 "$H scripts/gain_probe.py --config configs/batch4/P40.yaml --smoke --only-sae task=add_chain,layer=18" &
+      lane 2 "$PF --config configs/batch4/P40.yaml --only-sae task=add_chain,layer=18,addon=NONE --eval-set generic/pile10k_100x128.json" &
+      wait ;;
+    pilot-x6-server)
+      lane 0 "$H scripts/fit_pca_dict.py --windows 40 --model gemma-2-2b --revision $G2REV --layers 6 12 --ranks 64 256 --generic generic/pile10k_6000x128_skip100.json --prefix pca_g2" &
+      lane 1 "$R configs/batch4/P44.yaml --stage 1 --only-sae layer=12 --only-sae layer=6" "$R configs/batch4/P44.yaml --stage 2 --only-sae layer=12 --only-sae layer=6" \
+             "$H scripts/gain_probe.py --config configs/batch4/P44.yaml --smoke --all-test --only-sae layer=12 --only-sae layer=6" &
+      lane 2 "$R configs/batch4/P42.yaml --only-sae task=people_cities,layer=12 --only-sae task=add_chain,layer=18" \
+             "$H scripts/gain_probe.py --config configs/batch4/P42.yaml --smoke --only-sae task=people_cities,layer=12" \
+             "$PF --config configs/batch4/P42.yaml --only-sae task=people_cities,layer=12,addon=gain --eval-set generic/pile10k_100x128.json --protocol" &
+      lane 3 "$R configs/batch2/P21.yaml --only-sae layer=2 --only-sae layer=24" \
+             "$PF --config configs/batch2/P21.yaml --only-sae layer=24 --protocol" &
+      wait
+      lane 0 "$R configs/batch4/P43.yaml --only-sae dict=trained:pca_g2_L12_r64 --only-sae dict=trained:pca_g2_L6_r256" \
+             "$PF --config configs/batch4/P43.yaml --only-sae dict=trained:pca_g2_L12_r64 --eval-set generic/pile10k_100x128.json" &
       wait ;;
     *) echo "ERROR: no smoke recipe for queue tag $tag"; exit 1 ;;
   esac

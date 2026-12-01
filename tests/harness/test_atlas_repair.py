@@ -30,10 +30,10 @@ def _atlas_cfg(tmp_path, layers=(1, 2, 3, 4, 5)):
 
 
 @pytest.mark.slow
-def test_make_atlas_on_tiny_runs(tmp_path):
+def test_make_atlas_on_tiny_runs(tmp_path, monkeypatch):
     from harness import run as R
     import make_atlas as ma
-    ma.mask_low_effect = lambda t: t.assign(no_effect=False)       # tiny random models have no real effect: do not mask (the masking has its own tests)
+    monkeypatch.setattr(ma, "mask_low_effect", lambda t: t.assign(no_effect=False))       # tiny random models have no real effect: do not mask (the masking has its own tests)
     cfg = _atlas_cfg(tmp_path)
     assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
     rc = subprocess.run([sys.executable, "scripts/run_dict_fidelity.py", "--config", str(cfg), "--tiny", "--n-windows", "4", "--n-boot", "20",
@@ -304,3 +304,23 @@ def test_make_repair_batch3_rule_fails_closed_and_sanity():
     s = pd.DataFrame([row("ovar1152", "var", 1152, True, 0.97, 1.0)])
     assert R.sanity_check(s) == [("t", 13, 0.97, True)]
     assert R.sanity_check(s.assign(closure_ref=0.4))[0][3] is False
+
+
+def test_make_train_rules():
+    import pandas as pd
+    import make_train as T
+    rows = []
+    for task, L in (("a", 12), ("b", 12), ("c", 18), ("d", 18)):
+        for fam, cap, gap, ce in (("gs", 0.5, 0.3, 0.12), ("klft", 0.6, 0.25, 0.09), ("mseft", 0.45, 0.3, 0.09), ("klftd1", 0.8, 0.1, 0.10), ("klftd3", 0.7, 0.15, 0.11)):
+            base = "gs2_x" if fam == "gs" else f"trained:{fam}_L{L}_16k"
+            rows.append(dict(task=task, layer=L, base=base, addon="", capture=cap, gap=gap, ce_delta=ce))
+            rows.append(dict(task=task, layer=L, base=base, addon="gain", capture=min(1.0, cap + (0.02 if fam == "klftd1" else 0.2)), gap=gap, ce_delta=ce))
+    v = {k: (txt, h, n) for k, txt, h, n in T.verdicts(pd.DataFrame(rows))}
+    assert v["T1"][1] and v["T1"][2] == 4                 # klft beats mseft by 0.10 in all four
+    assert v["T2"][1]                                     # klftd1: +0.2 capture, -0.15 gap, CE +0.01
+    assert v["T3"][1] and v["T4"][1]                      # the gain adds 0.02 to klftd1 and 0.2 to klft
+    # a CE cost above +0.02 fails T2, and a missing CE measurement fails it closed
+    bad = pd.DataFrame(rows)
+    bad.loc[bad.base.str.contains("klftd"), "ce_delta"] = 0.3
+    assert not {k: h for k, _, h, _ in T.verdicts(bad)}["T2"]
+    assert not {k: h for k, _, h, _ in T.verdicts(pd.DataFrame(rows).drop(columns="ce_delta"))}["T2"]

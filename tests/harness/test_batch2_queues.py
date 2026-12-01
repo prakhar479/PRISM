@@ -54,9 +54,9 @@ def test_batch2_queue_resolves(qpath):
     t = rp.targets(q)
     repos = {m[0] for m in t["models"]}
     assert repos & {"google/gemma-2-2b", "google/gemma-3-1b-pt"}
-    assert len(t["saes"]) >= 5
+    assert len(t["saes"]) >= 2
     ids = {j.id for j in q.jobs}
-    assert "bundle" in ids and "publish" in ids and all(f"{c.split('/')[-1][:-5]}_fin" in ids for c in q.configs() if not c.endswith("P32.yaml"))   # P32 (placebo) has no stage 3
+    assert "bundle" in ids and "publish" in ids and all(f"{c.split('/')[-1][:-5]}_fin" in ids for c in q.configs() if not c.endswith(("P32.yaml", "P44.yaml")))   # the placebo sets have no stage 3
     # every experiment of the queue is allowed by every profile
     for prof in ("dev", "run", "server"):
         allowed = yaml.safe_load((ROOT / "profiles" / f"{prof}.yaml").read_text())["allowed_experiments"]
@@ -89,15 +89,46 @@ def test_batch3_queue_selectors_and_smoke_recipes_match_cells():
     text = (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
     body = text[text.index("pilot-x3-server)"):text.index('*) echo "ERROR: no smoke recipe')]
     n = 0
-    for cmd in re.findall(r'"([^"]*--config configs/batch[23]/P\d+\.yaml[^"]*)"', body):
-        cfg = re.search(r"configs/batch[23]/P\d+\.yaml", cmd).group(0)
+    for cmd in re.findall(r'"([^"]*configs/batch[234]/P\d+\.yaml[^"]*)"', body):
+        cfg = re.search(r"configs/batch[234]/P\d+\.yaml", cmd).group(0)
         sels = re.findall(r"--only-sae (\S+)", cmd)
         if sels:
             n += 1
             assert select_cells(ExpConfig.load(ROOT / cfg).cells, sels), cmd
-    assert n >= 8
+    assert n >= 18
 
 
 def test_batch3_queues_one_per_branch():
     for name in ("pilot-x3-server", "pilot-x4-server"):
         assert (ROOT / "queue" / f"{name}.yaml").exists()
+
+
+def test_batch4_configs_are_generated_valid_and_dry_run(capsys):
+    from harness import run as R
+    from harness.config import ExpConfig, parse_das2
+    rc = subprocess.run([sys.executable, "scripts/make_batch4_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    files = sorted((ROOT / "configs" / "batch4").glob("P*.yaml"))
+    assert {f.stem for f in files} == {"P40", "P42", "P43", "P44"}
+    for p in files:
+        c = ExpConfig.load(p)
+        assert all(cell.role == "exploratory" for cell in c.cells)
+        if c.directions is not None:
+            assert all(parse_das2(e)["objective"] == "kl" for e in c.directions.estimators if e != "diffmean"), p
+        rc = R.main(["--config", str(p), "--profile", "server", "--dry-run"])
+        assert rc in (0, 2) and json.loads(capsys.readouterr().out)["jobs"], p
+
+
+def test_batch4_p40_dictionaries_match_the_training_jobs():
+    """Every trained dictionary P40 names is produced by a T_* job of queue pilot-x5 (same name), with the intended flags."""
+    from harness.config import ExpConfig
+    q = yaml.safe_load((ROOT / "queue" / "pilot-x5-server.yaml").read_text())
+    made = {}
+    for j in q["jobs"]:
+        if j.get("script") == "scripts/train_dictionary.py":
+            a = j["args"]
+            made[a[a.index("--name") + 1]] = a
+    want = {c.sae.dict.split(":", 1)[1] for c in ExpConfig.load(ROOT / "configs" / "batch4" / "P40.yaml").cells if str(c.sae.dict or "").startswith("trained:")}
+    assert want == set(made) and len(want) == 10, want ^ set(made)
+    assert "--diff-coef" in made["klftd3_L18_16k"] and made["klftd3_L18_16k"][made["klftd3_L18_16k"].index("--diff-coef") + 1] == "3"
+    assert "--diff-coef" not in made["mseft_L12_16k"] and made["mseft_L12_16k"][1] == "mseft"

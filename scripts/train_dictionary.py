@@ -12,6 +12,8 @@ klft            starts from the Gemma Scope SAE of (layer, width, canonical L0 u
                 positions only); AdamW, lr 5e-5 decayed linearly to 0, gradient clipping 1.0; decoder rows kept unit norm by an
                 exact rescaling (the recipe projects out the parallel gradient instead). Deviation, stated in the runbook: ~0.7-2M
                 tokens (1-3 epochs of the fit set) instead of the recipe's 15M.
+mseft           the control for klft (batch 4): the same fine-tune, schedule and data with the MSE term only (is KL doing anything beyond extra training?).
+--diff-coef     batch 4: adds the DIFFERENCE loss (relative error of x_hat(t) - x_hat(t') over one-token-substitution pairs of generic text) to klft / mseft.
 frozen_decoder  the 'Sanity checks for SAEs' control (Korznikov et al.): a TopK dictionary whose decoder rows are random unit
                 vectors (fixed) and whose b_dec is the mean residual (fixed); only the encoder is trained, on MSE.
 Data: data/generic/pile10k_6000x128_skip100.json (disjoint from the 100-document evaluation set). Output:
@@ -69,7 +71,8 @@ def eval_ce(model, runtime, sae, layer, ids, skip, device, batch=8):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", required=True, choices=["klft", "frozen_decoder"])
+    ap.add_argument("--mode", required=True, choices=["klft", "mseft", "frozen_decoder"],
+                    help="klft: KL+MSE fine-tune of a Gemma Scope SAE; mseft: the MSE-only control with the same schedule; frozen_decoder: control")
     ap.add_argument("--layer", type=int, required=True)
     ap.add_argument("--width", default="16k")
     ap.add_argument("--l0", type=int, default=None, help="klft: Gemma Scope variant (default canonical)")
@@ -84,6 +87,9 @@ def main(argv=None) -> int:
     ap.add_argument("--lr", type=float, default=None, help="default: 5e-5 (klft), 1e-3 (frozen_decoder)")
     ap.add_argument("--mse-coef", type=float, default=1.0, help="klft: multiplies the MSE term (recipe: 1)")
     ap.add_argument("--kl-positions", type=int, default=32)
+    ap.add_argument("--diff-coef", type=float, default=0.0,
+                    help="klft / mseft (batch 4): weight of the DIFFERENCE loss, the relative error of x_hat(t) - x_hat(t') against x(t) - x(t') over minimal pairs of "
+                         "generic text (one token of a window replaced by a random one; positions from the change on). 0 = the plain recipe.")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
@@ -121,7 +127,7 @@ def main(argv=None) -> int:
     d_model = model.cfg.d_model
 
     # ---- initial dictionary
-    if a.mode == "klft":
+    if a.mode in ("klft", "mseft"):
         if a.tiny:
             sae = Dct.random_dict(d_model, 128, "jumprelu", seed=a.layer, layer=a.layer, width=a.width)
         else:
@@ -142,10 +148,11 @@ def main(argv=None) -> int:
         sae = Dct.Dictionary(W_enc_T, torch.zeros(n), torch.zeros(n), W_dec, mean, a.width, a.layer, kind="topk", k=k)
         lr = a.lr or 1e-3
     sae.to_device(device)                    # FIRST: .to() returns new tensors, so the parameter list is taken after the move
-    params = [sae.W_enc_T, sae.b_enc, sae.W_dec, sae.b_dec] if a.mode == "klft" else [sae.W_enc_T, sae.b_enc]
+    FT = a.mode in ("klft", "mseft")
+    params = [sae.W_enc_T, sae.b_enc, sae.W_dec, sae.b_dec] if FT else [sae.W_enc_T, sae.b_enc]
     for p in params:
         p.requires_grad_(True)
-    opt = torch.optim.AdamW(params, lr=lr) if a.mode == "klft" else torch.optim.Adam(params, lr=lr)
+    opt = torch.optim.AdamW(params, lr=lr) if FT else torch.optim.Adam(params, lr=lr)
     before = eval_ce(model, runtime, sae, a.layer, ev_ids, skip, device)
     log.info("%s before: %s", a.name, before)
 
@@ -155,7 +162,7 @@ def main(argv=None) -> int:
     total = int(round(a.epochs * steps_per_epoch))
     if a.steps:
         total = min(total, a.steps)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda st: max(0.0, 1.0 - st / max(1, total))) if a.mode == "klft" else None
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda st: max(0.0, 1.0 - st / max(1, total))) if FT else None
     losses, t0 = [], time.time()
     from harness.model import hook_name
     for step in range(total):
@@ -168,7 +175,8 @@ def main(argv=None) -> int:
         xs = x[:, skip:].float().reshape(-1, d_model)
         xh = _decode_train(sae, xs)
         fvu = ((xs - xh) ** 2).sum(-1).mean() / ((xs - xs.mean(0)) ** 2).sum(-1).mean().clamp_min(1e-9)
-        mse = torch.nn.functional.mse_loss(xh, xs) if a.mode == "klft" else fvu
+        mse = torch.nn.functional.mse_loss(xh, xs) if FT else fvu
+        reld = torch.zeros(())
         if a.mode == "klft":
             P = torch.as_tensor(np.sort(rng.choice(np.arange(skip, t.shape[1] - 1), size=min(a.kl_positions, t.shape[1] - 1 - skip),
                                                     replace=False)), device=device)
@@ -184,22 +192,25 @@ def main(argv=None) -> int:
             loss = 0.5 * (a.mse_coef * mse + alpha * kl)
         else:
             kl = torch.zeros(())
-            loss = mse
+            loss = a.mse_coef * mse if a.mode == "mseft" else mse
+        if FT and a.diff_coef > 0:
+            reld = _diff_loss(model, runtime, sae, t, x, a.layer, skip, device, rng)
+            loss = loss + a.diff_coef * (mse / (reld + 1e-8)).detach() * reld         # the term is on the scale of the MSE
         opt.zero_grad()
         loss.backward()
-        if a.mode == "klft":
+        if FT:
             torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
         if sched is not None:
             sched.step()
-        if a.mode == "klft":
+        if FT:
             with torch.no_grad():         # unit-norm decoder rows, rescaling the latent exactly (z, b_enc, threshold x n): x_hat unchanged
                 nrm = sae.W_dec.norm(dim=1, keepdim=True).clamp_min(1e-8)
                 sae.W_dec.div_(nrm)
                 sae.W_enc_T.mul_(nrm)
                 sae.b_enc.mul_(nrm[:, 0])
                 sae.threshold.mul_(nrm[:, 0].to(sae.threshold.dtype))
-        losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu)})
+        losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
         if step % 50 == 0 or step == total - 1:
             log.info("%s step %d/%d loss %.4f kl %.4f mse %.4f (%.0fs)", a.name, step + 1, total, float(loss), float(kl),
                      float(mse), time.time() - t0)
@@ -209,7 +220,7 @@ def main(argv=None) -> int:
     log.info("%s after: %s", a.name, after)
     Dct.save_npz_dict(out / "params.npz", sae)
     info = {"name": a.name, "mode": a.mode, "layer": a.layer, "width": a.width, "kind": sae.kind, "k": sae.k, "lr": lr,
-            "epochs": a.epochs, "steps": total, "batch_windows": a.batch, "mse_coef": a.mse_coef, "kl_positions": a.kl_positions,
+            "epochs": a.epochs, "steps": total, "batch_windows": a.batch, "mse_coef": a.mse_coef, "diff_coef": a.diff_coef, "kl_positions": a.kl_positions,
             "seed": a.seed, "fit_set": {"file": a.fit_set, "hash": fit_meta["hash"]}, "eval_set": {"file": a.eval_set, "hash": ev_meta["hash"]},
             "eval_before": before, "eval_after": after, "losses_tail": losses[-20:], "loss_every_50": losses[::50],
             "wall_s": round(time.time() - t0, 1), "git": git, "model": spec.key(), "tiny": a.tiny,
@@ -231,6 +242,32 @@ def main(argv=None) -> int:
                                                   indent=1, default=str))
     log.info("%s -> %s", a.name, out)
     return 0
+
+
+def _diff_loss(model, runtime, sae, t, x, layer, skip, device, rng):
+    """Relative error of the reconstructed DIFFERENCE over minimal pairs of generic text: replace one token of every window by a random one,
+    compare x_hat(t) - x_hat(t') with x(t) - x(t') over the positions from the change on (>= skip). sum |dxh - dx|^2 / sum |dx|^2, with gradient through x_hat only."""
+    import torch
+    B, T = t.shape
+    pos = torch.as_tensor(rng.integers(max(2, skip - 40), T - 2, size=B), device=device)
+    src = torch.as_tensor(rng.integers(0, T, size=B), device=device)
+    t2 = t.clone()
+    ar_b = torch.arange(B, device=device)
+    new = t[ar_b, src]
+    new = torch.where(new == t[ar_b, pos], (new + 1) % (int(t.max()) + 1), new)               # a token of the same window (in the vocabulary), never the same one
+    t2[ar_b, pos] = new
+    with torch.no_grad():
+        x2 = runtime.resid_at(model, t2, layer)
+    ar = torch.arange(T, device=device)[None, :]
+    keep = ((ar >= pos[:, None]) & (ar >= skip))[:, skip:]                      # [B, T - skip]
+    d = x.shape[-1]
+    xa, xb = x[:, skip:].float(), x2[:, skip:].float()
+    ha = _decode_train(sae, xa.reshape(-1, d)).reshape(xa.shape)
+    hb = _decode_train(sae, xb.reshape(-1, d)).reshape(xb.shape)
+    dx, dh = (xa - xb)[keep], (ha - hb)[keep]
+    if dx.numel() == 0:
+        return torch.zeros((), device=device)
+    return ((dh - dx) ** 2).sum() / (dx ** 2).sum().clamp_min(1e-9)
 
 
 def _decode_train(sae, xs):

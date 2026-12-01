@@ -1,0 +1,50 @@
+# Batch 4, branch batch4-atlas2 (docs/NEXT_BATCH4_PLAN.md): the second model. One Slurm job: scripts/slurm_batch2.sbatch (4 x RTX 2080 Ti). Any node.
+#   P42  Gemma 2 gain atlas (gain / gaind; dgain / mgain at L12, 18) + position-resolved capture, 8 layers x 3 tasks  84 cells
+#   P21  Gemma 2 depth atlas (rerun of batch 2's failed run), layers 2-24 step 2, 16k / 65k, 4 tasks          96 cells
+#   P43  PCA reconstruction baseline on Gemma 2 (rank 64 / 256)                                              24 cells
+#   P44  placebo pairs on Gemma 2 (stages 1-2 only; read by gain_probe)                                       6 cells
+#   GP_*  gain of the reconstruction on real vs placebo differences (CPU)     PF_*  CE / FVU / noise protocol
+# Priority: P42, P21, P43, P44, then fidelity. Rules: docs/NEXT_BATCH4_PLAN.md; analysis: scripts/make_atlas.py (P21) and scripts/make_gain.py (rest).
+tag: pilot-x6-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+  saes: [[12, 16k, 82], [18, 16k, 74]]
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x6-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x6-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: T_pca2, kind: script, script: scripts/fit_pca_dict.py, gpu: one, priority: 9,
+     args: [--model, gemma-2-2b, --revision, c5ebcd40d208330abc697524c919956e692655cf, --layers, "6", "12", "18", "22", --ranks, "64", "256",
+            --generic, generic/pile10k_6000x128_skip100.json, --prefix, pca_g2], depends_on: [preflight]}
+
+  - {id: P42_s1, config: configs/batch4/P42.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P21_s1, config: configs/batch2/P21.yaml, stage: "1", priority: 9, depends_on: [P42_s1]}
+  - {id: P43_s1, config: configs/batch4/P43.yaml, stage: "1", priority: 8, depends_on: [P21_s1]}
+  - {id: P44_s1, config: configs/batch4/P44.yaml, stage: "1", priority: 8, depends_on: [P43_s1]}
+
+  - {id: P42_s2, config: configs/batch4/P42.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P42_s1]}
+  - {id: P21_s2, config: configs/batch2/P21.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P21_s1]}
+  - {id: P43_s2, config: configs/batch4/P43.yaml, stage: "2", slices: auto, priority: 8, depends_on: [P43_s1, T_pca2]}
+  - {id: P44_s2, config: configs/batch4/P44.yaml, stage: "2", slices: auto, priority: 8, depends_on: [P44_s1]}
+
+  - {id: P42_s3, config: configs/batch4/P42.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P42_s2]}
+  - {id: P21_s3, config: configs/batch2/P21.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P21_s2, P42_s3]}
+  - {id: P43_s3, config: configs/batch4/P43.yaml, stage: "3", workers: auto, priority: 8, depends_on: [P43_s2]}
+
+  - {id: GP_P42, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch4/P42.yaml], depends_on: [P42_s2]}
+  - {id: GP_P44, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch4/P44.yaml, --all-test], depends_on: [P44_s2]}
+  - {id: PF_P42, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7, args: [--config, configs/batch4/P42.yaml, --protocol, --diff-pairs, "256"], depends_on: [P42_s2]}
+  - {id: PF_P21, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 6, args: [--config, configs/batch2/P21.yaml, --protocol, --diff-pairs, "256"], depends_on: [preflight]}
+  - {id: PF_P43, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 6, args: [--config, configs/batch4/P43.yaml, --diff-pairs, "256"], depends_on: [P43_s2]}
+
+  - {id: P42_fin, config: configs/batch4/P42.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P42_s3]}
+  - {id: P21_fin, config: configs/batch2/P21.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P21_s3]}
+  - {id: P43_fin, config: configs/batch4/P43.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P43_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x6-server, --queue, queue/pilot-x6-server.yaml],
+     after_failed: true, depends_on: [P42_fin, P21_fin, P43_fin, GP_P42, GP_P44, PF_P42, PF_P21, PF_P43, T_pca2]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x6-server, --queue, queue/pilot-x6-server.yaml],
+     after_failed: true, depends_on: [bundle]}

@@ -1,0 +1,62 @@
+
+=== attempt 1 2026-12-01 15:53:22 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch2/P27.yaml --profile server --stage 2 --stage2-slice 1/3
+2026-12-01 15:54:07,979 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 1203, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 539, in run_stage2
+    self._stage2_group(sid, jobs, est)
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 543, in _stage2_group
+    sae = self.get_sae(sid)
+          ^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 372, in get_sae
+    fit = self.addon_map(sid, base)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 480, in addon_map
+    fit = Dct.fit_addon(base, chunks, sid.addon, device=dev, F=F, seed=seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/dicts.py", line 402, in fit_addon
+    return _fit_codes_or_mlp(base, chunks, mode, sp, lam, device, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/dicts.py", line 457, in _fit_codes_or_mlp
+    C = FtF / rows - torch.outer(mf, mf)
+        ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 GiB. GPU 0 has a total capacity of 10.57 GiB of which 1.46 GiB is free. Including non-PyTorch memory, this process has 9.11 GiB memory in use. 9.97 GiB allowed; Of the allocated memory 8.87 GiB is allocated by PyTorch, and 56.95 MiB is reserved by PyTorch but unallocated.
+2026-12-01 15:54:08,069 INFO P27 -> /home2/raveeshvyas1410/prism-run/runs/P27/52208389330a (failed)
+
+=== attempt 2 2026-12-01 15:54:10 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch2/P27.yaml --profile server --stage 2 --stage2-slice 1/3
+2026-12-01 15:54:56,158 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 1203, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 539, in run_stage2
+    self._stage2_group(sid, jobs, est)
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 543, in _stage2_group
+    sae = self.get_sae(sid)
+          ^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 372, in get_sae
+    fit = self.addon_map(sid, base)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 480, in addon_map
+    fit = Dct.fit_addon(base, chunks, sid.addon, device=dev, F=F, seed=seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/dicts.py", line 402, in fit_addon
+    return _fit_codes_or_mlp(base, chunks, mode, sp, lam, device, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/dicts.py", line 457, in _fit_codes_or_mlp
+    C = FtF / rows - torch.outer(mf, mf)
+        ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 GiB. GPU 0 has a total capacity of 10.57 GiB of which 1.46 GiB is free. Including non-PyTorch memory, this process has 9.11 GiB memory in use. 9.97 GiB allowed; Of the allocated memory 8.87 GiB is allocated by PyTorch, and 56.95 MiB is reserved by PyTorch but unallocated.
+2026-12-01 15:54:56,223 INFO P27 -> /home2/raveeshvyas1410/prism-run/runs/P27/52208389330a (failed)

@@ -1,0 +1,202 @@
+
+=== attempt 1 2026-12-01 06:15:29 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch2/P23.yaml --profile server --stage 3 --worker P23_s3-0
+2026-12-01 06:15:37,321 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for add_chain L18 on 300 train pairs
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:31,  3.14it/s]Loading weights:  11%|█         | 31/288 [00:01<00:09, 27.32it/s]Loading weights:  12%|█▏        | 34/288 [00:02<00:17, 14.68it/s]Loading weights:  12%|█▎        | 36/288 [00:09<01:55,  2.18it/s]Loading weights:  17%|█▋        | 48/288 [00:17<02:16,  1.76it/s]Loading weights:  20%|██        | 58/288 [00:20<01:46,  2.16it/s]Loading weights:  20%|██        | 59/288 [00:22<01:54,  1.99it/s]Loading weights:  21%|██        | 60/288 [00:24<02:28,  1.54it/s]Loading weights:  24%|██▍       | 69/288 [00:30<02:16,  1.60it/s]Loading weights:  25%|██▍       | 71/288 [00:30<02:00,  1.80it/s]Loading weights:  27%|██▋       | 78/288 [00:30<01:13,  2.85it/s]Loading weights:  28%|██▊       | 80/288 [00:38<02:50,  1.22it/s]Loading weights:  28%|██▊       | 82/288 [00:38<02:29,  1.38it/s]Loading weights:  32%|███▏      | 92/288 [00:45<02:22,  1.37it/s]Loading weights:  39%|███▉      | 113/288 [00:46<00:52,  3.34it/s]Loading weights:  42%|████▏     | 120/288 [00:47<00:42,  3.93it/s]Loading weights:  42%|████▏     | 122/288 [00:47<00:40,  4.06it/s]Loading weights:  43%|████▎     | 124/288 [00:52<01:21,  2.02it/s]Loading weights:  43%|████▎     | 125/288 [00:55<01:44,  1.56it/s]Loading weights:  47%|████▋     | 135/288 [00:55<00:52,  2.90it/s]Loading weights:  47%|████▋     | 136/288 [00:56<00:53,  2.82it/s]Loading weights:  48%|████▊     | 137/288 [00:57<01:01,  2.45it/s]Loading weights:  51%|█████     | 146/288 [01:01<01:06,  2.15it/s]Loading weights:  55%|█████▍    | 157/288 [01:06<00:56,  2.33it/s]Loading weights:  55%|█████▌    | 159/288 [01:06<00:50,  2.57it/s]Loading weights:  58%|█████▊    | 168/288 [01:10<00:47,  2.51it/s]Loading weights:  59%|█████▊    | 169/288 [01:10<00:47,  2.52it/s]Loading weights:  59%|█████▉    | 170/288 [01:10<00:44,  2.64it/s]Loading weights:  62%|██████▏   | 179/288 [01:15<00:48,  2.23it/s]Loading weights:  63%|██████▎   | 181/288 [01:15<00:42,  2.54it/s]Loading weights:  66%|██████▌   | 190/288 [01:18<00:39,  2.50it/s]Loading weights:  67%|██████▋   | 192/288 [01:20<00:42,  2.24it/s]Loading weights:  70%|██████▉   | 201/288 [01:23<00:35,  2.42it/s]Loading weights:  70%|███████   | 203/288 [01:24<00:32,  2.61it/s]Loading weights:  74%|███████▎  | 212/288 [01:25<00:22,  3.41it/s]Loading weights: 100%|██████████| 288/288 [01:25<00:00,  3.35it/s]
+2026-12-01 06:17:10,774 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 06:17:11,050 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-01 06:17:11,301 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-01 06:17:12,672 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 06:19:28,317 INFO DAS v2 k=8 kl epoch 1/10: loss 0.7110
+2026-12-01 06:19:54,663 INFO DAS v2 k=8 kl epoch 2/10: loss 0.3198
+2026-12-01 06:20:21,061 INFO DAS v2 k=8 kl epoch 3/10: loss 0.2243
+2026-12-01 06:20:47,442 INFO DAS v2 k=8 kl epoch 4/10: loss 0.1855
+2026-12-01 06:21:13,836 INFO DAS v2 k=8 kl epoch 5/10: loss 0.1373
+2026-12-01 06:21:40,238 INFO DAS v2 k=8 kl epoch 6/10: loss 0.1956
+2026-12-01 06:22:06,613 INFO DAS v2 k=8 kl epoch 7/10: loss 0.2462
+2026-12-01 06:22:32,997 INFO DAS v2 k=8 kl epoch 8/10: loss 0.1437
+2026-12-01 06:22:59,334 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0994
+2026-12-01 06:23:25,746 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0694
+2026-12-01 06:23:46,085 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for add_chain L18 on 300 train pairs
+2026-12-01 06:25:45,718 INFO DAS v2 k=8 kl epoch 1/10: loss 0.8309
+2026-12-01 06:26:12,054 INFO DAS v2 k=8 kl epoch 2/10: loss 0.4323
+2026-12-01 06:26:38,411 INFO DAS v2 k=8 kl epoch 3/10: loss 0.2782
+2026-12-01 06:27:04,782 INFO DAS v2 k=8 kl epoch 4/10: loss 0.5174
+2026-12-01 06:27:31,108 INFO DAS v2 k=8 kl epoch 5/10: loss 0.2412
+2026-12-01 06:27:57,454 INFO DAS v2 k=8 kl epoch 6/10: loss 0.1702
+2026-12-01 06:28:23,806 INFO DAS v2 k=8 kl epoch 7/10: loss 0.2040
+2026-12-01 06:28:50,132 INFO DAS v2 k=8 kl epoch 8/10: loss 0.1728
+2026-12-01 06:29:16,477 INFO DAS v2 k=8 kl epoch 9/10: loss 0.2189
+2026-12-01 06:29:42,813 INFO DAS v2 k=8 kl epoch 10/10: loss 0.2495
+2026-12-01 06:30:03,124 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for add_chain L18 on 300 train pairs
+2026-12-01 06:32:02,935 INFO DAS v2 k=8 kl epoch 1/10: loss 1.0713
+2026-12-01 06:32:29,258 INFO DAS v2 k=8 kl epoch 2/10: loss 0.3444
+2026-12-01 06:32:55,580 INFO DAS v2 k=8 kl epoch 3/10: loss 0.2802
+2026-12-01 06:33:21,962 INFO DAS v2 k=8 kl epoch 4/10: loss 0.3647
+2026-12-01 06:33:48,299 INFO DAS v2 k=8 kl epoch 5/10: loss 0.3245
+2026-12-01 06:34:14,683 INFO DAS v2 k=8 kl epoch 6/10: loss 0.3049
+2026-12-01 06:34:41,080 INFO DAS v2 k=8 kl epoch 7/10: loss 0.2676
+2026-12-01 06:35:07,436 INFO DAS v2 k=8 kl epoch 8/10: loss 0.1390
+2026-12-01 06:35:33,841 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0977
+2026-12-01 06:36:00,228 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0990
+2026-12-01 06:37:27,432 INFO add_chain_L18_16k_l074 unit 1/3 (8 conditions, 66.3s)
+2026-12-01 06:38:33,821 INFO add_chain_L18_16k_l074 unit 2/3 (8 conditions, 66.3s)
+2026-12-01 06:39:27,813 INFO add_chain_L18_16k_l074 unit 3/3 (6 conditions, 53.9s)
+2026-12-01 06:40:36,696 INFO add_chain_L18_16k_l074__lin unit 1/3 (8 conditions, 66.4s)
+2026-12-01 06:41:43,226 INFO add_chain_L18_16k_l074__lin unit 2/3 (8 conditions, 66.4s)
+2026-12-01 06:42:37,336 INFO add_chain_L18_16k_l074__lin unit 3/3 (6 conditions, 54.1s)
+2026-12-01 06:43:45,444 INFO add_chain_L18_16k_l074__var2 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 06:44:51,990 INFO add_chain_L18_16k_l074__var2 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 06:45:46,167 INFO add_chain_L18_16k_l074__var2 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 06:46:54,329 INFO add_chain_L18_16k_l074__var8 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 06:48:00,944 INFO add_chain_L18_16k_l074__var8 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 06:48:55,081 INFO add_chain_L18_16k_l074__var8 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 06:50:04,120 INFO add_chain_L18_16k_l074__var32 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 06:51:10,771 INFO add_chain_L18_16k_l074__var32 unit 2/3 (8 conditions, 66.6s)
+2026-12-01 06:52:04,922 INFO add_chain_L18_16k_l074__var32 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 06:53:13,165 INFO add_chain_L18_16k_l074__var128 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 06:54:19,648 INFO add_chain_L18_16k_l074__var128 unit 2/3 (8 conditions, 66.4s)
+2026-12-01 06:55:13,718 INFO add_chain_L18_16k_l074__var128 unit 3/3 (6 conditions, 54.0s)
+2026-12-01 06:56:22,622 INFO add_chain_L18_16k_l074__fis2 unit 1/3 (8 conditions, 66.3s)
+2026-12-01 06:57:29,121 INFO add_chain_L18_16k_l074__fis2 unit 2/3 (8 conditions, 66.4s)
+2026-12-01 06:58:23,234 INFO add_chain_L18_16k_l074__fis2 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 06:59:31,591 INFO add_chain_L18_16k_l074__fis8 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 07:00:38,196 INFO add_chain_L18_16k_l074__fis8 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:01:32,295 INFO add_chain_L18_16k_l074__fis8 unit 3/3 (6 conditions, 54.0s)
+2026-12-01 07:02:40,607 INFO add_chain_L18_16k_l074__fis32 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:03:47,162 INFO add_chain_L18_16k_l074__fis32 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:04:41,277 INFO add_chain_L18_16k_l074__fis32 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:05:49,440 INFO add_chain_L18_16k_l074__fis128 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:06:56,021 INFO add_chain_L18_16k_l074__fis128 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:07:50,168 INFO add_chain_L18_16k_l074__fis128 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:08:58,386 INFO add_chain_L18_16k_l074__sens2 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 07:10:04,962 INFO add_chain_L18_16k_l074__sens2 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:10:59,137 INFO add_chain_L18_16k_l074__sens2 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:12:08,003 INFO add_chain_L18_16k_l074__sens8 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:13:14,574 INFO add_chain_L18_16k_l074__sens8 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:14:08,743 INFO add_chain_L18_16k_l074__sens8 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:15:16,990 INFO add_chain_L18_16k_l074__sens32 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:16:23,606 INFO add_chain_L18_16k_l074__sens32 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:17:17,780 INFO add_chain_L18_16k_l074__sens32 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:18:26,744 INFO add_chain_L18_16k_l074__sens128 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 07:19:33,363 INFO add_chain_L18_16k_l074__sens128 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:20:27,499 INFO add_chain_L18_16k_l074__sens128 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:21:36,372 INFO add_chain_L18_16k_l074__rnd2 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:22:42,960 INFO add_chain_L18_16k_l074__rnd2 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:23:37,112 INFO add_chain_L18_16k_l074__rnd2 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:24:45,333 INFO add_chain_L18_16k_l074__rnd8 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:25:51,904 INFO add_chain_L18_16k_l074__rnd8 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:26:46,020 INFO add_chain_L18_16k_l074__rnd8 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:27:55,087 INFO add_chain_L18_16k_l074__rnd32 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:29:01,687 INFO add_chain_L18_16k_l074__rnd32 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:29:55,859 INFO add_chain_L18_16k_l074__rnd32 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:31:04,229 INFO add_chain_L18_16k_l074__rnd128 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 07:32:10,829 INFO add_chain_L18_16k_l074__rnd128 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 07:33:04,874 INFO add_chain_L18_16k_l074__rnd128 unit 3/3 (6 conditions, 54.0s)
+2026-12-01 07:34:00,854 INFO add_chain_L18_16k_l074__ovar2 unit 3/3 (6 conditions, 54.0s)
+2026-12-01 07:35:09,216 INFO add_chain_L18_16k_l074__ovar8 unit 2/3 (8 conditions, 66.4s)
+2026-12-01 07:36:05,063 INFO add_chain_L18_16k_l074__ovar32 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:37:13,967 INFO add_chain_L18_16k_l074__ovar128 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 07:38:10,082 INFO add_chain_L18_16k_l074__ofis2 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:39:19,242 INFO add_chain_L18_16k_l074__ofis8 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 07:40:27,802 INFO add_chain_L18_16k_l074__ofis32 unit 2/3 (8 conditions, 66.6s)
+2026-12-01 07:41:23,790 INFO add_chain_L18_16k_l074__ofis128 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:42:19,830 INFO add_chain_L18_16k_l074__osens2 unit 3/3 (6 conditions, 54.1s)
+2026-12-01 07:43:28,941 INFO add_chain_L18_16k_l074__osens8 unit 1/3 (8 conditions, 66.4s)
+2026-12-01 07:44:37,568 INFO add_chain_L18_16k_l074__osens32 unit 2/3 (8 conditions, 66.6s)
+2026-12-01 07:45:33,600 INFO add_chain_L18_16k_l074__osens128 unit 3/3 (6 conditions, 54.2s)
+2026-12-01 07:46:42,021 INFO add_chain_L18_16k_l074__ornd2 unit 2/3 (8 conditions, 66.6s)
+2026-12-01 07:47:38,083 INFO add_chain_L18_16k_l074__ornd8 unit 3/3 (6 conditions, 54.2s)
+2026-12-01 07:48:46,786 INFO add_chain_L18_16k_l074__ornd32 unit 2/3 (8 conditions, 66.8s)
+2026-12-01 07:49:43,383 INFO add_chain_L18_16k_l074__ornd128 unit 3/3 (6 conditions, 54.8s)
+2026-12-01 07:49:46,337 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L12 on 300 train pairs
+2026-12-01 07:52:49,186 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0801
+2026-12-01 07:53:47,824 INFO DAS v2 k=8 kl epoch 2/10: loss 1.0761
+2026-12-01 07:54:46,474 INFO DAS v2 k=8 kl epoch 3/10: loss 1.1949
+2026-12-01 07:55:45,112 INFO DAS v2 k=8 kl epoch 4/10: loss 1.2704
+2026-12-01 07:56:43,717 INFO DAS v2 k=8 kl epoch 5/10: loss 1.2546
+2026-12-01 07:57:42,370 INFO DAS v2 k=8 kl epoch 6/10: loss 1.1077
+2026-12-01 07:58:40,907 INFO DAS v2 k=8 kl epoch 7/10: loss 1.3515
+2026-12-01 07:59:39,479 INFO DAS v2 k=8 kl epoch 8/10: loss 1.2945
+2026-12-01 08:00:38,024 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0223
+2026-12-01 08:01:36,564 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0786
+2026-12-01 08:03:58,388 INFO people_cities_L12_16k_l082__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 08:06:09,968 INFO people_cities_L12_16k_l082__lin__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.2s)
+2026-12-01 08:08:20,537 INFO people_cities_L12_16k_l082__var2__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.3s)
+2026-12-01 08:10:02,442 INFO people_cities_L12_16k_l082__var8__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.7s)
+2026-12-01 08:12:12,913 INFO people_cities_L12_16k_l082__var32__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:13:54,900 INFO people_cities_L12_16k_l082__var128__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 08:16:06,353 INFO people_cities_L12_16k_l082__fis2__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.2s)
+2026-12-01 08:18:17,120 INFO people_cities_L12_16k_l082__fis8__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:19:59,076 INFO people_cities_L12_16k_l082__fis32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.7s)
+2026-12-01 08:22:09,446 INFO people_cities_L12_16k_l082__fis128__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:23:51,342 INFO people_cities_L12_16k_l082__sens2__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 08:26:01,636 INFO people_cities_L12_16k_l082__sens8__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.2s)
+2026-12-01 08:27:43,386 INFO people_cities_L12_16k_l082__sens32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.6s)
+2026-12-01 08:29:53,748 INFO people_cities_L12_16k_l082__sens128__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.2s)
+2026-12-01 08:32:04,102 INFO people_cities_L12_16k_l082__rnd2__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:33:45,871 INFO people_cities_L12_16k_l082__rnd8__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.7s)
+2026-12-01 08:35:56,193 INFO people_cities_L12_16k_l082__rnd32__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:37:38,070 INFO people_cities_L12_16k_l082__rnd128__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.7s)
+2026-12-01 08:39:49,579 INFO people_cities_L12_16k_l082__ovar2__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.1s)
+2026-12-01 08:41:59,889 INFO people_cities_L12_16k_l082__ovar8__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:43:41,725 INFO people_cities_L12_16k_l082__ovar32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.7s)
+2026-12-01 08:45:52,033 INFO people_cities_L12_16k_l082__ovar128__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:47:33,864 INFO people_cities_L12_16k_l082__ofis2__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.7s)
+2026-12-01 08:49:45,522 INFO people_cities_L12_16k_l082__ofis8__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 08:51:27,433 INFO people_cities_L12_16k_l082__ofis32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 08:53:37,561 INFO people_cities_L12_16k_l082__ofis128__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.0s)
+2026-12-01 08:55:19,302 INFO people_cities_L12_16k_l082__osens2__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.6s)
+2026-12-01 08:57:30,445 INFO people_cities_L12_16k_l082__osens8__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.0s)
+2026-12-01 08:59:12,143 INFO people_cities_L12_16k_l082__osens32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.6s)
+2026-12-01 09:01:23,436 INFO people_cities_L12_16k_l082__osens128__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.1s)
+2026-12-01 09:03:33,779 INFO people_cities_L12_16k_l082__ornd2__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 09:05:15,625 INFO people_cities_L12_16k_l082__ornd8__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.7s)
+2026-12-01 09:07:25,927 INFO people_cities_L12_16k_l082__ornd32__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 09:09:07,581 INFO people_cities_L12_16k_l082__ornd128__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.6s)
+2026-12-01 09:09:16,560 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L12 on 300 train pairs
+2026-12-01 09:13:18,791 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0268
+2026-12-01 09:14:42,113 INFO DAS v2 k=8 kl epoch 2/10: loss 1.8662
+2026-12-01 09:16:05,412 INFO DAS v2 k=8 kl epoch 3/10: loss 1.8409
+2026-12-01 09:17:28,718 INFO DAS v2 k=8 kl epoch 4/10: loss 1.6774
+2026-12-01 09:18:51,998 INFO DAS v2 k=8 kl epoch 5/10: loss 1.3783
+2026-12-01 09:20:15,321 INFO DAS v2 k=8 kl epoch 6/10: loss 1.1792
+2026-12-01 09:21:38,646 INFO DAS v2 k=8 kl epoch 7/10: loss 1.2202
+2026-12-01 09:23:01,946 INFO DAS v2 k=8 kl epoch 8/10: loss 1.0609
+2026-12-01 09:24:25,332 INFO DAS v2 k=8 kl epoch 9/10: loss 0.9809
+2026-12-01 09:25:48,597 INFO DAS v2 k=8 kl epoch 10/10: loss 0.7160
+2026-12-01 09:35:59,864 INFO entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 550.4s)
+2026-12-01 09:43:11,270 INFO entity_track_L12_16k_l082__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.1s)
+2026-12-01 09:52:25,407 INFO entity_track_L12_16k_l082__var2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 550.8s)
+2026-12-01 09:59:36,595 INFO entity_track_L12_16k_l082__var8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.0s)
+2026-12-01 10:08:53,983 INFO entity_track_L12_16k_l082__var32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 550.4s)
+2026-12-01 10:16:05,948 INFO entity_track_L12_16k_l082__var128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.8s)
+2026-12-01 10:25:24,422 INFO entity_track_L12_16k_l082__fis2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 551.0s)
+2026-12-01 10:34:39,069 INFO entity_track_L12_16k_l082__fis8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.4s)
+2026-12-01 10:41:50,800 INFO entity_track_L12_16k_l082__fis32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.4s)
+2026-12-01 10:51:05,037 INFO entity_track_L12_16k_l082__fis128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.0s)
+2026-12-01 10:58:16,518 INFO entity_track_L12_16k_l082__sens2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.5s)
+2026-12-01 11:07:35,143 INFO entity_track_L12_16k_l082__sens8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 551.0s)
+2026-12-01 11:14:46,621 INFO entity_track_L12_16k_l082__sens32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.4s)
+2026-12-01 11:24:05,545 INFO entity_track_L12_16k_l082__sens128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 550.6s)
+2026-12-01 11:33:19,293 INFO entity_track_L12_16k_l082__rnd2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 550.7s)
+2026-12-01 11:40:30,886 INFO entity_track_L12_16k_l082__rnd8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.5s)
+2026-12-01 11:49:46,877 INFO entity_track_L12_16k_l082__rnd32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.0s)
+2026-12-01 11:56:58,868 INFO entity_track_L12_16k_l082__rnd128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.7s)
+2026-12-01 12:06:18,114 INFO entity_track_L12_16k_l082__ovar2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 551.4s)
+2026-12-01 12:15:33,369 INFO entity_track_L12_16k_l082__ovar8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.9s)
+2026-12-01 12:22:45,829 INFO entity_track_L12_16k_l082__ovar32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 429.3s)
+2026-12-01 12:32:00,771 INFO entity_track_L12_16k_l082__ovar128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.6s)
+2026-12-01 12:39:12,885 INFO entity_track_L12_16k_l082__ofis2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.9s)
+2026-12-01 12:48:31,207 INFO entity_track_L12_16k_l082__ofis8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 550.7s)
+2026-12-01 12:55:42,940 INFO entity_track_L12_16k_l082__ofis32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.3s)
+2026-12-01 13:04:57,498 INFO entity_track_L12_16k_l082__ofis128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.2s)
+2026-12-01 13:12:09,475 INFO entity_track_L12_16k_l082__osens2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.7s)
+2026-12-01 13:21:28,968 INFO entity_track_L12_16k_l082__osens8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 551.2s)
+2026-12-01 13:30:44,631 INFO entity_track_L12_16k_l082__osens32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.5s)
+2026-12-01 13:37:56,378 INFO entity_track_L12_16k_l082__osens128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.6s)
+2026-12-01 13:47:10,746 INFO entity_track_L12_16k_l082__ornd2__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 551.0s)
+2026-12-01 13:54:22,617 INFO entity_track_L12_16k_l082__ornd8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.8s)
+2026-12-01 14:03:43,263 INFO entity_track_L12_16k_l082__ornd32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 550.9s)
+2026-12-01 14:10:54,690 INFO entity_track_L12_16k_l082__ornd128__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.5s)
+2026-12-01 14:10:54,955 INFO P23 -> /home2/raveeshvyas1410/prism-run/runs/P23/d7d3737581b4 (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer

@@ -1,0 +1,9 @@
+
+=== attempt 1 2026-12-01 15:47:33 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch2/P24.yaml --profile server --stage 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [02:04<9:56:09, 124.63s/it]Loading weights: 100%|██████████| 288/288 [02:04<00:00,  2.31it/s] 
+2026-12-01 15:50:02,516 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 15:50:02,771 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-01 15:50:03,012 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-01 15:50:04,478 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 15:50:27,409 INFO P24 -> /home2/raveeshvyas1410/prism-run/runs/P24/e0c352b69cea (stage1_complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

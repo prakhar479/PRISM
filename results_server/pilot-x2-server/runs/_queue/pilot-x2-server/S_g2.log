@@ -1,0 +1,23 @@
+
+=== attempt 1 2026-12-01 04:00:11 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/fit_sensitivity.py --model gemma-2-2b --revision c5ebcd40d208330abc697524c919956e692655cf --layers 6 12 18 24 --generic generic/pile10k_6000x128_skip100.json
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:12,  3.96it/s]Loading weights:  54%|█████▍    | 156/288 [00:00<00:00, 548.80it/s]Loading weights:  84%|████████▍ | 242/288 [00:00<00:00, 433.67it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 395.78it/s]
+2026-12-01 04:00:21,267 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 04:00:21,529 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-01 04:00:21,780 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-01 04:00:23,323 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 04:00:45,769 INFO sensitivity: 2000 windows, layers [6, 12, 18, 24]
+2026-12-01 04:00:46,989 INFO sensitivity 0/2000 windows (492 rows)
+2026-12-01 04:01:40,921 INFO sensitivity 200/2000 windows (25092 rows)
+2026-12-01 04:02:36,687 INFO sensitivity 400/2000 windows (49692 rows)
+2026-12-01 04:03:32,537 INFO sensitivity 600/2000 windows (74292 rows)
+2026-12-01 04:04:28,497 INFO sensitivity 800/2000 windows (98892 rows)
+2026-12-01 04:05:24,340 INFO sensitivity 1000/2000 windows (123492 rows)
+2026-12-01 04:06:20,269 INFO sensitivity 1200/2000 windows (148092 rows)
+2026-12-01 04:07:16,129 INFO sensitivity 1400/2000 windows (172692 rows)
+2026-12-01 04:08:12,023 INFO sensitivity 1600/2000 windows (197292 rows)
+2026-12-01 04:09:08,298 INFO sensitivity 1800/2000 windows (221892 rows)
+2026-12-01 04:10:03,404 INFO layer 6: trace(F) 0.09097 over 246000 rows
+2026-12-01 04:10:03,404 INFO layer 12: trace(F) 0.04689 over 246000 rows
+2026-12-01 04:10:03,404 INFO layer 18: trace(F) 0.02746 over 246000 rows
+2026-12-01 04:10:03,405 INFO layer 24: trace(F) 0.008434 over 246000 rows
+Loaded pretrained model gemma-2-2b into HookedTransformer

@@ -1,0 +1,30 @@
+
+=== attempt 1 2026-12-01 20:57:04 slots=['2']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch2/P25.yaml
+2026-12-01 20:57:11,915 INFO PF: 20 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [02:15<10:46:46, 135.21s/it]Loading weights: 100%|██████████| 288/288 [02:15<00:00,  2.13it/s]  
+2026-12-01 20:59:38,125 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 20:59:38,426 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-01 20:59:38,670 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-01 20:59:40,650 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 21:00:49,338 INFO L6_16k_l070: CE delta 0.0646, recovered(mean) 0.9930, FVU 0.1894, L0 74.4 (46s)
+2026-12-01 21:01:35,102 INFO L6_16k_l070__var32: CE delta 0.0641, recovered(mean) 0.9931, FVU 0.1858, L0 74.4 (45s)
+2026-12-01 21:02:21,326 INFO L6_16k_l070__sens32: CE delta 0.0594, recovered(mean) 0.9936, FVU 0.1875, L0 74.4 (45s)
+2026-12-01 21:03:07,111 INFO L6_16k_l070__rnd32: CE delta 0.0642, recovered(mean) 0.9931, FVU 0.1883, L0 74.4 (45s)
+2026-12-01 21:03:52,899 INFO L6_16k_l070__osens32: CE delta 0.0545, recovered(mean) 0.9941, FVU 0.1830, L0 74.4 (45s)
+2026-12-01 21:04:40,064 INFO L12_16k_l082: CE delta 0.1167, recovered(mean) 0.9855, FVU 0.2447, L0 84.5 (47s)
+2026-12-01 21:05:25,848 INFO L12_16k_l082__var32: CE delta 0.1132, recovered(mean) 0.9860, FVU 0.2403, L0 84.5 (45s)
+2026-12-01 21:06:11,598 INFO L12_16k_l082__sens32: CE delta 0.1123, recovered(mean) 0.9861, FVU 0.2424, L0 84.5 (45s)
+2026-12-01 21:06:57,415 INFO L12_16k_l082__rnd32: CE delta 0.1150, recovered(mean) 0.9857, FVU 0.2431, L0 84.5 (45s)
+2026-12-01 21:07:43,032 INFO L12_16k_l082__osens32: CE delta 0.1011, recovered(mean) 0.9875, FVU 0.2368, L0 84.5 (45s)
+2026-12-01 21:08:30,257 INFO L18_16k_l074: CE delta 0.1716, recovered(mean) 0.9792, FVU 0.2021, L0 75.7 (47s)
+2026-12-01 21:09:15,957 INFO L18_16k_l074__var32: CE delta 0.1673, recovered(mean) 0.9797, FVU 0.1984, L0 75.7 (45s)
+2026-12-01 21:10:01,613 INFO L18_16k_l074__sens32: CE delta 0.1658, recovered(mean) 0.9799, FVU 0.2001, L0 75.7 (45s)
+2026-12-01 21:10:47,269 INFO L18_16k_l074__rnd32: CE delta 0.1707, recovered(mean) 0.9793, FVU 0.2010, L0 75.7 (45s)
+2026-12-01 21:11:32,856 INFO L18_16k_l074__osens32: CE delta 0.1506, recovered(mean) 0.9817, FVU 0.1950, L0 75.7 (45s)
+2026-12-01 21:12:19,986 INFO L24_16k_l073: CE delta 0.3400, recovered(mean) 0.9634, FVU 0.2484, L0 76.7 (46s)
+2026-12-01 21:13:05,812 INFO L24_16k_l073__var32: CE delta 0.3375, recovered(mean) 0.9637, FVU 0.2440, L0 76.7 (45s)
+2026-12-01 21:13:51,432 INFO L24_16k_l073__sens32: CE delta 0.3468, recovered(mean) 0.9627, FVU 0.2463, L0 76.7 (45s)
+2026-12-01 21:14:37,157 INFO L24_16k_l073__rnd32: CE delta 0.3361, recovered(mean) 0.9639, FVU 0.2468, L0 76.7 (45s)
+2026-12-01 21:15:22,886 INFO L24_16k_l073__osens32: CE delta 0.3246, recovered(mean) 0.9651, FVU 0.2421, L0 76.7 (45s)
+2026-12-01 21:15:23,588 INFO PF 7bd13bda60ab -> /home2/raveeshvyas1410/prism-run/runs/PF/7bd13bda60ab (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

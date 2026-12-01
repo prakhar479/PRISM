@@ -1,0 +1,39 @@
+
+=== attempt 1 2026-12-01 21:13:32 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch2/P24.yaml --profile server --stage 3 --worker P24_s3-1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:49<3:57:21, 49.62s/it]Loading weights: 100%|██████████| 288/288 [00:49<00:00,  5.80it/s]
+2026-12-01 21:14:44,336 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 21:14:44,645 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-01 21:14:44,900 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-01 21:14:54,319 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-01 21:16:19,969 INFO add_chain_L18_65k_l064 unit 1/3 (8 conditions, 64.7s)
+2026-12-01 21:17:28,044 INFO add_chain_L18_65k_l064__lin unit 2/3 (8 conditions, 66.3s)
+2026-12-01 21:18:36,250 INFO add_chain_L18_65k_l064__var8 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 21:19:32,152 INFO add_chain_L18_65k_l064__var32 unit 3/3 (6 conditions, 54.2s)
+2026-12-01 21:20:40,458 INFO add_chain_L18_65k_l064__sens8 unit 1/3 (8 conditions, 66.6s)
+2026-12-01 21:21:48,739 INFO add_chain_L18_65k_l064__sens32 unit 2/3 (8 conditions, 66.6s)
+2026-12-01 21:22:44,500 INFO add_chain_L18_65k_l064__rnd8 unit 3/3 (6 conditions, 54.0s)
+2026-12-01 21:23:52,742 INFO add_chain_L18_65k_l064__rnd32 unit 2/3 (8 conditions, 66.5s)
+2026-12-01 21:24:48,603 INFO add_chain_L18_65k_l064__osens8 unit 3/3 (6 conditions, 54.2s)
+2026-12-01 21:25:57,527 INFO add_chain_L18_65k_l064__osens32 unit 1/3 (8 conditions, 66.5s)
+2026-12-01 21:28:07,924 INFO people_cities_L12_65k_l072__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.3s)
+2026-12-01 21:29:49,811 INFO people_cities_L12_65k_l072__lin__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 21:32:01,212 INFO people_cities_L12_65k_l072__var8__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.4s)
+2026-12-01 21:33:43,090 INFO people_cities_L12_65k_l072__var32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 21:35:53,483 INFO people_cities_L12_65k_l072__sens8__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.4s)
+2026-12-01 21:37:35,307 INFO people_cities_L12_65k_l072__sens32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 21:39:45,714 INFO people_cities_L12_65k_l072__rnd8__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.4s)
+2026-12-01 21:41:27,552 INFO people_cities_L12_65k_l072__rnd32__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 99.8s)
+2026-12-01 21:43:39,037 INFO people_cities_L12_65k_l072__osens8__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 128.4s)
+2026-12-01 21:45:49,279 INFO people_cities_L12_65k_l072__osens32__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 128.2s)
+2026-12-01 21:53:01,715 INFO entity_track_L12_65k_l072__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.3s)
+2026-12-01 22:02:19,070 INFO entity_track_L12_65k_l072__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 550.8s)
+2026-12-01 22:11:32,916 INFO entity_track_L12_65k_l072__var8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 550.8s)
+2026-12-01 22:18:44,402 INFO entity_track_L12_65k_l072__var32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.4s)
+2026-12-01 22:27:57,981 INFO entity_track_L12_65k_l072__sens8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 550.5s)
+2026-12-01 22:35:09,196 INFO entity_track_L12_65k_l072__sens32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.1s)
+2026-12-01 22:44:26,929 INFO entity_track_L12_65k_l072__rnd8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 550.3s)
+2026-12-01 22:53:40,787 INFO entity_track_L12_65k_l072__rnd32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 550.5s)
+2026-12-01 23:00:52,261 INFO entity_track_L12_65k_l072__osens8__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 428.4s)
+2026-12-01 23:10:06,089 INFO entity_track_L12_65k_l072__osens32__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 550.5s)
+2026-12-01 23:10:06,223 INFO P24 -> /home2/raveeshvyas1410/prism-run/runs/P24/e0c352b69cea (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer

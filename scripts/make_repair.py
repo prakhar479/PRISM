@@ -31,7 +31,9 @@ from harness import metrics as M
 
 GAP_MIN = 0.05
 CAP = "capture_feat_A_along_U"
-EXPS = ("P23", "P27", "P25", "P26", "P24")
+EXPS = ("P23", "P27", "P25", "P26", "P24", "P34", "P36")
+B3 = ("P34", "P36")                                      # batch 3: the review-fixed rule (wsens in the best-of, 5 random draws, fail-closed, sanity cell)
+PRED = ("sens", "fis", "wsens")
 
 
 def split_key(sae: str):
@@ -116,7 +118,7 @@ def join_fidelity(t: pd.DataFrame, pf: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
-def h1_rule(t: pd.DataFrame, ks, need_k):
+def h1_rule(t: pd.DataFrame, ks, need_k, require_ce: bool = False):
     """Per (task, layer) with a stable gap: does a predicted sens / fis beat var and rnd at >= need_k of the k values? -> (rows, verdict)."""
     rows, holds = [], 0
     stable = 0
@@ -130,18 +132,38 @@ def h1_rule(t: pd.DataFrame, ks, need_k):
         for k in ks:
             gk = g[g.k == k]
             c = lambda kind, col="closure_ref": gk[gk.kind == kind][col].max() if (gk.kind == kind).any() else np.nan
-            best = max([x for x in (c("sens"), c("fis")) if np.isfinite(x)] or [np.nan])
+            best = max([x for x in (c(k_) for k_ in PRED) if np.isfinite(x)] or [np.nan])
             var, rnd_hi = c("var"), c("rnd", "closure_ref_hi")
             ok = np.isfinite(best) and best >= 2 * max(var if np.isfinite(var) else 0.0, 0.05) and (not np.isfinite(rnd_hi) or best > rnd_hi)
             passes += int(ok)
             if ok and "d_ce_delta" in gk:
-                dce.append(float(gk[gk.kind.isin(["sens", "fis"])].d_ce_delta.min()))
-        h = passes >= need_k and (not dce or min(dce) <= 0.01)
+                dce.append(float(gk[gk.kind.isin(PRED)].d_ce_delta.min()))
+            elif ok and require_ce:
+                dce.append(np.nan)                       # fail closed: a win without its CE cost is not a go
+        h = passes >= need_k and (not dce or (all(np.isfinite(dce)) and min(dce) <= 0.01))
         holds += int(h)
         rows.append({"task": task, "layer": layer, "stable_gap": True, "passes": passes, "holds": bool(h)})
     verdict = "UNCLEAR (fewer than 2 (task, layer) cells have a stable gap)" if stable < 2 else \
         ("GO" if holds >= 2 else "NO-GO")
     return pd.DataFrame(rows), f"{verdict} ({holds} of {stable} stable cells hold)"
+
+
+def sanity_check(t: pd.DataFrame):
+    """The k = d oracle (ovar<d>) projects the true error on the whole space: it must close the gap (~1). Returns [(task, layer, closure, ok)];
+    a failure means the closure machinery (not the science) is broken and every other number of the experiment is suspect."""
+    out = []
+    for (task, layer), g in t[(t.addon != "") & t.oracle & (t.kind == "var")].groupby(["task", "layer"]):
+        if not (g.k >= g.k.max()).any() or g.k.max() < 512:
+            continue
+        r = g[g.k == g.k.max()].iloc[0]
+        out.append((task, layer, float(r.closure_ref), bool(np.isfinite(r.closure_ref) and r.closure_ref >= 0.9)))
+    return out
+
+
+def gain_rows(t: pd.DataFrame):
+    """Closure and capture change of the scalar gain add-on per cell (P34/P36)."""
+    g = t[t.addon.isin(["gain", "gaind"])]
+    return [(r.task, r.layer, r.addon, float(r.closure_ref), float(r.dcapture)) for r in g.itertuples()]
 
 
 def h2_verdict(t: pd.DataFrame):
@@ -212,6 +234,20 @@ def main() -> int:
         cu.to_csv(out / f"repair_curves_{exp}.csv", index=False)
         report += [f"## {exp}", f"{len(t)} cells; base gaps: " + ", ".join(
             f"{r.task} L{r.layer} {r.gap:.3f}" for r in t[t.addon == ""].sort_values(["task", "layer"]).itertuples()), ""]
+        if exp in B3:
+            rows, verdict = h1_rule(t, (32,), 1, require_ce=True)
+            report += [f"- **H1 rule on {exp}** (k = 32; best of sens / fis / wsens vs var and the max upper CI over the five random draws; fail-closed on a missing CE cost): {verdict}"]
+            for r in rows.itertuples():
+                report.append(f"  - {r.task} L{r.layer}: " + ("gap too small" if not r.stable_gap else f"passes {r.passes} -> {'holds' if r.holds else 'does not hold'}"))
+            for task, layer, cl, ok in sanity_check(t):
+                report.append(f"  - SANITY k=d oracle {task} L{layer}: closure {cl:.2f} -> {'ok' if ok else 'FAILED: the closure machinery is broken, distrust this experiment'}")
+            for task, layer, a_, cl, dc in gain_rows(t):
+                report.append(f"  - {a_} {task} L{layer}: closure {cl:.2f}, dcapture {dc:+.2f}")
+            sub = cu[cu.k.isin((8, 32)) & ~cu.oracle] if len(cu) else cu
+            if len(sub):
+                piv = sub.pivot_table(index=["task", "layer", "k"], columns="kind", values="closure").round(2)
+                report += ["", "  closure (predicted) by kind:", "  ```", *("  " + ln for ln in piv.to_string().splitlines()), "  ```"]
+            report.append("")
         if exp in ("P23", "P24", "P25", "P26"):
             ks = (2, 8, 32) if exp == "P23" else (8, 32) if exp in ("P24", "P26") else (32,)
             rows, verdict = h1_rule(t, ks, 2 if exp == "P23" else 1)

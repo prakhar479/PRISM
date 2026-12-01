@@ -2,6 +2,7 @@
 # PRISM batch 2 in ONE Slurm job (docs/NEXT_BATCH_PLAN.md). The queue is whichever queue/pilot-x*-server.yaml this branch holds:
 #   branch batch2-atlas   queue/pilot-x1-server.yaml   P20 P21 P22 P28 + fidelity (H3 depth, H4 predictors, H5 two models)
 #   branch batch2-repair  queue/pilot-x2-server.yaml   S_* P23-P27 + fidelity (H1 sensitivity repair, H2, H5, H6)
+#   batch 3: batch3-mechanism queue/pilot-x3-server.yaml (P30-P33 + gain probe), batch3-repair2 queue/pilot-x4-server.yaml (P34, P36 + noise protocol)
 # Designed for ~36 h on 4 x RTX 2080 Ti (limit 96 h); exploratory. Resumable: resubmitting skips finished units.
 #
 #   bash   scripts/slurm_batch2.sbatch --check                          # pre-flight checks only (login node is fine)
@@ -200,6 +201,33 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 2 "$R configs/batch2/P25.yaml --only-sae layer=6 --only-sae layer=24" &
       lane 3 "$R configs/batch2/P26.yaml --only-sae layer=13" "$R configs/batch2/P24.yaml --only-sae addon=sens8" \
              "$PF --config configs/batch2/P26.yaml --only-sae layer=13 --eval-set generic/pile10k_100x128_g3.json" &
+      wait ;;
+    pilot-x3-server)
+      # phase 1: the PCA dictionaries the baseline cells read (smoke corpus) and the placebo stages the gain probe reads
+      lane 0 "$H scripts/fit_pca_dict.py --windows 40 --model gemma-3-1b-pt --revision $G3REV --layers 7 13 --ranks 64 256 --generic generic/pile10k_6000x128_skip100_g3.json --prefix pca_g3" &
+      lane 1 "$R configs/batch3/P32.yaml --stage 1 --only-sae layer=13 --only-sae layer=3" "$R configs/batch3/P32.yaml --stage 2 --only-sae layer=13 --only-sae layer=3" \
+             "$H scripts/gain_probe.py --config configs/batch3/P32.yaml --smoke --all-test --only-sae layer=13 --only-sae layer=3" &
+      lane 2 "$R configs/batch3/P30.yaml --only-sae layer=13 --only-sae layer=22" \
+             "$H scripts/gain_probe.py --config configs/batch3/P30.yaml --smoke --only-sae layer=13" \
+             "$PF --config configs/batch3/P30.yaml --only-sae layer=13 --eval-set generic/pile10k_100x128_g3.json --protocol" &
+      lane 3 "$R configs/batch3/P31.yaml --only-sae layer=13,addon=gain --only-sae layer=13,addon=gaind --only-sae layer=13,addon=NONE" \
+             "$PF --config configs/batch3/P31.yaml --only-sae layer=13,addon=gain --eval-set generic/pile10k_100x128_g3.json" &
+      wait
+      lane 0 "$R configs/batch3/P33.yaml --only-sae dict=trained:pca_g3_L13_r64 --only-sae dict=trained:pca_g3_L7_r256" \
+             "$PF --config configs/batch3/P33.yaml --only-sae dict=trained:pca_g3_L13_r64 --eval-set generic/pile10k_100x128_g3.json" &
+      wait ;;
+    pilot-x4-server)
+      # phase 1: the Fisher (smoke corpus)
+      lane 0 "$H scripts/fit_sensitivity.py --smoke --model gemma-2-2b --revision $G2REV --layers 12 18" &
+      lane 1 "$H scripts/fit_sensitivity.py --smoke --model gemma-3-1b-pt --revision $G3REV --layers 7 13 17 22 --generic generic/pile10k_6000x128_skip100_g3.json" &
+      wait
+      # phase 2: every add-on kind of the batch-3 design on both models, fidelity, and the noise protocol
+      lane 0 "$R configs/batch3/P34.yaml --only-sae layer=13,addon=NONE --only-sae layer=13,addon=wsens8 --only-sae layer=13,addon=owsens32 --only-sae layer=13,addon=rnd32s0 --only-sae layer=13,addon=rnd32s4 --only-sae layer=13,addon=gain --only-sae layer=13,addon=ovar1152 --only-sae layer=13,addon=ofis32 --only-sae layer=13,addon=lin" \
+             "$PF --config configs/batch3/P34.yaml --only-sae layer=13,addon=wsens8 --eval-set generic/pile10k_100x128_g3.json" &
+      lane 1 "$R configs/batch3/P36.yaml --only-sae layer=12,addon=NONE --only-sae layer=12,addon=wsens8 --only-sae layer=12,addon=rnd32s1 --only-sae layer=12,addon=ovar2304 --only-sae layer=12,addon=gain" \
+             "$PF --config configs/batch3/P36.yaml --only-sae layer=12,addon=NONE --protocol" &
+      lane 2 "$PF --config configs/batch2/P20.yaml --only-sae gs2_1b_all_L13_ --eval-set generic/pile10k_100x128_g3.json --protocol" &
+      lane 3 "$PF --config configs/batch2/P21.yaml --only-sae layer=12 --protocol" &
       wait ;;
     *) echo "ERROR: no smoke recipe for queue tag $tag"; exit 1 ;;
   esac

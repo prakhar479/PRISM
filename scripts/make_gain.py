@@ -1,0 +1,207 @@
+#!/usr/bin/env python
+"""DEV: tables and verdicts of the batch-3 mechanism branch (branch batch3-mechanism; docs/NEXT_BATCH3_PLAN.md).
+
+    python scripts/make_gain.py --runs results_server/pilot-x3-server/runs --out analysis/batch3_mechanism
+    python scripts/make_gain.py --runs tests/_tiny_runs --out /tmp/gain --boot 20          # plumbing check
+
+Reads P30 (position-resolved capture), P31 (gain add-ons), P33 (PCA baseline), the gain probes (runs/PG/*/gain_probe.csv; real pairs from the
+P30 config, placebo pairs from P32) and the PF fidelity runs.
+  G1  position resolved: capture of the along-U write-back on the final-token row vs the context rows, per layer and task (mean over the DAS seeds)
+  G2  gain add-ons: capture and closure of the feature-only gap with gain / gaind vs the plain dictionary. Rule (written before the run):
+        GO    at the dip layers (11-17) capture(add-on) >= 0.9 and >= base + 0.15 for >= 2 of the 3 tasks (per L0 width, per add-on)
+        NO-GO capture(add-on) < 0.75 at >= 2 of the 3 tasks at the dip layers
+        otherwise PARTIAL
+  G3  placebo: gamma of the reconstruction on placebo differences (answer unchanged) vs on the real pairs. The deficit is GENERIC if the placebo
+        gamma is within 0.07 of (or below) the real one, ANSWER-SPECIFIC if the placebo gamma exceeds the real one by more than 0.07.
+  G4  PCA baseline: depth profile of capture at rank 64 / 256 vs the Gemma Scope base. The dip is a property of the residual stream (not of
+        sparse dictionaries) if the PCA dip depth (mean of the edge layers 7, 22 minus mean of 13, 15, 17) is >= 0.1 and >= half the SAE's.
+  G5  noise protocol (PF --protocol): ce_delta / perturb_delta (x + eta alone, norm matched) per layer; > 1 = the SAE error is worse than noise.
+Every difference below the protocol noise (~0.1 in capture, catalogue S10) is a tie."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+import _bootstrap  # noqa: F401
+import make_pilot as mp
+import make_repair as mr
+
+DIP = (11, 12, 13, 14, 15, 16, 17)
+EDGE = (7, 22)
+MID = (13, 15, 17)
+POS = ("feat_A_along_U", "feat_A_along_U_last", "feat_A_along_U_ctx")
+FULLPOS = ("full_along_U", "full_along_U_last", "full_along_U_ctx")
+TIE = 0.07
+
+
+def das_ests(rec):
+    return sorted(e for e in set(rec["pp"][rec["pp"].condition == "feat_A_along_U"].estimator) if e.startswith("das"))
+
+
+def position_table(rec, n_boot):
+    """Capture per row group. Position captures are ratios against the matching full_along_U_<group> write-back (a restricted full is the proper denominator)."""
+    from harness.config import das_rank
+    rows = []
+    for meta, c in mp.cells(rec):
+        for e in das_ests(rec):
+            r = das_rank(e)
+            row = {**meta, "estimator": e}
+            for num, den, name in zip(POS, FULLPOS, ("all", "last", "ctx")):
+                a, b = c.rows(num, e, r), c.rows(den, e, r)
+                if len(a) and len(b):
+                    pt, lo, hi = c.ratio(a, b, n_boot)
+                    row.update({f"capture_{name}": pt, f"capture_{name}_lo": lo, f"capture_{name}_hi": hi, f"full_{name}": c.metric(b)})
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def gain_go(t: pd.DataFrame, addon: str, width_col="sae"):
+    """Pre-set rule on a cell table with columns task, layer, sae, addon, capture, base. -> {(base-dict family): verdict}. One verdict per (L0 width, add-on)."""
+    out = {}
+    d = t[t.layer.isin(DIP)]
+    for fam in sorted({b.rsplit("_", 1)[-1] for b in d.base.unique()}):                # the L0 suffix: small / big
+        base = d[(d.addon == "") & d.base.str.endswith("_" + fam)].set_index(["task", "layer"]).capture
+        add = d[(d.addon == addon) & d.base.str.endswith("_" + fam)].set_index(["task", "layer"]).capture
+        tasks = sorted({k[0] for k in add.index})
+        win, fail = 0, 0
+        for task in tasks:
+            ls = [L for (tk, L) in add.index if tk == task and (task, L) in base.index and np.isfinite(add[(task, L)]) and np.isfinite(base[(task, L)])]
+            if not ls:
+                continue
+            a = np.mean([add[(task, L)] for L in ls])
+            b = np.mean([base[(task, L)] for L in ls])
+            win += int(a >= 0.9 and a >= b + 0.15)
+            fail += int(a < 0.75)
+        out[fam] = ("GO" if win >= 2 else "NO-GO" if fail >= 2 else "PARTIAL") + f" ({win} of {len(tasks)} tasks reach the bar, {fail} below 0.75)"
+    return out
+
+
+def pca_dip(cap: pd.DataFrame, col="capture"):
+    """cap: layer, capture (already averaged). Dip depth = mean(edge layers) - mean(mid layers)."""
+    s = cap.groupby("layer")[col].mean()
+    e = [s[L] for L in EDGE if L in s.index]
+    m = [s[L] for L in MID if L in s.index]
+    return float(np.mean(e) - np.mean(m)) if e and m else np.nan
+
+
+def placebo_compare(real: pd.DataFrame, plc: pd.DataFrame):
+    """Rows: (layer, dict, gamma_real, gamma_placebo, diff, verdict) on group 'all' for people-cities."""
+    r = real[(real.group == "all") & (real.task == "people_cities")][["layer", "dict", "gamma_whole", "gamma_rand_mean"]]
+    p = plc[(plc.group == "all")][["layer", "dict", "gamma_whole", "gamma_rand_mean"]]
+    m = r.merge(p, on=["layer", "dict"], suffixes=("_real", "_placebo"))
+    m["diff"] = m.gamma_whole_placebo - m.gamma_whole_real
+    m["verdict"] = np.where(m["diff"] > TIE, "answer-specific", "generic")
+    return m
+
+
+def load_pg(root: Path):
+    """{source config id: gain_probe table} from runs/PG/*/ (complete only; the latest per source config)."""
+    out = {}
+    for man in sorted(root.glob("PG/*/manifest.json"), key=lambda p: p.stat().st_mtime):
+        m = json.loads(man.read_text())
+        f = man.parent / "gain_probe.csv"
+        if m.get("status") == "complete" and f.exists() and not m.get("smoke"):
+            out[Path(m["config"]["source_config"]).stem] = pd.read_csv(f)
+    return out
+
+
+def md(df, digits=2):
+    return ["```", *df.round(digits).to_string().splitlines(), "```", ""]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--runs", required=True)
+    ap.add_argument("--out", default="analysis/batch3_mechanism")
+    ap.add_argument("--boot", type=int, default=200)
+    a = ap.parse_args()
+    root = Path(a.runs)
+    runs = mp.load_runs(root)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    pf = {}
+    for rec in runs.get("PF", []):
+        f = rec["dir"] / "fidelity.csv"
+        if f.exists():
+            cid = rec["manifest"]["config"].get("identity", {}).get("config")
+            pf[cid] = pd.concat([pf[cid], pd.read_csv(f)]) if cid in pf else pd.read_csv(f)
+    rep = ["# Batch-3 mechanism (exploratory, post hoc; scripts/make_gain.py)", ""]
+    sae_cap = None
+    try:
+        if "P30" in runs:
+            t = position_table(runs["P30"], a.boot)
+            t.to_csv(out / "G1_position_capture.csv", index=False)
+            g = t.groupby(["task", "layer"])[[c for c in t if c.startswith("capture_") and not c.endswith(("_lo", "_hi"))]].mean()
+            sae_cap = t.groupby("layer").capture_all.mean().reset_index().rename(columns={"capture_all": "capture"}) if "capture_all" in t else None
+            rep += ["## G1 position-resolved capture (Gemma 3 1B, small L0)", "", *(md(g.unstack("task")) if len(g) else ["no rows"])]
+        else:
+            rep += ["## G1: no complete P30 run", ""]
+    except Exception as ex:  # noqa: BLE001
+        rep += [f"## G1 failed ({type(ex).__name__}: {ex})", ""]
+    try:
+        if "P31" in runs:
+            t = mr.cell_rows(runs["P31"], a.boot, "P31")
+            t = mr.join_fidelity(t, pf.get("P31"))
+            t.to_csv(out / "G2_gain_cells.csv", index=False)
+            rep += ["## G2 scalar-gain add-ons (Gemma 3 1B)", ""]
+            for ad in ("gain", "gaind"):
+                for fam, v in gain_go(t, ad).items():
+                    rep.append(f"- **{ad}, {fam} L0**: {v}")
+            rep.append("")
+            piv = t.assign(kind2=np.where(t.addon == "", "base", t.addon)).pivot_table(index=["task", "layer"], columns=["kind2", t.base.str.rsplit("_", n=1).str[-1]],
+                                                                                    values="capture")
+            rep += ["capture by add-on and L0:", *md(piv)]
+            if "d_ce_delta" in t:
+                rep += ["CE cost of the add-on (d_ce_delta, held-out text; < 0 = lowers the splice cost):", *md(t[t.addon != ""].groupby(["addon"]).d_ce_delta.describe()[["mean", "min", "max"]])]
+        else:
+            rep += ["## G2: no complete P31 run", ""]
+    except Exception as ex:  # noqa: BLE001
+        rep += [f"## G2 failed ({type(ex).__name__}: {ex})", ""]
+    try:
+        pg = load_pg(root)
+        if "P30" in pg and "P32" in pg:
+            m = placebo_compare(pg["P30"], pg["P32"])
+            m.to_csv(out / "G3_placebo_gain.csv", index=False)
+            rep += ["## G3 gain on real vs placebo differences (people-cities, all rows)", "", *md(m.set_index(["layer", "dict"])[
+                ["gamma_whole_real", "gamma_whole_placebo", "diff", "gamma_rand_mean_real", "gamma_rand_mean_placebo", "verdict"]]),
+                f"{(m.verdict == 'generic').sum()} of {len(m)} cells generic (the placebo gain is within {TIE} of, or below, the real one)", ""]
+        else:
+            rep += ["## G3: gain probes missing (need PG runs of P30 and P32)", ""]
+    except Exception as ex:  # noqa: BLE001
+        rep += [f"## G3 failed ({type(ex).__name__}: {ex})", ""]
+    try:
+        if "P33" in runs:
+            from harness.config import das_rank  # noqa: F401
+            cap = mp.capture_table(runs["P33"], das_ests(runs["P33"]), ("feat_A_along_U",), a.boot)
+            cap["rank"] = cap.sae.str.extract(r"_r(\d+)")[0].astype(float)
+            cap = cap.rename(columns={"capture_feat_A_along_U": "capture"})
+            cap.to_csv(out / "G4_pca_capture.csv", index=False)
+            rep += ["## G4 PCA baseline", ""]
+            piv = cap.pivot_table(index=["task", "layer"], columns="rank", values="capture")
+            rep += md(piv)
+            sae_dip = pca_dip(sae_cap) if sae_cap is not None else np.nan
+            for r_, g in cap.groupby("rank"):
+                d = pca_dip(g)
+                ok = np.isfinite(d) and d >= 0.1 and (not np.isfinite(sae_dip) or d >= 0.5 * sae_dip)
+                rep.append(f"- rank {int(r_)}: dip depth {d:.2f} (SAE {sae_dip:.2f}) -> {'the dip is a property of the residual stream' if ok else 'no PCA dip: the dip needs the sparse dictionary'}")
+            rep.append("")
+        else:
+            rep += ["## G4: no complete P33 run", ""]
+    except Exception as ex:  # noqa: BLE001
+        rep += [f"## G4 failed ({type(ex).__name__}: {ex})", ""]
+    if pf.get("P30") is not None and "perturb_delta" in pf["P30"]:
+        f = pf["P30"].copy()
+        f["ce_over_noise"] = f.ce_delta / f.perturb_delta
+        f.to_csv(out / "G5_noise_protocol.csv", index=False)
+        cols = [c for c in ("ce_delta", "perturb_delta", "ce_over_noise", "shuffle_delta", "perturb_half_delta", "perturb_double_delta") if c in f]
+        rep += ["## G5 noise protocol (Gemma 3 1B, small L0; ce_over_noise > 1 = the error is worse than norm-matched noise)", "", *md(f.set_index("dict")[cols])]
+    (out / "MECHANISM.md").write_text("\n".join(rep) + "\n")
+    print("\n".join(rep))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

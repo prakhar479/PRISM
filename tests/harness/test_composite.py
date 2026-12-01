@@ -337,3 +337,13 @@ def test_position_conditions_partition_the_along_u_write_back():
         mask = torch.zeros(n, dtype=torch.bool)
         mask[lastrows] = True
         assert torch.allclose(last[~mask], b[~mask], atol=1e-6) and torch.allclose(ctx[mask], b[mask], atol=1e-6)
+
+
+def test_select_cells_conjunction():
+    from harness.config import ExpConfig
+    from harness.run import select_cells
+    c = ExpConfig.load(ROOT / "configs/batch3/P34.yaml").cells
+    got = select_cells(c, ["layer=13,addon=wsens32"])
+    assert len(got) == 2 and {x.layer for x in got} == {13} and {x.sae.addon for x in got} == {"wsens32"}     # 2 tasks
+    assert len(select_cells(c, ["layer=13,addon=NONE", "layer=15,addon=gain"])) == 4
+    assert select_cells(c, ["layer=99,addon=gain"]) == []

@@ -41,6 +41,7 @@ def main(argv=None) -> int:
     ap.add_argument("--prefix", required=True, help="dictionary names: <prefix>_L<layer>_r<rank>")
     ap.add_argument("--profile", default=os.environ.get("HL_PROFILE", "server"))
     ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--windows", type=int, default=WINDOWS, help="generic documents used (smoke tests: a few)")
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
     a = ap.parse_args(argv)
@@ -74,7 +75,7 @@ def main(argv=None) -> int:
         if not a.revision:
             raise SystemExit("--revision is required for a real model")
         spec = ModelSpec(name=a.model, revision=a.revision, dtype=prof.model_dtype)
-        ids = g["ids"][:WINDOWS]
+        ids = g["ids"][:a.windows]
     model = build_model(spec, device, offload_embed=False if a.tiny else prof.offload_embed)
     d = int(model.cfg.d_model)
     layers = sorted({L for L, _ in todo})

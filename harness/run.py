@@ -84,7 +84,8 @@ MIN_TRAIN_PAIRS = 20        # fewer train pairs than this: the cell is skipped (
 
 def select_cells(cells, selectors):
     """Cells matching ANY selector (smoke / test subsets; `--only-sae`). A selector is a dictionary-name prefix, or key=value:
-    layer=13, task=entity_track, width=65k, addon=sens8 (prefix of the add-on name; addon=NONE: cells without one), dict=<prefix>."""
+    layer=13, task=entity_track, width=65k, addon=sens8 (prefix of the add-on name; addon=NONE: cells without one), dict=<prefix>.
+    A selector may combine several with commas (ALL must match): layer=13,addon=gain."""
     def match(c, sel):
         k, _, v = sel.partition("=")
         if not _:
@@ -100,7 +101,7 @@ def select_cells(cells, selectors):
         if k == "addon":
             return not c.sae.addon if v == "NONE" else (c.sae.addon or "").startswith(v)
         raise ValueError(f"unknown selector {sel!r} (prefix | layer= | task= | width= | dict= | addon=)")
-    return [c for c in cells if any(match(c, sel) for sel in selectors)]
+    return [c for c in cells if any(all(match(c, part) for part in sel.split(",")) for sel in selectors)]
 
 
 class CellSkip(RuntimeError):

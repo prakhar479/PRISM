@@ -33,6 +33,7 @@ def _atlas_cfg(tmp_path, layers=(1, 2, 3, 4, 5)):
 def test_make_atlas_on_tiny_runs(tmp_path):
     from harness import run as R
     import make_atlas as ma
+    ma.mask_low_effect = lambda t: t.assign(no_effect=False)       # tiny random models have no real effect: do not mask (the masking has its own tests)
     cfg = _atlas_cfg(tmp_path)
     assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
     rc = subprocess.run([sys.executable, "scripts/run_dict_fidelity.py", "--config", str(cfg), "--tiny", "--n-windows", "4", "--n-boot", "20",
@@ -256,3 +257,50 @@ def test_fidelity_protocol_controls_vanish_for_a_perfect_dictionary_and_separate
     s = Fd.summarize(per, 6 * 21, n_boot=5)
     assert s["perturb_double_delta"] != s["perturb_half_delta"] and np.isfinite(s["splice_over_perturb"]) and np.isfinite(s["splice_over_shuffle"])
     assert abs(s["splice_over_perturb"] - s["ce_delta"] / s["perturb_delta"]) < 1e-6
+
+
+# ----------------------------------------------------------------------------- batch 3 analysis rules
+def test_make_gain_rules():
+    import pandas as pd
+    import make_gain as G
+    rows = []
+    for task in ("a", "b", "c"):
+        for L in (11, 13, 15):
+            rows.append(dict(task=task, layer=L, base="d_small", sae="d_small", addon="", capture=0.5))
+            rows.append(dict(task=task, layer=L, base="d_small", sae="d_small__gain", addon="gain", capture=0.95 if task != "c" else 0.6))
+            rows.append(dict(task=task, layer=L, base="d_small", sae="d_small__gaind", addon="gaind", capture=0.6))
+    t = pd.DataFrame(rows)
+    assert G.gain_go(t, "gain")["small"].startswith("GO")
+    assert G.gain_go(t, "gaind")["small"].startswith("NO-GO")
+    cap = pd.DataFrame({"layer": [7, 13, 15, 17, 22], "capture": [0.9, 0.5, 0.5, 0.5, 0.9]})
+    assert abs(G.pca_dip(cap) - 0.4) < 1e-9
+    real = pd.DataFrame(dict(task="people_cities", layer=[13, 15], dict="x", group="all", gamma_whole=[0.5, 0.5], gamma_rand_mean=[0.5, 0.5]))
+    plc = pd.DataFrame(dict(layer=[13, 15], dict="x", group="all", gamma_whole=[0.52, 0.9], gamma_rand_mean=[0.5, 0.5]))
+    m = G.placebo_compare(real, plc)
+    assert list(m.verdict) == ["generic", "answer-specific"]
+
+
+def test_make_repair_batch3_rule_fails_closed_and_sanity():
+    import numpy as np
+    import pandas as pd
+    import make_repair as R
+
+    def row(addon, kind, k, oracle, closure, hi, dce=np.nan, layer=13):
+        return dict(task="t", layer=layer, sae="b" + ("__" + addon if addon else ""), base="b", addon=addon, kind=kind, k=k, oracle=oracle, gap=0.3,
+                    closure_ref=closure, closure_ref_hi=hi, d_ce_delta=dce)
+    base = row("", "base", 0, False, np.nan, np.nan)
+    ok = [base, row("var32", "var", 32, False, 0.1, 0.2), row("wsens32", "wsens", 32, False, 0.5, 0.6, dce=0.0),
+          row("rnd32s0", "rnd", 32, False, 0.1, 0.25, dce=0.0), row("rnd32s1", "rnd", 32, False, 0.1, 0.3, dce=0.0)]
+    t = pd.DataFrame(ok + [dict(base, layer=7)] + [dict(r, layer=7) for r in ok[1:]])
+    rows, verdict = R.h1_rule(t, (32,), 1, require_ce=True)
+    assert verdict.startswith("GO"), verdict
+    # the same win with no CE measurement must not count
+    t2 = t.assign(d_ce_delta=np.nan)
+    assert R.h1_rule(t2, (32,), 1, require_ce=True)[1].startswith("NO-GO")
+    # a random draw whose upper CI exceeds the winner blocks it (max over draws)
+    t3 = t.copy()
+    t3.loc[t3.addon == "rnd32s1", "closure_ref_hi"] = 0.7
+    assert R.h1_rule(t3, (32,), 1, require_ce=True)[1].startswith("NO-GO")
+    s = pd.DataFrame([row("ovar1152", "var", 1152, True, 0.97, 1.0)])
+    assert R.sanity_check(s) == [("t", 13, 0.97, True)]
+    assert R.sanity_check(s.assign(closure_ref=0.4))[0][3] is False

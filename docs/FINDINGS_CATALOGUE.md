@@ -75,6 +75,7 @@ Consequence: R3 ("multilingual is an error-direction effect: closed") is reopene
 | R5 | One steering vector can pass a 50% criterion on an ordinal variable | no: the one-vector ceiling is 0.353 by construction | PRISM P3 |
 | R6 | Error PCA finds the missing variable | no below rank 32 (S4) | PRISM R2, BP P7 |
 | R7 | A running-sum study on Gemma 3 1B | the model is at chance (S14) | G3 P12, BP P8 |
+| R9 | **"Dark matter has a direction"**: a generic-text-derived k-dim subspace (Fisher-weighted sens / fis / var) with a linearly predicted error repairs the feature-only gap | **no (batch-2 Box B, 2026-12-01)**: at k = 2/8/32 every predicted add-on closes <= 0.04 of the gap, no better than random subspaces (<= 0.03); even the ORACLE projection of the true error on the k = 32 subspace closes <= 0.06 (<= 0.12 for IOI L13). H1 NO-GO on P23-P26 (Gemma 2 L6-24, 16k/65k, Gemma 3 L13/17). The error is not low-rank at these k: paper D+ as framed is dead; open: how many dimensions it needs (batch-3 ovar128/512/d) | P23-P26, branch results/b2-x2-server-run-20261126-b2r2-5-g4937efa; analysis `make_repair.py` |
 | R8 | "The error stores the exact answer"; "single error direction carries binding in OT-v1"; "script, not error size, sets cost" | retracted in the PRISM audit | PRISM claims-not-to-make |
 
 Consequence for the decision matrix of docs/PILOT_BREADTH_PLAN.md: papers **A** (taxonomy: binding / magnitude lost) and **C**
@@ -95,6 +96,8 @@ dictionaries) and **E** (logit fixes do not fix state) wait for P2 / P4.
 | O8 | P5 / P7 / PD ran on commit c566c86485, which is not in the repository | provenance gap | ask what it changed |
 
 ## D. Where the data are
+
+- Batch 2 repair (Box B): `results_server/pilot-x2-server` (branch results/b2-x2-server-run-20261126-b2r2-5-g4937efa: P23-P26 + PF complete; **P27 failed** with a GPU OOM in the clin fit (FtF/rows on 16k x 16k float64 at 10 GiB); fixed in batch3-base, rerun inside queue pilot-x4).
 
 - Batch 2 atlas: `results_server/pilot-x1-server` (branch results/b2-x1-server-run-20261126-b2a: P20, P22, P28 + fidelity; P21 failed and is to be rerun); tables and verdicts `analysis/batch2_atlas/` (ATLAS.md).
 - Published runs: `results_server/pilot-breadth-server` (branch results/pilot-run-20261124-pilot-b: P0, P1, P5, P7, P8, P11, PD, E23 as `E12`),

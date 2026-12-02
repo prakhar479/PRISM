@@ -1,0 +1,65 @@
+
+=== attempt 1 2026-12-02 19:07:14 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch3/P32.yaml --all-test
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/gain_probe.py", line 186, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/gain_probe.py", line 128, in main
+    R = Runner(cfg, prof, args)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 120, in __init__
+    self.device = pick_device(prof, args)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 79, in pick_device
+    return resolve_device(prof.device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/device.py", line 44, in resolve_device
+    raise RuntimeError(f"profile asks for {spec} but CUDA is not available")
+RuntimeError: profile asks for cuda but CUDA is not available
+
+=== attempt 2 2026-12-02 19:07:18 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch3/P32.yaml --all-test
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/gain_probe.py", line 186, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/gain_probe.py", line 128, in main
+    R = Runner(cfg, prof, args)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 120, in __init__
+    self.device = pick_device(prof, args)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 79, in pick_device
+    return resolve_device(prof.device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/device.py", line 44, in resolve_device
+    raise RuntimeError(f"profile asks for {spec} but CUDA is not available")
+RuntimeError: profile asks for cuda but CUDA is not available
+
+=== attempt 1 2026-12-03 00:06:23 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch3/P32.yaml --all-test
+2026-12-03 00:06:30,623 INFO people_cities L3 L3_gs2_1b_all_L3_16k_small: gamma whole 0.893 (random 8-d 0.882)
+2026-12-03 00:06:36,215 INFO people_cities L3 L3_gs2_1b_all_L3_16k_big: gamma whole 0.950 (random 8-d 0.945)
+2026-12-03 00:06:42,353 INFO people_cities L7 L7_gs2_1b_all_L7_16k_small: gamma whole 0.929 (random 8-d 0.921)
+2026-12-03 00:06:47,918 INFO people_cities L7 L7_gs2_1b_all_L7_16k_big: gamma whole 0.950 (random 8-d 0.944)
+2026-12-03 00:06:53,323 INFO people_cities L9 L9_gs2_1b_all_L9_16k_small: gamma whole 0.694 (random 8-d 0.697)
+2026-12-03 00:06:58,690 INFO people_cities L9 L9_gs2_1b_all_L9_16k_big: gamma whole 0.797 (random 8-d 0.786)
+2026-12-03 00:07:04,188 INFO people_cities L11 L11_gs2_1b_all_L11_16k_small: gamma whole 0.460 (random 8-d 0.448)
+2026-12-03 00:07:09,439 INFO people_cities L11 L11_gs2_1b_all_L11_16k_big: gamma whole 0.630 (random 8-d 0.623)
+2026-12-03 00:07:15,007 INFO people_cities L12 L12_gs2_1b_all_L12_16k_small: gamma whole 0.544 (random 8-d 0.527)
+2026-12-03 00:07:20,460 INFO people_cities L12 L12_gs2_1b_all_L12_16k_big: gamma whole 0.712 (random 8-d 0.700)
+2026-12-03 00:07:25,874 INFO people_cities L13 L13_gs2_1b_all_L13_16k_small: gamma whole 0.459 (random 8-d 0.464)
+2026-12-03 00:07:30,370 INFO people_cities L13 L13_gs2_1b_all_L13_16k_big: gamma whole 0.706 (random 8-d 0.707)
+2026-12-03 00:07:35,059 INFO people_cities L14 L14_gs2_1b_all_L14_16k_small: gamma whole 0.562 (random 8-d 0.570)
+2026-12-03 00:07:39,659 INFO people_cities L14 L14_gs2_1b_all_L14_16k_big: gamma whole 0.674 (random 8-d 0.665)
+2026-12-03 00:07:44,390 INFO people_cities L15 L15_gs2_1b_all_L15_16k_small: gamma whole 0.428 (random 8-d 0.426)
+2026-12-03 00:07:48,844 INFO people_cities L15 L15_gs2_1b_all_L15_16k_big: gamma whole 0.569 (random 8-d 0.566)
+2026-12-03 00:07:54,213 INFO people_cities L16 L16_gs2_1b_all_L16_16k_small: gamma whole 0.511 (random 8-d 0.501)
+2026-12-03 00:07:59,078 INFO people_cities L16 L16_gs2_1b_all_L16_16k_big: gamma whole 0.615 (random 8-d 0.603)
+2026-12-03 00:08:03,162 INFO people_cities L17 L17_gs2_1b_all_L17_16k_small: gamma whole 0.515 (random 8-d 0.507)
+2026-12-03 00:08:07,681 INFO people_cities L17 L17_gs2_1b_all_L17_16k_big: gamma whole 0.615 (random 8-d 0.587)
+2026-12-03 00:08:12,661 INFO people_cities L18 L18_gs2_1b_all_L18_16k_small: gamma whole 0.445 (random 8-d 0.445)
+2026-12-03 00:08:17,207 INFO people_cities L18 L18_gs2_1b_all_L18_16k_big: gamma whole 0.567 (random 8-d 0.560)
+2026-12-03 00:08:21,068 INFO people_cities L20 L20_gs2_1b_all_L20_16k_small: gamma whole 0.385 (random 8-d 0.390)
+2026-12-03 00:08:25,482 INFO people_cities L20 L20_gs2_1b_all_L20_16k_big: gamma whole 0.511 (random 8-d 0.515)
+2026-12-03 00:08:29,787 INFO people_cities L22 L22_gs2_1b_all_L22_16k_small: gamma whole 0.379 (random 8-d 0.373)
+2026-12-03 00:08:33,590 INFO people_cities L22 L22_gs2_1b_all_L22_16k_big: gamma whole 0.507 (random 8-d 0.524)
+2026-12-03 00:08:33,611 INFO PG eeb6cc344867 -> /home2/prakhar2218/PRISM/runs/PG/eeb6cc344867 (78 rows)

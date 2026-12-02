@@ -37,7 +37,7 @@ def test_make_atlas_on_tiny_runs(tmp_path, monkeypatch):
     cfg = _atlas_cfg(tmp_path)
     assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
     rc = subprocess.run([sys.executable, "scripts/run_dict_fidelity.py", "--config", str(cfg), "--tiny", "--n-windows", "4", "--n-boot", "20",
-                         "--extras", "--allow-dirty"], cwd=ROOT, capture_output=True, text=True)
+                         "--extras", "--diff-pairs", "4", "--allow-dirty"], cwd=ROOT, capture_output=True, text=True)
     assert rc.returncode == 0, rc.stderr[-800:]
     out = tmp_path / "atlas"
     sys.argv = ["make_atlas.py", "--runs", str(ROOT / "tests" / "_tiny_runs"), "--out", str(out), "--boot", "20"]

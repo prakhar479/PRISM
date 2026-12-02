@@ -324,3 +324,64 @@ def test_make_train_rules():
     bad.loc[bad.base.str.contains("klftd"), "ce_delta"] = 0.3
     assert not {k: h for k, _, h, _ in T.verdicts(bad)}["T2"]
     assert not {k: h for k, _, h, _ in T.verdicts(pd.DataFrame(rows).drop(columns="ce_delta"))}["T2"]
+
+
+def test_switch_stats_identity_and_dead_zone():
+    """gamma_both + gamma_switch equals the gamma of the whole reconstruction difference; removing the threshold raises the gain of a dictionary with a dead zone."""
+    import torch
+    import gain_probe as GP
+    from harness import dicts as Dct
+    g = torch.Generator().manual_seed(0)
+    sae = Dct.random_dict(32, 128, "jumprelu", seed=3, thr=0.6)
+    xa, xb = torch.randn(300, 32, generator=g), torch.randn(300, 32, generator=g)
+    xb = xa + 0.15 * (xb - xa)                                   # a small difference: most of it lives below the thresholds
+    mask = torch.ones(300, dtype=torch.bool)
+    st = GP.switch_stats(sae, xa, xb, mask)
+    from harness.sae import decompose
+    xha, _, _ = decompose(sae, xa)
+    xhb, _, _ = decompose(sae, xb)
+    dx, dxh = (xa - xb).double(), (xha - xhb).double()
+    whole = float((dx * dxh).sum() / (dx * dx).sum())
+    assert abs(st["gamma_both"] + st["gamma_switch"] - whole) < 1e-4
+    assert 0.0 <= st["switch_energy_share"] <= 1.0 and st["n_both"] >= 0 and st["n_switch"] >= 0
+    z = GP.switch_stats(Dct.random_dict(32, 128, "jumprelu", seed=3, thr=0.0), xa, xb, mask)      # no threshold: relu IS the dictionary
+    assert abs(z["gamma_nothr"] - (z["gamma_both"] + z["gamma_switch"])) < 1e-4
+
+
+def test_diff_fidelity_perfect_and_shrunk_dictionaries():
+    """A perfect reconstruction has gain 1 and relative difference error 0; a reconstruction shrunk by 0.8 about the origin has gain 0.8 everywhere."""
+    import torch
+    from harness import fidelity as Fd
+    from harness.batching import Budget
+    from harness.model import tiny_gemma2
+    m = tiny_gemma2(300, n_layers=4, seed=0)
+    ids = [list(map(int, np.random.default_rng(i).integers(3, 300, 40))) for i in range(10)]
+
+    def make(scale):
+        class D:
+            kind, layer, width = "custom", 1, "t"
+            b_dec = torch.zeros(64)
+            def to_device(self, d):
+                return self
+            def decompose_rows(self, X, block_latents=None, device=None):
+                x = X.reshape(-1, X.shape[-1]).float()
+                return scale * x, (1 - scale) * x, torch.zeros(len(x), dtype=torch.long)
+        return D()
+    kw = dict(budget=Budget(max_tokens=128, max_rows=4), device=torch.device("cpu"), n_pairs=10)
+    p = Fd.diff_fidelity(m, make(1.0), 1, ids, 4, **kw)
+    assert abs(p["gamma_generic"] - 1) < 1e-5 and p["reldiff_generic"] < 1e-8 and abs(p["gamma_generic_rand"] - 1) < 1e-5 and p["n_diff_rows"] > 0
+    s = Fd.diff_fidelity(m, make(0.8), 1, ids, 4, **kw)
+    assert abs(s["gamma_generic"] - 0.8) < 1e-5 and abs(s["gamma_generic_near"] - 0.8) < 1e-5 and abs(s["reldiff_generic"] - 0.04) < 1e-6
+
+
+def test_metric_vs_capture_blocks_and_l0_join():
+    import pandas as pd
+    import make_gain as G
+    layers = list(range(12))
+    pf = pd.DataFrame({"dict": [f"L{L}_gs2_1b_all_L{L}_16k_small" for L in layers], "layer": layers,
+                       "gamma_generic": [0.2 + 0.05 * L for L in layers], "fvu": [(L * 7) % 5 / 5 for L in layers]})
+    cap = pd.DataFrame({"layer": layers, "sae": pf["dict"], "capture": [0.1 + 0.07 * L for L in layers]})
+    res, j = G.metric_vs_capture(pf, cap, n_boot=100)
+    r = res.set_index("metric")
+    assert abs(r.loc["gamma_generic", "rho"] - 1.0) < 1e-9 and r.loc["gamma_generic", "lo"] > 0.5 and abs(r.loc["fvu", "rho"]) < 0.9
+    assert G.l0_of("x_big") == "big" and len(j) == 12

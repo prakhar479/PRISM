@@ -545,3 +545,31 @@ def test_train_dictionary_tiny_mseft_and_difference_loss():
         assert last["reldiff"] == last["reldiff"] and (last["reldiff"] > 0) == ("diff" in name)       # finite; computed only when asked
         t = Dct.load_trained(ROOT / "tests" / "_tiny_cache", Dct.DictId(1, "16k", 0, repo="", source="trained", name=name))
         assert not torch.allclose(t.W_enc_T, Dct.random_dict(64, 128, "jumprelu", seed=1, layer=1).W_enc_T)
+
+
+@pytest.mark.slow
+def test_train_dictionary_backs_off_on_oom(monkeypatch):
+    """Batch 5: an OOM inside a training step halves the windows per step and redoes the step instead of killing the run; a non-OOM error still raises."""
+    import json
+    import shutil
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import train_dictionary as td
+    from harness.device import FakeOOM
+    name = "pytest_oom"
+    shutil.rmtree(ROOT / "tests" / "_tiny_cache" / "trained_dicts" / name, ignore_errors=True)
+    real, calls = td._decode_train, []
+
+    def flaky(sae, xs):
+        calls.append(1)
+        if len(calls) == 1:
+            raise FakeOOM("CUDA out of memory. Tried to allocate 1.00 GiB")
+        return real(sae, xs)
+    monkeypatch.setattr(td, "_decode_train", flaky)
+    assert td.main(["--tiny", "--mode", "mseft", "--layer", "1", "--name", name, "--steps", "3", "--batch", "4"]) == 0
+    info = json.loads((Dct.trained_dir(ROOT / "tests" / "_tiny_cache", name) / "info.json").read_text())
+    assert info["oom_backoffs"] == 1 and info["final_batch_windows"] == 2
+    monkeypatch.setattr(td, "_decode_train", lambda *a, **k: (_ for _ in ()).throw(ValueError("bad")))
+    shutil.rmtree(ROOT / "tests" / "_tiny_cache" / "trained_dicts" / "pytest_oom2", ignore_errors=True)
+    with pytest.raises(ValueError):
+        td.main(["--tiny", "--mode", "mseft", "--layer", "1", "--name", "pytest_oom2", "--steps", "2"])

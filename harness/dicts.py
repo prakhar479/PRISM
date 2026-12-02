@@ -47,9 +47,9 @@ KINDS = ("jumprelu", "topk", "gated")
 
 
 # --------------------------------------------------------------------------- add-on names
-_ADDON_RE = re.compile(r"^(?:(lin)|(clin)|(gaind?)|(mlp|cmlp)(\d+)|(o?)(var|fis|wsens|sens|rnd|pcx)(\d+)(?:s(\d+))?)$")
+_ADDON_RE = re.compile(r"^(?:(lin)|(clin)|(gaind?|dgain|mgain)|(mlp|cmlp)(\d+)|(o?)(var|fis|wsens|sens|rnd|pcx)(\d+)(?:s(\d+))?)$")
 SUBSPACE_KINDS = ("var", "fis", "sens", "wsens", "rnd")
-GAIN_KINDS = ("gain", "gaind")
+GAIN_KINDS = ("gain", "gaind", "dgain", "mgain")
 
 
 def parse_addon(mode: str) -> dict:
@@ -58,7 +58,9 @@ def parse_addon(mode: str) -> dict:
     subspaces only) is another independent draw: rnd32s1 .. rnd32s4 are the null's replicates.
     gain / gaind: a SCALAR gain g on the reconstruction about its generic mean, x_hat' = x_hat + (g - 1)(x_hat - m): g fitted by regression of
     x on x_hat over generic tokens (gain) or of generic differences between two tokens (gaind): the minimal 'the reconstruction is too short'
-    correction (batch 3: the mid-depth capture dip is largely a gain deficit on small differences)."""
+    correction (batch 3: the mid-depth capture dip is largely a gain deficit on small differences).
+    dgain / mgain (batch 5): the same on differences of two tokens but with a PER-DIMENSION gain (x_hat' = x_hat + (g - 1) * (x_hat - m), g in R^d) or a full
+    d x d linear map (x_hat' = x_hat + (x_hat - m) A, A = M - I, M the ridge regression of dx on dx_hat): is the deficit a scalar, a per-axis or a structured effect?"""
     m = _ADDON_RE.match(mode or "")
     bad = (not m or (m.group(8) is not None and int(m.group(8)) < 1) or (m.group(5) is not None and int(m.group(5)) < 1)
            or (m.group(9) is not None and m.group(7) != "rnd"))
@@ -312,7 +314,11 @@ class AddonDict:
         if sp["oracle"]:
             return eps @ W                                # pcx / o<kind><k>: W = U U^T applied to the TRUE error
         if sp["kind"] in GAIN_KINDS:
-            xh = x32 - eps                                # a scalar gain about the generic mean of the reconstruction (W = [[g]], c = m)
+            xh = x32 - eps                                # a gain about the generic mean of the reconstruction (W = [[g]], c = m)
+            if sp["kind"] == "mgain":                     # W = A (d x d): x_hat' = x_hat + (x_hat - m) A
+                return (xh - self.c.to(x32.device)) @ W
+            if sp["kind"] == "dgain":                     # W = [[g_1 .. g_d]]
+                return (W[0] - 1.0) * (xh - self.c.to(x32.device))
             return (W[0, 0] - 1.0) * (xh - self.c.to(x32.device))
         if sp["kind"] in ("lin",) + SUBSPACE_KINDS:
             return x32 @ W + self.c.to(x32.device)        # lin: W d x d; var / fis / sens / wsens / rnd: W = W_lin U U^T (predictor)
@@ -451,6 +457,28 @@ def fit_addon(base, chunks: Iterable[torch.Tensor], mode: str, lam: float = ADDO
     return {"W": (W.cpu().double() @ P).float(), "c": (c.cpu().double() @ P).float(), "info": info}
 
 
+def fit_addon_safe(base, make_chunks, mode: str, device=None, **kw) -> dict:
+    """fit_addon with an out-of-memory fallback: a CUDA OOM (the 16k x 16k ridge, a network on a crowded card, a d x d solve) frees the cache and refits the
+    add-on on the CPU (slower, never fatal); the base dictionary goes back to `device` afterwards. `make_chunks()` returns a fresh iterable (the first pass
+    may have consumed part of the stream)."""
+    from harness.device import empty_cache, is_oom
+    try:
+        return fit_addon(base, make_chunks(), mode, device=device, **kw)
+    except Exception as e:                                   # noqa: BLE001 - only accelerator OOM is handled, everything else re-raises
+        if not is_oom(e) or (device is not None and str(getattr(device, "type", device)).split(":")[0] == "cpu"):
+            raise
+        import logging
+        logging.getLogger("harness").warning("add-on %s: out of memory on %s (%s): refitting on the CPU", mode, device, str(e).splitlines()[0][:120])
+        del e
+        empty_cache()
+        try:
+            return fit_addon(base, make_chunks(), mode, device=torch.device("cpu"), **kw)
+        finally:
+            if device is not None and hasattr(base, "to_device"):
+                base.to_device(device)
+                empty_cache()
+
+
 def _fit_gain(base, chunks, mode: str, device) -> dict:
     """Scalar gain g and the reconstruction mean m over generic tokens. gain: g = <x - mx, xh - mxh> / |xh - mxh|^2 (token level; the usual
     shrinkage). gaind: the same on differences of two tokens (row i against row i + n/2 of the chunk: different documents), i.e. the gain on
@@ -459,6 +487,7 @@ def _fit_gain(base, chunks, mode: str, device) -> dict:
     num_t = den_t = num_d = den_d = 0.0
     sx = sxh = None
     n = 0
+    Sdd = Sxd = pj = qj = None                       # dgain: per-dimension sums; mgain: dx_hat^T dx_hat and dx_hat^T dx (float64, on the device)
     for X in chunks:
         x = X.reshape(-1, X.shape[-1]).float()
         xh, _, _ = decompose(base, x, device=device)
@@ -471,6 +500,12 @@ def _fit_gain(base, chunks, mode: str, device) -> dict:
             dx, dxh = x[:h] - x[h:2 * h], xh[:h] - xh[h:2 * h]
             num_d += float((dx * dxh).sum())
             den_d += float((dxh * dxh).sum())
+            if mode == "dgain":
+                a_, b_ = (dx * dxh).sum(0), (dxh * dxh).sum(0)
+                pj, qj = (a_, b_) if pj is None else (pj + a_, qj + b_)
+            elif mode == "mgain":
+                a_, b_ = dxh.T @ dxh, dxh.T @ dx
+                Sdd, Sxd = (a_, b_) if Sdd is None else (Sdd + a_, Sxd + b_)
         num_t += float((x * xh).sum())
         den_t += float((xh * xh).sum())
     if n == 0:
@@ -480,8 +515,19 @@ def _fit_gain(base, chunks, mode: str, device) -> dict:
     g_t = (num_t - n * float(mx @ mxh)) / max(1e-12, den_t - n * float(mxh @ mxh))
     g_d = num_d / max(1e-12, den_d)
     g = g_t if mode == "gain" else g_d
-    return {"W": torch.tensor([[g]], dtype=torch.float32), "c": mxh.float().cpu(),
-            "info": {"mode": mode, "n_rows": n, "gain": float(g), "gain_token": float(g_t), "gain_diff": float(g_d)}}
+    info = {"mode": mode, "n_rows": n, "gain": float(g), "gain_token": float(g_t), "gain_diff": float(g_d)}
+    if mode == "dgain":
+        gj = (pj / qj.clamp_min(1e-12)).float().cpu()
+        info.update(gain=float(gj.mean()), gain_min=float(gj.min()), gain_max=float(gj.max()))
+        return {"W": gj[None, :], "c": mxh.float().cpu(), "info": info}
+    if mode == "mgain":
+        Sdd, Sxd = Sdd.cpu(), Sxd.cpu()
+        d = Sdd.shape[0]
+        reg = ADDON_LAMBDA * float(torch.diagonal(Sdd).mean())
+        A = torch.linalg.solve(Sdd + reg * torch.eye(d, dtype=Sdd.dtype), Sxd - Sdd)       # ridge TOWARDS the identity map (A = 0), not towards M = 0
+        info.update(gain=float(1.0 + torch.trace(A) / d), reg=reg)
+        return {"W": A.float(), "c": mxh.float().cpu(), "info": info}
+    return {"W": torch.tensor([[g]], dtype=torch.float32), "c": mxh.float().cpu(), "info": info}
 
 
 @torch.inference_mode(False)                        # the networks train with autograd (fit_addon itself runs in inference mode)

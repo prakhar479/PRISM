@@ -10,6 +10,7 @@ Branch batch3-mechanism (queue/pilot-x3-server.yaml): why does capture dip? Run 
   P30  position-resolved capture: the along-subspace write-back on the final-token row vs the context rows (Gemma 3 1B, 13 layers, small L0)
   P31  scalar-gain add-ons (gain, gaind) on the dip layers: does one label-free number restore capture? (small and big L0)
   P32  PLACEBO pairs (answer unchanged): the same cells, stages 1-2 only, read by scripts/gain_probe.py (is the deficit generic?)
+  P35  the gain at the 17 layers P31 does not cover (the curve over the whole depth)
   P33  PCA reconstruction (rank 64 / 256) as a dictionary-independent baseline at the dip layers
 Branch batch3-repair2 (queue/pilot-x4-server.yaml): the batch-2 repair question with the review's fixes + the noise protocol.
   P34  Gemma 3 1B repair at the dip layers: var / fis / wsens, five random draws, oracles, a k = d sanity cell, gain add-ons
@@ -30,6 +31,8 @@ OUT = REPO_ROOT / "configs" / "batch3"
 LAYERS_POS = [3, 7, 9, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22]         # P30, P32: the depth sweep around the dip
 LAYERS_GAIN = [7, 9, 11, 13, 14, 15, 17, 20, 22]                       # P31
 LAYERS_PCA = [7, 13, 15, 17, 22]
+LAYERS_DGM = [11, 13, 15, 17]                                          # P31: per-dimension / matrix gain (is the deficit a scalar?)
+LAYERS_ATLAS = [L for L in range(26) if L not in LAYERS_GAIN]           # P35: the gain at every OTHER layer, so the curve covers the whole depth
 LAYERS_REPAIR = [7, 13, 15, 17, 22]                                    # P34: dip (13-17) and two controls
 TASKS3 = ("people_cities", "entity_track", "ioi_control")
 G3_PS = {k: B2.G3_PS[k] for k in TASKS3}
@@ -62,10 +65,21 @@ def configs() -> dict:
         for t in TASKS3:
             for l0 in ("small", "big"):
                 cells += [B2.cell(t, L, d3(L, l0)), B2.cell(t, L, {**d3(L, l0), "addon": "gain"}), B2.cell(t, L, {**d3(L, l0), "addon": "gaind"})]
+    for L in LAYERS_DGM:                                                    # structure of the correction: scalar (gain) vs per-axis (dgain) vs d x d (mgain)
+        for t in TASKS3:
+            cells += [B2.cell(t, L, {**d3(L), "addon": "dgain"}), B2.cell(t, L, {**d3(L), "addon": "mgain"})]
     out["P31"] = B2.base("P31", "gain_addons_gemma3",
                          "Does ONE scalar fix the dip? x_hat' = x_hat + (g - 1)(x_hat - m): g fitted on generic text by regression of x on x_hat over "
                          "tokens (gain) or over differences of two tokens (gaind). Label-free, one number per dictionary. Capture and the feature-only "
                          "gap with and without it, 9 layers around the dip, 3 tasks, small and big L0 (Gemma 3 1B).",
+                         G3_PS, model="gemma-3-1b-pt", cells=cells, generic=B2.G3_GENERIC, conditions=BASE_CONDS, directions=B2.directions(B2.DAS3))
+    cells = []
+    for L in LAYERS_ATLAS:
+        for t in TASKS3:
+            cells += [B2.cell(t, L, d3(L)), B2.cell(t, L, {**d3(L), "addon": "gain"})]
+    out["P35"] = B2.base("P35", "gain_atlas_gemma3",
+                         "The scalar gain at EVERY layer P31 does not cover (the other 17 of the 26 layers; small L0): with P31 the capture-with-and-without-gain "
+                         "curve spans the whole depth. The gain probe (GP_P35) adds gamma and its switch / dead-zone decomposition at every layer.",
                          G3_PS, model="gemma-3-1b-pt", cells=cells, generic=B2.G3_GENERIC, conditions=BASE_CONDS, directions=B2.directions(B2.DAS3))
     cells = [{**MP.pc(L, d3(L, l0), "pc_en_placebo")} for L in LAYERS_POS for l0 in ("small", "big")]
     out["P32"] = B2.base("P32", "placebo_pairs_gemma3",

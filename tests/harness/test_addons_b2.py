@@ -165,6 +165,7 @@ def test_batch3_grammar():
     assert (g["kind"], g["k"], g["draw"], g["oracle"]) == ("rnd", 32, 3, False)
     assert Dct.parse_addon("wsens8")["needs_F"] and Dct.parse_addon("owsens8")["oracle"]
     assert Dct.parse_addon("gain")["kind"] == "gain" and Dct.parse_addon("gaind")["kind"] == "gaind"
+    assert Dct.parse_addon("dgain")["kind"] == "dgain" and Dct.parse_addon("mgain")["kind"] == "mgain"
     for bad in ("var8s1", "gain3", "wsens", "rnd8s", "ogain"):
         with pytest.raises(ValueError):
             Dct.parse_addon(bad)
@@ -202,7 +203,7 @@ def test_gain_addons_recover_a_planted_scale(base):
             xh = m + 0.8 * (x - m)
             return xh, x - xh, torch.zeros(len(x), dtype=torch.long)
     xs = chunks(n=4000)
-    for mode in ("gain", "gaind"):
+    for mode in ("gain", "gaind", "dgain", "mgain"):
         fit = Dct.fit_addon(Shrunk(), xs, mode)
         assert abs(fit["info"]["gain_token"] - 1.25) < 0.02 and abs(fit["info"]["gain_diff"] - 1.25) < 0.02
         a = Dct.AddonDict(Shrunk(), mode, fit["W"], fit["c"], fit["info"])
@@ -258,3 +259,35 @@ def test_pca_dictionary_is_the_rank_r_projection(tmp_path):
         assert int(l0.min()) == r and 0.0 < info["fvu_generic"] < 1.0
         outs[r] = info["fvu_generic"]
     assert outs[32] < outs[8]                                      # more components explain more
+
+
+# --------------------------------------------------------------------------- batch 5: out-of-memory safety
+def test_fit_addon_safe_falls_back_to_the_cpu_on_oom(base, monkeypatch):
+    """A (fake) CUDA OOM during the add-on fit refits on the CPU with a fresh chunk stream, and returns the same map as a direct CPU fit."""
+    from harness.device import FakeOOM
+    real = Dct.fit_addon
+    seen = []
+
+    def flaky(b, chunks, mode, **kw):
+        dev = kw.get("device")
+        seen.append(str(dev))
+        if str(dev) != "cpu":
+            next(iter(chunks))                      # consume part of the stream first, as a real failure would
+            raise FakeOOM("CUDA out of memory. Tried to allocate 2.00 GiB")
+        return real(b, chunks, mode, **kw)
+    monkeypatch.setattr(Dct, "fit_addon", flaky)
+    moved = []
+    monkeypatch.setattr(base, "to_device", lambda d: moved.append(str(d)) or base, raising=False)
+    made = []
+    def mk():
+        made.append(1)
+        return chunks(n=2000)
+    fit = Dct.fit_addon_safe(base, mk, "gain", device="fake-cuda")
+    assert seen == ["fake-cuda", "cpu"] and len(made) == 2 and moved[-1] == "fake-cuda"      # the base goes back to the original device
+    assert abs(fit["info"]["gain_token"] - real(base, chunks(n=2000), "gain")["info"]["gain_token"]) < 1e-9
+    # a non-OOM error is not swallowed; neither is an OOM already on the CPU
+    def boom(*a, **k):
+        raise ValueError("bad")
+    monkeypatch.setattr(Dct, "fit_addon", boom)
+    with pytest.raises(ValueError):
+        Dct.fit_addon_safe(base, mk, "gain", device="fake-cuda")

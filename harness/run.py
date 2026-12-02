@@ -466,7 +466,7 @@ class Runner:
                     r, _ = self.generic_entries(sid.layer, sid.base())
                     r.require_complete()
                     dev = self.device if not self.tiny else torch.device("cpu")
-                    chunks = self._capped_shards(r, Dct.ADDON_MAX_ROWS)
+                    make_chunks = lambda: self._capped_shards(r, Dct.ADDON_MAX_ROWS)
                     t0 = time.time()
                     F = None
                     if Dct.parse_addon(sid.addon)["needs_F"]:
@@ -478,7 +478,7 @@ class Runner:
                         F = Sn.load(se)
                     import zlib
                     seed = zlib.crc32(sid.addon.encode()) % 100_000 + int(sid.layer)
-                    fit = Dct.fit_addon(base, chunks, sid.addon, device=dev, F=F, seed=seed)
+                    fit = Dct.fit_addon_safe(base, make_chunks, sid.addon, device=dev, F=F, seed=seed)
                     ent.write_shard(0, {"W": fit["W"], **({"c": fit["c"]} if fit["c"] is not None else {}),
                                         **{f"x_{k}": v for k, v in (fit.get("extra") or {}).items()}})
                     ent.write_json("info.json", fit["info"])

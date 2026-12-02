@@ -219,6 +219,22 @@ cells:
     rule: explicit
     addon: gaind
   role: exploratory
+- task: add_chain
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: dgain
+  role: exploratory
+- task: add_chain
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: mgain
+  role: exploratory
 - task: people_cities
   layer: 12
   sae:
@@ -254,6 +270,30 @@ cells:
   - pc_en
   eval_families:
   - pc_en
+- task: people_cities
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: dgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: mgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
 - task: entity_track
   layer: 12
   sae:
@@ -283,6 +323,26 @@ cells:
   role: exploratory
   fit_families: *id001
   eval_families: *id001
+- task: entity_track
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: dgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: mgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
 - task: add_chain
   layer: 14
   sae:
@@ -480,6 +540,22 @@ cells:
     rule: explicit
     addon: gaind
   role: exploratory
+- task: add_chain
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: dgain
+  role: exploratory
+- task: add_chain
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: mgain
+  role: exploratory
 - task: people_cities
   layer: 18
   sae:
@@ -515,6 +591,30 @@ cells:
   - pc_en
   eval_families:
   - pc_en
+- task: people_cities
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: dgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: mgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
 - task: entity_track
   layer: 18
   sae:
@@ -541,6 +641,26 @@ cells:
     l0: 74
     rule: explicit
     addon: gaind
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: dgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: mgain
   role: exploratory
   fit_families: *id001
   eval_families: *id001

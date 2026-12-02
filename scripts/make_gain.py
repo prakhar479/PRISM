@@ -30,6 +30,7 @@ import make_pilot as mp
 import make_repair as mr
 
 DIP = (11, 12, 13, 14, 15, 16, 17)
+LAYERS_DGM = (11, 13, 15, 17)
 EDGE = (7, 22)
 MID = (13, 15, 17)
 POS = ("feat_A_along_U", "feat_A_along_U_last", "feat_A_along_U_ctx")
@@ -108,6 +109,53 @@ def load_pg(root: Path):
     return out
 
 
+def l0_of(key: str) -> str:
+    for t in ("small", "medium", "big"):
+        if f"_{t}" in key:
+            return t
+    return "other"
+
+
+def spearman(a, b):
+    a, b = pd.Series(a).rank(), pd.Series(b).rank()
+    return float(np.corrcoef(a, b)[0, 1]) if len(a) > 2 and a.std() > 0 and b.std() > 0 else np.nan
+
+
+def block_boot_rho(layers, a, b, n_boot=1000, block=3, seed=0):
+    """Spearman(a, b) with a LAYER-BLOCK bootstrap CI (blocks of `block` consecutive layers are resampled: depth profiles are autocorrelated, the effective n is ~n/3)."""
+    df = pd.DataFrame({"layer": layers, "a": a, "b": b}).dropna()
+    if len(df) < 6:
+        return (np.nan, np.nan, np.nan)
+    rho = spearman(df.a, df.b)
+    ls = sorted(df.layer.unique())
+    blocks = [ls[i:i + block] for i in range(0, len(ls), block)]
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(n_boot):
+        pick = [blocks[i] for i in rng.integers(0, len(blocks), len(blocks))]
+        d = pd.concat([df[df.layer.isin(b_)] for b_ in pick])
+        r = spearman(d.a, d.b)
+        if np.isfinite(r):
+            out.append(r)
+    return (rho, *(np.percentile(out, [2.5, 97.5]) if out else (np.nan, np.nan)))
+
+
+METRICS = ("gamma_generic", "reldiff_generic", "fvu", "ce_delta", "eps_over_x", "splice_over_perturb", "gamma_generic_rand")
+
+
+def metric_vs_capture(pf: pd.DataFrame, cap: pd.DataFrame, n_boot=1000):
+    """pf: fidelity table (dict, layer, metrics); cap: per (layer, sae) capture. Joined on (layer, L0 variant); rows = (metric, n, rho, lo, hi)."""
+    p = pf.assign(l0v=[l0_of(k) for k in pf["dict"]])
+    c = cap.assign(l0v=[l0_of(k) for k in cap.sae]).groupby(["layer", "l0v"]).capture.mean().reset_index()
+    j = p.merge(c, on=["layer", "l0v"])
+    rows = []
+    for m in METRICS:
+        if m in j and j[m].notna().sum() >= 6:
+            rho, lo, hi = block_boot_rho(j.layer, j[m], j.capture, n_boot)
+            rows.append({"metric": m, "n": int(j[m].notna().sum()), "rho": rho, "lo": lo, "hi": hi})
+    return pd.DataFrame(rows), j
+
+
 def md(df, digits=2):
     return ["```", *df.round(digits).to_string().splitlines(), "```", ""]
 
@@ -154,6 +202,12 @@ def main() -> int:
             piv = t.assign(kind2=np.where(t.addon == "", "base", t.addon)).pivot_table(index=["task", "layer"], columns=["kind2", t.base.str.rsplit("_", n=1).str[-1]],
                                                                                     values="capture")
             rep += ["capture by add-on and L0:", *md(piv)]
+            sm = t[t.base.str.endswith("small") & t.addon.isin(["", "gain", "dgain", "mgain"]) & t.layer.isin(LAYERS_DGM)]
+            if sm.addon.isin(["dgain", "mgain"]).any():
+                cp = sm.groupby("addon").capture.mean()
+                base_, g_, dg_, mg_ = (cp.get(k, np.nan) for k in ("", "gain", "dgain", "mgain"))
+                v = "the scalar suffices" if max(dg_ - g_, mg_ - g_) <= 0.05 else "structure beyond a scalar helps (per-axis / matrix gain adds > 0.05)"
+                rep += [f"- **G7 structure of the correction** (layers {LAYERS_DGM}, small L0, mean capture): base {base_:.2f}, gain {g_:.2f}, dgain {dg_:.2f}, mgain {mg_:.2f} -> {v}", ""]
             if "d_ce_delta" in t:
                 rep += ["CE cost of the add-on (d_ce_delta, held-out text; < 0 = lowers the splice cost):", *md(t[t.addon != ""].groupby(["addon"]).d_ce_delta.describe()[["mean", "min", "max"]])]
         else:
@@ -161,7 +215,30 @@ def main() -> int:
     except Exception as ex:  # noqa: BLE001
         rep += [f"## G2 failed ({type(ex).__name__}: {ex})", ""]
     try:
+        if "P35" in runs:
+            t35 = mr.cell_rows(runs["P35"], a.boot, "P35")
+            t35.to_csv(out / "G2b_gain_cells_P35.csv", index=False)
+            parts = [t35] + ([mr.cell_rows(runs["P31"], a.boot, "P31")] if "P31" in runs else [])
+            allc = pd.concat(parts)
+            allc = allc[allc.base.str.endswith("small") & allc.addon.isin(["", "gain"])]
+            curve = allc.assign(v=np.where(allc.addon == "", "base", "gain")).pivot_table(index="layer", columns="v", values="capture", aggfunc="mean")
+            curve["delta"] = curve.get("gain", np.nan) - curve.get("base", np.nan)
+            curve.to_csv(out / "G2b_capture_curve_with_gain.csv")
+            rep += ["## G2b capture with and without the scalar gain over the whole depth (small L0, mean over tasks; P31 + P35)", "", *md(curve)]
+    except Exception as ex:  # noqa: BLE001
+        rep += [f"## G2b failed ({type(ex).__name__}: {ex})", ""]
+    try:
         pg = load_pg(root)
+        for key in ("P30", "P35", "P42"):
+            if key in pg and "gamma_switch" in pg[key]:
+                sw = pg[key][pg[key].group == "all"].groupby("layer")[["gamma_whole", "gamma_both", "gamma_switch", "gamma_nothr", "n_both", "n_switch",
+                                                                       "switch_energy_share"]].mean()
+                sw.to_csv(out / f"G6_switch_{key}.csv")
+                dz = sw[sw.index.isin(DIP)]
+                share = float(((dz.gamma_nothr - dz.gamma_whole) / (1 - dz.gamma_whole).clip(lower=0.02)).mean()) if len(dz) else np.nan
+                rep += [f"## G6 where the reconstruction loses the size of a difference ({key}; gamma = <dxh, dx>/|dx|^2, mean over tasks)", "", *md(sw),
+                        f"- dead-zone share at the dip layers: removing the JumpReLU threshold recovers {share:.2f} of the missing gain -> "
+                        + ("the DEAD ZONE (thresholding) drives the deficit" if share >= 0.5 else "shrinkage of active magnitudes / feature splitting, not the threshold"), ""]
         if "P30" in pg and "P32" in pg:
             m = placebo_compare(pg["P30"], pg["P32"])
             m.to_csv(out / "G3_placebo_gain.csv", index=False)
@@ -192,6 +269,18 @@ def main() -> int:
             rep += ["## G4: no complete P33 run", ""]
     except Exception as ex:  # noqa: BLE001
         rep += [f"## G4 failed ({type(ex).__name__}: {ex})", ""]
+    try:
+        fcols = [f for f in pf.values() if f is not None and "gamma_generic" in f]
+        if fcols and sae_cap is not None and "P30" in runs:
+            capc = position_table(runs["P30"], 1).rename(columns={"capture_all": "capture"})[["layer", "sae", "capture"]]
+            allpf = pd.concat(fcols)
+            res, j = metric_vs_capture(allpf, capc, a.boot * 5)
+            res.to_csv(out / "G8_metric_vs_capture.csv", index=False)
+            rep += ["## G8 which fidelity metric predicts capture across depth? (Spearman over (layer, L0) with a 3-layer-block bootstrap CI)", "", *md(res.set_index("metric")),
+                    "- the difference fidelity (gamma_generic: a label-free gain measured on held-out generic one-token-substitution pairs) is a **predictor** if its CI excludes 0 and "
+                    "|rho| beats FVU / CE delta by >= 0.2", ""]
+    except Exception as ex:  # noqa: BLE001
+        rep += [f"## G8 failed ({type(ex).__name__}: {ex})", ""]
     if pf.get("P30") is not None and "perturb_delta" in pf["P30"]:
         f = pf["P30"].copy()
         f["ce_over_noise"] = f.ce_delta / f.perturb_delta

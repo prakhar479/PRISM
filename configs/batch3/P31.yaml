@@ -1265,6 +1265,198 @@ cells:
     dict: gs2_1b_all_L22_16k_big
     addon: gaind
   role: exploratory
+- task: people_cities
+  layer: 11
+  sae:
+    dict: gs2_1b_all_L11_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 11
+  sae:
+    dict: gs2_1b_all_L11_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: entity_track
+  layer: 11
+  sae:
+    dict: gs2_1b_all_L11_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 11
+  sae:
+    dict: gs2_1b_all_L11_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: ioi_control
+  layer: 11
+  sae:
+    dict: gs2_1b_all_L11_16k_small
+    addon: dgain
+  role: exploratory
+- task: ioi_control
+  layer: 11
+  sae:
+    dict: gs2_1b_all_L11_16k_small
+    addon: mgain
+  role: exploratory
+- task: people_cities
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: entity_track
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: ioi_control
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: dgain
+  role: exploratory
+- task: ioi_control
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: mgain
+  role: exploratory
+- task: people_cities
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: entity_track
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: ioi_control
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: dgain
+  role: exploratory
+- task: ioi_control
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: mgain
+  role: exploratory
+- task: people_cities
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: entity_track
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: dgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: mgain
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: ioi_control
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: dgain
+  role: exploratory
+- task: ioi_control
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: mgain
+  role: exploratory
 generic:
   set: generic/pile10k_6000x128_skip100_g3.json
   skip_positions: 4

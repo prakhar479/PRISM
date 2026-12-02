@@ -32,7 +32,8 @@ from harness.profile import REPO_ROOT, load_profile
 
 log = logging.getLogger("harness")
 FIELDS = ["dict", "layer", "source", "name", "addon", "width", "l0_variant", "n_windows", "n_tokens", "ce_clean", "ce_splice",
-          "ce_mean_ablate", "ce_zero_ablate", "recovered_mean", "recovered_zero", "ce_delta", "fvu", "eps_over_x", "l0"]
+          "ce_mean_ablate", "ce_zero_ablate", "recovered_mean", "recovered_zero", "ce_delta", "fvu", "eps_over_x", "l0",
+          "gamma_generic", "reldiff_generic", "gamma_generic_rand", "gamma_generic_near", "gamma_generic_far", "n_diff_rows"]
 CI = ["ce_delta", "recovered_mean", "recovered_zero", "fvu", "eps_over_x", "l0"]
 EXTRA = ["ce_noise", "ce_perturb", "noise_delta", "perturb_delta", "splice_over_noise"]
 PROTOCOL = ["shuffle_delta", "perturb_half_delta", "perturb_double_delta", "splice_over_perturb", "splice_over_shuffle"]
@@ -47,6 +48,8 @@ def main(argv=None) -> int:
     ap.add_argument("--extras", action="store_true", help="norm-matched noise controls (x_hat + eta, x + eta)")
     ap.add_argument("--protocol", action="store_true", help="--extras plus the dose-response (x + 0.5 eta, x + 2 eta) and the shuffled-error "
                     "control; adds splice_over_perturb (splice cost / cost of noise ALONE: Gurnee's ratio)")
+    ap.add_argument("--diff-pairs", type=int, default=0, help="batch 5: also the DIFFERENCE fidelity on this many held-out generic one-token-substitution pairs "
+                    "(harness.fidelity.diff_fidelity: gain gamma_generic, relative difference error, on random subspaces, near / far positions)")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
@@ -83,7 +86,7 @@ def main(argv=None) -> int:
         sid = R.sae_id(c.layer, c.sae)
         sids.setdefault(sid.key, sid)
     ident = {"exp": "PF", "config": cfg.exp_id, "config_hash": provenance.canonical_hash(cfg.to_dict()),
-             "dicts": sorted(sids), "eval": ev["hash"], "n_windows": a.n_windows, "extras": a.extras or a.protocol, "protocol": a.protocol, "tiny": a.tiny}
+             "dicts": sorted(sids), "eval": ev["hash"], "n_windows": a.n_windows, "extras": a.extras or a.protocol, "protocol": a.protocol, "diff_pairs": a.diff_pairs, "tiny": a.tiny}
     run_hash = hashlib.sha256(json.dumps(ident, sort_keys=True).encode()).hexdigest()[:12]
     run_dir = (REPO_ROOT / "tests" / "_tiny_runs" if a.tiny else prof.root("runs_root")) / "PF" / run_hash
     git = provenance.git_state()
@@ -123,6 +126,8 @@ def main(argv=None) -> int:
                 per = Fd.measure(model, sae, sid.layer, ids, ev["skip_positions"], budget, device, extras=a.extras or a.protocol,
                                 protocol=a.protocol)
                 s = Fd.summarize(per, len(ids) * (len(ids[0]) - ev["skip_positions"] - 1), a.n_boot)
+                if a.diff_pairs:
+                    s.update(Fd.diff_fidelity(model, sae, sid.layer, ids, ev["skip_positions"], budget, device, n_pairs=a.diff_pairs))
                 np.savez_compressed(run_dir / f"per_window_{sid.key}.npz", **per)
                 w.writerow({"dict": sid.key, "layer": sid.layer, "source": getattr(sid, "source", "gemma_scope"),
                             "name": getattr(sid, "name", ""), "addon": getattr(sid, "addon", ""), "width": sid.width,

@@ -165,55 +165,67 @@ def main(argv=None) -> int:
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda st: max(0.0, 1.0 - st / max(1, total))) if FT else None
     losses, t0 = [], time.time()
     from harness.model import hook_name
+    cur_bs, n_oom = a.batch, 0
     for step in range(total):
         if step % steps_per_epoch == 0:
             order = rng.permutation(len(fit_ids))
-        sel = order[(step % steps_per_epoch) * a.batch:(step % steps_per_epoch + 1) * a.batch]
-        t = torch.tensor([fit_ids[i] for i in sel], device=device)
-        with torch.no_grad():
-            x = runtime.resid_at(model, t, a.layer)
-        xs = x[:, skip:].float().reshape(-1, d_model)
-        xh = _decode_train(sae, xs)
-        fvu = ((xs - xh) ** 2).sum(-1).mean() / ((xs - xs.mean(0)) ** 2).sum(-1).mean().clamp_min(1e-9)
-        mse = torch.nn.functional.mse_loss(xh, xs) if FT else fvu
-        reld = torch.zeros(())
-        if a.mode == "klft":
-            P = torch.as_tensor(np.sort(rng.choice(np.arange(skip, t.shape[1] - 1), size=min(a.kl_positions, t.shape[1] - 1 - skip),
-                                                    replace=False)), device=device)
+        try:
+            sel = order[(step % steps_per_epoch) * a.batch:(step % steps_per_epoch + 1) * a.batch][:cur_bs]
+            t = torch.tensor([fit_ids[i] for i in sel], device=device)
             with torch.no_grad():
-                Rc = runtime.final_resid(model, t)
-                lp_c = torch.log_softmax(runtime.head(model, Rc[:, P]), -1)
-            xx = x.clone()
-            xx[:, skip:] = xh.reshape(x[:, skip:].shape).to(x.dtype)
-            Rs = model.run_with_hooks(xx, fwd_hooks=[], start_at_layer=a.layer + 1, stop_at_layer=model.cfg.n_layers, tokens=t)
-            lp_s = torch.log_softmax(runtime.head(model, Rs[:, P]), -1)
-            kl = (lp_c.exp() * (lp_c - lp_s)).sum(-1).mean()
-            alpha = (mse / (kl + 1e-8)).detach()
-            loss = 0.5 * (a.mse_coef * mse + alpha * kl)
-        else:
-            kl = torch.zeros(())
-            loss = a.mse_coef * mse if a.mode == "mseft" else mse
-        if FT and a.diff_coef > 0:
-            reld = _diff_loss(model, runtime, sae, t, x, a.layer, skip, device, rng)
-            loss = loss + a.diff_coef * (mse / (reld + 1e-8)).detach() * reld         # the term is on the scale of the MSE
-        opt.zero_grad()
-        loss.backward()
-        if FT:
-            torch.nn.utils.clip_grad_norm_(params, 1.0)
-        opt.step()
-        if sched is not None:
-            sched.step()
-        if FT:
-            with torch.no_grad():         # unit-norm decoder rows, rescaling the latent exactly (z, b_enc, threshold x n): x_hat unchanged
-                nrm = sae.W_dec.norm(dim=1, keepdim=True).clamp_min(1e-8)
-                sae.W_dec.div_(nrm)
-                sae.W_enc_T.mul_(nrm)
-                sae.b_enc.mul_(nrm[:, 0])
-                sae.threshold.mul_(nrm[:, 0].to(sae.threshold.dtype))
-        losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
-        if step % 50 == 0 or step == total - 1:
-            log.info("%s step %d/%d loss %.4f kl %.4f mse %.4f (%.0fs)", a.name, step + 1, total, float(loss), float(kl),
-                     float(mse), time.time() - t0)
+                x = runtime.resid_at(model, t, a.layer)
+            xs = x[:, skip:].float().reshape(-1, d_model)
+            xh = _decode_train(sae, xs)
+            fvu = ((xs - xh) ** 2).sum(-1).mean() / ((xs - xs.mean(0)) ** 2).sum(-1).mean().clamp_min(1e-9)
+            mse = torch.nn.functional.mse_loss(xh, xs) if FT else fvu
+            reld = torch.zeros(())
+            if a.mode == "klft":
+                P = torch.as_tensor(np.sort(rng.choice(np.arange(skip, t.shape[1] - 1), size=min(a.kl_positions, t.shape[1] - 1 - skip),
+                                                        replace=False)), device=device)
+                with torch.no_grad():
+                    Rc = runtime.final_resid(model, t)
+                    lp_c = torch.log_softmax(runtime.head(model, Rc[:, P]), -1)
+                xx = x.clone()
+                xx[:, skip:] = xh.reshape(x[:, skip:].shape).to(x.dtype)
+                Rs = model.run_with_hooks(xx, fwd_hooks=[], start_at_layer=a.layer + 1, stop_at_layer=model.cfg.n_layers, tokens=t)
+                lp_s = torch.log_softmax(runtime.head(model, Rs[:, P]), -1)
+                kl = (lp_c.exp() * (lp_c - lp_s)).sum(-1).mean()
+                alpha = (mse / (kl + 1e-8)).detach()
+                loss = 0.5 * (a.mse_coef * mse + alpha * kl)
+            else:
+                kl = torch.zeros(())
+                loss = a.mse_coef * mse if a.mode == "mseft" else mse
+            if FT and a.diff_coef > 0:
+                reld = _diff_loss(model, runtime, sae, t, x, a.layer, skip, device, rng)
+                loss = loss + a.diff_coef * (mse / (reld + 1e-8)).detach() * reld         # the term is on the scale of the MSE
+            opt.zero_grad()
+            loss.backward()
+            if FT:
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
+            opt.step()
+            if sched is not None:
+                sched.step()
+            if FT:
+                with torch.no_grad():         # unit-norm decoder rows, rescaling the latent exactly (z, b_enc, threshold x n): x_hat unchanged
+                    nrm = sae.W_dec.norm(dim=1, keepdim=True).clamp_min(1e-8)
+                    sae.W_dec.div_(nrm)
+                    sae.W_enc_T.mul_(nrm)
+                    sae.b_enc.mul_(nrm[:, 0])
+                    sae.threshold.mul_(nrm[:, 0].to(sae.threshold.dtype))
+            losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
+            if step % 50 == 0 or step == total - 1:
+                log.info("%s step %d/%d loss %.4f kl %.4f mse %.4f (%.0fs)", a.name, step + 1, total, float(loss), float(kl),
+                         float(mse), time.time() - t0)
+        except Exception as e:                        # noqa: BLE001 - accelerator OOM only: a smaller micro-batch, the step is redone
+            from harness.device import empty_cache, is_oom
+            if not is_oom(e) or cur_bs == 1 or n_oom >= 6:
+                raise
+            n_oom += 1
+            cur_bs = max(1, cur_bs // 2)
+            log.warning('%s step %d: out of memory, windows per step -> %d', a.name, step, cur_bs)
+            del e
+            opt.zero_grad(set_to_none=True)
+            empty_cache()
     for p in params:
         p.requires_grad_(False)
     after = eval_ce(model, runtime, sae, a.layer, ev_ids, skip, device)
@@ -223,7 +235,7 @@ def main(argv=None) -> int:
             "epochs": a.epochs, "steps": total, "batch_windows": a.batch, "mse_coef": a.mse_coef, "diff_coef": a.diff_coef, "kl_positions": a.kl_positions,
             "seed": a.seed, "fit_set": {"file": a.fit_set, "hash": fit_meta["hash"]}, "eval_set": {"file": a.eval_set, "hash": ev_meta["hash"]},
             "eval_before": before, "eval_after": after, "losses_tail": losses[-20:], "loss_every_50": losses[::50],
-            "wall_s": round(time.time() - t0, 1), "git": git, "model": spec.key(), "tiny": a.tiny,
+            "oom_backoffs": n_oom, "final_batch_windows": cur_bs, "wall_s": round(time.time() - t0, 1), "git": git, "model": spec.key(), "tiny": a.tiny,
             "created": provenance.now()}
     (out / "info.json").write_text(json.dumps(info, indent=1, default=str))
     import hashlib

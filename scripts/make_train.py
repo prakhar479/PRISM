@@ -7,11 +7,12 @@
 Reads P40 (per_pair.parquet), the gain probe (runs/PG) and the PF fidelity run. Dictionaries of a (task, layer) cell: `gs` (Gemma Scope), klft (KL+MSE),
 mseft (MSE-only control), klftd1 / klftd3 (KL+MSE + difference loss), mseftd1 (MSE + difference loss); each plain and with the scalar gain.
 Rules (written before the run; ties below ~0.07-0.1 in capture, S10; a cell counts when its base gap >= 0.05):
-  T1  KL matters beyond extra training:   capture(klft) - capture(mseft) >= 0.10 in >= 3 of the 5 cells.
-  T2  the difference loss helps:          max over klftd1 / klftd3 of capture - capture(klft) >= 0.10 AND gap lower by >= 0.05 AND held-out CE delta not worse
-                                          than klft by more than +0.02, in >= 3 of the 5 cells.
-  T3  training subsumes the gain:         |capture(best difference dictionary + gain) - capture(best difference dictionary)| <= 0.05 in >= 3 of the 5 cells.
-  T4  the gain still matters for the published recipe: capture(klft + gain) - capture(klft) >= 0.10 in >= 3 of the 5 cells."""
+  T1  KL matters beyond extra training:   capture(klft) - capture(mseft) >= bar in >= 3 of the cells. bar = max(0.10, 2 x the median |capture difference| between independent
+                                          training seeds (klft vs klftr, klftd3 vs klftd3r)).
+  T2  the difference loss helps:          max over klftd1 / klftd3 / klftd10 of capture - capture(klft) >= bar AND gap lower by >= 0.05 AND held-out CE delta not worse
+                                          than klft by more than +0.02, in >= 3 of the cells.
+  T3  training subsumes the gain:         |capture(best difference dictionary + gain) - capture(best difference dictionary)| <= 0.05 in >= 3 of the cells.
+  T4  the gain still matters for the published recipe: capture(klft + gain) - capture(klft) >= bar in >= 3 of the cells."""
 import argparse
 import sys
 from pathlib import Path
@@ -24,6 +25,7 @@ import make_pilot as mp
 import make_repair as mr
 
 NEED, CELLS = 3, 5
+MIN_EFFECT = 0.10
 DICTS = ("gs", "klft", "mseft", "klftd1", "klftd3", "mseftd1")
 
 
@@ -36,7 +38,7 @@ def family(base: str) -> str:
 
 def wide(t: pd.DataFrame, col: str) -> pd.DataFrame:
     """(task, layer) x (family, plain|gain) for one column."""
-    d = t.assign(fam=[family(b) for b in t.base], var=np.where(t.addon == "gain", "gain", "plain"))
+    d = t.assign(fam=[family(b) for b in t.base], var=np.where(t.addon == "", "plain", t.addon))
     return d.pivot_table(index=["task", "layer"], columns=["fam", "var"], values=col, aggfunc="mean")
 
 
@@ -45,25 +47,31 @@ def verdicts(t: pd.DataFrame):
     cap, gap = wide(t, "capture"), wide(t, "gap")
     ce = wide(t, "ce_delta") if "ce_delta" in t and t.ce_delta.notna().any() else None
     out = {"T1": [], "T2": [], "T3": [], "T4": []}
+    # the noise floor of TRAINING itself: |capture| differences between independent training seeds (klft vs klftr, klftd3 vs klftd3r); effects must exceed 2x its median
+    pairs = [abs(cap.loc[k].get(("klft", "plain"), np.nan) - cap.loc[k].get(("klftr", "plain"), np.nan)) for k in cap.index] + \
+            [abs(cap.loc[k].get(("klftd3", "plain"), np.nan) - cap.loc[k].get(("klftd3r", "plain"), np.nan)) for k in cap.index]
+    pairs = [x for x in pairs if np.isfinite(x)]
+    floor = float(np.median(pairs)) if len(pairs) >= 3 else 0.0
+    thr = max(MIN_EFFECT, 2 * floor)
     for key in cap.index:
         g0 = gap.loc[key].get(("gs", "plain"), np.nan)
         if not np.isfinite(g0) or g0 < mr.GAP_MIN:
             continue
         c = lambda f, v="plain": cap.loc[key].get((f, v), np.nan)
         g = lambda f, v="plain": gap.loc[key].get((f, v), np.nan)
-        out["T1"].append(c("klft") - c("mseft") >= 0.10)
-        best = max(("klftd1", "klftd3"), key=lambda f: c(f) if np.isfinite(c(f)) else -9)
+        out["T1"].append(c("klft") - c("mseft") >= thr)
+        best = max(("klftd1", "klftd3", "klftd10"), key=lambda f: c(f) if np.isfinite(c(f)) else -9)
         dce = np.nan if ce is None else ce.loc[key].get((best, "plain"), np.nan) - ce.loc[key].get(("klft", "plain"), np.nan)
-        out["T2"].append(bool(c(best) - c("klft") >= 0.10 and g("klft") - g(best) >= 0.05 and np.isfinite(dce) and dce <= 0.02))   # fail closed without CE
+        out["T2"].append(bool(c(best) - c("klft") >= thr and g("klft") - g(best) >= 0.05 and np.isfinite(dce) and dce <= 0.02))   # fail closed without CE
         out["T3"].append(bool(abs(c(best, "gain") - c(best)) <= 0.05))
-        out["T4"].append(bool(c("klft", "gain") - c("klft") >= 0.10))
+        out["T4"].append(bool(c("klft", "gain") - c("klft") >= thr))
     names = {"T1": "KL matters beyond extra training (klft - mseft >= 0.10)", "T2": "the difference loss helps (capture +0.10, gap -0.05, CE <= +0.02, vs klft)",
              "T3": "training subsumes the gain (|gain effect on the best difference dictionary| <= 0.05)", "T4": "the gain still helps the published recipe (klft + gain >= +0.10)"}
     res = []
     for k, v in out.items():
         n, h = len(v), int(sum(v))
         verdict = "UNCLEAR (fewer than 3 cells with a stable gap)" if n < NEED else ("YES" if h >= NEED else "NO")
-        res.append((k, f"{names[k]}: {verdict} ({h} of {n} cells)", h >= NEED and n >= NEED, n))
+        res.append((k, f"{names[k]}: {verdict} ({h} of {n} cells; effect bar {thr:.2f}, training-seed floor {floor:.3f})", h >= NEED and n >= NEED, n))
     return res
 
 

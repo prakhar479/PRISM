@@ -26,11 +26,12 @@ import make_pilot_configs as MP
 from harness.profile import REPO_ROOT
 
 OUT = REPO_ROOT / "configs" / "batch4"
-TRAIN_LAYERS = (12, 18)
-CELLS_TRAIN = [("add_chain", 18), ("people_cities", 12), ("people_cities", 18), ("entity_track", 12), ("entity_track", 18)]
+TRAIN_LAYERS = (12, 18, 24)
+CELLS_TRAIN = [("add_chain", 18), ("people_cities", 12), ("people_cities", 18), ("people_cities", 24), ("entity_track", 12), ("entity_track", 18)]
 # trained-dictionary prefixes of P40 (scripts/train_dictionary.py flags in queue/pilot-x5-server.yaml): name -> what it is
 TRAINED = {"klft": "KL+MSE fine-tune (the published recipe)", "mseft": "MSE-only fine-tune, same schedule (control)",
-           "klftd1": "KL+MSE + difference loss, lambda 1", "mseftd1": "MSE + difference loss, lambda 1", "klftd3": "KL+MSE + difference loss, lambda 3"}
+           "klftd1": "KL+MSE + difference loss, lambda 1", "mseftd1": "MSE + difference loss, lambda 1", "klftd3": "KL+MSE + difference loss, lambda 3", "klftd10": "KL+MSE + difference loss, lambda 10",
+           "klftr": "KL+MSE, independent training seed (noise floor of the training itself)", "klftd3r": "KL+MSE + difference loss lambda 3, independent training seed"}
 LAYERS_G2 = [6, 10, 12, 14, 16, 18, 20, 22]
 TASKS_G2 = ("add_chain", "people_cities", "entity_track")
 LAYERS_PLC = [6, 10, 12, 14, 18, 22]
@@ -47,9 +48,10 @@ def configs() -> dict:
         dicts = [dict(sae)] + [{"dict": f"trained:{p}_L{L}_16k", "width": "16k"} for p in TRAINED]
         for dd in dicts:
             cells += [B2.cell(task, L, dict(dd)), B2.cell(task, L, {**dd, "addon": "gain"})]
+        cells += [B2.cell(task, L, {**sae, "addon": "dgain"}), B2.cell(task, L, {**sae, "addon": "mgain"})]      # structure of the post-hoc correction, Gemma Scope only
     out["P40"] = B2.base("P40", "training_vs_posthoc_gemma2",
-                         "Can TRAINING fix what post-hoc add-ons cannot? Gemma 2 2B, 16k, layers 12 / 18: the Gemma Scope SAE, its KL+MSE fine-tune, the MSE-only "
-                         "control (same schedule: is the KL doing anything beyond extra training?), and three fine-tunes with a DIFFERENCE loss (relative error of "
+                         "Can TRAINING fix what post-hoc add-ons cannot? Gemma 2 2B, 16k, layers 12 / 18 / 24: the Gemma Scope SAE, its KL+MSE fine-tune, the MSE-only "
+                         "control (same schedule: is the KL doing anything beyond extra training?), and four fine-tunes with a DIFFERENCE loss (lambda 1 / 3 / 10, and MSE + difference) (relative error of "
                          "x_hat(t) - x_hat(t') on one-token-substitution pairs of generic text; no task labels), each with and without the scalar gain. "
                          "Capture and feature-only gap of the DAS subspace, held-out CE / FVU in PF. " + "; ".join(f"{k}: {v}" for k, v in TRAINED.items()),
                          B2.G2_PS, cells=cells, generic=B2.G2_GENERIC, conditions=BASE_CONDS, directions=B2.directions(B2.DAS3))
@@ -59,6 +61,8 @@ def configs() -> dict:
         for task in TASKS_G2:
             sae = B2.g2(L)
             cells += [B2.cell(task, L, dict(sae)), B2.cell(task, L, {**sae, "addon": "gain"}), B2.cell(task, L, {**sae, "addon": "gaind"})]
+            if L in (12, 18):
+                cells += [B2.cell(task, L, {**sae, "addon": "dgain"}), B2.cell(task, L, {**sae, "addon": "mgain"})]
     out["P42"] = B2.base("P42", "gain_atlas_gemma2",
                          "Batch 3's gain programme on Gemma 2 2B (16k): does one label-free scalar (gain, gaind) restore capture, and is capture of the final-token row "
                          "different from the context rows? 8 layers x running sum / people-cities / object tracking; position-resolved conditions on every cell.",

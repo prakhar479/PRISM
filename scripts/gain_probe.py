@@ -33,7 +33,7 @@ from harness.profile import REPO_ROOT, load_profile
 
 log = logging.getLogger("harness")
 FIELDS = ["task", "layer", "dict", "group", "n_pairs", "n_rows", "dx_energy_share", "gamma_whole", "gamma_rand_mean", "gamma_rand_sd",
-          "gamma_rand_k", "cos_err_dx", "rel_dx_err"]
+          "gamma_rand_k", "cos_err_dx", "rel_dx_err", "gamma_both", "gamma_switch", "gamma_nothr", "n_both", "n_switch", "switch_energy_share"]
 
 
 def gamma_stats(dx, dxh, rows_mask, n_random: int, k: int, seed: int):
@@ -57,6 +57,44 @@ def gamma_stats(dx, dxh, rows_mask, n_random: int, k: int, seed: int):
                 cos_err_dx=cos, rel_dx_err=float(err.norm() / a.norm()))
 
 
+def switch_stats(sae, xa, xb, rows_mask, step: int = 1024):
+    """Where does a JumpReLU reconstruction lose the SIZE of a difference? With z = x W_enc + b_enc and f = z 1[z > thr] on both sides of a pair:
+        dxh = sum over latents active in BOTH of (f_A - f_B) W_dec   (magnitude change: 'both')
+            + sum over latents active in ONE side of  +-f W_dec        (a latent switches on / off: 'switch')
+    gamma_both / gamma_switch = <part, dx> / <dx, dx> (they add up to gamma_whole of the cell); gamma_nothr: the same gain with the THRESHOLD REMOVED
+    (f = relu(z): the dead zone of the JumpReLU is what is switched off). n_both / n_switch: mean number of latents per row; switch_energy_share:
+    |switch part|^2 / |dxh|^2. Needs a JumpReLU dictionary (W_enc_T [n, d], b_enc, threshold, W_dec [n, d]); everything on the CPU in float32."""
+    import torch
+    We, be, th, Wd = (sae.W_enc_T.detach().float().cpu(), sae.b_enc.detach().float().cpu(), sae.threshold.detach().float().cpu(),
+                      sae.W_dec.detach().float().cpu())
+    idx = torch.nonzero(rows_mask).flatten()
+    num_b = num_s = num_0 = den = n_b = n_s = e_s = e_t = 0.0
+    for a in range(0, len(idx), step):
+        i = idx[a:a + step]
+        x1, x2 = xa[i].float(), xb[i].float()
+        z1, z2 = x1 @ We.T + be, x2 @ We.T + be
+        a1, a2 = z1 > th, z2 > th
+        f1, f2 = z1 * a1, z2 * a2
+        both = a1 & a2
+        d_both = ((f1 - f2) * both) @ Wd
+        d_sw = ((f1 * (a1 & ~a2)) - (f2 * (a2 & ~a1))) @ Wd
+        d_0 = (torch.relu(z1) - torch.relu(z2)) @ Wd
+        dx = x1 - x2
+        den += float((dx.double() ** 2).sum())
+        num_b += float((d_both.double() * dx.double()).sum())
+        num_s += float((d_sw.double() * dx.double()).sum())
+        num_0 += float((d_0.double() * dx.double()).sum())
+        n_b += float(both.sum())
+        n_s += float((a1 ^ a2).sum())
+        e_s += float((d_sw.double() ** 2).sum())
+        e_t += float(((d_both + d_sw).double() ** 2).sum())
+    n = max(1, len(idx))
+    if den == 0.0:
+        return {}
+    return dict(gamma_both=num_b / den, gamma_switch=num_s / den, gamma_nothr=num_0 / den, n_both=n_b / n, n_switch=n_s / n,
+                switch_energy_share=e_s / max(1e-30, e_t))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
@@ -65,6 +103,7 @@ def main(argv=None) -> int:
     ap.add_argument("--n-random", type=int, default=20)
     ap.add_argument("--rank", type=int, default=8, help="dimension of the random subspaces")
     ap.add_argument("--smoke", action="store_true", help="the runner's smoke rows (same caches as a --smoke run)")
+    ap.add_argument("--no-switch", action="store_true", help="skip the switch / threshold decomposition (needs the dictionary weights)")
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--only-sae", action="append", default=None)
@@ -111,14 +150,24 @@ def main(argv=None) -> int:
             log.warning("%s L%d: %d usable test pairs: skipped", cell.task, cell.layer, len(idx))
             continue
         sp = S.load_spans(R.spans_entry(cell.task, cell.layer), rows, idx, R.sae_entry(cell.task, cell.layer, sid))
+        sae = None                                              # the switch / threshold decomposition needs the bare JumpReLU dictionary (not an add-on cell)
+        if not getattr(sid, "addon", "") and not R.is_composite(sid) and not a.no_switch:
+            try:
+                b_ = R.get_sae(sid)
+                sae = b_ if getattr(b_, "kind", "jumprelu") == "jumprelu" and hasattr(b_, "W_enc_T") else None
+            except Exception as ex:  # noqa: BLE001 - the decomposition is an extra: never block the gain numbers
+                log.warning("%s L%d: no switch decomposition (%s)", cell.task, cell.layer, type(ex).__name__)
         dx, dxh = sp.x_A - sp.x_B, sp.xh_A - sp.xh_B
         last, ctx = row_mask(sp, "last")[:, 0] > 0, row_mask(sp, "ctx")[:, 0] > 0
         tot = float((dx.double() ** 2).sum())
         for name, m in (("all", torch.ones_like(last)), ("ctx", ctx), ("last", last)):
             st = gamma_stats(dx, dxh, m, a.n_random, a.rank, seed=cell.layer * 131 + 7)
+            sw = {}
+            if sae is not None:
+                sw = switch_stats(sae, sp.x_A, sp.x_B, m)
             rows_out.append({"task": cell.task, "layer": cell.layer, "dict": sid.key, "group": name, "n_pairs": len(idx),
                              "n_rows": int(m.sum()), "dx_energy_share": float((dx[m].double() ** 2).sum()) / max(1e-30, tot),
-                             "gamma_rand_k": a.rank, **st})
+                             "gamma_rand_k": a.rank, **st, **sw})
         log.info("%s L%d %s: gamma whole %.3f (random %d-d %.3f)", cell.task, cell.layer, sid.key,
                  rows_out[-3]["gamma_whole"], a.rank, rows_out[-3]["gamma_rand_mean"])
     with (run_dir / "gain_probe.csv").open("w", newline="") as fh:

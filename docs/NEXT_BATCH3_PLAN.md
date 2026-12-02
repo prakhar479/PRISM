@@ -17,12 +17,17 @@ Run it ON THE NODE THAT HOLDS BATCH 2's CACHES (DAS rotations `das8v2_kl_s0/s1/s
 | P31 | Does ONE scalar (gain / gaind, fitted on generic text) restore capture at the dip? small and big L0 | 162 |
 | P32 | PLACEBO pairs (answer unchanged): is the gain deficit generic or answer-specific? (stages 1-2 only; read by gain_probe) | 26 |
 | P33 | PCA rank 64 / 256 reconstruction as a dictionary-independent baseline: is the dip a property of the residual stream? | 30 |
-| GP, PF | gain probe (real vs placebo, whole and random 8-d), CE / FVU / noise protocol | |
+| P35 | the gain at the 17 other layers: with P31 the capture-with-and-without-gain curve covers all 26 layers (102 cells) | 102 |
+| P31 (extended) | + per-dimension (`dgain`) and full-matrix (`mgain`, ridge towards the identity) gain at L11/13/15/17: is the correction a scalar or structured? | +24 |
+| GP, PF | gain probe (real vs placebo, whole and random 8-d; **switch / dead-zone decomposition**), CE / FVU / noise protocol, **difference fidelity on held-out generic pairs** | |
 
 Pre-set rules (make_gain.py; written before the run):
 - **G2 GO**: at the dip layers 11-17, capture(add-on) >= 0.9 and >= base + 0.15 for >= 2 of the 3 tasks (per L0, per add-on). **NO-GO**: capture < 0.75 at >= 2 tasks. Else PARTIAL.
 - **G3**: the deficit is GENERIC if the placebo gamma is within 0.07 of (or below) the real one; ANSWER-SPECIFIC if it exceeds it by more than 0.07.
 - **G4**: the dip belongs to the residual stream if the PCA dip depth (mean capture at L7, L22 minus mean at L13, L15, L17) is >= 0.1 and >= half the SAE's.
+- **G6 (new, exploratory)**: gain_probe splits the reconstructed difference into latents active on both sides (magnitude change) and latents that switch on/off, and recomputes the gain with the JumpReLU threshold removed. The deficit is a DEAD-ZONE effect if removing the threshold recovers >= 0.5 of the missing gain at the dip layers; otherwise it is shrinkage of active magnitudes.
+- **G7**: dgain / mgain vs gain at L11-17: the scalar suffices if neither adds > 0.05 capture.
+- **G8**: `gamma_generic` (the gain on held-out generic one-token-substitution pairs, from `run_dict_fidelity.py --diff-pairs`) vs FVU, CE delta, relative error, splice/noise as predictors of capture across depth (Spearman with a 3-layer-block bootstrap): the first label-free metric that could predict where depth hurts (S18' says none does).
 - Ties below the protocol noise (~0.07-0.1 in capture; effective n ~7 for depth correlations).
 
 ## Branch batch3-repair2 (queue/pilot-x4-server.yaml; analysis scripts/make_repair.py)

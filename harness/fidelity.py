@@ -229,3 +229,77 @@ def measure(model, sae, layer: int, ids: Sequence[Sequence[int]], skip: int, bud
         out["eps_ratio_sum"][sl], out["l0_sum"][sl] = st["ratio"].numpy(), st["l0"].numpy()
     loop(p2)
     return out
+
+
+DIFF_FIELDS = ["gamma_generic", "reldiff_generic", "gamma_generic_rand", "gamma_generic_near", "gamma_generic_far", "n_diff_rows"]
+
+
+@torch.inference_mode()
+def diff_fidelity(model, sae, layer: int, ids: Sequence[Sequence[int]], skip: int, budget, device, n_pairs: int = 256, seed: int = 0,
+                  n_random: int = 10, rank: int = 8) -> Dict[str, float]:
+    """Difference fidelity on held-out GENERIC text: the gain of the reconstruction on the difference between two nearly identical windows.
+
+    For each of `n_pairs` windows one token (position p in [skip - 40, T - 3]) is replaced by another token of the same window; with x, x' the residual
+    streams and x_hat, x_hat' their reconstructions, over the positions >= max(p, skip):
+        gamma_generic  = sum <dx_hat, dx> / sum <dx, dx>            (1 = the reconstruction carries differences at full size)
+        reldiff_generic = sum |dx_hat - dx|^2 / sum |dx|^2
+        gamma_generic_rand: gamma on random `rank`-dim subspaces (mean over `n_random`), near (p, p + 1) and far (> p + 1) positions.
+    A label-free, task-free number measured on the same kind of difference the causal experiments patch (batch 5: does it predict capture across depth?)."""
+    from src.models import runtime
+    from harness.device import empty_cache, is_oom
+    docs = [list(r) for r in ids][:n_pairs]
+    T = len(docs[0])
+    sae = to_device(sae, device)
+    g = np.random.default_rng(seed)
+    pos = g.integers(max(2, skip - 40), T - 2, size=len(docs))
+    src = g.integers(0, T, size=len(docs))
+    tg = torch.Generator().manual_seed(seed + 1)
+    acc = dict(num=0.0, den=0.0, err=0.0, nn=0.0, dn=0.0, nf=0.0, df=0.0, rows=0, rnd=np.zeros(n_random), rden=np.zeros(n_random))
+    d = int(sae.b_dec.shape[0])
+    U = [torch.linalg.qr(torch.randn(d, rank, generator=tg, dtype=torch.float64))[0] for _ in range(n_random)]
+    a = 0
+    while a < len(docs):
+        n = budget.rows_for(T)
+        try:
+            t = torch.tensor(docs[a:a + n], dtype=torch.long, device=device)
+            B = len(t)
+            ar = torch.arange(B, device=device)
+            p = torch.as_tensor(pos[a:a + B], device=device)
+            new = t[ar, torch.as_tensor(src[a:a + B], device=device)]
+            new = torch.where(new == t[ar, p], (new + 1) % (int(t.max()) + 1), new)
+            t2 = t.clone()
+            t2[ar, p] = new
+            x, x2 = runtime.resid_at(model, t, layer), runtime.resid_at(model, t2, layer)
+            col = torch.arange(T, device=device)[None, :]
+            keep = ((col >= p[:, None]) & (col >= skip))[:, skip:]
+            near = ((col >= p[:, None]) & (col <= p[:, None] + 1) & (col >= skip))[:, skip:]
+            xa, xb = x[:, skip:].float(), x2[:, skip:].float()
+            ha, _, _ = decompose(sae, xa.reshape(-1, d), device=device)
+            hb, _, _ = decompose(sae, xb.reshape(-1, d), device=device)
+            dx = (xa - xb).reshape(-1, d)[keep.reshape(-1)].double().cpu()
+            dh = (ha - hb).reshape(-1, d)[keep.reshape(-1)].double().cpu()
+            nr = near.reshape(-1)[keep.reshape(-1)].cpu()
+        except Exception as e:  # noqa: BLE001
+            if is_oom(e) and budget.shrink():
+                empty_cache()
+                continue
+            raise
+        if len(dx):
+            acc["num"] += float((dx * dh).sum())
+            acc["den"] += float((dx * dx).sum())
+            acc["err"] += float(((dh - dx) ** 2).sum())
+            acc["nn"] += float((dx[nr] * dh[nr]).sum())
+            acc["dn"] += float((dx[nr] ** 2).sum())
+            acc["nf"] += float((dx[~nr] * dh[~nr]).sum())
+            acc["df"] += float((dx[~nr] ** 2).sum())
+            acc["rows"] += len(dx)
+            for i, u in enumerate(U):
+                pa, pb = dx @ u, dh @ u
+                acc["rnd"][i] += float((pa * pb).sum())
+                acc["rden"][i] += float((pa * pa).sum())
+        a += B
+    nan = float("nan")
+    return {"gamma_generic": acc["num"] / acc["den"] if acc["den"] else nan, "reldiff_generic": acc["err"] / acc["den"] if acc["den"] else nan,
+            "gamma_generic_rand": float(np.mean(acc["rnd"] / np.maximum(acc["rden"], 1e-30))) if acc["rows"] else nan,
+            "gamma_generic_near": acc["nn"] / acc["dn"] if acc["dn"] else nan, "gamma_generic_far": acc["nf"] / acc["df"] if acc["df"] else nan,
+            "n_diff_rows": acc["rows"]}

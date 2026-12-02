@@ -69,7 +69,7 @@ def test_batch3_configs_are_generated_valid_and_dry_run(capsys):
     rc = subprocess.run([sys.executable, "scripts/make_batch3_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
     assert rc.returncode == 0, rc.stdout + rc.stderr
     files = sorted((ROOT / "configs" / "batch3").glob("P*.yaml"))
-    assert {f.stem for f in files} == {"P30", "P31", "P32", "P33", "P34", "P36"}
+    assert {f.stem for f in files} == {"P30", "P31", "P32", "P33", "P34", "P35", "P36"}
     for p in files:
         c = ExpConfig.load(p)
         assert all(cell.role == "exploratory" for cell in c.cells)
@@ -129,6 +129,6 @@ def test_batch4_p40_dictionaries_match_the_training_jobs():
             a = j["args"]
             made[a[a.index("--name") + 1]] = a
     want = {c.sae.dict.split(":", 1)[1] for c in ExpConfig.load(ROOT / "configs" / "batch4" / "P40.yaml").cells if str(c.sae.dict or "").startswith("trained:")}
-    assert want == set(made) and len(want) == 10, want ^ set(made)
+    assert want == set(made) and len(want) == 18, want ^ set(made)
     assert "--diff-coef" in made["klftd3_L18_16k"] and made["klftd3_L18_16k"][made["klftd3_L18_16k"].index("--diff-coef") + 1] == "3"
     assert "--diff-coef" not in made["mseft_L12_16k"] and made["mseft_L12_16k"][1] == "mseft"

@@ -1,0 +1,23 @@
+
+=== attempt 1 2026-12-02 19:31:44 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch3/P33.yaml --eval-set generic/pile10k_100x128_g3.json --diff-pairs 256
+2026-12-02 19:31:50,888 INFO PF: 10 dictionaries to do, 0 done
+2026-12-02 19:31:57,627 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-02 19:31:57,869 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-02 19:32:00,541 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 3833.29it/s]
+2026-12-02 19:32:01,370 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-02 19:32:01,782 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-02 19:32:02,030 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-02 19:32:05,008 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-02 19:32:33,499 INFO L7_pca_g3_L7_r64: CE delta 2.5187, recovered(mean) 0.6736, FVU 0.1587, L0 64.0 (20s)
+2026-12-02 19:32:54,641 INFO L7_pca_g3_L7_r256: CE delta 0.7274, recovered(mean) 0.9057, FVU 0.0475, L0 256.0 (20s)
+2026-12-02 19:33:16,948 INFO L13_pca_g3_L13_r64: CE delta 2.8445, recovered(mean) 0.5867, FVU 0.2700, L0 64.0 (22s)
+2026-12-02 19:33:39,216 INFO L13_pca_g3_L13_r256: CE delta 1.5949, recovered(mean) 0.7682, FVU 0.1526, L0 256.0 (22s)
+2026-12-02 19:34:02,009 INFO L15_pca_g3_L15_r64: CE delta 2.7712, recovered(mean) 0.5964, FVU 0.4161, L0 64.0 (22s)
+2026-12-02 19:34:24,758 INFO L15_pca_g3_L15_r256: CE delta 1.5290, recovered(mean) 0.7773, FVU 0.2326, L0 256.0 (22s)
+2026-12-02 19:34:47,924 INFO L17_pca_g3_L17_r64: CE delta 2.6778, recovered(mean) 0.6011, FVU 0.5131, L0 64.0 (23s)
+2026-12-02 19:35:11,166 INFO L17_pca_g3_L17_r256: CE delta 1.2135, recovered(mean) 0.8192, FVU 0.2814, L0 256.0 (23s)
+2026-12-02 19:35:35,337 INFO L22_pca_g3_L22_r64: CE delta 3.2945, recovered(mean) 0.5273, FVU 0.5605, L0 64.0 (24s)
+2026-12-02 19:35:59,737 INFO L22_pca_g3_L22_r256: CE delta 1.5581, recovered(mean) 0.7765, FVU 0.3266, L0 256.0 (24s)
+2026-12-02 19:36:00,302 INFO PF 078ceedec80b -> /home2/prakhar2218/PRISM/runs/PF/078ceedec80b (complete)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

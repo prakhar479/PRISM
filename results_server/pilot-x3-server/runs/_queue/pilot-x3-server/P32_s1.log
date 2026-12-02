@@ -1,0 +1,17 @@
+
+=== attempt 1 2026-12-02 19:04:20 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch3/P32.yaml --profile server --stage 1
+2026-12-02 19:04:34,249 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-02 19:04:34,490 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-02 19:04:37,295 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 58/340 [00:00<00:00, 529.33it/s]Loading weights:  33%|███▎      | 111/340 [00:00<00:00, 451.84it/s]Loading weights:  46%|████▌     | 157/340 [00:00<00:00, 327.20it/s]Loading weights:  57%|█████▋    | 193/340 [00:00<00:00, 302.47it/s]Loading weights:  66%|██████▋   | 226/340 [00:00<00:00, 284.03it/s]Loading weights:  76%|███████▋  | 260/340 [00:00<00:00, 283.08it/s]Loading weights:  87%|████████▋ | 297/340 [00:00<00:00, 303.95it/s]Loading weights:  97%|█████████▋| 329/340 [00:01<00:00, 279.42it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 314.62it/s]
+2026-12-02 19:04:47,963 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-02 19:04:48,425 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-02 19:04:48,677 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-02 19:04:51,002 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-02 19:05:29,325 INFO stage1 shard 1/5 (96 pairs)
+2026-12-02 19:05:41,644 INFO stage1 shard 2/5 (96 pairs)
+2026-12-02 19:05:54,281 INFO stage1 shard 3/5 (96 pairs)
+2026-12-02 19:06:06,795 INFO stage1 shard 4/5 (96 pairs)
+2026-12-02 19:06:15,505 INFO stage1 shard 5/5 (66 pairs)
+2026-12-02 19:06:16,731 INFO P32 -> /home2/prakhar2218/PRISM/runs/P32/89da67302ba2 (stage1_complete)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

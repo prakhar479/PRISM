@@ -123,8 +123,8 @@ def main(argv=None) -> int:
         cfg = dataclasses.replace(cfg, cells=select_cells(cfg.cells, a.only_sae))
     prof = load_profile("dev" if a.tiny else a.profile)
     prof.apply_env()
-    args = types.SimpleNamespace(tiny=a.tiny, smoke=a.smoke, dry_run=False, finalize_only=False, worker=None, config=a.config,
-                                 allow_dirty=a.allow_dirty)
+    args = types.SimpleNamespace(tiny=a.tiny, smoke=a.smoke, dry_run=False, finalize_only=False, cpu_only=True, worker=None, config=a.config,
+                                 allow_dirty=a.allow_dirty)    # cpu_only: the queue runs this job with CUDA_VISIBLE_DEVICES empty (gpu: none); a 'cuda' profile must not be resolved
     R = Runner(cfg, prof, args)
     git = provenance.git_state()
     if git["dirty"] and not (a.allow_dirty or a.tiny):
@@ -164,7 +164,11 @@ def main(argv=None) -> int:
             st = gamma_stats(dx, dxh, m, a.n_random, a.rank, seed=cell.layer * 131 + 7)
             sw = {}
             if sae is not None:
-                sw = switch_stats(sae, sp.x_A, sp.x_B, m)
+                try:
+                    sw = switch_stats(sae, sp.x_A, sp.x_B, m)
+                except Exception as ex:  # noqa: BLE001 - an extra: the gain numbers must still be written
+                    log.warning("%s L%d %s: switch decomposition failed (%s: %s)", cell.task, cell.layer, name, type(ex).__name__, str(ex)[:120])
+                    sae = None
             rows_out.append({"task": cell.task, "layer": cell.layer, "dict": sid.key, "group": name, "n_pairs": len(idx),
                              "n_rows": int(m.sum()), "dx_energy_share": float((dx[m].double() ** 2).sum()) / max(1e-30, tot),
                              "gamma_rand_k": a.rank, **st, **sw})

@@ -207,11 +207,11 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       # phase 1: the PCA dictionaries the baseline cells read (smoke corpus) and the placebo stages the gain probe reads
       lane 0 "$H scripts/fit_pca_dict.py --windows 40 --model gemma-3-1b-pt --revision $G3REV --layers 7 13 --ranks 64 256 --generic generic/pile10k_6000x128_skip100_g3.json --prefix pca_g3" \
              "$R configs/batch3/P35.yaml --only-sae task=people_cities,layer=24" \
-             "$H scripts/gain_probe.py --config configs/batch3/P35.yaml --smoke --only-sae task=people_cities,layer=24,addon=NONE" &
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch3/P35.yaml --smoke --only-sae task=people_cities,layer=24,addon=NONE" &
       lane 1 "$R configs/batch3/P32.yaml --stage 1 --only-sae layer=13 --only-sae layer=3" "$R configs/batch3/P32.yaml --stage 2 --only-sae layer=13 --only-sae layer=3" \
-             "$H scripts/gain_probe.py --config configs/batch3/P32.yaml --smoke --all-test --only-sae layer=13 --only-sae layer=3" &
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch3/P32.yaml --smoke --all-test --only-sae layer=13 --only-sae layer=3" &
       lane 2 "$R configs/batch3/P30.yaml --only-sae layer=13 --only-sae layer=22" \
-             "$H scripts/gain_probe.py --config configs/batch3/P30.yaml --smoke --only-sae layer=13" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch3/P30.yaml --smoke --only-sae layer=13" \
              "$PF --config configs/batch3/P30.yaml --only-sae layer=13 --eval-set generic/pile10k_100x128_g3.json --protocol --diff-pairs 4" &
       lane 3 "$R configs/batch3/P31.yaml --only-sae layer=13,addon=gain --only-sae layer=13,addon=gaind --only-sae layer=13,addon=NONE --only-sae layer=13,addon=dgain --only-sae layer=13,addon=mgain" \
              "$PF --config configs/batch3/P31.yaml --only-sae layer=13,addon=gain --eval-set generic/pile10k_100x128_g3.json" &
@@ -241,16 +241,16 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 3 "$T --mode mseft --diff-coef 1 --name mseftd1_L18_16k" &
       wait
       # phase 2: every dictionary of the experiment, plain and with the gain; the gain probe and the fidelity job
-      lane 0 "$R configs/batch4/P40.yaml --only-sae task=add_chain,layer=18" &
-      lane 1 "$H scripts/gain_probe.py --config configs/batch4/P40.yaml --smoke --only-sae task=add_chain,layer=18" &
+      lane 0 "$R configs/batch4/P40.yaml --only-sae task=add_chain,layer=18" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch4/P40.yaml --smoke --only-sae task=add_chain,layer=18" &
       lane 2 "$PF --config configs/batch4/P40.yaml --only-sae task=add_chain,layer=18,addon=NONE --eval-set generic/pile10k_100x128.json --diff-pairs 4" &
       wait ;;
     pilot-x6-server)
       lane 0 "$H scripts/fit_pca_dict.py --windows 40 --model gemma-2-2b --revision $G2REV --layers 6 12 --ranks 64 256 --generic generic/pile10k_6000x128_skip100.json --prefix pca_g2" &
       lane 1 "$R configs/batch4/P44.yaml --stage 1 --only-sae layer=12 --only-sae layer=6" "$R configs/batch4/P44.yaml --stage 2 --only-sae layer=12 --only-sae layer=6" \
-             "$H scripts/gain_probe.py --config configs/batch4/P44.yaml --smoke --all-test --only-sae layer=12 --only-sae layer=6" &
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch4/P44.yaml --smoke --all-test --only-sae layer=12 --only-sae layer=6" &
       lane 2 "$R configs/batch4/P42.yaml --only-sae task=people_cities,layer=12 --only-sae task=add_chain,layer=18" \
-             "$H scripts/gain_probe.py --config configs/batch4/P42.yaml --smoke --only-sae task=people_cities,layer=12" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch4/P42.yaml --smoke --only-sae task=people_cities,layer=12" \
              "$PF --config configs/batch4/P42.yaml --only-sae task=people_cities,layer=12,addon=gain --eval-set generic/pile10k_100x128.json --protocol --diff-pairs 4" &
       lane 3 "$R configs/batch2/P21.yaml --only-sae layer=2 --only-sae layer=24" \
              "$PF --config configs/batch2/P21.yaml --only-sae layer=24 --protocol --diff-pairs 4" &

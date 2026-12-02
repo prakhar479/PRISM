@@ -72,9 +72,9 @@ def subthresh_key(alpha: float, slot: str, k: int) -> dict:
 
 
 def pick_device(prof, args) -> torch.device:
-    """CPU for tiny runs, dry runs and --finalize-only (a CPU-only queue job: no GPU slot, CUDA_VISIBLE_DEVICES is empty);
+    """CPU for tiny runs, dry runs, --finalize-only and `cpu_only` (CPU-only queue jobs: no GPU slot, CUDA_VISIBLE_DEVICES is empty; batch 5: scripts/gain_probe.py);
     otherwise the profile's device (an unavailable accelerator is an error)."""
-    if getattr(args, "tiny", False) or getattr(args, "dry_run", False) or getattr(args, "finalize_only", False):
+    if getattr(args, "tiny", False) or getattr(args, "dry_run", False) or getattr(args, "finalize_only", False) or getattr(args, "cpu_only", False):
         return torch.device("cpu")
     return resolve_device(prof.device)
 

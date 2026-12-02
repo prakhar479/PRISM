@@ -385,3 +385,20 @@ def test_metric_vs_capture_blocks_and_l0_join():
     r = res.set_index("metric")
     assert abs(r.loc["gamma_generic", "rho"] - 1.0) < 1e-9 and r.loc["gamma_generic", "lo"] > 0.5 and abs(r.loc["fvu", "rho"]) < 0.9
     assert G.l0_of("x_big") == "big" and len(j) == 12
+
+
+def test_gain_probe_runs_without_a_gpu_under_a_cuda_profile(monkeypatch):
+    """Batch-3 server failure: the queue runs gain_probe with gpu: none (CUDA_VISIBLE_DEVICES empty) under the 'cuda' server profile; the Runner must not try to
+    resolve the accelerator (RuntimeError: profile asks for cuda but CUDA is not available -> exit 1 in GP_P30 / GP_P32 / GP_P35)."""
+    import types
+    import torch
+    from harness.profile import load_profile
+    from harness.run import pick_device
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    prof = load_profile("server")
+    assert prof.device == "cuda"
+    with pytest.raises(RuntimeError):
+        pick_device(prof, types.SimpleNamespace(tiny=False, dry_run=False, finalize_only=False))
+    assert pick_device(prof, types.SimpleNamespace(tiny=False, dry_run=False, finalize_only=False, cpu_only=True)).type == "cpu"
+    src = (ROOT / "scripts" / "gain_probe.py").read_text()
+    assert "cpu_only=True" in src                       # the script itself asks for it

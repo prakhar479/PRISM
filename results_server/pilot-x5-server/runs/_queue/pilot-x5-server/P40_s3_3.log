@@ -1,0 +1,81 @@
+
+=== attempt 1 2026-12-03 03:18:20 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch4/P40.yaml --profile server --stage 3 --worker P40_s3-3
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [02:20<11:12:01, 140.49s/it]Loading weights: 100%|██████████| 288/288 [02:20<00:00,  2.05it/s]  
+2026-12-03 03:21:13,313 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 03:21:13,574 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 03:21:13,819 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 03:21:15,643 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 03:22:41,009 INFO add_chain_L18_16k_l074 unit 1/3 (8 conditions, 57.1s)
+2026-12-03 03:23:30,011 INFO add_chain_L18_16k_l074__gain unit 3/3 (6 conditions, 47.1s)
+2026-12-03 03:24:20,760 INFO add_chain_L18_klft_L18_16k unit 3/3 (6 conditions, 47.4s)
+2026-12-03 03:25:23,943 INFO add_chain_L18_mseft_L18_16k unit 1/3 (8 conditions, 58.3s)
+2026-12-03 03:26:24,475 INFO add_chain_L18_mseft_L18_16k__gain unit 2/3 (8 conditions, 58.5s)
+2026-12-03 03:27:14,195 INFO add_chain_L18_klftd1_L18_16k unit 3/3 (6 conditions, 47.6s)
+2026-12-03 03:28:03,961 INFO add_chain_L18_klftd1_L18_16k__gain unit 3/3 (6 conditions, 47.6s)
+2026-12-03 03:29:10,317 INFO add_chain_L18_mseftd1_L18_16k__gain unit 1/3 (8 conditions, 58.3s)
+2026-12-03 03:30:15,414 INFO add_chain_L18_klftd3_L18_16k unit 1/3 (8 conditions, 58.3s)
+2026-12-03 03:31:16,083 INFO add_chain_L18_klftd3_L18_16k__gain unit 2/3 (8 conditions, 58.5s)
+2026-12-03 03:32:06,082 INFO add_chain_L18_klftd10_L18_16k unit 3/3 (6 conditions, 47.6s)
+2026-12-03 03:33:12,496 INFO add_chain_L18_klftr_L18_16k unit 1/3 (8 conditions, 58.3s)
+2026-12-03 03:34:13,094 INFO add_chain_L18_klftr_L18_16k__gain unit 2/3 (8 conditions, 58.5s)
+2026-12-03 03:35:13,879 INFO add_chain_L18_klftd3r_L18_16k unit 2/3 (8 conditions, 58.5s)
+2026-12-03 03:36:23,906 INFO add_chain_L18_16k_l074__dgain unit 1/3 (8 conditions, 58.1s)
+2026-12-03 03:37:24,338 INFO add_chain_L18_16k_l074__mgain unit 2/3 (8 conditions, 58.5s)
+2026-12-03 03:38:54,474 INFO people_cities_L12_16k_l082__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.8s)
+2026-12-03 03:40:49,751 INFO people_cities_L12_16k_l082__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 112.9s)
+2026-12-03 03:42:49,043 INFO people_cities_L12_klft_L12_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 112.6s)
+2026-12-03 03:44:44,896 INFO people_cities_L12_mseft_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 112.8s)
+2026-12-03 03:46:15,005 INFO people_cities_L12_mseft_L12_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.7s)
+2026-12-03 03:47:45,133 INFO people_cities_L12_klftd1_L12_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.7s)
+2026-12-03 03:49:15,245 INFO people_cities_L12_klftd1_L12_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.8s)
+2026-12-03 03:51:16,481 INFO people_cities_L12_mseftd1_L12_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 112.5s)
+2026-12-03 03:53:11,635 INFO people_cities_L12_klftd3_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 112.8s)
+2026-12-03 03:54:41,755 INFO people_cities_L12_klftd3_L12_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.7s)
+2026-12-03 03:56:36,921 INFO people_cities_L12_klftd10_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 112.8s)
+2026-12-03 03:58:34,359 INFO people_cities_L12_klftr_L12_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 112.7s)
+2026-12-03 04:00:29,530 INFO people_cities_L12_klftr_L12_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 112.8s)
+2026-12-03 04:01:59,610 INFO people_cities_L12_klftd3r_L12_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.7s)
+2026-12-03 04:03:29,690 INFO people_cities_L12_klftd3r_L12_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.8s)
+2026-12-03 04:04:59,742 INFO people_cities_L12_16k_l082__dgain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 87.8s)
+2026-12-03 04:05:05,052 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L18 on 300 train pairs
+2026-12-03 04:07:07,204 INFO DAS v2 k=8 kl epoch 1/10: loss 2.5499
+2026-12-03 04:07:35,830 INFO DAS v2 k=8 kl epoch 2/10: loss 1.7313
+2026-12-03 04:08:04,471 INFO DAS v2 k=8 kl epoch 3/10: loss 1.7962
+2026-12-03 04:08:33,110 INFO DAS v2 k=8 kl epoch 4/10: loss 1.6911
+2026-12-03 04:09:01,735 INFO DAS v2 k=8 kl epoch 5/10: loss 1.8447
+2026-12-03 04:09:30,388 INFO DAS v2 k=8 kl epoch 6/10: loss 1.7060
+2026-12-03 04:09:59,035 INFO DAS v2 k=8 kl epoch 7/10: loss 1.6741
+2026-12-03 04:10:27,688 INFO DAS v2 k=8 kl epoch 8/10: loss 1.7593
+2026-12-03 04:10:56,349 INFO DAS v2 k=8 kl epoch 9/10: loss 1.6424
+2026-12-03 04:11:25,006 INFO DAS v2 k=8 kl epoch 10/10: loss 1.5915
+2026-12-03 04:14:27,025 INFO people_cities_L18_16k_l074__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 57.4s)
+2026-12-03 04:15:41,466 INFO people_cities_L18_16k_l074__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.1s)
+2026-12-03 04:16:43,545 INFO people_cities_L18_klft_L18_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 58.9s)
+2026-12-03 04:18:01,423 INFO people_cities_L18_mseft_L18_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 72.4s)
+2026-12-03 04:19:16,385 INFO people_cities_L18_mseft_L18_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.6s)
+2026-12-03 04:20:17,714 INFO people_cities_L18_klftd1_L18_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 59.0s)
+2026-12-03 04:21:19,046 INFO people_cities_L18_klftd1_L18_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 59.0s)
+2026-12-03 04:22:40,462 INFO people_cities_L18_mseftd1_L18_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 72.3s)
+2026-12-03 04:23:55,476 INFO people_cities_L18_klftd3_L18_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.6s)
+2026-12-03 04:25:10,471 INFO people_cities_L18_klftd3_L18_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.6s)
+2026-12-03 04:26:32,269 INFO people_cities_L18_klftd10_L18_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 72.3s)
+2026-12-03 04:27:47,190 INFO people_cities_L18_klftr_L18_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.6s)
+2026-12-03 04:29:02,210 INFO people_cities_L18_klftr_L18_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.6s)
+2026-12-03 04:30:24,101 INFO people_cities_L18_klftd3r_L18_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 72.3s)
+2026-12-03 04:31:39,095 INFO people_cities_L18_16k_l074__dgain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.6s)
+2026-12-03 04:32:54,093 INFO people_cities_L18_16k_l074__mgain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 72.6s)
+2026-12-03 04:36:06,606 INFO people_cities_L24_16k_l073__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 31.1s)
+2026-12-03 04:36:38,667 INFO people_cities_L24_16k_l073__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 29.7s)
+2026-12-03 04:37:10,953 INFO people_cities_L24_klft_L24_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 30.0s)
+2026-12-03 04:37:51,988 INFO people_cities_L24_mseft_L24_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 32.0s)
+2026-12-03 04:38:26,548 INFO people_cities_L24_mseft_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 32.2s)
+2026-12-03 04:38:59,061 INFO people_cities_L24_klftd1_L24_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 30.2s)
+2026-12-03 04:39:39,850 INFO people_cities_L24_mseftd1_L24_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 32.1s)
+2026-12-03 04:40:16,791 INFO people_cities_L24_mseftd1_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 32.2s)
+2026-12-03 04:40:56,039 INFO people_cities_L24_klftd3_L24_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 32.1s)
+
+=== attempt 2 2026-12-03 04:41:02 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch4/P40.yaml --profile server --stage 3 --worker P40_s3-3
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [02:49<13:28:44, 169.08s/it]Loading weights: 100%|██████████| 288/288 [02:49<00:00,  1.70it/s]  
+2026-12-03 05:18:29,786 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 05:18:30,040 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 05:18:30,285 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"

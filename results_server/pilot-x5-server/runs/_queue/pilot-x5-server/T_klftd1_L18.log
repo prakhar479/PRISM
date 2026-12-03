@@ -1,0 +1,45 @@
+
+=== attempt 1 2026-12-03 01:18:12 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/train_dictionary.py --mode klft --layer 18 --width 16k --name klftd1_L18_16k --epochs 1 --diff-coef 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:11,  4.02it/s]Loading weights:  70%|███████   | 203/288 [00:00<00:00, 725.69it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 633.61it/s]
+2026-12-03 01:18:21,181 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 01:18:21,433 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 01:18:21,690 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 01:18:23,092 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 01:19:04,667 INFO klftd1_L18_16k before: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.545164739097037, 'ce_delta': 0.1712920236975197}
+/home2/raveeshvyas1410/prism-run/scripts/train_dictionary.py:215: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
+2026-12-03 01:19:06,177 INFO klftd1_L18_16k step 1/1500 loss 8.5369 kl 0.2124 mse 4.2685 (2s)
+2026-12-03 01:20:10,982 INFO klftd1_L18_16k step 51/1500 loss 8.7045 kl 0.1651 mse 4.3523 (66s)
+2026-12-03 01:21:16,116 INFO klftd1_L18_16k step 101/1500 loss 8.5899 kl 0.0995 mse 4.2949 (131s)
+2026-12-03 01:22:21,290 INFO klftd1_L18_16k step 151/1500 loss 9.5729 kl 0.2094 mse 4.7864 (197s)
+2026-12-03 01:23:26,446 INFO klftd1_L18_16k step 201/1500 loss 8.9188 kl 0.1551 mse 4.4594 (262s)
+2026-12-03 01:24:31,615 INFO klftd1_L18_16k step 251/1500 loss 9.3438 kl 0.1563 mse 4.6719 (327s)
+2026-12-03 01:25:36,884 INFO klftd1_L18_16k step 301/1500 loss 8.9291 kl 0.1757 mse 4.4645 (392s)
+2026-12-03 01:26:41,993 INFO klftd1_L18_16k step 351/1500 loss 8.5949 kl 0.1940 mse 4.2974 (457s)
+2026-12-03 01:27:47,145 INFO klftd1_L18_16k step 401/1500 loss 11.8997 kl 0.2647 mse 5.9499 (522s)
+2026-12-03 01:28:52,292 INFO klftd1_L18_16k step 451/1500 loss 8.6396 kl 0.1078 mse 4.3198 (588s)
+2026-12-03 01:29:57,464 INFO klftd1_L18_16k step 501/1500 loss 8.6483 kl 0.1005 mse 4.3241 (653s)
+2026-12-03 01:31:02,676 INFO klftd1_L18_16k step 551/1500 loss 10.0010 kl 0.1222 mse 5.0005 (718s)
+2026-12-03 01:32:07,874 INFO klftd1_L18_16k step 601/1500 loss 8.9271 kl 0.1409 mse 4.4635 (783s)
+2026-12-03 01:33:13,014 INFO klftd1_L18_16k step 651/1500 loss 9.7289 kl 0.1830 mse 4.8644 (848s)
+2026-12-03 01:34:18,215 INFO klftd1_L18_16k step 701/1500 loss 8.9722 kl 0.1301 mse 4.4861 (914s)
+2026-12-03 01:35:23,373 INFO klftd1_L18_16k step 751/1500 loss 9.2170 kl 0.1064 mse 4.6085 (979s)
+2026-12-03 01:36:28,547 INFO klftd1_L18_16k step 801/1500 loss 8.7314 kl 0.1140 mse 4.3657 (1044s)
+2026-12-03 01:37:33,735 INFO klftd1_L18_16k step 851/1500 loss 10.5533 kl 0.1930 mse 5.2766 (1109s)
+2026-12-03 01:38:38,875 INFO klftd1_L18_16k step 901/1500 loss 11.4181 kl 0.4233 mse 5.7091 (1174s)
+2026-12-03 01:39:44,052 INFO klftd1_L18_16k step 951/1500 loss 8.9296 kl 0.1094 mse 4.4648 (1239s)
+2026-12-03 01:40:49,195 INFO klftd1_L18_16k step 1001/1500 loss 12.7918 kl 0.2705 mse 6.3959 (1305s)
+2026-12-03 01:41:54,340 INFO klftd1_L18_16k step 1051/1500 loss 9.0364 kl 0.1493 mse 4.5182 (1370s)
+2026-12-03 01:42:59,585 INFO klftd1_L18_16k step 1101/1500 loss 9.9143 kl 0.1282 mse 4.9572 (1435s)
+2026-12-03 01:44:04,764 INFO klftd1_L18_16k step 1151/1500 loss 10.3204 kl 0.2138 mse 5.1602 (1500s)
+2026-12-03 01:45:09,927 INFO klftd1_L18_16k step 1201/1500 loss 9.7186 kl 0.1265 mse 4.8593 (1565s)
+2026-12-03 01:46:15,045 INFO klftd1_L18_16k step 1251/1500 loss 14.9718 kl 0.3288 mse 7.4859 (1630s)
+2026-12-03 01:47:20,208 INFO klftd1_L18_16k step 1301/1500 loss 10.1239 kl 0.1534 mse 5.0620 (1696s)
+2026-12-03 01:48:25,328 INFO klftd1_L18_16k step 1351/1500 loss 9.7024 kl 0.1471 mse 4.8512 (1761s)
+2026-12-03 01:49:30,481 INFO klftd1_L18_16k step 1401/1500 loss 10.4968 kl 0.2062 mse 5.2484 (1826s)
+2026-12-03 01:50:35,587 INFO klftd1_L18_16k step 1451/1500 loss 9.5603 kl 0.1977 mse 4.7802 (1891s)
+2026-12-03 01:51:39,407 INFO klftd1_L18_16k step 1500/1500 loss 9.2874 kl 0.1240 mse 4.6437 (1955s)
+2026-12-03 01:52:01,932 INFO klftd1_L18_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.534260108761671, 'ce_delta': 0.16038739336215382}
+2026-12-03 01:52:03,314 INFO klftd1_L18_16k -> /ssd_scratch/raveeshvyas1410/prism/cache/trained_dicts/klftd1_L18_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer

@@ -1,0 +1,178 @@
+
+=== attempt 1 2026-12-03 03:18:20 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch4/P40.yaml --profile server --stage 3 --worker P40_s3-0
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [02:20<11:12:13, 140.54s/it]Loading weights: 100%|██████████| 288/288 [02:20<00:00,  2.05it/s]  
+2026-12-03 03:21:13,323 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 03:21:13,579 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 03:21:13,818 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 03:21:15,692 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 03:22:46,904 INFO add_chain_L18_16k_l074 unit 2/3 (8 conditions, 62.7s)
+2026-12-03 03:23:56,027 INFO add_chain_L18_klft_L18_16k unit 2/3 (8 conditions, 64.0s)
+2026-12-03 03:24:51,012 INFO add_chain_L18_klft_L18_16k__gain unit 3/3 (6 conditions, 52.5s)
+2026-12-03 03:25:45,801 INFO add_chain_L18_mseft_L18_16k unit 3/3 (6 conditions, 52.6s)
+2026-12-03 03:26:40,295 INFO add_chain_L18_mseft_L18_16k__gain unit 3/3 (6 conditions, 52.6s)
+2026-12-03 03:27:58,245 INFO add_chain_L18_klftd1_L18_16k__gain unit 1/3 (8 conditions, 64.2s)
+2026-12-03 03:29:04,896 INFO add_chain_L18_mseftd1_L18_16k unit 2/3 (8 conditions, 64.7s)
+2026-12-03 03:30:21,599 INFO add_chain_L18_klftd3_L18_16k unit 2/3 (8 conditions, 64.4s)
+2026-12-03 03:31:16,537 INFO add_chain_L18_klftd3_L18_16k__gain unit 3/3 (6 conditions, 52.6s)
+2026-12-03 03:32:29,655 INFO add_chain_L18_klftd10_L18_16k__gain unit 1/3 (8 conditions, 64.5s)
+2026-12-03 03:33:36,578 INFO add_chain_L18_klftr_L18_16k unit 2/3 (8 conditions, 64.9s)
+2026-12-03 03:34:31,273 INFO add_chain_L18_klftr_L18_16k__gain unit 3/3 (6 conditions, 52.7s)
+2026-12-03 03:35:47,760 INFO add_chain_L18_klftd3r_L18_16k__gain unit 1/3 (8 conditions, 64.4s)
+2026-12-03 03:36:55,543 INFO add_chain_L18_16k_l074__dgain unit 2/3 (8 conditions, 65.8s)
+2026-12-03 03:39:05,350 INFO people_cities_L12_16k_l082__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.7s)
+2026-12-03 03:40:44,763 INFO people_cities_L12_16k_l082__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 97.1s)
+2026-12-03 03:42:24,979 INFO people_cities_L12_klft_L12_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 97.1s)
+2026-12-03 03:44:35,975 INFO people_cities_L12_mseft_L12_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.6s)
+2026-12-03 03:46:43,103 INFO people_cities_L12_mseft_L12_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.8s)
+2026-12-03 03:48:52,388 INFO people_cities_L12_klftd1_L12_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.6s)
+2026-12-03 03:50:59,546 INFO people_cities_L12_mseftd1_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.8s)
+2026-12-03 03:53:09,943 INFO people_cities_L12_klftd3_L12_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.7s)
+2026-12-03 03:55:16,999 INFO people_cities_L12_klftd3_L12_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.7s)
+2026-12-03 03:57:26,317 INFO people_cities_L12_klftd10_L12_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.7s)
+2026-12-03 03:59:33,390 INFO people_cities_L12_klftr_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.7s)
+2026-12-03 04:01:43,640 INFO people_cities_L12_klftd3r_L12_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.6s)
+2026-12-03 04:03:50,915 INFO people_cities_L12_klftd3r_L12_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.8s)
+2026-12-03 04:06:01,328 INFO people_cities_L12_16k_l082__mgain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.7s)
+2026-12-03 04:06:03,351 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for people_cities L18 on 300 train pairs
+2026-12-03 04:08:16,534 INFO DAS v2 k=8 kl epoch 1/10: loss 2.2230
+2026-12-03 04:08:47,806 INFO DAS v2 k=8 kl epoch 2/10: loss 1.7893
+2026-12-03 04:09:19,086 INFO DAS v2 k=8 kl epoch 3/10: loss 1.6418
+2026-12-03 04:09:50,375 INFO DAS v2 k=8 kl epoch 4/10: loss 1.6774
+2026-12-03 04:10:21,657 INFO DAS v2 k=8 kl epoch 5/10: loss 1.7302
+2026-12-03 04:10:52,949 INFO DAS v2 k=8 kl epoch 6/10: loss 1.8778
+2026-12-03 04:11:24,228 INFO DAS v2 k=8 kl epoch 7/10: loss 1.8591
+2026-12-03 04:11:55,519 INFO DAS v2 k=8 kl epoch 8/10: loss 1.7445
+2026-12-03 04:12:26,834 INFO DAS v2 k=8 kl epoch 9/10: loss 1.6289
+2026-12-03 04:12:58,053 INFO DAS v2 k=8 kl epoch 10/10: loss 1.7948
+2026-12-03 04:14:52,038 INFO people_cities_L18_16k_l074__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 79.8s)
+2026-12-03 04:16:15,470 INFO people_cities_L18_klft_L18_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.2s)
+2026-12-03 04:17:23,944 INFO people_cities_L18_klft_L18_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.3s)
+2026-12-03 04:18:31,640 INFO people_cities_L18_mseft_L18_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.4s)
+2026-12-03 04:19:39,364 INFO people_cities_L18_mseft_L18_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.3s)
+2026-12-03 04:21:09,091 INFO people_cities_L18_klftd1_L18_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.1s)
+2026-12-03 04:22:31,871 INFO people_cities_L18_mseftd1_L18_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.3s)
+2026-12-03 04:23:58,751 INFO people_cities_L18_klftd3_L18_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.1s)
+2026-12-03 04:25:06,397 INFO people_cities_L18_klftd3_L18_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.3s)
+2026-12-03 04:26:14,051 INFO people_cities_L18_klftd10_L18_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.3s)
+2026-12-03 04:27:21,718 INFO people_cities_L18_klftd10_L18_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.3s)
+2026-12-03 04:28:51,075 INFO people_cities_L18_klftr_L18_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.0s)
+2026-12-03 04:30:13,804 INFO people_cities_L18_klftd3r_L18_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.2s)
+2026-12-03 04:31:42,804 INFO people_cities_L18_16k_l074__dgain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.1s)
+2026-12-03 04:32:50,412 INFO people_cities_L18_16k_l074__mgain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.3s)
+2026-12-03 04:32:52,450 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for people_cities L24 on 300 train pairs
+2026-12-03 04:34:23,879 INFO DAS v2 k=8 kl epoch 1/10: loss 1.2841
+2026-12-03 04:34:31,338 INFO DAS v2 k=8 kl epoch 2/10: loss 1.1504
+2026-12-03 04:34:38,788 INFO DAS v2 k=8 kl epoch 3/10: loss 0.9537
+2026-12-03 04:34:46,257 INFO DAS v2 k=8 kl epoch 4/10: loss 0.8809
+2026-12-03 04:34:53,686 INFO DAS v2 k=8 kl epoch 5/10: loss 0.9777
+2026-12-03 04:35:01,106 INFO DAS v2 k=8 kl epoch 6/10: loss 0.9105
+2026-12-03 04:35:08,537 INFO DAS v2 k=8 kl epoch 7/10: loss 0.9427
+2026-12-03 04:35:15,967 INFO DAS v2 k=8 kl epoch 8/10: loss 1.1236
+2026-12-03 04:35:23,388 INFO DAS v2 k=8 kl epoch 9/10: loss 0.9985
+2026-12-03 04:35:30,820 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0001
+2026-12-03 04:36:17,379 INFO people_cities_L24_16k_l073__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.4s)
+2026-12-03 04:36:56,643 INFO people_cities_L24_klft_L24_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.5s)
+2026-12-03 04:37:34,680 INFO people_cities_L24_klft_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.6s)
+2026-12-03 04:38:19,897 INFO people_cities_L24_mseft_L24_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.4s)
+2026-12-03 04:38:57,875 INFO people_cities_L24_klftd1_L24_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.6s)
+2026-12-03 04:39:33,685 INFO people_cities_L24_klftd1_L24_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 33.4s)
+2026-12-03 04:40:09,491 INFO people_cities_L24_mseftd1_L24_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 33.4s)
+2026-12-03 04:40:56,776 INFO people_cities_L24_klftd3_L24_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.5s)
+2026-12-03 04:41:40,970 INFO people_cities_L24_klftd3_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.6s)
+2026-12-03 04:42:17,355 INFO people_cities_L24_klftd10_L24_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 33.4s)
+2026-12-03 04:42:55,705 INFO people_cities_L24_klftd10_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.7s)
+2026-12-03 04:43:34,141 INFO people_cities_L24_klftr_L24_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.7s)
+2026-12-03 04:44:10,226 INFO people_cities_L24_klftr_L24_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 33.4s)
+2026-12-03 04:44:54,972 INFO people_cities_L24_klftd3r_L24_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.4s)
+2026-12-03 04:45:45,198 INFO people_cities_L24_klftd3r_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.2s)
+2026-12-03 04:46:38,740 INFO people_cities_L24_16k_l073__dgain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 32.8s)
+2026-12-03 04:47:31,810 INFO people_cities_L24_16k_l073__mgain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.1s)
+2026-12-03 04:47:42,590 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for entity_track L12 on 300 train pairs
+2026-12-03 04:51:34,632 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0354
+2026-12-03 04:52:53,335 INFO DAS v2 k=8 kl epoch 2/10: loss 1.7120
+2026-12-03 04:54:12,109 INFO DAS v2 k=8 kl epoch 3/10: loss 1.6143
+2026-12-03 04:55:31,084 INFO DAS v2 k=8 kl epoch 4/10: loss 1.4161
+2026-12-03 04:56:49,954 INFO DAS v2 k=8 kl epoch 5/10: loss 1.2827
+2026-12-03 04:58:08,936 INFO DAS v2 k=8 kl epoch 6/10: loss 1.1552
+2026-12-03 04:59:28,266 INFO DAS v2 k=8 kl epoch 7/10: loss 1.1644
+2026-12-03 05:00:47,704 INFO DAS v2 k=8 kl epoch 8/10: loss 1.1403
+2026-12-03 05:02:06,972 INFO DAS v2 k=8 kl epoch 9/10: loss 0.9066
+2026-12-03 05:03:26,243 INFO DAS v2 k=8 kl epoch 10/10: loss 0.8397
+
+=== attempt 2 2026-12-03 05:05:26 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch4/P40.yaml --profile server --stage 3 --worker P40_s3-0
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [02:49<13:28:42, 169.07s/it]Loading weights: 100%|██████████| 288/288 [02:49<00:00,  1.70it/s]  
+2026-12-03 05:18:29,842 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 05:18:30,100 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 05:18:30,494 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 05:18:32,513 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 05:25:46,997 INFO entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 413.9s)
+2026-12-03 05:34:51,934 INFO entity_track_L12_16k_l082__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 534.5s)
+2026-12-03 05:43:46,847 INFO entity_track_L12_16k_l082__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 534.5s)
+2026-12-03 05:52:45,725 INFO entity_track_L12_klft_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 534.5s)
+2026-12-03 06:01:47,896 INFO entity_track_L12_klft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 533.5s)
+2026-12-03 06:08:43,263 INFO entity_track_L12_klft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 415.1s)
+2026-12-03 06:17:40,483 INFO entity_track_L12_mseft_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 533.6s)
+2026-12-03 06:26:56,644 INFO entity_track_L12_mseft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 533.9s)
+2026-12-03 06:33:51,542 INFO entity_track_L12_mseft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 414.7s)
+2026-12-03 06:42:47,835 INFO entity_track_L12_klftd1_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 532.7s)
+2026-12-03 06:51:48,943 INFO entity_track_L12_klftd1_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 533.3s)
+2026-12-03 06:58:44,749 INFO entity_track_L12_klftd1_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 415.6s)
+2026-12-03 07:07:42,331 INFO entity_track_L12_mseftd1_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 534.0s)
+2026-12-03 07:16:57,208 INFO entity_track_L12_mseftd1_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 533.6s)
+2026-12-03 07:25:58,797 INFO entity_track_L12_klftd3_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 533.8s)
+2026-12-03 07:32:54,450 INFO entity_track_L12_klftd3_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 415.4s)
+2026-12-03 07:41:51,787 INFO entity_track_L12_klftd3_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 533.8s)
+2026-12-03 07:50:52,582 INFO entity_track_L12_klftd10_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 533.1s)
+2026-12-03 07:57:47,708 INFO entity_track_L12_klftd10_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 414.9s)
+2026-12-03 08:06:44,896 INFO entity_track_L12_klftd10_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 533.7s)
+2026-12-03 08:15:46,337 INFO entity_track_L12_klftr_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 533.7s)
+2026-12-03 08:22:41,783 INFO entity_track_L12_klftr_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 415.2s)
+2026-12-03 08:31:38,874 INFO entity_track_L12_klftr_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 533.5s)
+2026-12-03 08:40:40,525 INFO entity_track_L12_klftd3r_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 534.0s)
+2026-12-03 08:47:35,673 INFO entity_track_L12_klftd3r_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 414.9s)
+2026-12-03 08:56:31,674 INFO entity_track_L12_klftd3r_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 532.5s)
+2026-12-03 09:05:31,828 INFO entity_track_L12_16k_l082__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 532.4s)
+2026-12-03 09:12:26,878 INFO entity_track_L12_16k_l082__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 414.8s)
+2026-12-03 09:21:23,637 INFO entity_track_L12_16k_l082__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 533.2s)
+2026-12-03 09:21:26,602 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for entity_track L18 on 300 train pairs
+2026-12-03 09:24:21,392 INFO DAS v2 k=8 kl epoch 1/10: loss 2.2949
+2026-12-03 09:25:05,665 INFO DAS v2 k=8 kl epoch 2/10: loss 1.9663
+2026-12-03 09:25:49,954 INFO DAS v2 k=8 kl epoch 3/10: loss 2.0948
+2026-12-03 09:26:34,233 INFO DAS v2 k=8 kl epoch 4/10: loss 1.9470
+2026-12-03 09:27:18,506 INFO DAS v2 k=8 kl epoch 5/10: loss 1.7182
+2026-12-03 09:28:02,804 INFO DAS v2 k=8 kl epoch 6/10: loss 1.6009
+2026-12-03 09:28:47,089 INFO DAS v2 k=8 kl epoch 7/10: loss 1.5450
+2026-12-03 09:29:31,381 INFO DAS v2 k=8 kl epoch 8/10: loss 1.5816
+2026-12-03 09:30:15,647 INFO DAS v2 k=8 kl epoch 9/10: loss 1.4076
+2026-12-03 09:30:59,936 INFO DAS v2 k=8 kl epoch 10/10: loss 1.3381
+2026-12-03 09:45:41,231 INFO entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 339.5s)
+2026-12-03 09:51:31,491 INFO entity_track_L18_16k_l074__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 342.4s)
+2026-12-03 09:56:10,575 INFO entity_track_L18_16k_l074__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 278.8s)
+2026-12-03 10:01:57,659 INFO entity_track_L18_klft_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.7s)
+2026-12-03 10:08:04,379 INFO entity_track_L18_klft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 342.2s)
+2026-12-03 10:12:44,071 INFO entity_track_L18_klft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 279.4s)
+2026-12-03 10:18:30,333 INFO entity_track_L18_mseft_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.6s)
+2026-12-03 10:24:37,819 INFO entity_track_L18_mseft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 341.8s)
+2026-12-03 10:29:17,030 INFO entity_track_L18_mseft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 278.9s)
+2026-12-03 10:35:03,372 INFO entity_track_L18_klftd1_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.7s)
+2026-12-03 10:41:10,849 INFO entity_track_L18_klftd1_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 341.8s)
+2026-12-03 10:45:49,904 INFO entity_track_L18_klftd1_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 278.8s)
+2026-12-03 10:51:36,494 INFO entity_track_L18_mseftd1_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.6s)
+2026-12-03 10:57:44,030 INFO entity_track_L18_mseftd1_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 341.6s)
+2026-12-03 11:03:47,537 INFO entity_track_L18_klftd3_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 341.9s)
+2026-12-03 11:08:26,426 INFO entity_track_L18_klftd3_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 278.6s)
+2026-12-03 11:14:12,771 INFO entity_track_L18_klftd3_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.8s)
+2026-12-03 11:20:04,363 INFO entity_track_L18_klftd10_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 342.7s)
+2026-12-03 11:24:43,607 INFO entity_track_L18_klftd10_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 279.0s)
+2026-12-03 11:30:30,163 INFO entity_track_L18_klftd10_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 343.0s)
+2026-12-03 11:36:33,938 INFO entity_track_L18_klftr_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 342.1s)
+2026-12-03 11:41:12,895 INFO entity_track_L18_klftr_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 278.7s)
+2026-12-03 11:46:59,291 INFO entity_track_L18_klftr_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.8s)
+2026-12-03 11:52:50,197 INFO entity_track_L18_klftd3r_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 342.7s)
+2026-12-03 11:57:29,324 INFO entity_track_L18_klftd3r_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 278.9s)
+2026-12-03 12:03:15,583 INFO entity_track_L18_klftd3r_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.7s)
+2026-12-03 12:09:19,843 INFO entity_track_L18_16k_l074__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 342.1s)
+2026-12-03 12:13:59,134 INFO entity_track_L18_16k_l074__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 279.0s)
+2026-12-03 12:19:45,646 INFO entity_track_L18_16k_l074__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 342.9s)
+2026-12-03 12:19:46,189 INFO P40 -> /home2/raveeshvyas1410/prism-run/runs/P40/2be38c91373e (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer

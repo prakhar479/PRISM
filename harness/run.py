@@ -71,6 +71,17 @@ def subthresh_key(alpha: float, slot: str, k: int) -> dict:
                 r=int(k), seed=-1)
 
 
+def rss_gb() -> float:
+    """Resident set size of this process in GiB (Linux /proc; 0.0 elsewhere): logged per cell so a growing worker is visible BEFORE the kernel kills it."""
+    try:
+        for ln in Path("/proc/self/status").read_text().splitlines():
+            if ln.startswith("VmRSS:"):
+                return float(ln.split()[1]) / 2 ** 20
+    except OSError:
+        pass
+    return 0.0
+
+
 def pick_device(prof, args) -> torch.device:
     """CPU for tiny runs, dry runs, --finalize-only and `cpu_only` (CPU-only queue jobs: no GPU slot, CUDA_VISIBLE_DEVICES is empty; batch 5: scripts/gain_probe.py);
     otherwise the profile's device (an unavailable accelerator is an error)."""
@@ -158,7 +169,17 @@ class Runner:
         self.timings: Dict[str, float] = {}
         self.checks: List[dict] = []
         gs = provenance.git_state()
-        ident = {"config": cfg.to_dict(), "commit": gs["commit"], "smoke": self.smoke, "tiny": self.tiny,
+        commit_id = gs["commit"]
+        resume = os.environ.get("HL_RESUME_COMMIT", "").strip()
+        if resume:                                   # batch 5: finish an interrupted run with NEWER code (a memory fix) in the SAME run directory
+            import re
+            if not re.fullmatch(r"[0-9a-f]{40}", resume):
+                raise SystemExit("HL_RESUME_COMMIT must be the full 40-hex commit id of the interrupted run (git rev-parse <short>)")
+            if resume != gs["commit"]:
+                log.warning("HL_RESUME_COMMIT: the run hash uses %s (the interrupted run's commit); the code is %s", resume[:10], gs["commit"][:10])
+                gs = dict(gs, resumed_from_commit=resume, code_commit=gs["commit"])
+            commit_id = resume
+        ident = {"config": cfg.to_dict(), "commit": commit_id, "smoke": self.smoke, "tiny": self.tiny,
                  "model_dtype": self.spec.dtype}
         self.run_hash = provenance.canonical_hash(ident)
         root = REPO_ROOT / "tests" / "_tiny_runs" if self.tiny else prof.root("runs_root")
@@ -916,6 +937,13 @@ class Runner:
         skipped = self.skipped_saes()
         missing = []
         for cell in self.cfg.cells:
+            # MEMORY (batch-4 / 5 server failures, exit -9): a Bundle holds the train spans of its cell (x, x_hat, eps of ~300 pairs: ~0.3-0.5 GB at d = 2304) and
+            # was kept for the whole run, so a worker with ~100 cells grew past the node's RAM (4 workers share one cgroup) and the kernel killed it. A cell
+            # is finished when the next one starts: drop its bundle (every cell has its own key; nothing reads it again).
+            if self.bundles:
+                self.bundles.clear()                         # also the other-task bundles a condition may have pulled in (cheap to rebuild: DAS is cached)
+                import gc
+                gc.collect()
             sid = self.sae_id(cell.layer, cell.sae)
             if sid.key in skipped:
                 log.warning("cell %s %s skipped: %s", cell.task, sid.key, skipped[sid.key])
@@ -998,6 +1026,7 @@ class Runner:
                     Par.release(cl_path)
                 log.info("%s unit %d/%d (%d conditions, %.1fs)", cell_key, u // UNIT_SIZE + 1,
                          (len(specs) + UNIT_SIZE - 1) // UNIT_SIZE, len(chunk), time.time() - t0)
+            log.info("cell %s done: process RSS %.1f GiB, %d bundles held", cell_key, rss_gb(), len(self.bundles))
             if self.code_set_log:                                    # latent sets of the code-level write-back (P0)
                 p = parts / f"{cell_key}.codesets.json"
                 old = json.loads(p.read_text()) if p.exists() else []

@@ -402,3 +402,40 @@ def test_gain_probe_runs_without_a_gpu_under_a_cuda_profile(monkeypatch):
     assert pick_device(prof, types.SimpleNamespace(tiny=False, dry_run=False, finalize_only=False, cpu_only=True)).type == "cpu"
     src = (ROOT / "scripts" / "gain_probe.py").read_text()
     assert "cpu_only=True" in src                       # the script itself asks for it
+
+
+@pytest.mark.slow
+def test_stage3_does_not_accumulate_bundles(tmp_path, monkeypatch):
+    """Server failure of batches 4 / 5 (exit -9, host RAM): the Runner kept every cell's Bundle (train spans) for the whole run. A cell's bundle must be gone
+    when the next cell starts, so a worker's memory does not grow with the number of cells."""
+    from harness import run as R
+    seen = []
+    orig = R.Runner.bundle
+
+    def spy(self, *a, **k):
+        seen.append(len(self.bundles))                   # bundles held BEFORE this one is built
+        return orig(self, *a, **k)
+    monkeypatch.setattr(R.Runner, "bundle", spy)
+    cfg = _atlas_cfg(tmp_path, layers=(1, 2, 3))
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
+    assert len(seen) >= 6 and max(seen) == 0, seen
+
+
+def test_resume_commit_keeps_the_run_hash(tmp_path, monkeypatch):
+    """HL_RESUME_COMMIT: newer code (a memory fix) continues the interrupted run's directory; the manifest's git block says so. Bad ids are refused."""
+    from harness import run as R
+    from harness.config import ExpConfig
+    from harness.profile import load_profile
+    import types
+    cfg = ExpConfig.load(_atlas_cfg(tmp_path, layers=(1,)))
+    args = types.SimpleNamespace(tiny=True, smoke=True, dry_run=True, finalize_only=False, worker=None, config="x", allow_dirty=True)
+    base = R.Runner(cfg, load_profile("dev"), args)
+    old = "0123456789abcdef0123456789abcdef01234567"
+    monkeypatch.setenv("HL_RESUME_COMMIT", old)
+    r = R.Runner(cfg, load_profile("dev"), args)
+    assert r.run_hash != base.run_hash and r.git["resumed_from_commit"] == old and r.git["code_commit"] == base.git["commit"]
+    monkeypatch.setenv("HL_RESUME_COMMIT", base.git["commit"])
+    assert R.Runner(cfg, load_profile("dev"), args).run_hash == base.run_hash
+    monkeypatch.setenv("HL_RESUME_COMMIT", "abc123")
+    with pytest.raises(SystemExit):
+        R.Runner(cfg, load_profile("dev"), args)

@@ -1,0 +1,40 @@
+# Batch 5, branch batch5-info-g3 (docs/NEXT_BATCH5_PLAN.md): INFORMATION OR CALIBRATION? One Slurm job: scripts/slurm_batch2.sbatch (it picks queue/pilot-x*-server.yaml; 4 x RTX 2080 Ti).
+# Any node: nothing here reuses another branch's caches (DAS rotations are refitted unless the node holds batch-2..4 caches of the same cells, then reused).
+#   P50  Gemma 3 1B, L7-22 x 3 tasks x {base + 8 rungs}                      216 cells
+#   P53  refusal (Gemma 3 1B-IT), L7/12/16/22 x {base + 6 rungs}              28 cells
+# The ladder: lin (ridge on x) | rlin (random map of lin size, the null) | linxh (on the reconstruction) | clin (on active codes) | zlin (on all pre-activations) | thr0 / thr50 / thr75 (thresholds scaled).
+# GP_* (CPU) wait for stage 3: they read the cached DAS rotations (along-U gain / cosine, sparse expressibility of the causal directions).
+# Rules: docs/NEXT_BATCH5_PLAN.md; analysis: scripts/make_repair.py (ladder verdicts X / Z / C) and scripts/make_gain.py (G9 length vs direction).
+tag: pilot-x7-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x7-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x7-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: P50_s1, config: configs/batch5/P50.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P53_s1, config: configs/batch5/P53.yaml, stage: "1", priority: 9, depends_on: [P50_s1]}
+
+  - {id: P50_s2, config: configs/batch5/P50.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P50_s1]}
+  - {id: P53_s2, config: configs/batch5/P53.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P53_s1]}
+
+  - {id: P50_s3, config: configs/batch5/P50.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P50_s2]}
+  - {id: P53_s3, config: configs/batch5/P53.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P53_s2, P50_s3]}
+
+  - {id: GP_P50, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch5/P50.yaml], depends_on: [P50_s3]}
+  - {id: PF_P50, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch5/P50.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P50_s2]}
+  - {id: GP_P53, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 8, args: [--config, configs/batch5/P53.yaml], depends_on: [P53_s3]}
+  - {id: PF_P53, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7,
+     args: [--config, configs/batch5/P53.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P53_s2]}
+
+  - {id: P50_fin, config: configs/batch5/P50.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P50_s3]}
+  - {id: P53_fin, config: configs/batch5/P53.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P53_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x7-server, --queue, queue/pilot-x7-server.yaml],
+     after_failed: true, depends_on: [P50_fin, P53_fin, GP_P50, GP_P53, PF_P50, PF_P53]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x7-server, --queue, queue/pilot-x7-server.yaml],
+     after_failed: true, depends_on: [bundle]}

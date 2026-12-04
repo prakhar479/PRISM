@@ -33,7 +33,8 @@ from harness.profile import REPO_ROOT, load_profile
 
 log = logging.getLogger("harness")
 FIELDS = ["task", "layer", "dict", "group", "n_pairs", "n_rows", "dx_energy_share", "gamma_whole", "gamma_rand_mean", "gamma_rand_sd",
-          "gamma_rand_k", "cos_err_dx", "rel_dx_err", "gamma_both", "gamma_switch", "gamma_nothr", "n_both", "n_switch", "switch_energy_share"]
+          "gamma_rand_k", "cos_err_dx", "rel_dx_err", "gamma_both", "gamma_switch", "gamma_nothr", "n_both", "n_switch", "switch_energy_share",
+          "gamma_U", "cos_U", "length_U", "n_U"]
 
 
 def gamma_stats(dx, dxh, rows_mask, n_random: int, k: int, seed: int):
@@ -55,6 +56,27 @@ def gamma_stats(dx, dxh, rows_mask, n_random: int, k: int, seed: int):
     cos = float((err * a).sum()) / max(1e-30, float(err.norm()) * float(a.norm()))
     return dict(gamma_whole=whole, gamma_rand_mean=float(np.nanmean(vals)), gamma_rand_sd=float(np.nanstd(vals)),
                 cos_err_dx=cos, rel_dx_err=float(err.norm() / a.norm()))
+
+
+def u_stats(dx, dxh, rows_mask, Us):
+    """The same gain / cosine / length, but ALONG THE TASK'S DAS SUBSPACE: P = U U^T per fitted rotation U [d, r] (mean over the rotations). This is the linear
+    part of what `capture` measures (feat_A_along_U writes P dx_hat where full_along_U writes P dx): batch-3 showed that gamma of the WHOLE difference does not explain
+    object tracking (gamma ~ 1 at every layer while its capture dips to 0.37), so the subspace-restricted version is the one to compare with capture."""
+    import torch
+    a, b = dx[rows_mask].double(), dxh[rows_mask].double()
+    out = []
+    for U in Us:
+        u = U.double()
+        pa, pb = a @ u, b @ u
+        den = float((pa * pa).sum())
+        if den <= 0:
+            continue
+        num, nb = float((pa * pb).sum()), float((pb * pb).sum())
+        out.append((num / den, num / max(1e-30, (den * nb) ** 0.5), nb / den))
+    if not out:
+        return {}
+    m = np.mean(out, axis=0)
+    return dict(gamma_U=float(m[0]), cos_U=float(m[1]), length_U=float(m[2]), n_U=len(out))
 
 
 def switch_stats(sae, xa, xb, rows_mask, step: int = 1024):
@@ -103,6 +125,7 @@ def main(argv=None) -> int:
     ap.add_argument("--n-random", type=int, default=20)
     ap.add_argument("--rank", type=int, default=8, help="dimension of the random subspaces")
     ap.add_argument("--smoke", action="store_true", help="the runner's smoke rows (same caches as a --smoke run)")
+    ap.add_argument("--no-u", action="store_true", help="skip the along-the-DAS-subspace statistics (they read the cached rotations)")
     ap.add_argument("--no-switch", action="store_true", help="skip the switch / threshold decomposition (needs the dictionary weights)")
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
@@ -157,6 +180,15 @@ def main(argv=None) -> int:
                 sae = b_ if getattr(b_, "kind", "jumprelu") == "jumprelu" and hasattr(b_, "W_enc_T") else None
             except Exception as ex:  # noqa: BLE001 - the decomposition is an extra: never block the gain numbers
                 log.warning("%s L%d: no switch decomposition (%s)", cell.task, cell.layer, type(ex).__name__)
+        Us = []                                                 # the cell's fitted DAS rotations (cached; never trained here)
+        if cfg.directions and not a.no_u:
+            try:
+                from harness.config import das_rank
+                R.finalizing = True
+                bun = R.bundle(cell.task, cell.layer, sid, cell.fit_families)
+                Us = [bun.dirs[e].r(das_rank(e)) for e in cfg.directions.estimators if e.startswith("das") and bun.dirs.get(e) is not None]
+            except Exception as ex:  # noqa: BLE001 - an extra: the whole-difference numbers must still be written
+                log.warning("%s L%d: no along-U statistics (%s: %s)", cell.task, cell.layer, type(ex).__name__, str(ex)[:120])
         dx, dxh = sp.x_A - sp.x_B, sp.xh_A - sp.xh_B
         last, ctx = row_mask(sp, "last")[:, 0] > 0, row_mask(sp, "ctx")[:, 0] > 0
         tot = float((dx.double() ** 2).sum())
@@ -169,6 +201,8 @@ def main(argv=None) -> int:
                 except Exception as ex:  # noqa: BLE001 - an extra: the gain numbers must still be written
                     log.warning("%s L%d %s: switch decomposition failed (%s: %s)", cell.task, cell.layer, name, type(ex).__name__, str(ex)[:120])
                     sae = None
+            if Us:
+                sw = {**sw, **u_stats(dx, dxh, m, Us)}
             rows_out.append({"task": cell.task, "layer": cell.layer, "dict": sid.key, "group": name, "n_pairs": len(idx),
                              "n_rows": int(m.sum()), "dx_energy_share": float((dx[m].double() ** 2).sum()) / max(1e-30, tot),
                              "gamma_rand_k": a.rank, **st, **sw})

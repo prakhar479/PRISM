@@ -156,6 +156,16 @@ def metric_vs_capture(pf: pd.DataFrame, cap: pd.DataFrame, n_boot=1000):
     return pd.DataFrame(rows), j
 
 
+def alignment(pg: pd.DataFrame) -> pd.DataFrame:
+    """From a gain-probe table (group all): gamma = <dxh, dx>/|dx|^2 splits into the LENGTH ratio |dxh|^2/|dx|^2 = rel^2 - 1 + 2 gamma and the COSINE
+    cos = gamma / sqrt(length ratio); gopt = <dxh, dx>/|dxh|^2 is the best scalar multiple of the reconstructed difference (> 1: too short, < 1: too long)."""
+    d = pg[pg.group == "all"].copy()
+    d["length_ratio"] = d.rel_dx_err ** 2 - 1 + 2 * d.gamma_whole
+    d["cos"] = d.gamma_whole / np.sqrt(d.length_ratio.clip(lower=1e-9))
+    d["gopt"] = d.gamma_whole / d.length_ratio.clip(lower=1e-9)
+    return d.groupby("layer")[["gamma_whole", "length_ratio", "cos", "gopt"]].mean()
+
+
 def md(df, digits=2):
     return ["```", *df.round(digits).to_string().splitlines(), "```", ""]
 
@@ -230,6 +240,10 @@ def main() -> int:
     try:
         pg = load_pg(root)
         for key in ("P30", "P35", "P42"):
+            if key in pg and "rel_dx_err" in pg[key]:
+                al = alignment(pg[key])
+                al.to_csv(out / f"G9_alignment_{key}.csv")
+                rep += [f"## G9 length vs direction of the reconstructed difference ({key}): gamma = cos x length; gopt < 1 = the reconstructed difference is already too LONG", "", *md(al), ""]
             if key in pg and "gamma_switch" in pg[key]:
                 sw = pg[key][pg[key].group == "all"].groupby("layer")[["gamma_whole", "gamma_both", "gamma_switch", "gamma_nothr", "n_both", "n_switch",
                                                                        "switch_energy_share"]].mean()

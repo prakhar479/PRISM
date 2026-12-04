@@ -89,8 +89,8 @@ def test_batch3_queue_selectors_and_smoke_recipes_match_cells():
     text = (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
     body = text[text.index("pilot-x3-server)"):text.index('*) echo "ERROR: no smoke recipe')]
     n = 0
-    for cmd in re.findall(r'"([^"]*configs/batch[234]/P\d+\.yaml[^"]*)"', body):
-        cfg = re.search(r"configs/batch[234]/P\d+\.yaml", cmd).group(0)
+    for cmd in re.findall(r'"([^"]*configs/batch[2345]/P\d+\.yaml[^"]*)"', body):
+        cfg = re.search(r"configs/batch[2345]/P\d+\.yaml", cmd).group(0)
         sels = re.findall(r"--only-sae (\S+)", cmd)
         if sels:
             n += 1
@@ -132,3 +132,20 @@ def test_batch4_p40_dictionaries_match_the_training_jobs():
     assert want == set(made) and len(want) == 24, want ^ set(made)
     assert "--diff-coef" in made["klftd3_L18_16k"] and made["klftd3_L18_16k"][made["klftd3_L18_16k"].index("--diff-coef") + 1] == "3"
     assert "--diff-coef" not in made["mseft_L12_16k"] and made["mseft_L12_16k"][1] == "mseft"
+
+
+def test_batch5_configs_are_generated_valid_and_dry_run(capsys):
+    from harness import run as R
+    from harness.config import ExpConfig, parse_das2
+    rc = subprocess.run([sys.executable, "scripts/make_batch5_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    files = sorted((ROOT / "configs" / "batch5").glob("P*.yaml"))
+    assert {f.stem for f in files} == {"P50", "P51", "P52", "P53", "P54"}
+    for p in files:
+        c = ExpConfig.load(p)
+        assert all(cell.role == "exploratory" for cell in c.cells)
+        assert all(parse_das2(e)["objective"] == "kl" for e in c.directions.estimators if e != "diffmean")
+        addons = {cell.sae.addon for cell in c.cells if cell.sae.addon}
+        assert {"lin", "linxh", "thr50"} <= addons, p
+        rc = R.main(["--config", str(p), "--profile", "server", "--dry-run"])
+        assert rc in (0, 2) and json.loads(capsys.readouterr().out)["jobs"], p

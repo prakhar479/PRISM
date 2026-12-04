@@ -291,3 +291,50 @@ def test_fit_addon_safe_falls_back_to_the_cpu_on_oom(base, monkeypatch):
     monkeypatch.setattr(Dct, "fit_addon", boom)
     with pytest.raises(ValueError):
         Dct.fit_addon_safe(base, mk, "gain", device="fake-cuda")
+
+
+# --------------------------------------------------------------------------- batch 5: information or calibration?
+def test_batch5_grammar():
+    assert Dct.parse_addon("rlin")["kind"] == "rlin" and not Dct.parse_addon("rlin")["needs_codes"]
+    assert Dct.parse_addon("linxh")["kind"] == "linxh" and not Dct.parse_addon("linxh")["needs_codes"]
+    z = Dct.parse_addon("zlin")
+    assert z["kind"] == "zlin" and z["needs_codes"]
+    t = Dct.parse_addon("thr50")
+    assert (t["kind"], t["k"], t["needs_codes"]) == ("thr", 50, True)
+    for bad in ("thr101", "thr", "thrx", "zlin3"):
+        with pytest.raises(ValueError):
+            Dct.parse_addon(bad)
+
+
+def test_thr_addon_decodes_the_subthreshold_part_and_linxh_reads_only_the_reconstruction(base):
+    from harness.sae import decompose
+    X = torch.cat(chunks(seed=4, n=600))
+    xh, eps, _ = decompose(base, X)
+    # thr100 is the dictionary itself, thr0 is the ReLU decode of the same encoder
+    a100 = Dct.AddonDict(base, "thr100", torch.zeros(1, 1), None, {})
+    assert float(a100.addon(X, eps).abs().max()) == 0.0
+    a0 = Dct.AddonDict(base, "thr0", torch.zeros(1, 1), None, {})
+    z = X @ base.W_enc_T.T + base.b_enc
+    relu_dec = torch.relu(z) @ base.W_dec + base.b_dec
+    assert torch.allclose(xh + a0.addon(X, eps), relu_dec, atol=1e-3)
+    # linxh and zlin fit and do not increase the fit error
+    xs = chunks(n=3000)
+    err = lambda mode: float((eps - Dct.AddonDict(base, mode, *(lambda f: (f["W"], f["c"], f["info"]))(Dct.fit_addon(base, xs, mode))).addon(X, eps)).pow(2).sum())
+    e0 = float(eps.pow(2).sum())
+    for mode in ("lin", "linxh", "zlin"):
+        assert err(mode) <= 1.02 * e0, mode
+    assert err("linxh") < e0                           # (which of lin / linxh is better depends on the dictionary: on a random one linxh wins)
+
+
+def test_rlin_is_a_random_map_of_lins_norm_with_lins_mean_correction(base):
+    xs = chunks(n=3000)
+    lin = Dct.fit_addon(base, xs, "lin")
+    r = Dct.fit_addon(base, chunks(n=3000), "rlin", seed=3)
+    assert abs(float(r["W"].norm()) - float(lin["W"].norm())) < 1e-3 * float(lin["W"].norm())
+    assert float((r["W"] - lin["W"]).norm()) > 0.5 * float(lin["W"].norm())                       # not lin
+    X = torch.cat(chunks(seed=8, n=1000))
+    from harness.sae import decompose
+    _, eps, _ = decompose(base, X)
+    a_l, a_r = (Dct.AddonDict(base, m, f["W"], f["c"], f["info"]) for m, f in (("lin", lin), ("rlin", r)))
+    assert torch.allclose(a_l.addon(X, eps).mean(0), a_r.addon(X, eps).mean(0), atol=0.5)          # same mean correction
+    assert float((eps - a_r.addon(X, eps)).pow(2).sum()) > float((eps - a_l.addon(X, eps)).pow(2).sum())    # an unfitted map repairs less

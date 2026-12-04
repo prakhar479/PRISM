@@ -4,6 +4,7 @@
 #   branch batch2-repair  queue/pilot-x2-server.yaml   S_* P23-P27 + fidelity (H1 sensitivity repair, H2, H5, H6)
 #   batch 3: batch3-mechanism queue/pilot-x3-server.yaml (P30-P33 + gain probe), batch3-repair2 queue/pilot-x4-server.yaml (P34, P36 + noise protocol)
 #   batch 4: batch4-train queue/pilot-x5-server.yaml (P40 + fine-tunes), batch4-atlas2 queue/pilot-x6-server.yaml (P42, P21, P43, P44)
+#   batch 5: batch5-info-g3 queue/pilot-x7-server.yaml (P50, P53), batch5-info-g2 queue/pilot-x8-server.yaml (P51, P52, P54): the information ladder
 # Designed for ~36 h on 4 x RTX 2080 Ti (limit 96 h); exploratory. Resumable: resubmitting skips finished units.
 #
 #   bash   scripts/slurm_batch2.sbatch --check                          # pre-flight checks only (login node is fine)
@@ -257,6 +258,24 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       wait
       lane 0 "$R configs/batch4/P43.yaml --only-sae dict=trained:pca_g2_L12_r64 --only-sae dict=trained:pca_g2_L6_r256" \
              "$PF --config configs/batch4/P43.yaml --only-sae dict=trained:pca_g2_L12_r64 --eval-set generic/pile10k_100x128.json" &
+      wait ;;
+    pilot-x7-server)
+      lane 0 "$R configs/batch5/P50.yaml --only-sae task=people_cities,layer=13" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P50.yaml --smoke --only-sae task=people_cities,layer=13" &
+      lane 1 "$R configs/batch5/P50.yaml --only-sae task=entity_track,layer=22,addon=NONE --only-sae task=entity_track,layer=22,addon=zlin --only-sae task=entity_track,layer=22,addon=thr0" \
+             "$PF --config configs/batch5/P50.yaml --only-sae task=people_cities,layer=13,addon=zlin --eval-set generic/pile10k_100x128_g3.json --diff-pairs 4" &
+      lane 2 "$R configs/batch5/P53.yaml --only-sae layer=12" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P53.yaml --smoke --only-sae layer=12" &
+      lane 3 "$R configs/batch5/P50.yaml --only-sae task=ioi_control,layer=7,addon=lin --only-sae task=ioi_control,layer=7,addon=linxh --only-sae task=ioi_control,layer=7,addon=clin --only-sae task=ioi_control,layer=7,addon=thr50" &
+      wait ;;
+    pilot-x8-server)
+      lane 0 "$R configs/batch5/P51.yaml --only-sae task=add_chain,layer=18" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P51.yaml --smoke --only-sae task=add_chain,layer=18" &
+      lane 1 "$R configs/batch5/P52.yaml --only-sae task=people_cities,layer=13" \
+             "$PF --config configs/batch5/P52.yaml --only-sae task=people_cities,layer=13,addon=zlin --eval-set generic/pile10k_100x128_g3.json --diff-pairs 4" &
+      lane 2 "$R configs/batch5/P54.yaml --only-sae task=people_cities,layer=12" \
+             "$PF --config configs/batch5/P54.yaml --only-sae task=people_cities,layer=12,addon=lin --eval-set generic/pile10k_100x128.json --diff-pairs 4" &
+      lane 3 "$R configs/batch5/P51.yaml --only-sae task=entity_track,layer=6,addon=NONE --only-sae task=entity_track,layer=6,addon=zlin --only-sae task=entity_track,layer=6,addon=thr0" &
       wait ;;
     *) echo "ERROR: no smoke recipe for queue tag $tag"; exit 1 ;;
   esac

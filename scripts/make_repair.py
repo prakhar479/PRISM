@@ -31,7 +31,9 @@ from harness import metrics as M
 
 GAP_MIN = 0.05
 CAP = "capture_feat_A_along_U"
-EXPS = ("P23", "P27", "P25", "P26", "P24", "P34", "P36")
+EXPS = ("P23", "P27", "P25", "P26", "P24", "P34", "P36", "P50", "P51", "P52", "P53", "P54")
+B5 = ("P50", "P51", "P52", "P53", "P54")                        # batch 5: the information ladder (lin / linxh / zlin / clin / thr<p>)
+LADDER = ("lin", "rlin", "linxh", "zlin", "clin", "thr0", "thr50", "thr75")
 B3 = ("P34", "P36")                                      # batch 3: the review-fixed rule (wsens in the best-of, 5 random draws, fail-closed, sanity cell)
 PRED = ("sens", "fis", "wsens")
 
@@ -166,6 +168,36 @@ def gain_rows(t: pd.DataFrame):
     return [(r.task, r.layer, r.addon, float(r.closure_ref), float(r.dcapture)) for r in g.itertuples()]
 
 
+def ladder(t: pd.DataFrame):
+    """Information ladder, one row per (task, layer, base dictionary): capture change (dcapture) and closure of each add-on of LADDER.
+    Verdict per row (pre-set, docs/NEXT_BATCH5_PLAN.md):
+      X     the missing part is information in x: lin raises capture by >= 0.15 and neither linxh (a function of the reconstruction) nor clin (active codes) by more than 0.05
+      Z     it sits in the SUB-threshold pre-activations: zlin raises capture by >= 0.15 and by >= half of what lin does (or thr50 >= 0.10)
+      C     calibration (a function of the reconstruction repairs it): linxh >= 0.15
+      none  nothing reaches 0.15
+    A verdict X / X* / Z only counts when the null rlin (a random map of lin's size) moves capture by less than 0.05; otherwise it is reported as 'M' (lin's effect is mechanical)."""
+    rows = []
+    for (task, layer, base), g in t[t.addon != ""].groupby(["task", "layer", "base"]):
+        d = {a: float(g[g.addon == a].dcapture.mean()) for a in LADDER if (g.addon == a).any()}
+        c = {a: float(g[g.addon == a].closure_ref.mean()) for a in LADDER if (g.addon == a).any()}
+        get = lambda a: d.get(a, np.nan)
+        lin, lx, zl, cl, t50, rl = get("lin"), get("linxh"), get("zlin"), get("clin"), get("thr50"), get("rlin")
+        if np.isfinite(rl) and rl >= 0.05 and max(lin, zl) >= 0.15:
+            v = "M"
+        elif lx >= 0.15:
+            v = "C"
+        elif zl >= 0.15 and (zl >= 0.5 * lin or t50 >= 0.10):
+            v = "Z"
+        elif lin >= 0.15 and not (lx > 0.05 or cl > 0.05):
+            v = "X"
+        elif lin >= 0.15:
+            v = "X*"                                 # lin works but a reconstruction-only map also moves capture by > 0.05
+        else:
+            v = "none"
+        rows.append({"task": task, "layer": layer, "base": base, **{f"d_{a}": d.get(a, np.nan) for a in LADDER}, **{f"clo_{a}": c.get(a, np.nan) for a in LADDER}, "verdict": v})
+    return pd.DataFrame(rows)
+
+
 def h2_verdict(t: pd.DataFrame):
     out = []
     for (task, layer), g in t[(t.exp == "P27") & (t.addon != "") & ~t.sae.str.contains("klft")].groupby(["task", "layer"]):
@@ -234,6 +266,12 @@ def main() -> int:
         cu.to_csv(out / f"repair_curves_{exp}.csv", index=False)
         report += [f"## {exp}", f"{len(t)} cells; base gaps: " + ", ".join(
             f"{r.task} L{r.layer} {r.gap:.3f}" for r in t[t.addon == ""].sort_values(["task", "layer"]).itertuples()), ""]
+        if exp in B5:
+            lt = ladder(t)
+            lt.to_csv(out / f"ladder_{exp}.csv", index=False)
+            vc = lt.verdict.value_counts().to_dict() if len(lt) else {}
+            report += [f"- **Information ladder on {exp}** (verdicts per (task, layer, dictionary): X = information in x, Z = sub-threshold pre-activations, C = calibration, none): {vc}", "",
+                       "  capture change (dcapture) by add-on:", "  ```", *("  " + ln for ln in lt.set_index(["task", "layer"])[[c for c in lt if c.startswith("d_")] + ["verdict"]].round(2).to_string().splitlines()), "  ```", ""]
         if exp in B3:
             rows, verdict = h1_rule(t, (32,), 1, require_ce=True)
             report += [f"- **H1 rule on {exp}** (k = 32; best of sens / fis / wsens vs var and the max upper CI over the five random draws; fail-closed on a missing CE cost): {verdict}"]

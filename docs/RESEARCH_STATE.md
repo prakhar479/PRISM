@@ -1,4 +1,4 @@
-# Research state, 2026-12-01 (everything done so far, and where it leads)
+# Research state, 2026-12-04 (updated; first written 2026-12-01) (everything done so far, and where it leads)
 
 The living, row-by-row record is docs/FINDINGS_CATALOGUE.md (S = findings, R = closed, O = open; never delete rows). This file is the narrative:
 what we ran, what it taught us, what we retracted, what the paper can claim today and what each pending run decides.
@@ -24,6 +24,13 @@ what we ran, what it taught us, what we retracted, what the paper can claim toda
 6. **The noise comparison was mislabelled and is corrected** (A3): Gemma 2 2B error is 1.9-5.4x MORE damaging than equal-norm noise (Gurnee's sign); Gemma 3 1B is less harmful (0.09-0.91x). The multilingual line (R3) is reopened as a modest effect (S6').
 7. **Protocol lessons** (S10, S20'): DAS capture moves 0.06-0.13 with objective x seed; require the kl objective, held-out validity, >= 3 independent seeds, rank/norm-matched random nulls; ties below ~0.07-0.1; dictionary-to-dictionary sd ~0.04; mask capture where the subspace's own effect is ~0 (EFFECT_MIN 0.15); use layer-block bootstrap for depth correlations.
 8. **Capability limits**: Gemma 3 1B is at chance on the running sum, 40% on people-cities, 62-70% on object tracking, 100% on IOI (S14); object tracking needs the no-default design (S12).
+
+## 2b. Update 2026-12-04 (batch 3 repair2, batch 3 mechanism, batch 4 partial; catalogue A4 / A5)
+- The "gain deficit" wording was wrong: the reconstructed difference has the right length and the wrong direction (cosine 0.55-0.67 at mid depth); no gain helps (R10).
+- The causal dark matter is information in x, not in the codes: ridge / network on x repairs it (+0.34-0.44 capture, lower CE), the same on the active codes or the reconstruction does not; the part that matters is high-rank (oracle top-variance k = 512 closes 9-94 %), label-free low-rank repair stays NO-GO (S31, S32, R9).
+- Difference-aware fine-tuning is a negative result (R11); KL fine-tuning helps a little, the MSE control not at all (S33).
+- Whole-difference gamma explains people-cities and IOI but not object tracking: the generic-deficit claim is qualified (C4); batch 5 measures gain / cosine ALONG the task subspace and runs the information ladder (rlin / linxh / clin / zlin / thr<p>).
+- docs/CLAIMS_LEDGER.md (every claim, status, objection, settling experiment) and docs/PAPER_PLAN.md (thesis, figures, timeline, gates) are the working documents for the paper.
 
 ## 3. Closed (do not spend compute): see catalogue B
 Binding blind spot (R1), magnitude goes dark (R2), error PCA finds the variable (R6), running sum on Gemma 3 (R7), single-vector steering on ordinal variables (R5), retracted PRISM claims (R8), **label-free low-rank repair of the feature-only gap (R9, new)**.

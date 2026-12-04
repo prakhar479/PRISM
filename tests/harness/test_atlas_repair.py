@@ -39,6 +39,12 @@ def test_make_atlas_on_tiny_runs(tmp_path, monkeypatch):
     rc = subprocess.run([sys.executable, "scripts/run_dict_fidelity.py", "--config", str(cfg), "--tiny", "--n-windows", "4", "--n-boot", "20",
                          "--extras", "--diff-pairs", "4", "--allow-dirty"], cwd=ROOT, capture_output=True, text=True)
     assert rc.returncode == 0, rc.stderr[-800:]
+    rc = subprocess.run([sys.executable, "scripts/gain_probe.py", "--config", str(cfg), "--tiny", "--smoke", "--n-random", "4", "--allow-dirty"],
+                        cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stderr[-800:]
+    pgrun = sorted((ROOT / "tests" / "_tiny_runs" / "PG").glob("*/manifest.json"), key=lambda q: q.stat().st_mtime)[-1].parent
+    pgt = pd.read_csv(pgrun / "gain_probe.csv")
+    assert np.isfinite(pgt[pgt.group == "all"].gamma_U).all() and (pgt[pgt.group == "all"].n_U == 2).all()          # along the two cached DAS rotations
     out = tmp_path / "atlas"
     sys.argv = ["make_atlas.py", "--runs", str(ROOT / "tests" / "_tiny_runs"), "--out", str(out), "--boot", "20"]
     assert ma.main() == 0
@@ -228,6 +234,7 @@ def test_gain_probe_on_the_placebo_set_tiny(tmp_path):
     t = pd.read_csv(run / "gain_probe.csv")
     assert set(t.group) == {"all", "ctx", "last"} and set(t.layer) == {1, 2} and np.isfinite(t[t.group == "all"].gamma_whole).all()
     assert abs(t[t.group == "ctx"].dx_energy_share.values[0] + t[t.group == "last"].dx_energy_share.values[0] - 1.0) < 1e-6
+    assert "gamma_U" in t                                   # stages 1-2 only (placebo): no cached rotation, so the along-U columns are empty by design
 
 
 def test_fidelity_protocol_controls_vanish_for_a_perfect_dictionary_and_separate_splice_from_noise():
@@ -439,3 +446,38 @@ def test_resume_commit_keeps_the_run_hash(tmp_path, monkeypatch):
     monkeypatch.setenv("HL_RESUME_COMMIT", "abc123")
     with pytest.raises(SystemExit):
         R.Runner(cfg, load_profile("dev"), args)
+
+
+def test_ladder_verdicts_and_alignment():
+    import pandas as pd
+    import make_repair as R
+    import make_gain as G
+
+    def row(addon, d):
+        return dict(task="t", layer=13, base="b", addon=addon, dcapture=d, closure_ref=d)
+    base = lambda **kw: pd.DataFrame([row(a, kw.get(a, 0.0)) for a in R.LADDER])
+    assert R.ladder(base(lin=0.4))["verdict"].iloc[0] == "X"
+    assert R.ladder(base(lin=0.4, zlin=0.35, thr50=0.2))["verdict"].iloc[0] == "Z"
+    assert R.ladder(base(lin=0.4, linxh=0.3))["verdict"].iloc[0] == "C"
+    assert R.ladder(base(lin=0.4, clin=0.1))["verdict"].iloc[0] == "X*"
+    assert R.ladder(base(lin=0.05))["verdict"].iloc[0] == "none"
+    assert R.ladder(base(lin=0.4, rlin=0.2))["verdict"].iloc[0] == "M"            # a random map of lin's size moves capture too: mechanical
+    assert R.ladder(base(lin=0.4, rlin=0.01))["verdict"].iloc[0] == "X"
+    pg = pd.DataFrame({"group": ["all"], "layer": [13], "gamma_whole": [0.6], "rel_dx_err": [np.sqrt(0.5)]})     # length ratio 0.5 - 1 + 1.2 = 0.7
+    a = G.alignment(pg).iloc[0]
+    assert abs(a.length_ratio - 0.7) < 1e-9 and abs(a.cos - 0.6 / np.sqrt(0.7)) < 1e-9 and abs(a.gopt - 0.6 / 0.7) < 1e-9
+
+
+def test_u_stats_planted():
+    import torch
+    import gain_probe as GP
+    g = torch.Generator().manual_seed(0)
+    dx = torch.randn(400, 16, generator=g)
+    U = torch.linalg.qr(torch.randn(16, 3, generator=g))[0]
+    P = U @ U.T
+    dxh = 0.5 * dx @ P + 2.0 * dx @ (torch.eye(16) - P)          # half length along U, double outside it
+    st = GP.u_stats(dx, dxh, torch.ones(400, dtype=torch.bool), [U])
+    assert abs(st["gamma_U"] - 0.5) < 1e-5 and abs(st["cos_U"] - 1.0) < 1e-5 and abs(st["length_U"] - 0.25) < 1e-5
+    rot = dx @ P + 0.3 * torch.randn(400, 16, generator=g) @ P
+    st2 = GP.u_stats(dx, rot, torch.ones(400, dtype=torch.bool), [U])
+    assert st2["cos_U"] < 0.99 and abs(st2["gamma_U"] - 1.0) < 0.1

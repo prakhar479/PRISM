@@ -1,0 +1,176 @@
+{
+ "exp_id": "PF",
+ "run_hash": "e5dfed8bca0d",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "fidelity.csv",
+ "config": {
+  "name": "dict_fidelity",
+  "identity": {
+   "exp": "PF",
+   "config": "P43",
+   "config_hash": "fefee62ea627",
+   "dicts": [
+    "L12_pca_g2_L12_r256",
+    "L12_pca_g2_L12_r64",
+    "L18_pca_g2_L18_r256",
+    "L18_pca_g2_L18_r64",
+    "L22_pca_g2_L22_r256",
+    "L22_pca_g2_L22_r64",
+    "L6_pca_g2_L6_r256",
+    "L6_pca_g2_L6_r64"
+   ],
+   "eval": "755b5b80a4fbf7d1",
+   "n_windows": null,
+   "extras": false,
+   "protocol": false,
+   "diff_pairs": 256,
+   "tiny": false
+  },
+  "source_config": "configs/batch4/P43.yaml"
+ },
+ "git": {
+  "commit": "78fd5534acab9fdab0f0eed31c93d3ae914e8856",
+  "branch": "HEAD",
+  "tags": [
+   "run-b4a-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "machine": {
+  "hostname": "gnode078",
+  "os": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_total_gb": 10.57,
+  "gpu_free_gb": 5.4,
+  "capability": "7.5",
+  "cudnn": 92400,
+  "nvidia_driver": "580.178.04\n580.178.04\n580.178.04\n580.178.04"
+ },
+ "model": {
+  "name": "gemma-2-2b",
+  "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "dicts": {
+  "L6_pca_g2_L6_r64": {
+   "layer": 6,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "01cfbe87d7f94a7f",
+   "source": "trained",
+   "name": "pca_g2_L6_r64",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  },
+  "L6_pca_g2_L6_r256": {
+   "layer": 6,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "eaccf90796eacf13",
+   "source": "trained",
+   "name": "pca_g2_L6_r256",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  },
+  "L12_pca_g2_L12_r64": {
+   "layer": 12,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "261ef2445c854305",
+   "source": "trained",
+   "name": "pca_g2_L12_r64",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  },
+  "L12_pca_g2_L12_r256": {
+   "layer": 12,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "4f867de5e6cd3b2a",
+   "source": "trained",
+   "name": "pca_g2_L12_r256",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  },
+  "L18_pca_g2_L18_r64": {
+   "layer": 18,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "a219b188c22e0e42",
+   "source": "trained",
+   "name": "pca_g2_L18_r64",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  },
+  "L18_pca_g2_L18_r256": {
+   "layer": 18,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "104f9214d43fbe78",
+   "source": "trained",
+   "name": "pca_g2_L18_r256",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  },
+  "L22_pca_g2_L22_r64": {
+   "layer": 22,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "9b5d6074d01c6e12",
+   "source": "trained",
+   "name": "pca_g2_L22_r64",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  },
+  "L22_pca_g2_L22_r256": {
+   "layer": 22,
+   "width": "16k",
+   "l0": 0,
+   "repo": "",
+   "revision": "69a3556854bae083",
+   "source": "trained",
+   "name": "pca_g2_L22_r256",
+   "arch": "npz",
+   "files": [],
+   "addon": ""
+  }
+ },
+ "created": "2026-12-03T16:30:30+0530",
+ "wall_time_s": 448.7
+}

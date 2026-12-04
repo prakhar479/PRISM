@@ -1,0 +1,20 @@
+
+=== attempt 1 2026-12-03 15:35:09 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch4/P43.yaml --profile server --stage 3 --worker P43_s3-3
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:29<2:19:52, 29.24s/it]Loading weights: 100%|██████████| 288/288 [00:29<00:00,  9.84it/s]
+2026-12-03 15:36:04,077 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 15:36:04,352 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 15:36:04,610 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 15:36:06,064 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 15:38:27,191 INFO people_cities_L6_pca_g2_L6_r256__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 121.9s)
+2026-12-03 15:47:45,604 INFO entity_track_L6_pca_g2_L6_r256__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 554.7s)
+2026-12-03 15:56:55,552 INFO entity_track_L12_pca_g2_L12_r64__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 536.0s)
+2026-12-03 16:06:04,945 INFO entity_track_L12_pca_g2_L12_r256__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 537.4s)
+2026-12-03 16:10:55,159 INFO entity_track_L18_pca_g2_L18_r64__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 281.3s)
+2026-12-03 16:16:48,574 INFO entity_track_L18_pca_g2_L18_r256__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 345.6s)
+2026-12-03 16:17:38,013 INFO add_chain_L22_pca_g2_L22_r256 unit 1/3 (8 conditions, 39.5s)
+2026-12-03 16:18:19,036 INFO add_chain_L22_pca_g2_L22_r256 unit 2/3 (8 conditions, 40.9s)
+2026-12-03 16:18:54,910 INFO add_chain_L22_pca_g2_L22_r256 unit 3/3 (6 conditions, 35.8s)
+2026-12-03 16:19:48,437 INFO people_cities_L22_pca_g2_L22_r256__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 50.2s)
+2026-12-03 16:23:26,804 INFO entity_track_L22_pca_g2_L22_r256__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 214.8s)
+2026-12-03 16:23:26,948 INFO P43 -> /home2/prakhar2218/PRISM/runs/P43/9d080b275202 (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer

@@ -1,0 +1,52 @@
+
+=== attempt 1 2026-12-04 10:20:32 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch2/P21.yaml --protocol --diff-pairs 256
+2026-12-04 10:20:38,194 INFO PF: 24 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:18,  3.65it/s]Loading weights:  89%|████████▉ | 257/288 [00:00<00:00, 862.42it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 717.37it/s]
+2026-12-04 10:20:45,086 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-04 10:20:45,339 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-04 10:20:45,586 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-04 10:20:46,951 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-04 10:21:04,675 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_2/width_16k/average_l0_141/params.npz "HTTP/1.1 302 Found"
+2026-12-04 10:21:04,926 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-04 10:23:54,152 INFO L2_16k_l0141: CE delta 0.0326, recovered(mean) 0.9956, FVU 0.1280, L0 142.7 (170s)
+2026-12-04 10:23:55,042 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_2/width_65k/average_l0_169/params.npz "HTTP/1.1 302 Found"
+2026-12-04 10:26:52,211 INFO L2_65k_l0169: CE delta 0.0147, recovered(mean) 0.9980, FVU 0.0779, L0 170.6 (177s)
+2026-12-04 10:28:45,871 INFO L4_16k_l0124: CE delta 0.0350, recovered(mean) 0.9964, FVU 0.1412, L0 133.6 (113s)
+2026-12-04 10:28:46,761 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_4/width_65k/average_l0_89/params.npz "HTTP/1.1 302 Found"
+2026-12-04 10:50:31,013 INFO L4_65k_l089: CE delta 0.0247, recovered(mean) 0.9975, FVU 0.1100, L0 93.3 (1305s)
+2026-12-04 10:52:25,797 INFO L6_16k_l070: CE delta 0.0646, recovered(mean) 0.9930, FVU 0.1894, L0 74.4 (114s)
+2026-12-04 10:52:26,767 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_6/width_65k/average_l0_56/params.npz "HTTP/1.1 302 Found"
+2026-12-04 10:52:27,029 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-04 11:03:06,903 INFO L6_65k_l056: CE delta 0.0444, recovered(mean) 0.9952, FVU 0.1509, L0 59.5 (640s)
+2026-12-04 11:05:02,649 INFO L8_16k_l071: CE delta 0.0757, recovered(mean) 0.9907, FVU 0.2014, L0 74.5 (115s)
+2026-12-04 11:05:03,550 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_8/width_65k/average_l0_59/params.npz "HTTP/1.1 302 Found"
+2026-12-04 11:10:16,059 INFO L8_65k_l059: CE delta 0.0577, recovered(mean) 0.9929, FVU 0.1635, L0 62.3 (313s)
+2026-12-04 11:12:13,540 INFO L10_16k_l077: CE delta 0.0957, recovered(mean) 0.9889, FVU 0.2348, L0 81.9 (117s)
+2026-12-04 11:12:14,465 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_10/width_65k/average_l0_66/params.npz "HTTP/1.1 302 Found"
+2026-12-04 11:12:14,701 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-04 11:15:10,807 INFO L10_65k_l066: CE delta 0.0634, recovered(mean) 0.9927, FVU 0.1974, L0 71.3 (177s)
+2026-12-04 11:17:08,251 INFO L12_16k_l082: CE delta 0.1167, recovered(mean) 0.9855, FVU 0.2447, L0 84.5 (117s)
+2026-12-04 11:19:21,054 INFO L12_65k_l072: CE delta 0.0830, recovered(mean) 0.9897, FVU 0.2091, L0 75.6 (132s)
+2026-12-04 11:21:21,196 INFO L14_16k_l084: CE delta 0.1283, recovered(mean) 0.9842, FVU 0.2362, L0 85.2 (120s)
+2026-12-04 11:21:22,121 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_14/width_65k/average_l0_73/params.npz "HTTP/1.1 302 Found"
+2026-12-04 11:24:08,828 INFO L14_65k_l073: CE delta 0.1025, recovered(mean) 0.9874, FVU 0.2071, L0 72.5 (167s)
+2026-12-04 11:26:10,361 INFO L16_16k_l078: CE delta 0.1549, recovered(mean) 0.9814, FVU 0.2185, L0 81.0 (121s)
+2026-12-04 11:26:11,263 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_16/width_65k/average_l0_69/params.npz "HTTP/1.1 302 Found"
+2026-12-04 11:32:01,941 INFO L16_65k_l069: CE delta 0.1161, recovered(mean) 0.9860, FVU 0.1859, L0 72.3 (351s)
+2026-12-04 11:34:03,114 INFO L18_16k_l074: CE delta 0.1716, recovered(mean) 0.9792, FVU 0.2021, L0 75.7 (120s)
+2026-12-04 11:36:20,032 INFO L18_65k_l064: CE delta 0.1301, recovered(mean) 0.9842, FVU 0.1689, L0 66.1 (136s)
+2026-12-04 11:38:24,155 INFO L20_16k_l071: CE delta 0.2008, recovered(mean) 0.9747, FVU 0.2154, L0 77.1 (123s)
+2026-12-04 11:38:25,041 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_20/width_65k/average_l0_61/params.npz "HTTP/1.1 302 Found"
+2026-12-04 11:38:25,272 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-04 11:50:28,425 INFO L20_65k_l061: CE delta 0.1598, recovered(mean) 0.9799, FVU 0.1796, L0 64.7 (724s)
+2026-12-04 11:50:29,343 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_22/width_16k/average_l0_72/params.npz "HTTP/1.1 302 Found"
+2026-12-04 12:04:12,810 INFO L22_16k_l072: CE delta 0.2425, recovered(mean) 0.9738, FVU 0.2370, L0 76.7 (824s)
+2026-12-04 12:04:14,227 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_22/width_65k/average_l0_62/params.npz "HTTP/1.1 302 Found"
+2026-12-04 12:04:14,466 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-04 12:19:50,619 INFO L22_65k_l062: CE delta 0.1922, recovered(mean) 0.9792, FVU 0.1980, L0 66.4 (937s)
+2026-12-04 12:21:56,650 INFO L24_16k_l073: CE delta 0.3400, recovered(mean) 0.9634, FVU 0.2484, L0 76.7 (125s)
+2026-12-04 12:21:57,540 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_24/width_65k/average_l0_63/params.npz "HTTP/1.1 302 Found"
+2026-12-04 12:21:57,772 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-04 12:28:21,284 INFO L24_65k_l063: CE delta 0.2605, recovered(mean) 0.9720, FVU 0.2107, L0 67.0 (384s)
+2026-12-04 12:28:22,005 INFO PF fb1d08429e29 -> /home2/raveeshvyas1410/prism-run/runs/PF/fb1d08429e29 (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

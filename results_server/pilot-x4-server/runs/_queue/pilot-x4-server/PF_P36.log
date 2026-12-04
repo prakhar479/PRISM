@@ -1,0 +1,50 @@
+
+=== attempt 1 2026-12-04 08:59:56 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch3/P36.yaml --protocol --diff-pairs 256
+2026-12-04 09:00:02,939 INFO PF: 40 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:17<1:24:59, 17.77s/it]Loading weights:  65%|██████▍   | 187/288 [00:18<00:06, 14.66it/s]Loading weights:  87%|████████▋ | 251/288 [00:25<00:03, 12.09it/s]Loading weights:  97%|█████████▋| 278/288 [00:27<00:00, 12.31it/s]Loading weights: 100%|██████████| 288/288 [00:27<00:00, 10.55it/s]
+2026-12-04 09:00:38,790 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-04 09:00:39,052 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-04 09:00:39,301 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-04 09:00:40,809 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-04 09:02:58,381 INFO L18_16k_l074: CE delta 0.1716, recovered(mean) 0.9792, FVU 0.2021, L0 75.7 (120s)
+2026-12-04 09:04:59,838 INFO L18_16k_l074__lin: CE delta 0.0959, recovered(mean) 0.9884, FVU 0.1262, L0 75.7 (121s)
+2026-12-04 09:07:01,071 INFO L18_16k_l074__gain: CE delta 0.1716, recovered(mean) 0.9792, FVU 0.2021, L0 75.7 (121s)
+2026-12-04 09:09:02,489 INFO L18_16k_l074__var32: CE delta 0.1673, recovered(mean) 0.9797, FVU 0.1984, L0 75.7 (121s)
+2026-12-04 09:11:03,939 INFO L18_16k_l074__fis8: CE delta 0.1708, recovered(mean) 0.9793, FVU 0.2018, L0 75.7 (121s)
+2026-12-04 09:13:05,452 INFO L18_16k_l074__fis32: CE delta 0.1666, recovered(mean) 0.9798, FVU 0.2011, L0 75.7 (121s)
+2026-12-04 09:15:06,833 INFO L18_16k_l074__wsens8: CE delta 0.1700, recovered(mean) 0.9794, FVU 0.2016, L0 75.7 (121s)
+2026-12-04 09:17:08,252 INFO L18_16k_l074__wsens32: CE delta 0.1657, recovered(mean) 0.9799, FVU 0.2003, L0 75.7 (121s)
+2026-12-04 09:19:09,678 INFO L18_16k_l074__sens32: CE delta 0.1658, recovered(mean) 0.9799, FVU 0.2001, L0 75.7 (121s)
+2026-12-04 09:21:10,977 INFO L18_16k_l074__owsens32: CE delta 0.1500, recovered(mean) 0.9818, FVU 0.1955, L0 75.7 (121s)
+2026-12-04 09:23:12,296 INFO L18_16k_l074__ofis32: CE delta 0.1520, recovered(mean) 0.9815, FVU 0.1984, L0 75.7 (121s)
+2026-12-04 09:25:13,572 INFO L18_16k_l074__ovar32: CE delta 0.1578, recovered(mean) 0.9808, FVU 0.1923, L0 75.7 (121s)
+2026-12-04 09:27:15,018 INFO L18_16k_l074__rnd32s0: CE delta 0.1696, recovered(mean) 0.9794, FVU 0.2010, L0 75.7 (121s)
+2026-12-04 09:29:16,311 INFO L18_16k_l074__rnd32s1: CE delta 0.1695, recovered(mean) 0.9794, FVU 0.2010, L0 75.7 (121s)
+2026-12-04 09:31:17,762 INFO L18_16k_l074__rnd32s2: CE delta 0.1696, recovered(mean) 0.9794, FVU 0.2010, L0 75.7 (121s)
+2026-12-04 09:33:19,135 INFO L18_16k_l074__rnd32s3: CE delta 0.1703, recovered(mean) 0.9793, FVU 0.2010, L0 75.7 (121s)
+2026-12-04 09:35:20,580 INFO L18_16k_l074__rnd32s4: CE delta 0.1697, recovered(mean) 0.9794, FVU 0.2010, L0 75.7 (121s)
+2026-12-04 09:37:21,976 INFO L18_16k_l074__ovar128: CE delta 0.1363, recovered(mean) 0.9834, FVU 0.1738, L0 75.7 (121s)
+2026-12-04 09:39:23,294 INFO L18_16k_l074__ovar512: CE delta 0.0857, recovered(mean) 0.9896, FVU 0.1227, L0 75.7 (121s)
+2026-12-04 09:41:24,411 INFO L18_16k_l074__ovar2304: CE delta 0.0000, recovered(mean) 1.0000, FVU 0.0000, L0 75.7 (120s)
+2026-12-04 09:43:22,744 INFO L12_16k_l082: CE delta 0.1167, recovered(mean) 0.9855, FVU 0.2447, L0 84.5 (118s)
+2026-12-04 09:45:20,156 INFO L12_16k_l082__lin: CE delta 0.0582, recovered(mean) 0.9928, FVU 0.1285, L0 84.5 (117s)
+2026-12-04 09:47:17,232 INFO L12_16k_l082__gain: CE delta 0.1162, recovered(mean) 0.9856, FVU 0.2447, L0 84.5 (116s)
+2026-12-04 09:49:14,467 INFO L12_16k_l082__var32: CE delta 0.1132, recovered(mean) 0.9860, FVU 0.2403, L0 84.5 (117s)
+2026-12-04 09:51:11,713 INFO L12_16k_l082__fis8: CE delta 0.1152, recovered(mean) 0.9857, FVU 0.2444, L0 84.5 (117s)
+2026-12-04 09:53:08,758 INFO L12_16k_l082__fis32: CE delta 0.1124, recovered(mean) 0.9861, FVU 0.2435, L0 84.5 (116s)
+2026-12-04 09:55:05,852 INFO L12_16k_l082__wsens8: CE delta 0.1147, recovered(mean) 0.9858, FVU 0.2442, L0 84.5 (116s)
+2026-12-04 09:57:02,839 INFO L12_16k_l082__wsens32: CE delta 0.1119, recovered(mean) 0.9861, FVU 0.2426, L0 84.5 (116s)
+2026-12-04 09:58:59,709 INFO L12_16k_l082__sens32: CE delta 0.1123, recovered(mean) 0.9861, FVU 0.2424, L0 84.5 (116s)
+2026-12-04 10:00:56,659 INFO L12_16k_l082__owsens32: CE delta 0.1010, recovered(mean) 0.9875, FVU 0.2373, L0 84.5 (116s)
+2026-12-04 10:02:53,713 INFO L12_16k_l082__ofis32: CE delta 0.1025, recovered(mean) 0.9873, FVU 0.2405, L0 84.5 (116s)
+2026-12-04 10:04:51,028 INFO L12_16k_l082__ovar32: CE delta 0.1068, recovered(mean) 0.9868, FVU 0.2336, L0 84.5 (117s)
+2026-12-04 10:06:48,457 INFO L12_16k_l082__rnd32s0: CE delta 0.1149, recovered(mean) 0.9858, FVU 0.2431, L0 84.5 (117s)
+2026-12-04 10:08:45,835 INFO L12_16k_l082__rnd32s1: CE delta 0.1141, recovered(mean) 0.9859, FVU 0.2431, L0 84.5 (117s)
+2026-12-04 10:10:43,257 INFO L12_16k_l082__rnd32s2: CE delta 0.1148, recovered(mean) 0.9858, FVU 0.2431, L0 84.5 (117s)
+2026-12-04 10:12:40,568 INFO L12_16k_l082__rnd32s3: CE delta 0.1153, recovered(mean) 0.9857, FVU 0.2431, L0 84.5 (117s)
+2026-12-04 10:14:38,034 INFO L12_16k_l082__rnd32s4: CE delta 0.1147, recovered(mean) 0.9858, FVU 0.2431, L0 84.5 (117s)
+2026-12-04 10:16:35,218 INFO L12_16k_l082__ovar128: CE delta 0.0887, recovered(mean) 0.9890, FVU 0.2128, L0 84.5 (117s)
+2026-12-04 10:18:32,423 INFO L12_16k_l082__ovar512: CE delta 0.0513, recovered(mean) 0.9936, FVU 0.1534, L0 84.5 (117s)
+2026-12-04 10:20:29,481 INFO L12_16k_l082__ovar2304: CE delta 0.0000, recovered(mean) 1.0000, FVU 0.0000, L0 84.5 (116s)
+2026-12-04 10:20:30,209 INFO PF bb201270b3cd -> /home2/raveeshvyas1410/prism-run/runs/PF/bb201270b3cd (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

@@ -1,0 +1,23 @@
+
+=== attempt 1 2026-12-03 14:51:32 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/fit_sensitivity.py --model gemma-3-1b-pt --revision fcf18a2a879aab110ca39f8bffbccd5d49d8eb29 --layers 7 13 15 17 22 --generic generic/pile10k_6000x128_skip100_g3.json
+2026-12-03 14:51:40,346 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 14:51:40,589 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 14:51:42,638 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 4787.12it/s]
+2026-12-03 14:51:43,323 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-03 14:51:43,703 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 14:51:43,948 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 14:51:46,038 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-03 14:51:54,557 INFO sensitivity: 2000 windows, layers [15]
+2026-12-03 14:51:55,215 INFO sensitivity 0/2000 windows (492 rows)
+2026-12-03 14:52:19,037 INFO sensitivity 200/2000 windows (25092 rows)
+2026-12-03 14:52:43,409 INFO sensitivity 400/2000 windows (49692 rows)
+2026-12-03 14:53:08,193 INFO sensitivity 600/2000 windows (74292 rows)
+2026-12-03 14:53:33,059 INFO sensitivity 800/2000 windows (98892 rows)
+2026-12-03 14:53:57,988 INFO sensitivity 1000/2000 windows (123492 rows)
+2026-12-03 14:54:22,896 INFO sensitivity 1200/2000 windows (148092 rows)
+2026-12-03 14:54:47,814 INFO sensitivity 1400/2000 windows (172692 rows)
+2026-12-03 14:55:12,782 INFO sensitivity 1600/2000 windows (197292 rows)
+2026-12-03 14:55:37,711 INFO sensitivity 1800/2000 windows (221892 rows)
+2026-12-03 14:56:02,177 INFO layer 15: trace(F) 0.0004643 over 246000 rows
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

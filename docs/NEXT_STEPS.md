@@ -28,6 +28,12 @@ sbatch scripts/slurm_batch2.sbatch                              # same command a
 Priority if you have ONE free box: batch5-info-g3 (it settles the central claim; Gemma 3 is where the dip is).
 After: `bash scripts/slurm_batch2.sbatch --record && git push -u origin HEAD`; tell me the results branch.
 
+## B2. If a batch-5 (or any) unit fails
+```bash
+python scripts/rerun_plan.py --queue queue/pilot-x7-server.yaml        # on the box that ran it; reads runs/_queue/<tag>/queue_status.md and the unit logs
+```
+It prints each failed / skipped unit with its cause (exit -9 = host RAM, CUDA out of memory, last traceback line) and the exact rerun command (`HL_RESUME_COMMIT=<old commit> ONLY=<ids>`). The batch-5 GP jobs (CPU, minutes) must be rerun after stage 3 completes: `ONLY=GP_P50,GP_P53` (x7) / `ONLY=GP_P51,GP_P52,GP_P54` (x8); they now also write the along-subspace gain / cosine and the sparse-expressibility columns. See docs/WRAPUP_PLAN.md.
+
 ## C. Not blocking
 batch3-repair2 / batch3-mechanism boxes are free. Optional later: Gemma 2 PCA at matched FVU; a second dictionary seed for the ladder.
 

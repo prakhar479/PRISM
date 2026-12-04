@@ -34,7 +34,7 @@ from harness.profile import REPO_ROOT, load_profile
 log = logging.getLogger("harness")
 FIELDS = ["task", "layer", "dict", "group", "n_pairs", "n_rows", "dx_energy_share", "gamma_whole", "gamma_rand_mean", "gamma_rand_sd",
           "gamma_rand_k", "cos_err_dx", "rel_dx_err", "gamma_both", "gamma_switch", "gamma_nothr", "n_both", "n_switch", "switch_energy_share",
-          "gamma_U", "cos_U", "length_U", "n_U"]
+          "gamma_U", "cos_U", "length_U", "n_U", "atom_r2_k1", "atom_r2_k5", "atom_r2_k20", "atom_r2_rand_k5", "atom_r2_rand_k20", "atom_top1_cos"]
 
 
 def gamma_stats(dx, dxh, rows_mask, n_random: int, k: int, seed: int):
@@ -77,6 +77,42 @@ def u_stats(dx, dxh, rows_mask, Us):
         return {}
     m = np.mean(out, axis=0)
     return dict(gamma_U=float(m[0]), cos_U=float(m[1]), length_U=float(m[2]), n_U=len(out))
+
+
+def atom_stats(sae, Us, ks=(1, 5, 20), n_rand: int = 20, seed: int = 0):
+    """SPARSE EXPRESSIBILITY of the causal subspace: can each unit direction u of a fitted DAS rotation be written as a combination of a FEW decoder atoms?
+    Orthogonal matching pursuit over the decoder rows W_dec [n, d] (normalised): atom_r2_k<k> = 1 - |u - A c|^2 for the k atoms picked (mean over the columns of all
+    rotations); atom_top1_cos = max |cos(u, atom)|; the same for random unit directions (atom_r2_rand_k<k>: the baseline of a direction with no relation to the
+    dictionary). A causal direction that is NOT sparsely expressible cannot be carried by a few active latents -- the direct test of 'the information is not in
+    the features' at the level of the dictionary's atoms."""
+    import torch
+    W = sae.W_dec.detach().float().cpu()
+    W = W / W.norm(dim=1, keepdim=True).clamp_min(1e-8)
+    kmax = max(ks)
+
+    def omp(u):
+        r, sup, out = u.clone(), [], {}
+        for step in range(kmax):
+            sc = (W @ r).abs()
+            if sup:
+                sc[sup] = -1
+            sup.append(int(sc.argmax()))
+            A = W[sup].T
+            c = torch.linalg.lstsq(A, u[:, None]).solution[:, 0]
+            r = u - A @ c
+            if step + 1 in ks:
+                out[step + 1] = 1.0 - float(r.pow(2).sum())
+        return out
+    cols = [U[:, j].float().cpu() / U[:, j].float().norm().clamp_min(1e-8) for U in Us for j in range(U.shape[1])]
+    if not cols:
+        return {}
+    res = [omp(u) for u in cols]
+    g = torch.Generator().manual_seed(seed)
+    rnd = [omp(torch.nn.functional.normalize(torch.randn(W.shape[1], generator=g), dim=0)) for _ in range(n_rand)]
+    top1 = float(np.mean([float((W @ u).abs().max()) for u in cols]))
+    f = lambda L, k: float(np.mean([x[k] for x in L]))
+    return {"atom_r2_k1": f(res, 1), "atom_r2_k5": f(res, 5), "atom_r2_k20": f(res, 20), "atom_r2_rand_k5": f(rnd, 5), "atom_r2_rand_k20": f(rnd, 20),
+            "atom_top1_cos": top1}
 
 
 def switch_stats(sae, xa, xb, rows_mask, step: int = 1024):
@@ -192,6 +228,7 @@ def main(argv=None) -> int:
         dx, dxh = sp.x_A - sp.x_B, sp.xh_A - sp.xh_B
         last, ctx = row_mask(sp, "last")[:, 0] > 0, row_mask(sp, "ctx")[:, 0] > 0
         tot = float((dx.double() ** 2).sum())
+        atom_cache = None
         for name, m in (("all", torch.ones_like(last)), ("ctx", ctx), ("last", last)):
             st = gamma_stats(dx, dxh, m, a.n_random, a.rank, seed=cell.layer * 131 + 7)
             sw = {}
@@ -203,6 +240,10 @@ def main(argv=None) -> int:
                     sae = None
             if Us:
                 sw = {**sw, **u_stats(dx, dxh, m, Us)}
+                if sae is not None and name == "all":
+                    atom_cache = atom_cache or atom_stats(sae, Us)
+                if atom_cache:
+                    sw = {**sw, **atom_cache}
             rows_out.append({"task": cell.task, "layer": cell.layer, "dict": sid.key, "group": name, "n_pairs": len(idx),
                              "n_rows": int(m.sum()), "dx_energy_share": float((dx[m].double() ** 2).sum()) / max(1e-30, tot),
                              "gamma_rand_k": a.rank, **st, **sw})

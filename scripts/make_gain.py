@@ -166,6 +166,26 @@ def alignment(pg: pd.DataFrame) -> pd.DataFrame:
     return d.groupby("layer")[["gamma_whole", "length_ratio", "cos", "gopt"]].mean()
 
 
+def along_u(pg: pd.DataFrame, cap: pd.DataFrame, n_boot: int = 1000):
+    """The subspace-resolved mechanism table. pg: gain-probe table with gamma_U / cos_U / length_U / atom_* (base cells, group all); cap: task, layer, capture.
+    Returns (per (task, layer) table, correlations): Spearman of capture with gamma_U, cos_U and the sparse-expressibility excess (atom_r2_k5 - atom_r2_rand_k5)
+    per task and pooled (layer-block bootstrap CIs). A causal direction that is not sparsely expressible (low excess) or whose reconstructed difference is
+    misaligned (low cos_U) should coincide with low capture."""
+    d = pg[(pg.group == "all") & ~pg["dict"].astype(str).str.contains("__")].copy()
+    if "gamma_U" not in d or d.gamma_U.notna().sum() == 0:
+        return pd.DataFrame(), pd.DataFrame()
+    d["atom_excess"] = d.atom_r2_k5 - d.atom_r2_rand_k5
+    j = d.merge(cap, on=["task", "layer"])
+    rows = []
+    for name, g in list(j.groupby("task")) + [("pooled", j)]:
+        for col in ("gamma_U", "cos_U", "length_U", "atom_excess", "atom_r2_k5", "gamma_whole"):
+            if col in g and g[col].notna().sum() >= 6:
+                rho, lo, hi = block_boot_rho(g.layer, g[col], g.capture, n_boot)
+                rows.append({"task": name, "metric": col, "n": int(g[col].notna().sum()), "rho": rho, "lo": lo, "hi": hi})
+    keep = ["task", "layer", "capture", "gamma_whole", "gamma_U", "cos_U", "length_U", "atom_r2_k1", "atom_r2_k5", "atom_r2_k20", "atom_r2_rand_k5", "atom_excess", "atom_top1_cos"]
+    return j[[c for c in keep if c in j]].sort_values(["task", "layer"]), pd.DataFrame(rows)
+
+
 def md(df, digits=2):
     return ["```", *df.round(digits).to_string().splitlines(), "```", ""]
 
@@ -253,6 +273,20 @@ def main() -> int:
                 rep += [f"## G6 where the reconstruction loses the size of a difference ({key}; gamma = <dxh, dx>/|dx|^2, mean over tasks)", "", *md(sw),
                         f"- dead-zone share at the dip layers: removing the JumpReLU threshold recovers {share:.2f} of the missing gain -> "
                         + ("the DEAD ZONE (thresholding) drives the deficit" if share >= 0.5 else "shrinkage of active magnitudes / feature splitting, not the threshold"), ""]
+        for key, cfgname in (("P30", "P30"), ("P50", "P50"), ("P51", "P51"), ("P42", "P42")):
+            if key in pg and "gamma_U" in pg[key] and cfgname in runs:
+                try:
+                    capc = position_table(runs[cfgname], 1).rename(columns={"capture_all": "capture"}) if cfgname in ("P30", "P42") else \
+                        mr.cell_rows(runs[cfgname], 1, cfgname).query("addon == ''")
+                    capc = capc.groupby(["task", "layer"]).capture.mean().reset_index()
+                    tab, cor = along_u(pg[key], capc, a.boot * 5)
+                    if len(tab):
+                        tab.to_csv(out / f"G10_along_U_{key}.csv", index=False)
+                        cor.to_csv(out / f"G10_along_U_correlations_{key}.csv", index=False)
+                        rep += [f"## G10 along the task subspace ({key}): gain / cosine of the reconstructed difference and sparse expressibility of the DAS directions vs capture", "",
+                                *md(tab.set_index(["task", "layer"])), "Spearman with capture (3-layer-block bootstrap):", *md(cor.set_index(["task", "metric"]))]
+                except Exception as ex:  # noqa: BLE001
+                    rep += [f"## G10 {key} failed ({type(ex).__name__}: {ex})", ""]
         if "P30" in pg and "P32" in pg:
             m = placebo_compare(pg["P30"], pg["P32"])
             m.to_csv(out / "G3_placebo_gain.csv", index=False)

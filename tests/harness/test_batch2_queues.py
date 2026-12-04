@@ -149,3 +149,33 @@ def test_batch5_configs_are_generated_valid_and_dry_run(capsys):
         assert {"lin", "linxh", "thr50"} <= addons, p
         rc = R.main(["--config", str(p), "--profile", "server", "--dry-run"])
         assert rc in (0, 2) and json.loads(capsys.readouterr().out)["jobs"], p
+
+
+STATUS_SAMPLE = """# Queue pilot-x5-server
+
+updated 2026-12-03 12:20:14 IST; slots ['0', '1', '2', '3']
+
+| unit | status | attempts | slots | note |
+|---|---|---|---|---|
+| P40_s2[0] | done | 1 | 0 | 4.0 min |
+| P40_s3[0] | done | 2 | 1 | 434.4 min |
+| P40_s3[1] | failed | 2 | 3 | exit -9 |
+| P40_s3[3] | failed | 2 | 0 | exit -9 |
+| GP_P40 | failed | 2 |  | exit 1 |
+| P40_fin | skipped | 0 |  | a dependency failed |
+| publish | running | 1 |  |  |
+"""
+
+
+def test_rerun_plan_maps_failed_units_to_only_ids(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import rerun_plan as RP
+    q = yaml.safe_load((ROOT / "queue" / "pilot-x5-server.yaml").read_text()) if (ROOT / "queue" / "pilot-x5-server.yaml").exists() else \
+        {"tag": "t", "jobs": [{"id": i} for i in ("P40_s3", "P40_fin", "GP_P40", "bundle", "publish")]}
+    rows = RP.parse_status(STATUS_SAMPLE)
+    assert len(rows) == 7 and rows[2]["unit"] == "P40_s3[1]"
+    (tmp_path / "GP_P40.log").write_text("Traceback ...\nRuntimeError: profile asks for cuda but CUDA is not available\n")
+    report, only = RP.plan({"jobs": [{"id": i} for i in ("P40_s3", "P40_fin", "GP_P40", "bundle", "publish")]}, rows, tmp_path)
+    assert only == ["P40_fin", "GP_P40"]                       # workers collapse into the finalize job, the probe is its own id; publish is not rerun
+    txt = {u: c for u, _, c in report}
+    assert "HOST RAM" in txt["P40_s3[1]"] and "profile asks for cuda" in txt["GP_P40"] and "dependency" in txt["P40_fin"]

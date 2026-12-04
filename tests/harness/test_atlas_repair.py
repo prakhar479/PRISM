@@ -481,3 +481,32 @@ def test_u_stats_planted():
     rot = dx @ P + 0.3 * torch.randn(400, 16, generator=g) @ P
     st2 = GP.u_stats(dx, rot, torch.ones(400, dtype=torch.bool), [U])
     assert st2["cos_U"] < 0.99 and abs(st2["gamma_U"] - 1.0) < 0.1
+
+
+def test_atom_stats_sparse_vs_dense_directions():
+    """A direction that IS one atom is perfectly expressible at k = 1; a random direction is not (baseline ~ k / d); a 3-atom direction is at k = 5."""
+    import torch
+    import gain_probe as GP
+    from harness import dicts as Dct
+    sae = Dct.random_dict(64, 256, "jumprelu", seed=2, thr=0.1)
+    W = torch.nn.functional.normalize(sae.W_dec.float(), dim=1)
+    u1 = W[7][:, None]
+    s1 = GP.atom_stats(sae, [u1], n_rand=8)
+    assert s1["atom_r2_k1"] > 0.999 and s1["atom_top1_cos"] > 0.999 and s1["atom_r2_rand_k5"] < 0.6
+    u3 = torch.nn.functional.normalize(W[3] + W[40] + W[99], dim=0)[:, None]
+    s3 = GP.atom_stats(sae, [u3], n_rand=8)
+    assert s3["atom_r2_k1"] < 0.9 and s3["atom_r2_k5"] > 0.999 and s3["atom_r2_k20"] >= s3["atom_r2_k5"] - 1e-9
+
+
+def test_along_u_correlations():
+    import pandas as pd
+    import make_gain as G
+    rows, caps = [], []
+    for task in ("a", "b"):
+        for L in range(10):
+            rows.append(dict(task=task, layer=L, dict="d", group="all", gamma_whole=0.5, gamma_U=0.1 * L, cos_U=0.1 * L + 0.2, length_U=1.0,
+                             atom_r2_k5=0.05 * L + 0.1, atom_r2_rand_k5=0.05, atom_r2_k1=0.0, atom_r2_k20=0.5, atom_top1_cos=0.3))
+            caps.append(dict(task=task, layer=L, capture=0.08 * L))
+    tab, cor = G.along_u(pd.DataFrame(rows), pd.DataFrame(caps), n_boot=50)
+    r = cor.set_index(["task", "metric"]).rho
+    assert abs(r[("pooled", "gamma_U")] - 1.0) < 1e-9 and abs(r[("a", "atom_excess")] - 1.0) < 1e-9 and len(tab) == 20

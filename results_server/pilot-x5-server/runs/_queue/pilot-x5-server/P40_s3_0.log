@@ -1,0 +1,213 @@
+
+=== attempt 1 2026-12-05 04:42:33 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch4/P40.yaml --profile server --stage 3 --worker P40_s3-0
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:01<06:54,  1.44s/it]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 195.84it/s]
+2026-12-05 04:43:02,555 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-05 04:43:02,801 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-05 04:43:03,051 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-05 04:43:04,601 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-05 04:44:34,835 INFO add_chain_L18_16k_l074 unit 1/3 (8 conditions, 62.7s)
+2026-12-05 04:44:34,836 INFO cell add_chain_L18_16k_l074 done: process RSS 5.8 GiB, 1 bundles held
+2026-12-05 04:44:37,448 INFO cell add_chain_L18_16k_l074__gain done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 04:45:44,976 INFO add_chain_L18_klft_L18_16k unit 1/3 (8 conditions, 64.0s)
+2026-12-05 04:45:44,977 INFO cell add_chain_L18_klft_L18_16k done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 04:46:40,918 INFO add_chain_L18_klft_L18_16k__gain unit 3/3 (6 conditions, 52.6s)
+2026-12-05 04:46:40,918 INFO cell add_chain_L18_klft_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:47:36,083 INFO add_chain_L18_mseft_L18_16k unit 3/3 (6 conditions, 52.5s)
+2026-12-05 04:47:36,084 INFO cell add_chain_L18_mseft_L18_16k done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:48:30,935 INFO add_chain_L18_mseft_L18_16k__gain unit 3/3 (6 conditions, 52.6s)
+2026-12-05 04:48:30,935 INFO cell add_chain_L18_mseft_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:48:33,246 INFO cell add_chain_L18_klftd1_L18_16k done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:49:39,943 INFO add_chain_L18_klftd1_L18_16k__gain unit 1/3 (8 conditions, 64.6s)
+2026-12-05 04:49:39,945 INFO cell add_chain_L18_klftd1_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:50:47,015 INFO add_chain_L18_mseftd1_L18_16k unit 2/3 (8 conditions, 64.7s)
+2026-12-05 04:50:47,016 INFO cell add_chain_L18_mseftd1_L18_16k done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:50:49,300 INFO cell add_chain_L18_mseftd1_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:51:58,638 INFO add_chain_L18_klftd3_L18_16k unit 1/3 (8 conditions, 64.6s)
+2026-12-05 04:51:58,639 INFO cell add_chain_L18_klftd3_L18_16k done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:53:05,977 INFO add_chain_L18_klftd3_L18_16k__gain unit 2/3 (8 conditions, 64.7s)
+2026-12-05 04:53:05,977 INFO cell add_chain_L18_klftd3_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:53:08,912 INFO cell add_chain_L18_klftd10_L18_16k done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:54:19,050 INFO add_chain_L18_klftd10_L18_16k__gain unit 1/3 (8 conditions, 64.5s)
+2026-12-05 04:54:19,051 INFO cell add_chain_L18_klftd10_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:55:14,634 INFO add_chain_L18_klftr_L18_16k unit 3/3 (6 conditions, 52.6s)
+2026-12-05 04:55:14,635 INFO cell add_chain_L18_klftr_L18_16k done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:56:10,864 INFO add_chain_L18_klftr_L18_16k__gain unit 3/3 (6 conditions, 52.6s)
+2026-12-05 04:56:10,865 INFO cell add_chain_L18_klftr_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:57:06,098 INFO add_chain_L18_klftd3r_L18_16k unit 3/3 (6 conditions, 52.6s)
+2026-12-05 04:57:06,099 INFO cell add_chain_L18_klftd3r_L18_16k done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:57:08,722 INFO cell add_chain_L18_klftd3r_L18_16k__gain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:58:19,408 INFO add_chain_L18_16k_l074__dgain unit 1/3 (8 conditions, 64.5s)
+2026-12-05 04:58:19,409 INFO cell add_chain_L18_16k_l074__dgain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:59:26,439 INFO add_chain_L18_16k_l074__mgain unit 2/3 (8 conditions, 64.6s)
+2026-12-05 04:59:26,440 INFO cell add_chain_L18_16k_l074__mgain done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 04:59:29,355 INFO cell people_cities_L12_16k_l082__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:01:37,547 INFO people_cities_L12_16k_l082__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.6s)
+2026-12-05 05:01:37,548 INFO cell people_cities_L12_16k_l082__gain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:03:45,886 INFO people_cities_L12_klft_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.7s)
+2026-12-05 05:03:45,887 INFO cell people_cities_L12_klft_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:05:26,642 INFO people_cities_L12_klft_L12_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 97.0s)
+2026-12-05 05:05:26,642 INFO cell people_cities_L12_klft_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:05:29,444 INFO cell people_cities_L12_mseft_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:07:41,414 INFO people_cities_L12_mseft_L12_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.5s)
+2026-12-05 05:07:41,416 INFO cell people_cities_L12_mseft_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:09:49,103 INFO people_cities_L12_klftd1_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.7s)
+2026-12-05 05:09:49,104 INFO cell people_cities_L12_klftd1_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:09:52,007 INFO cell people_cities_L12_klftd1_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:12:00,161 INFO people_cities_L12_mseftd1_L12_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.5s)
+2026-12-05 05:12:00,162 INFO cell people_cities_L12_mseftd1_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:14:07,882 INFO people_cities_L12_mseftd1_L12_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.7s)
+2026-12-05 05:14:07,882 INFO cell people_cities_L12_mseftd1_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:14:10,771 INFO cell people_cities_L12_klftd3_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:16:18,975 INFO people_cities_L12_klftd3_L12_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.5s)
+2026-12-05 05:16:18,976 INFO cell people_cities_L12_klftd3_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:18:26,772 INFO people_cities_L12_klftd10_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.8s)
+2026-12-05 05:18:26,773 INFO cell people_cities_L12_klftd10_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:20:06,657 INFO people_cities_L12_klftd10_L12_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 97.0s)
+2026-12-05 05:20:06,657 INFO cell people_cities_L12_klftd10_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:20:09,364 INFO cell people_cities_L12_klftr_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:22:17,697 INFO people_cities_L12_klftr_L12_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.6s)
+2026-12-05 05:22:17,698 INFO cell people_cities_L12_klftr_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:24:25,475 INFO people_cities_L12_klftd3r_L12_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.8s)
+2026-12-05 05:24:25,476 INFO cell people_cities_L12_klftd3r_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:24:28,294 INFO cell people_cities_L12_klftd3r_L12_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:26:36,576 INFO people_cities_L12_16k_l082__dgain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 124.6s)
+2026-12-05 05:26:36,577 INFO cell people_cities_L12_16k_l082__dgain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:28:44,243 INFO people_cities_L12_16k_l082__mgain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 124.8s)
+2026-12-05 05:28:44,244 INFO cell people_cities_L12_16k_l082__mgain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:28:47,143 INFO cell people_cities_L18_16k_l074__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:30:09,890 INFO people_cities_L18_16k_l074__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.1s)
+2026-12-05 05:30:09,891 INFO cell people_cities_L18_16k_l074__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:31:18,971 INFO people_cities_L18_klft_L18_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.2s)
+2026-12-05 05:31:18,972 INFO cell people_cities_L18_klft_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:32:27,822 INFO people_cities_L18_klft_L18_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.2s)
+2026-12-05 05:32:27,823 INFO cell people_cities_L18_klft_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:32:30,570 INFO cell people_cities_L18_mseft_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:33:58,201 INFO people_cities_L18_mseft_L18_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.0s)
+2026-12-05 05:33:58,202 INFO cell people_cities_L18_mseft_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:35:21,266 INFO people_cities_L18_klftd1_L18_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.1s)
+2026-12-05 05:35:21,267 INFO cell people_cities_L18_klftd1_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:35:24,229 INFO cell people_cities_L18_klftd1_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:36:51,039 INFO people_cities_L18_mseftd1_L18_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.0s)
+2026-12-05 05:36:51,040 INFO cell people_cities_L18_mseftd1_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:36:54,196 INFO cell people_cities_L18_mseftd1_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:38:20,922 INFO people_cities_L18_klftd3_L18_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 79.9s)
+2026-12-05 05:38:20,923 INFO cell people_cities_L18_klftd3_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:39:44,187 INFO people_cities_L18_klftd3_L18_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.3s)
+2026-12-05 05:39:44,187 INFO cell people_cities_L18_klftd3_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:40:52,646 INFO people_cities_L18_klftd10_L18_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.2s)
+2026-12-05 05:40:52,647 INFO cell people_cities_L18_klftd10_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:40:55,733 INFO cell people_cities_L18_klftd10_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:42:22,513 INFO people_cities_L18_klftr_L18_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.1s)
+2026-12-05 05:42:22,514 INFO cell people_cities_L18_klftr_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:43:45,971 INFO people_cities_L18_klftr_L18_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.3s)
+2026-12-05 05:43:45,972 INFO cell people_cities_L18_klftr_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:44:54,452 INFO people_cities_L18_klftd3r_L18_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 65.3s)
+2026-12-05 05:44:54,452 INFO cell people_cities_L18_klftd3r_L18_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:44:57,541 INFO cell people_cities_L18_klftd3r_L18_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:46:24,556 INFO people_cities_L18_16k_l074__dgain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 80.1s)
+2026-12-05 05:46:24,557 INFO cell people_cities_L18_16k_l074__dgain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:47:47,887 INFO people_cities_L18_16k_l074__mgain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 80.2s)
+2026-12-05 05:47:47,888 INFO cell people_cities_L18_16k_l074__mgain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:47:50,935 INFO cell people_cities_L24_16k_l073__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:48:29,480 INFO people_cities_L24_16k_l073__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.6s)
+2026-12-05 05:48:29,481 INFO cell people_cities_L24_16k_l073__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:49:05,922 INFO people_cities_L24_klft_L24_16k__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 33.5s)
+2026-12-05 05:49:05,922 INFO cell people_cities_L24_klft_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:49:08,992 INFO cell people_cities_L24_klft_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:49:51,730 INFO people_cities_L24_mseft_L24_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.5s)
+2026-12-05 05:49:51,731 INFO cell people_cities_L24_mseft_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:50:30,812 INFO people_cities_L24_mseft_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.7s)
+2026-12-05 05:50:30,813 INFO cell people_cities_L24_mseft_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:50:33,731 INFO cell people_cities_L24_klftd1_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:51:16,894 INFO people_cities_L24_klftd1_L24_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.5s)
+2026-12-05 05:51:16,895 INFO cell people_cities_L24_klftd1_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:51:55,572 INFO people_cities_L24_mseftd1_L24_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.7s)
+2026-12-05 05:51:55,573 INFO cell people_cities_L24_mseftd1_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:52:32,177 INFO people_cities_L24_mseftd1_L24_16k__gain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 33.5s)
+2026-12-05 05:52:32,177 INFO cell people_cities_L24_mseftd1_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:52:35,127 INFO cell people_cities_L24_klftd3_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:53:19,003 INFO people_cities_L24_klftd3_L24_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.5s)
+2026-12-05 05:53:19,004 INFO cell people_cities_L24_klftd3_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:53:57,618 INFO people_cities_L24_klftd10_L24_16k__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.7s)
+2026-12-05 05:53:57,619 INFO cell people_cities_L24_klftd10_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:54:00,621 INFO cell people_cities_L24_klftd10_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 05:54:42,859 INFO people_cities_L24_klftr_L24_16k__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.5s)
+2026-12-05 05:54:42,860 INFO cell people_cities_L24_klftr_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:55:21,653 INFO people_cities_L24_klftr_L24_16k__gain__fit-pc_en__eval-pc_en unit 2/3 (8 conditions, 35.6s)
+2026-12-05 05:55:21,653 INFO cell people_cities_L24_klftr_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:55:24,644 INFO cell people_cities_L24_klftd3r_L24_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:56:08,291 INFO people_cities_L24_klftd3r_L24_16k__gain__fit-pc_en__eval-pc_en unit 1/3 (8 conditions, 35.4s)
+2026-12-05 05:56:08,292 INFO cell people_cities_L24_klftd3r_L24_16k__gain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:56:44,515 INFO people_cities_L24_16k_l073__dgain__fit-pc_en__eval-pc_en unit 3/3 (6 conditions, 33.4s)
+2026-12-05 05:56:44,516 INFO cell people_cities_L24_16k_l073__dgain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 05:56:47,486 INFO cell people_cities_L24_16k_l073__mgain__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 06:05:51,665 INFO entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 535.8s)
+2026-12-05 06:05:51,666 INFO cell entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 06:05:55,747 INFO cell entity_track_L12_16k_l082__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 06:15:00,242 INFO entity_track_L12_klft_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 535.8s)
+2026-12-05 06:15:00,244 INFO cell entity_track_L12_klft_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 06:24:01,711 INFO entity_track_L12_klft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 536.4s)
+2026-12-05 06:24:01,712 INFO cell entity_track_L12_klft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 06:24:05,655 INFO cell entity_track_L12_mseft_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 06:33:23,695 INFO entity_track_L12_mseft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 535.8s)
+2026-12-05 06:33:23,697 INFO cell entity_track_L12_mseft_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.7 GiB, 1 bundles held
+2026-12-05 06:42:23,846 INFO entity_track_L12_klftd1_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 536.2s)
+2026-12-05 06:42:23,847 INFO cell entity_track_L12_klftd1_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 06:42:27,595 INFO cell entity_track_L12_klftd1_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 06:51:31,615 INFO entity_track_L12_mseftd1_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 536.1s)
+2026-12-05 06:51:31,616 INFO cell entity_track_L12_mseftd1_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 07:00:31,887 INFO entity_track_L12_mseftd1_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 536.3s)
+2026-12-05 07:00:31,888 INFO cell entity_track_L12_mseftd1_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 07:00:35,732 INFO cell entity_track_L12_klftd3_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 07:09:40,342 INFO entity_track_L12_klftd3_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 536.6s)
+2026-12-05 07:09:40,344 INFO cell entity_track_L12_klftd3_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 07:18:41,011 INFO entity_track_L12_klftd10_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 536.5s)
+2026-12-05 07:18:41,012 INFO cell entity_track_L12_klftd10_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 07:18:44,978 INFO cell entity_track_L12_klftd10_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 07:27:49,233 INFO entity_track_L12_klftr_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 536.3s)
+2026-12-05 07:27:49,235 INFO cell entity_track_L12_klftr_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 07:36:49,644 INFO entity_track_L12_klftr_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 536.5s)
+2026-12-05 07:36:49,644 INFO cell entity_track_L12_klftr_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 07:36:53,590 INFO cell entity_track_L12_klftd3r_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 07:45:57,574 INFO entity_track_L12_klftd3r_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 536.3s)
+2026-12-05 07:45:57,577 INFO cell entity_track_L12_klftd3r_L12_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 07:54:57,746 INFO entity_track_L12_16k_l082__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 536.1s)
+2026-12-05 07:54:57,746 INFO cell entity_track_L12_16k_l082__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.7 GiB, 1 bundles held
+2026-12-05 07:55:01,687 INFO cell entity_track_L12_16k_l082__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.7 GiB, 1 bundles held
+2026-12-05 08:00:54,052 INFO entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 344.2s)
+2026-12-05 08:05:34,519 INFO entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 280.3s)
+2026-12-05 08:05:34,519 INFO cell entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.7 GiB, 1 bundles held
+2026-12-05 08:05:38,460 INFO cell entity_track_L18_16k_l074__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 08:11:31,553 INFO entity_track_L18_klft_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 344.5s)
+2026-12-05 08:11:31,555 INFO cell entity_track_L18_klft_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 08:17:20,990 INFO entity_track_L18_klft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 344.5s)
+2026-12-05 08:17:20,991 INFO cell entity_track_L18_klft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 08:17:24,876 INFO cell entity_track_L18_mseft_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 08:23:15,885 INFO entity_track_L18_mseft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 344.4s)
+2026-12-05 08:23:15,887 INFO cell entity_track_L18_mseft_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.4 GiB, 1 bundles held
+2026-12-05 08:29:04,869 INFO entity_track_L18_klftd1_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 344.8s)
+2026-12-05 08:29:04,870 INFO cell entity_track_L18_klftd1_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.8 GiB, 1 bundles held
+2026-12-05 08:29:08,702 INFO cell entity_track_L18_klftd1_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 08:35:12,018 INFO entity_track_L18_mseftd1_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 344.2s)
+2026-12-05 08:35:12,019 INFO cell entity_track_L18_mseftd1_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 08:39:56,873 INFO entity_track_L18_mseftd1_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 280.4s)
+2026-12-05 08:39:56,874 INFO cell entity_track_L18_mseftd1_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 08:44:41,329 INFO entity_track_L18_klftd3_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 280.2s)
+2026-12-05 08:44:41,329 INFO cell entity_track_L18_klftd3_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 08:44:45,232 INFO cell entity_track_L18_klftd3_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 08:50:33,689 INFO entity_track_L18_klftd10_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 344.7s)
+2026-12-05 08:50:33,691 INFO cell entity_track_L18_klftd10_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 08:56:22,581 INFO entity_track_L18_klftd10_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 344.7s)
+2026-12-05 08:56:22,582 INFO cell entity_track_L18_klftd10_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 08:56:26,609 INFO cell entity_track_L18_klftr_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 09:02:32,898 INFO entity_track_L18_klftr_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 344.0s)
+2026-12-05 09:02:32,900 INFO cell entity_track_L18_klftr_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 09:08:21,941 INFO entity_track_L18_klftd3r_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/3 (8 conditions, 344.7s)
+2026-12-05 09:08:21,942 INFO cell entity_track_L18_klftd3r_L18_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 09:13:06,060 INFO entity_track_L18_klftd3r_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/3 (6 conditions, 280.1s)
+2026-12-05 09:13:06,061 INFO cell entity_track_L18_klftd3r_L18_16k__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 09:13:10,197 INFO cell entity_track_L18_16k_l074__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.5 GiB, 1 bundles held
+2026-12-05 09:19:08,137 INFO entity_track_L18_16k_l074__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/3 (8 conditions, 343.8s)
+2026-12-05 09:19:08,139 INFO cell entity_track_L18_16k_l074__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.6 GiB, 1 bundles held
+2026-12-05 09:19:08,275 INFO P40 -> /home2/raveeshvyas1410/prism-run/runs/P40/6b0f9de0b660 (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer

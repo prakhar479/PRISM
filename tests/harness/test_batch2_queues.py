@@ -179,3 +179,45 @@ def test_rerun_plan_maps_failed_units_to_only_ids(tmp_path):
     assert only == ["P40_fin", "GP_P40"]                       # workers collapse into the finalize job, the probe is its own id; publish is not rerun
     txt = {u: c for u, _, c in report}
     assert "HOST RAM" in txt["P40_s3[1]"] and "profile asks for cuda" in txt["GP_P40"] and "dependency" in txt["P40_fin"]
+
+
+def _boxp(env_extra, qfile):
+    import os
+    env = {**os.environ, "QUEUES": str(qfile), "BOXP_GUARD_ONLY": "1", "BOXP_SKIP_GOLDEN": "1", **env_extra}
+    return subprocess.run(["bash", "scripts/slurm_boxp.sbatch"], cwd=ROOT, env=env, capture_output=True, text=True)
+
+
+def test_boxp_node_guard(tmp_path):
+    """Fresh-node safety: a resubmit on another node clears the cache-producing markers, and refuses when stage-3 units were finished on the old node."""
+    import shutil
+    tag = "pytest-nodeguard"
+    q = tmp_path / "pilot-xtest-server.yaml"
+    q.write_text(yaml.safe_dump({"tag": tag, "profile": "server", "jobs": [{"id": "prefetch", "kind": "script", "script": "scripts/run_prefetch.py", "args": []}]}))
+    m = ROOT / "runs" / "_queue" / tag
+    shutil.rmtree(m, ignore_errors=True)
+    try:
+        m.mkdir(parents=True)
+        (m / ".node").write_text("some-other-node\n")
+        for n in ("prefetch.done", "preflight.done", "P1_s1.done", "P1_s2[0].done", "S_g2.done", "GP_P1.done"):
+            (m / n).write_text("{}")
+        r = _boxp({}, q)
+        assert r.returncode == 0, r.stdout + r.stderr
+        left = sorted(p.name for p in m.glob("*.done"))
+        assert left == ["GP_P1.done"], left                        # downloads / preflight / stage 1-2 / fits cleared, the probe marker kept
+        assert (m / ".node").read_text().strip() != "some-other-node"
+        (m / ".node").write_text("some-other-node\n")
+        (m / "P1_s3[0].done").write_text("{}")
+        r = _boxp({}, q)
+        assert r.returncode == 1 and "mix two sets of rotations" in r.stdout
+        assert _boxp({"ALLOW_MIXED_ROTATIONS": "1"}, q).returncode == 0
+    finally:
+        shutil.rmtree(m, ignore_errors=True)
+
+
+def test_boxp_queues_exist_on_the_boxp_branch_and_sort_ladder_first():
+    names = [p.name for p in QUEUES if "x6b" in p.name or "x8b" in p.name]
+    if not names:
+        pytest.skip("the Box P queues live on the branch batch5-boxp")
+    assert sorted(names) == ["pilot-x6b-server.yaml", "pilot-x8b-server.yaml"]
+    text = (ROOT / "scripts" / "slurm_boxp.sbatch").read_text()
+    assert text.index("pilot-x8b-server.yaml") < text.index("pilot-x6b-server.yaml")           # the wrapper runs the ladder first

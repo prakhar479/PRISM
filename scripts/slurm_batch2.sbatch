@@ -165,7 +165,7 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
   export HL_CACHE_ROOT="$SMK/cache" HL_RUNS_ROOT="$SMK/runs"     # smoke caches never reach the real run
   Q1=${QUEUES%% *}
   say "smoke: prefetch (real downloads, shared with the full run)"
-  $H scripts/run_prefetch.py --queue "$Q1" || { echo "ERROR: prefetch failed"; exit 1; }
+  for Qp in $QUEUES; do $H scripts/run_prefetch.py --queue "$Qp" || { echo "ERROR: prefetch failed ($Qp)"; exit 1; }; done
   lane() {   # lane <gpu> <cmd...>: run commands one after another on one GPU, each logged; a failure is recorded, not fatal
     local g=$1; shift
     for c in "$@"; do
@@ -177,7 +177,8 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
   R="$H -m harness.run --profile server --smoke --config"
   PF="$H scripts/run_dict_fidelity.py --n-windows 4 --n-boot 50"
   G2REV=c5ebcd40d208330abc697524c919956e692655cf; G3REV=fcf18a2a879aab110ca39f8bffbccd5d49d8eb29
-  tag=$($H -c "import yaml; print(yaml.safe_load(open('$Q1'))['tag'])")
+  for Qs in $QUEUES; do        # one recipe per queue of the checkout, in order (Box P holds two queues)
+  tag=$($H -c "import yaml; print(yaml.safe_load(open('$Qs'))['tag'])")
   case "$tag" in
     pilot-x1-server)
       lane 0 "$R configs/batch2/P20.yaml --only-sae gs2_1b_all_L0_ --only-sae gs2_1b_all_L13_ --only-sae gs2_1b_all_L25_" &
@@ -259,6 +260,11 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 0 "$R configs/batch4/P43.yaml --only-sae dict=trained:pca_g2_L12_r64 --only-sae dict=trained:pca_g2_L6_r256" \
              "$PF --config configs/batch4/P43.yaml --only-sae dict=trained:pca_g2_L12_r64 --eval-set generic/pile10k_100x128.json" &
       wait ;;
+    pilot-x6b-server)          # Box P, second queue: P42 (gain atlas, Gemma 2) and P21 (depth atlas) from scratch on a fresh node
+      lane 0 "$R configs/batch4/P42.yaml --only-sae task=people_cities,layer=12 --only-sae task=add_chain,layer=18" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch4/P42.yaml --smoke --only-sae task=people_cities,layer=12" &
+      lane 1 "$R configs/batch2/P21.yaml --only-sae layer=2 --only-sae layer=24" &
+      wait ;;
     pilot-x7-server)
       lane 0 "$R configs/batch5/P50.yaml --only-sae task=people_cities,layer=13" \
              "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P50.yaml --smoke --only-sae task=people_cities,layer=13" &
@@ -268,7 +274,7 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
              "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P53.yaml --smoke --only-sae layer=12" &
       lane 3 "$R configs/batch5/P50.yaml --only-sae task=ioi_control,layer=7,addon=lin --only-sae task=ioi_control,layer=7,addon=linxh --only-sae task=ioi_control,layer=7,addon=clin --only-sae task=ioi_control,layer=7,addon=thr50" &
       wait ;;
-    pilot-x8-server)
+    pilot-x8-server|pilot-x8b-server)
       lane 0 "$R configs/batch5/P51.yaml --only-sae task=add_chain,layer=18" \
              "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P51.yaml --smoke --only-sae task=add_chain,layer=18" &
       lane 1 "$R configs/batch5/P52.yaml --only-sae task=people_cities,layer=13" \
@@ -279,6 +285,7 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       wait ;;
     *) echo "ERROR: no smoke recipe for queue tag $tag"; exit 1 ;;
   esac
+  done
   n_fail=$(ls "$SMK"/logs/*.FAILED 2>/dev/null | wc -l)
   say "smoke finished: $(ls "$SMK"/logs/*.log | wc -l) commands, $n_fail failed (logs kept in $SMK/logs)"
   rm -rf "$SMK/cache"                                             # caches and smoke runs are throwaway; logs stay

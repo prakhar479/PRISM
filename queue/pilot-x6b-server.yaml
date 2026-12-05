@@ -1,0 +1,35 @@
+# Box P, second queue (batch4-atlas2's unfinished units, rebuilt from scratch for a FRESH node): P42 (gain atlas + position-resolved capture, Gemma 2) and P21 (Gemma 2 depth
+# atlas). The old run's stage-3 units cannot be resumed on a new node (their DAS rotations are in the old node's cache; refitting would mix rotations in one run), so both
+# experiments run in NEW run directories under a NEW tag. P43 / P44 / the fidelity jobs of batch4-atlas2 finished and are not repeated.
+# One Slurm job through scripts/slurm_boxp.sbatch (it runs queue pilot-x8b first, then this one).
+#   P42  Gemma 2 gain atlas (gain / gaind; dgain / mgain at L12, 18), 8 layers x 3 tasks                84 cells
+#   P21  Gemma 2 depth atlas, layers 2-24 step 2, 16k / 65k, 4 tasks                                    96 cells
+#   GP_P42 (CPU, after stage 3): whole-difference AND along-subspace gain / cosine / length, switch decomposition, sparse expressibility
+tag: pilot-x6b-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+  saes: [[12, 16k, 82], [18, 16k, 74]]
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x6b-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x6b-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: P42_s1, config: configs/batch4/P42.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P21_s1, config: configs/batch2/P21.yaml, stage: "1", priority: 9, depends_on: [P42_s1]}
+
+  - {id: P42_s2, config: configs/batch4/P42.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P42_s1]}
+  - {id: P21_s2, config: configs/batch2/P21.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P21_s1]}
+
+  - {id: P42_s3, config: configs/batch4/P42.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P42_s2]}
+  - {id: P21_s3, config: configs/batch2/P21.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P21_s2, P42_s3]}
+
+  - {id: GP_P42, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch4/P42.yaml], depends_on: [P42_s3]}
+  - {id: P42_fin, config: configs/batch4/P42.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P42_s3]}
+  - {id: P21_fin, config: configs/batch2/P21.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P21_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x6b-server, --queue, queue/pilot-x6b-server.yaml],
+     after_failed: true, depends_on: [P42_fin, P21_fin, GP_P42]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x6b-server, --queue, queue/pilot-x6b-server.yaml],
+     after_failed: true, depends_on: [bundle]}

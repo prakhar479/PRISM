@@ -1,0 +1,48 @@
+# Batch 5, branch batch5-info-g2 (docs/NEXT_BATCH5_PLAN.md): INFORMATION OR CALIBRATION? One Slurm job: scripts/slurm_batch2.sbatch (it picks queue/pilot-x*-server.yaml; 4 x RTX 2080 Ti).
+# Any node: nothing here reuses another branch's caches (DAS rotations are refitted unless the node holds batch-2..4 caches of the same cells, then reused).
+#   P51  Gemma 2 2B (16k), L6/12/18/24 x 3 tasks x {base + 8 rungs}         108 cells
+#   P52  Gemma 3 1B BIG L0, L11/13/15/17 x 3 tasks x {base + 6 rungs}      84 cells
+#   P54  Gemma 2 2B 65k, L12/18 x 3 tasks x {base + lin, rlin, linxh, thr50}  30 cells
+# The ladder: lin (ridge on x) | rlin (random map of lin size, the null) | linxh (on the reconstruction) | clin (on active codes) | zlin (on all pre-activations) | thr0 / thr50 / thr75 (thresholds scaled).
+# GP_* (CPU) wait for stage 3: they read the cached DAS rotations (along-U gain / cosine, sparse expressibility of the causal directions).
+# Rules: docs/NEXT_BATCH5_PLAN.md; analysis: scripts/make_repair.py (ladder verdicts X / Z / C) and scripts/make_gain.py (G9 length vs direction).
+tag: pilot-x8b-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x8b-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x8b-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: P51_s1, config: configs/batch5/P51.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P52_s1, config: configs/batch5/P52.yaml, stage: "1", priority: 9, depends_on: [P51_s1]}
+  - {id: P54_s1, config: configs/batch5/P54.yaml, stage: "1", priority: 8, depends_on: [P52_s1]}
+
+  - {id: P51_s2, config: configs/batch5/P51.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P51_s1]}
+  - {id: P52_s2, config: configs/batch5/P52.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P52_s1]}
+  - {id: P54_s2, config: configs/batch5/P54.yaml, stage: "2", slices: auto, priority: 8, depends_on: [P54_s1]}
+
+  - {id: P51_s3, config: configs/batch5/P51.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P51_s2]}
+  - {id: P52_s3, config: configs/batch5/P52.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P52_s2, P51_s3]}
+  - {id: P54_s3, config: configs/batch5/P54.yaml, stage: "3", workers: auto, priority: 8, depends_on: [P54_s2, P52_s3]}
+
+  - {id: GP_P51, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch5/P51.yaml], depends_on: [P51_s3]}
+  - {id: PF_P51, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch5/P51.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P51_s2]}
+  - {id: GP_P52, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 8, args: [--config, configs/batch5/P52.yaml], depends_on: [P52_s3]}
+  - {id: PF_P52, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7,
+     args: [--config, configs/batch5/P52.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P52_s2]}
+  - {id: GP_P54, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 7, args: [--config, configs/batch5/P54.yaml], depends_on: [P54_s3]}
+  - {id: PF_P54, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 6,
+     args: [--config, configs/batch5/P54.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P54_s2]}
+
+  - {id: P51_fin, config: configs/batch5/P51.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P51_s3]}
+  - {id: P52_fin, config: configs/batch5/P52.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P52_s3]}
+  - {id: P54_fin, config: configs/batch5/P54.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P54_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x8b-server, --queue, queue/pilot-x8b-server.yaml],
+     after_failed: true, depends_on: [P51_fin, P52_fin, P54_fin, GP_P51, GP_P52, GP_P54, PF_P51, PF_P52, PF_P54]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x8b-server, --queue, queue/pilot-x8b-server.yaml],
+     after_failed: true, depends_on: [bundle]}

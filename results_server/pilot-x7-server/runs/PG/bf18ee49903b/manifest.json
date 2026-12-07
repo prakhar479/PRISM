@@ -1,0 +1,51 @@
+{
+ "exp_id": "PG",
+ "run_hash": "bf18ee49903b",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "gain_probe.csv",
+ "config": {
+  "name": "gain_probe",
+  "identity": {
+   "exp": "PG",
+   "config": "P53",
+   "config_hash": "fe9609533498",
+   "all_test": false,
+   "n_random": 20,
+   "rank": 8,
+   "tiny": false,
+   "smoke": false
+  },
+  "source_config": "configs/batch5/P53.yaml"
+ },
+ "git": {
+  "commit": "0b63ff9b1d5f4aa86300ec930e1badcc8fc88f85",
+  "branch": "HEAD",
+  "tags": [],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "model": {
+  "name": "gemma-3-1b-it",
+  "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "created": "2026-12-07T18:09:24+0530",
+ "wall_time_s": 32.4
+}

@@ -1,0 +1,97 @@
+
+=== attempt 1 2026-12-07 17:59:18 slots=['2']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch5/P53.yaml --profile server --stage 3 --worker P53_s3-1
+2026-12-07 18:02:36,000 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it/tree/dcc83ea841ab6100d6b47a070329e1ba4cf78752/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 18:02:36,262 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it/tree/dcc83ea841ab6100d6b47a070329e1ba4cf78752?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 18:02:39,062 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 4648.55it/s]
+2026-12-07 18:02:40,048 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it "HTTP/1.1 200 OK"
+2026-12-07 18:02:40,640 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-07 18:02:40,884 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-07 18:02:43,830 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it "HTTP/1.1 200 OK"
+2026-12-07 18:02:57,439 INFO refusal_L7_gs2_1bit_all_L7_16k_small unit 3/3 (4 conditions, 2.7s)
+2026-12-07 18:02:57,439 INFO cell refusal_L7_gs2_1bit_all_L7_16k_small done: process RSS 5.8 GiB, 1 bundles held
+2026-12-07 18:02:58,630 INFO cell refusal_L7_gs2_1bit_all_L7_16k_small__lin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:02:59,946 INFO cell refusal_L7_gs2_1bit_all_L7_16k_small__rlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:03:01,015 INFO cell refusal_L7_gs2_1bit_all_L7_16k_small__linxh done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:03:02,088 INFO cell refusal_L7_gs2_1bit_all_L7_16k_small__zlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:03:07,999 INFO refusal_L7_gs2_1bit_all_L7_16k_small__clin unit 2/3 (8 conditions, 4.8s)
+2026-12-07 18:03:07,999 INFO cell refusal_L7_gs2_1bit_all_L7_16k_small__clin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:03:11,765 INFO refusal_L7_gs2_1bit_all_L7_16k_small__thr50 unit 3/3 (4 conditions, 2.5s)
+2026-12-07 18:03:11,766 INFO cell refusal_L7_gs2_1bit_all_L7_16k_small__thr50 done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:03:13,246 INFO DAS: training das1v2_kl_s0 (k=1, 10 epochs, lr 0.01, seed 0) for refusal L12 on 300 train pairs
+2026-12-07 18:04:10,851 INFO DAS v2 k=1 kl epoch 1/10: loss 6.6567
+2026-12-07 18:04:13,323 INFO DAS v2 k=1 kl epoch 2/10: loss 0.0142
+2026-12-07 18:04:15,802 INFO DAS v2 k=1 kl epoch 3/10: loss 0.0245
+2026-12-07 18:04:18,203 INFO DAS v2 k=1 kl epoch 4/10: loss 0.0031
+2026-12-07 18:04:20,613 INFO DAS v2 k=1 kl epoch 5/10: loss 0.0008
+2026-12-07 18:04:23,044 INFO DAS v2 k=1 kl epoch 6/10: loss 0.0004
+2026-12-07 18:04:25,526 INFO DAS v2 k=1 kl epoch 7/10: loss 0.0003
+2026-12-07 18:04:28,288 INFO DAS v2 k=1 kl epoch 8/10: loss 0.0002
+2026-12-07 18:04:30,979 INFO DAS v2 k=1 kl epoch 9/10: loss 0.0002
+2026-12-07 18:04:33,682 INFO DAS v2 k=1 kl epoch 10/10: loss 0.0002
+2026-12-07 18:04:52,583 INFO refusal_L12_gs2_1bit_all_L12_16k_small unit 3/3 (4 conditions, 2.2s)
+2026-12-07 18:04:52,584 INFO cell refusal_L12_gs2_1bit_all_L12_16k_small done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:04:58,067 INFO refusal_L12_gs2_1bit_all_L12_16k_small__lin unit 1/3 (8 conditions, 3.8s)
+2026-12-07 18:04:58,068 INFO cell refusal_L12_gs2_1bit_all_L12_16k_small__lin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:05:03,069 INFO refusal_L12_gs2_1bit_all_L12_16k_small__rlin unit 2/3 (8 conditions, 3.8s)
+2026-12-07 18:05:03,070 INFO cell refusal_L12_gs2_1bit_all_L12_16k_small__rlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:05:08,251 INFO refusal_L12_gs2_1bit_all_L12_16k_small__linxh unit 2/3 (8 conditions, 4.0s)
+2026-12-07 18:05:08,251 INFO cell refusal_L12_gs2_1bit_all_L12_16k_small__linxh done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:05:11,902 INFO refusal_L12_gs2_1bit_all_L12_16k_small__zlin unit 3/3 (4 conditions, 2.2s)
+2026-12-07 18:05:11,902 INFO cell refusal_L12_gs2_1bit_all_L12_16k_small__zlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:05:17,823 INFO refusal_L12_gs2_1bit_all_L12_16k_small__clin unit 2/3 (8 conditions, 3.8s)
+2026-12-07 18:05:17,824 INFO cell refusal_L12_gs2_1bit_all_L12_16k_small__clin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:05:21,171 INFO refusal_L12_gs2_1bit_all_L12_16k_small__thr50 unit 3/3 (4 conditions, 2.2s)
+2026-12-07 18:05:21,172 INFO cell refusal_L12_gs2_1bit_all_L12_16k_small__thr50 done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:05:23,883 INFO DAS: training das1v2_kl_s1 (k=1, 10 epochs, lr 0.01, seed 1) for refusal L16 on 300 train pairs
+2026-12-07 18:06:07,739 INFO DAS v2 k=1 kl epoch 1/10: loss 4.8357
+2026-12-07 18:06:09,626 INFO DAS v2 k=1 kl epoch 2/10: loss 0.0035
+2026-12-07 18:06:11,580 INFO DAS v2 k=1 kl epoch 3/10: loss 0.0101
+2026-12-07 18:06:13,443 INFO DAS v2 k=1 kl epoch 4/10: loss 0.0013
+2026-12-07 18:06:15,332 INFO DAS v2 k=1 kl epoch 5/10: loss 0.0003
+2026-12-07 18:06:17,189 INFO DAS v2 k=1 kl epoch 6/10: loss 0.0002
+2026-12-07 18:06:19,044 INFO DAS v2 k=1 kl epoch 7/10: loss 0.0002
+2026-12-07 18:06:20,900 INFO DAS v2 k=1 kl epoch 8/10: loss 0.0002
+2026-12-07 18:06:22,754 INFO DAS v2 k=1 kl epoch 9/10: loss 0.0001
+2026-12-07 18:06:24,663 INFO DAS v2 k=1 kl epoch 10/10: loss 0.0001
+2026-12-07 18:06:40,330 INFO refusal_L16_gs2_1bit_all_L16_16k_small unit 2/3 (8 conditions, 3.0s)
+2026-12-07 18:06:40,330 INFO cell refusal_L16_gs2_1bit_all_L16_16k_small done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:06:44,451 INFO refusal_L16_gs2_1bit_all_L16_16k_small__lin unit 2/3 (8 conditions, 3.0s)
+2026-12-07 18:06:44,451 INFO cell refusal_L16_gs2_1bit_all_L16_16k_small__lin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:06:47,436 INFO refusal_L16_gs2_1bit_all_L16_16k_small__rlin unit 3/3 (4 conditions, 1.9s)
+2026-12-07 18:06:47,436 INFO cell refusal_L16_gs2_1bit_all_L16_16k_small__rlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:06:52,242 INFO refusal_L16_gs2_1bit_all_L16_16k_small__linxh unit 1/3 (8 conditions, 3.0s)
+2026-12-07 18:06:52,242 INFO cell refusal_L16_gs2_1bit_all_L16_16k_small__linxh done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:06:56,685 INFO refusal_L16_gs2_1bit_all_L16_16k_small__zlin unit 1/3 (8 conditions, 3.0s)
+2026-12-07 18:06:56,685 INFO cell refusal_L16_gs2_1bit_all_L16_16k_small__zlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:07:00,817 INFO refusal_L16_gs2_1bit_all_L16_16k_small__clin unit 1/3 (8 conditions, 3.1s)
+2026-12-07 18:07:00,818 INFO cell refusal_L16_gs2_1bit_all_L16_16k_small__clin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:07:04,973 INFO refusal_L16_gs2_1bit_all_L16_16k_small__thr50 unit 2/3 (8 conditions, 3.1s)
+2026-12-07 18:07:04,973 INFO cell refusal_L16_gs2_1bit_all_L16_16k_small__thr50 done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:07:06,078 INFO DAS: training das1v2_kl_s0 (k=1, 10 epochs, lr 0.01, seed 0) for refusal L22 on 300 train pairs
+2026-12-07 18:07:40,904 INFO DAS v2 k=1 kl epoch 1/10: loss 2.3765
+2026-12-07 18:07:41,982 INFO DAS v2 k=1 kl epoch 2/10: loss 0.0025
+2026-12-07 18:07:43,055 INFO DAS v2 k=1 kl epoch 3/10: loss 0.0009
+2026-12-07 18:07:44,165 INFO DAS v2 k=1 kl epoch 4/10: loss 0.0006
+2026-12-07 18:07:45,305 INFO DAS v2 k=1 kl epoch 5/10: loss 0.0005
+2026-12-07 18:07:46,377 INFO DAS v2 k=1 kl epoch 6/10: loss 0.0004
+2026-12-07 18:07:47,448 INFO DAS v2 k=1 kl epoch 7/10: loss 0.0003
+2026-12-07 18:07:48,518 INFO DAS v2 k=1 kl epoch 8/10: loss 0.0003
+2026-12-07 18:07:49,597 INFO DAS v2 k=1 kl epoch 9/10: loss 0.0003
+2026-12-07 18:07:50,670 INFO DAS v2 k=1 kl epoch 10/10: loss 0.0002
+2026-12-07 18:07:56,806 INFO refusal_L22_gs2_1bit_all_L22_16k_small unit 3/3 (4 conditions, 1.4s)
+2026-12-07 18:07:56,806 INFO cell refusal_L22_gs2_1bit_all_L22_16k_small done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:08:00,180 INFO refusal_L22_gs2_1bit_all_L22_16k_small__lin unit 1/3 (8 conditions, 1.9s)
+2026-12-07 18:08:00,180 INFO cell refusal_L22_gs2_1bit_all_L22_16k_small__lin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:08:03,220 INFO refusal_L22_gs2_1bit_all_L22_16k_small__rlin unit 2/3 (8 conditions, 1.9s)
+2026-12-07 18:08:03,221 INFO cell refusal_L22_gs2_1bit_all_L22_16k_small__rlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:08:05,561 INFO refusal_L22_gs2_1bit_all_L22_16k_small__linxh unit 3/3 (4 conditions, 1.4s)
+2026-12-07 18:08:05,561 INFO cell refusal_L22_gs2_1bit_all_L22_16k_small__linxh done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:08:08,863 INFO refusal_L22_gs2_1bit_all_L22_16k_small__zlin unit 1/3 (8 conditions, 1.9s)
+2026-12-07 18:08:08,863 INFO cell refusal_L22_gs2_1bit_all_L22_16k_small__zlin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:08:11,908 INFO refusal_L22_gs2_1bit_all_L22_16k_small__clin unit 2/3 (8 conditions, 2.0s)
+2026-12-07 18:08:11,909 INFO cell refusal_L22_gs2_1bit_all_L22_16k_small__clin done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:08:14,959 INFO refusal_L22_gs2_1bit_all_L22_16k_small__thr50 unit 2/3 (8 conditions, 2.0s)
+2026-12-07 18:08:14,959 INFO cell refusal_L22_gs2_1bit_all_L22_16k_small__thr50 done: process RSS 5.7 GiB, 1 bundles held
+2026-12-07 18:08:15,059 INFO P53 -> /home2/raveeshvyas1410/prism-run/runs/P53/c3b3fa04ea9d (worker_done)
+Loaded pretrained model gemma-3-1b-it into HookedTransformer

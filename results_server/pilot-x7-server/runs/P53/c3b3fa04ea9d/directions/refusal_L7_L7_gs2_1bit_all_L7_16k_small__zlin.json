@@ -1,0 +1,118 @@
+{
+ "das1v2_kl_s0": {
+  "estimator": "das1v2_kl_s0",
+  "fit_digest": "4a9da926b5ee95d1",
+  "n_fit_rows": 300,
+  "evr": null,
+  "meta": {
+   "k": 1,
+   "version": 2,
+   "objective": "kl",
+   "epochs": 10,
+   "lr": 0.01,
+   "seed": 0,
+   "init_seed": 1644791142,
+   "holdout": 0.2,
+   "step_tokens": 1024,
+   "oom_backoffs": 0,
+   "n_train": 300,
+   "n_fit": 240,
+   "n_val": 60,
+   "losses": [
+    7.29186864964228,
+    2.266265689926081,
+    2.111060053282574,
+    1.7937344482192448,
+    1.3199469102657588,
+    0.8077566424437256,
+    0.5358796457770382,
+    0.36851295439748716,
+    0.3175627097505194,
+    0.23530214491376
+   ],
+   "loss_first_epoch": 7.29186864964228,
+   "loss_last_epoch": 0.23530214491376,
+   "fit": {
+    "n": 240,
+    "iia": 0.9875,
+    "nldr_mean": 1.0519083912568128,
+    "nldr_median": 1.0633033294618661,
+    "share_above_full": 0.55,
+    "full_iia": 1.0
+   },
+   "val": {
+    "n": 60,
+    "iia": 0.9666666666666667,
+    "nldr_mean": 1.0487405397582377,
+    "nldr_median": 1.0849187707966332,
+    "share_above_full": 0.6333333333333333,
+    "full_iia": 1.0
+   },
+   "train_interchange_acc": 0.9875,
+   "val_interchange_acc": 0.9666666666666667
+  }
+ },
+ "das1v2_kl_s1": {
+  "estimator": "das1v2_kl_s1",
+  "fit_digest": "4a9da926b5ee95d1",
+  "n_fit_rows": 300,
+  "evr": null,
+  "meta": {
+   "k": 1,
+   "version": 2,
+   "objective": "kl",
+   "epochs": 10,
+   "lr": 0.01,
+   "seed": 1,
+   "init_seed": 659338737,
+   "holdout": 0.2,
+   "step_tokens": 1024,
+   "oom_backoffs": 0,
+   "n_train": 300,
+   "n_fit": 240,
+   "n_val": 60,
+   "losses": [
+    12.316769710501877,
+    1.7230068942916572,
+    0.7637697493041932,
+    0.1686601457897704,
+    0.036775359171972374,
+    0.0001136703272081263,
+    3.0760428597413165e-05,
+    3.506242585397482e-05,
+    3.079545993358579e-05,
+    3.03059668136522e-05
+   ],
+   "loss_first_epoch": 12.316769710501877,
+   "loss_last_epoch": 3.03059668136522e-05,
+   "fit": {
+    "n": 240,
+    "iia": 1.0,
+    "nldr_mean": 1.0008144963439038,
+    "nldr_median": 1.0,
+    "share_above_full": 0.2708333333333333,
+    "full_iia": 1.0
+   },
+   "val": {
+    "n": 60,
+    "iia": 0.9833333333333333,
+    "nldr_mean": 0.9969346417019285,
+    "nldr_median": 0.9879952550415184,
+    "share_above_full": 0.3333333333333333,
+    "full_iia": 1.0
+   },
+   "train_interchange_acc": 1.0,
+   "val_interchange_acc": 0.9833333333333333
+  }
+ },
+ "_cosines": {
+  "das1v2_kl_s0|das1v2_kl_s1|r1": [
+   0.3325461149215698
+  ]
+ },
+ "_fitset": {
+  "digest": "4a9da926b5ee95d1",
+  "n_pairs": 300,
+  "filter": "f_pilot"
+ }
+}

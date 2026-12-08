@@ -1,0 +1,18 @@
+
+=== attempt 1 2026-12-03 16:22:55 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch4/P43.yaml --diff-pairs 256
+2026-12-03 16:23:01,494 INFO PF: 8 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:06,  4.33it/s]Loading weights:  28%|██▊       | 82/288 [00:00<00:00, 225.62it/s]Loading weights:  37%|███▋      | 106/288 [00:00<00:00, 213.53it/s]Loading weights:  88%|████████▊ | 253/288 [00:00<00:00, 555.79it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 415.83it/s]
+2026-12-03 16:23:09,586 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 16:23:09,914 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 16:23:10,159 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 16:23:11,640 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 16:24:15,310 INFO L6_pca_g2_L6_r64: CE delta 2.5774, recovered(mean) 0.7223, FVU 0.6222, L0 64.0 (47s)
+2026-12-03 16:25:03,309 INFO L6_pca_g2_L6_r256: CE delta 0.8594, recovered(mean) 0.9074, FVU 0.3974, L0 256.0 (47s)
+2026-12-03 16:25:54,656 INFO L12_pca_g2_L12_r64: CE delta 2.5411, recovered(mean) 0.6850, FVU 0.6086, L0 64.0 (51s)
+2026-12-03 16:26:46,049 INFO L12_pca_g2_L12_r256: CE delta 0.8346, recovered(mean) 0.8965, FVU 0.4396, L0 256.0 (51s)
+2026-12-03 16:27:40,901 INFO L18_pca_g2_L18_r64: CE delta 3.0617, recovered(mean) 0.6282, FVU 0.6544, L0 64.0 (54s)
+2026-12-03 16:28:35,682 INFO L18_pca_g2_L18_r256: CE delta 1.5982, recovered(mean) 0.8059, FVU 0.4879, L0 256.0 (54s)
+2026-12-03 16:29:32,753 INFO L22_pca_g2_L22_r64: CE delta 3.1128, recovered(mean) 0.6637, FVU 0.7083, L0 64.0 (56s)
+2026-12-03 16:30:29,843 INFO L22_pca_g2_L22_r256: CE delta 1.5169, recovered(mean) 0.8361, FVU 0.5257, L0 256.0 (56s)
+2026-12-03 16:30:30,547 INFO PF e5dfed8bca0d -> /home2/prakhar2218/PRISM/runs/PF/e5dfed8bca0d (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

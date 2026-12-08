@@ -1,0 +1,17 @@
+
+=== attempt 1 2026-12-03 01:14:11 slots=['1']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/fit_pca_dict.py --model gemma-2-2b --revision c5ebcd40d208330abc697524c919956e692655cf --layers 6 12 18 22 --ranks 64 256 --generic generic/pile10k_6000x128_skip100.json --prefix pca_g2
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:19,  3.63it/s]Loading weights:  74%|███████▎  | 212/288 [00:00<00:00, 716.03it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 608.98it/s]
+2026-12-03 01:14:21,651 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 01:14:21,917 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 01:14:22,172 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 01:14:23,653 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 01:17:47,524 INFO PCA statistics from 248000 rows (183s)
+2026-12-03 01:17:48,469 INFO pca_g2_L6_r64: rank 64 explains 0.382 of the variance (FVU 0.618)
+2026-12-03 01:17:48,494 INFO pca_g2_L6_r256: rank 256 explains 0.607 of the variance (FVU 0.393)
+2026-12-03 01:17:48,965 INFO pca_g2_L12_r64: rank 64 explains 0.398 of the variance (FVU 0.602)
+2026-12-03 01:17:48,987 INFO pca_g2_L12_r256: rank 256 explains 0.570 of the variance (FVU 0.430)
+2026-12-03 01:17:49,475 INFO pca_g2_L18_r64: rank 64 explains 0.352 of the variance (FVU 0.648)
+2026-12-03 01:17:49,497 INFO pca_g2_L18_r256: rank 256 explains 0.521 of the variance (FVU 0.479)
+2026-12-03 01:17:49,958 INFO pca_g2_L22_r64: rank 64 explains 0.299 of the variance (FVU 0.701)
+2026-12-03 01:17:49,980 INFO pca_g2_L22_r256: rank 256 explains 0.487 of the variance (FVU 0.513)
+Loaded pretrained model gemma-2-2b into HookedTransformer

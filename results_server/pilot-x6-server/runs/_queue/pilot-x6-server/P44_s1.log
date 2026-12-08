@@ -1,0 +1,14 @@
+
+=== attempt 1 2026-12-03 14:35:25 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch4/P44.yaml --profile server --stage 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [01:40<8:00:35, 100.47s/it]Loading weights: 100%|██████████| 288/288 [01:40<00:00,  2.87it/s] 
+2026-12-03 14:37:17,418 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 14:37:17,681 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 14:37:17,930 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 14:37:19,501 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 14:38:08,621 INFO stage1 shard 1/5 (96 pairs)
+2026-12-03 14:38:41,624 INFO stage1 shard 2/5 (96 pairs)
+2026-12-03 14:39:15,277 INFO stage1 shard 3/5 (96 pairs)
+2026-12-03 14:39:49,143 INFO stage1 shard 4/5 (96 pairs)
+2026-12-03 14:40:12,511 INFO stage1 shard 5/5 (66 pairs)
+2026-12-03 14:40:13,691 INFO P44 -> /home2/prakhar2218/PRISM/runs/P44/f796a9d69610 (stage1_complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

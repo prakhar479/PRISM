@@ -1,0 +1,368 @@
+
+=== attempt 1 2026-12-03 04:13:55 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch4/P42.yaml --profile server --stage 3 --worker P42_s3-3
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [01:00<4:48:38, 60.34s/it]Loading weights: 100%|██████████| 288/288 [01:00<00:00,  4.77it/s]
+2026-12-03 04:23:42,448 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 04:23:42,701 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-03 04:23:42,969 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-03 04:23:44,543 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-03 04:35:33,988 INFO entity_track_L6_16k_l070__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 691.4s)
+2026-12-03 04:47:15,631 INFO entity_track_L6_16k_l070__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/7 (8 conditions, 693.7s)
+2026-12-03 04:59:00,184 INFO entity_track_L6_16k_l070__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/7 (8 conditions, 704.2s)
+2026-12-03 05:11:39,261 INFO entity_track_L6_16k_l070__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 755.4s)
+2026-12-03 05:23:56,981 INFO entity_track_L6_16k_l070__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 737.3s)
+2026-12-03 05:23:58,668 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for add_chain L10 on 300 train pairs
+2026-12-03 05:26:39,096 INFO DAS v2 k=8 kl epoch 1/10: loss 0.4581
+2026-12-03 05:27:26,733 INFO DAS v2 k=8 kl epoch 2/10: loss 0.2625
+2026-12-03 05:28:14,032 INFO DAS v2 k=8 kl epoch 3/10: loss 0.3875
+2026-12-03 05:29:01,266 INFO DAS v2 k=8 kl epoch 4/10: loss 0.1620
+2026-12-03 05:29:48,415 INFO DAS v2 k=8 kl epoch 5/10: loss 0.1677
+2026-12-03 05:30:35,498 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0928
+2026-12-03 05:31:22,582 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0974
+2026-12-03 05:32:09,643 INFO DAS v2 k=8 kl epoch 8/10: loss 0.1363
+2026-12-03 05:32:56,658 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0798
+2026-12-03 05:33:43,682 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0430
+2026-12-03 05:36:09,523 INFO add_chain_L10_16k_l077 unit 3/7 (8 conditions, 107.1s)
+2026-12-03 05:37:59,691 INFO add_chain_L10_16k_l077__gain unit 1/7 (8 conditions, 107.4s)
+2026-12-03 05:39:47,792 INFO add_chain_L10_16k_l077__gain unit 5/7 (8 conditions, 108.0s)
+2026-12-03 05:41:38,265 INFO add_chain_L10_16k_l077__gaind unit 2/7 (8 conditions, 108.4s)
+2026-12-03 05:43:27,243 INFO add_chain_L10_16k_l077__gaind unit 6/7 (8 conditions, 108.9s)
+2026-12-03 05:43:29,394 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for people_cities L10 on 300 train pairs
+2026-12-03 05:46:32,870 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0628
+2026-12-03 05:47:33,171 INFO DAS v2 k=8 kl epoch 2/10: loss 1.3761
+2026-12-03 05:48:33,413 INFO DAS v2 k=8 kl epoch 3/10: loss 1.3182
+2026-12-03 05:49:33,623 INFO DAS v2 k=8 kl epoch 4/10: loss 1.0804
+2026-12-03 05:50:33,856 INFO DAS v2 k=8 kl epoch 5/10: loss 1.2172
+2026-12-03 05:51:34,055 INFO DAS v2 k=8 kl epoch 6/10: loss 1.2464
+2026-12-03 05:52:34,271 INFO DAS v2 k=8 kl epoch 7/10: loss 1.2498
+2026-12-03 05:53:34,487 INFO DAS v2 k=8 kl epoch 8/10: loss 1.4793
+2026-12-03 05:54:34,683 INFO DAS v2 k=8 kl epoch 9/10: loss 1.3059
+2026-12-03 05:55:34,896 INFO DAS v2 k=8 kl epoch 10/10: loss 1.1907
+2026-12-03 05:58:32,177 INFO people_cities_L10_16k_l077__fit-pc_en__eval-pc_en unit 3/7 (8 conditions, 132.7s)
+2026-12-03 06:00:14,883 INFO people_cities_L10_16k_l077__fit-pc_en__eval-pc_en unit 7/7 (6 conditions, 102.6s)
+2026-12-03 06:02:30,269 INFO people_cities_L10_16k_l077__gain__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 133.1s)
+2026-12-03 06:04:43,680 INFO people_cities_L10_16k_l077__gain__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 133.3s)
+2026-12-03 06:06:59,611 INFO people_cities_L10_16k_l077__gaind__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 133.6s)
+2026-12-03 06:07:06,178 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L10 on 300 train pairs
+2026-12-03 06:11:08,069 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0547
+2026-12-03 06:12:34,161 INFO DAS v2 k=8 kl epoch 2/10: loss 1.8696
+2026-12-03 06:14:00,228 INFO DAS v2 k=8 kl epoch 3/10: loss 1.5266
+2026-12-03 06:15:26,264 INFO DAS v2 k=8 kl epoch 4/10: loss 1.3181
+2026-12-03 06:16:52,300 INFO DAS v2 k=8 kl epoch 5/10: loss 1.2704
+2026-12-03 06:18:18,291 INFO DAS v2 k=8 kl epoch 6/10: loss 1.0169
+2026-12-03 06:19:44,302 INFO DAS v2 k=8 kl epoch 7/10: loss 0.9279
+2026-12-03 06:21:10,322 INFO DAS v2 k=8 kl epoch 8/10: loss 0.9003
+2026-12-03 06:22:36,285 INFO DAS v2 k=8 kl epoch 9/10: loss 0.7789
+2026-12-03 06:24:02,261 INFO DAS v2 k=8 kl epoch 10/10: loss 0.6428
+2026-12-03 06:35:12,544 INFO entity_track_L10_16k_l077__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 570.3s)
+2026-12-03 06:42:33,982 INFO entity_track_L10_16k_l077__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 441.2s)
+2026-12-03 06:52:10,568 INFO entity_track_L10_16k_l077__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 572.8s)
+2026-12-03 07:01:46,402 INFO entity_track_L10_16k_l077__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 575.4s)
+2026-12-03 07:11:29,244 INFO entity_track_L10_16k_l077__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 579.1s)
+2026-12-03 07:11:31,719 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for add_chain L12 on 300 train pairs
+2026-12-03 07:13:57,025 INFO DAS v2 k=8 kl epoch 1/10: loss 0.7387
+2026-12-03 07:14:39,115 INFO DAS v2 k=8 kl epoch 2/10: loss 0.2646
+2026-12-03 07:15:21,233 INFO DAS v2 k=8 kl epoch 3/10: loss 0.2017
+2026-12-03 07:16:03,317 INFO DAS v2 k=8 kl epoch 4/10: loss 0.1921
+2026-12-03 07:16:45,500 INFO DAS v2 k=8 kl epoch 5/10: loss 0.1281
+2026-12-03 07:17:27,653 INFO DAS v2 k=8 kl epoch 6/10: loss 0.3327
+2026-12-03 07:18:09,931 INFO DAS v2 k=8 kl epoch 7/10: loss 0.1719
+2026-12-03 07:18:52,250 INFO DAS v2 k=8 kl epoch 8/10: loss 0.1395
+2026-12-03 07:19:34,529 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0387
+2026-12-03 07:20:16,724 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0254
+2026-12-03 07:24:40,308 INFO add_chain_L12_16k_l082 unit 2/7 (8 conditions, 94.1s)
+2026-12-03 07:25:54,984 INFO add_chain_L12_16k_l082 unit 7/7 (6 conditions, 74.6s)
+2026-12-03 07:27:33,245 INFO add_chain_L12_16k_l082__gain unit 2/7 (8 conditions, 96.3s)
+2026-12-03 07:29:10,242 INFO add_chain_L12_16k_l082__gain unit 6/7 (8 conditions, 96.9s)
+2026-12-03 07:30:49,093 INFO add_chain_L12_16k_l082__gaind unit 4/7 (8 conditions, 96.9s)
+2026-12-03 07:32:28,932 INFO add_chain_L12_16k_l082__dgain unit 1/7 (8 conditions, 97.2s)
+2026-12-03 07:34:06,745 INFO add_chain_L12_16k_l082__dgain unit 5/7 (8 conditions, 97.7s)
+2026-12-03 07:35:45,660 INFO add_chain_L12_16k_l082__mgain unit 2/7 (8 conditions, 97.0s)
+2026-12-03 07:37:22,765 INFO add_chain_L12_16k_l082__mgain unit 6/7 (8 conditions, 97.0s)
+2026-12-03 07:50:28,632 INFO people_cities_L12_16k_l082__fit-pc_en__eval-pc_en unit 1/7 (8 conditions, 116.7s)
+2026-12-03 07:52:01,212 INFO people_cities_L12_16k_l082__fit-pc_en__eval-pc_en unit 7/7 (6 conditions, 92.5s)
+2026-12-03 07:54:02,439 INFO people_cities_L12_16k_l082__gain__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 118.9s)
+2026-12-03 07:56:01,819 INFO people_cities_L12_16k_l082__gain__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 119.3s)
+2026-12-03 07:58:03,510 INFO people_cities_L12_16k_l082__gaind__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 119.3s)
+2026-12-03 08:00:06,780 INFO people_cities_L12_16k_l082__dgain__fit-pc_en__eval-pc_en unit 1/7 (8 conditions, 119.8s)
+2026-12-03 08:02:07,826 INFO people_cities_L12_16k_l082__dgain__fit-pc_en__eval-pc_en unit 5/7 (8 conditions, 120.9s)
+2026-12-03 08:04:10,296 INFO people_cities_L12_16k_l082__mgain__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 120.1s)
+2026-12-03 08:06:10,673 INFO people_cities_L12_16k_l082__mgain__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 120.3s)
+2026-12-03 08:30:20,532 INFO entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/7 (8 conditions, 508.6s)
+2026-12-03 08:36:58,801 INFO entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 398.1s)
+2026-12-03 08:45:33,671 INFO entity_track_L12_16k_l082__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 511.3s)
+2026-12-03 08:54:05,104 INFO entity_track_L12_16k_l082__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 511.0s)
+2026-12-03 09:02:39,727 INFO entity_track_L12_16k_l082__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 510.9s)
+2026-12-03 09:11:18,763 INFO entity_track_L12_16k_l082__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/7 (8 conditions, 511.2s)
+2026-12-03 09:19:50,854 INFO entity_track_L12_16k_l082__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/7 (8 conditions, 511.6s)
+2026-12-03 09:28:25,606 INFO entity_track_L12_16k_l082__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 511.1s)
+2026-12-03 09:36:57,060 INFO entity_track_L12_16k_l082__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 511.0s)
+2026-12-03 09:45:02,478 INFO add_chain_L14_16k_l084 unit 1/7 (8 conditions, 82.0s)
+2026-12-03 09:46:08,718 INFO add_chain_L14_16k_l084 unit 7/7 (6 conditions, 66.2s)
+2026-12-03 09:47:34,990 INFO add_chain_L14_16k_l084__gain unit 2/7 (8 conditions, 84.3s)
+2026-12-03 09:48:59,482 INFO add_chain_L14_16k_l084__gain unit 6/7 (8 conditions, 84.4s)
+2026-12-03 09:50:25,831 INFO add_chain_L14_16k_l084__gaind unit 4/7 (8 conditions, 84.4s)
+2026-12-03 09:50:29,012 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L14 on 300 train pairs
+2026-12-03 09:53:04,224 INFO DAS v2 k=8 kl epoch 1/10: loss 2.2017
+2026-12-03 09:53:49,487 INFO DAS v2 k=8 kl epoch 2/10: loss 1.1274
+2026-12-03 09:54:34,761 INFO DAS v2 k=8 kl epoch 3/10: loss 1.2683
+2026-12-03 09:55:20,094 INFO DAS v2 k=8 kl epoch 4/10: loss 1.1872
+2026-12-03 09:56:05,317 INFO DAS v2 k=8 kl epoch 5/10: loss 1.2131
+2026-12-03 09:56:50,545 INFO DAS v2 k=8 kl epoch 6/10: loss 1.2887
+2026-12-03 09:57:35,744 INFO DAS v2 k=8 kl epoch 7/10: loss 1.1043
+2026-12-03 09:58:20,962 INFO DAS v2 k=8 kl epoch 8/10: loss 1.1361
+2026-12-03 09:59:06,227 INFO DAS v2 k=8 kl epoch 9/10: loss 1.1142
+2026-12-03 09:59:51,449 INFO DAS v2 k=8 kl epoch 10/10: loss 1.1331
+2026-12-03 10:02:35,635 INFO people_cities_L14_16k_l084__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 104.1s)
+2026-12-03 10:03:58,222 INFO people_cities_L14_16k_l084__fit-pc_en__eval-pc_en unit 7/7 (6 conditions, 82.5s)
+2026-12-03 10:05:45,541 INFO people_cities_L14_16k_l084__gain__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 105.0s)
+2026-12-03 10:07:31,403 INFO people_cities_L14_16k_l084__gain__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 105.7s)
+2026-12-03 10:09:19,468 INFO people_cities_L14_16k_l084__gaind__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 105.7s)
+2026-12-03 10:09:27,705 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L14 on 300 train pairs
+2026-12-03 10:12:55,319 INFO DAS v2 k=8 kl epoch 1/10: loss 2.1999
+2026-12-03 10:14:00,307 INFO DAS v2 k=8 kl epoch 2/10: loss 1.9802
+2026-12-03 10:15:05,266 INFO DAS v2 k=8 kl epoch 3/10: loss 1.6908
+2026-12-03 10:16:10,328 INFO DAS v2 k=8 kl epoch 4/10: loss 1.3911
+2026-12-03 10:17:15,558 INFO DAS v2 k=8 kl epoch 5/10: loss 1.4388
+2026-12-03 10:18:20,627 INFO DAS v2 k=8 kl epoch 6/10: loss 1.0740
+2026-12-03 10:19:25,602 INFO DAS v2 k=8 kl epoch 7/10: loss 1.2210
+2026-12-03 10:20:30,623 INFO DAS v2 k=8 kl epoch 8/10: loss 1.0531
+2026-12-03 10:21:35,668 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0748
+2026-12-03 10:22:40,763 INFO DAS v2 k=8 kl epoch 10/10: loss 0.8900
+2026-12-03 10:31:18,358 INFO entity_track_L14_16k_l084__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/7 (8 conditions, 452.0s)
+2026-12-03 10:37:16,425 INFO entity_track_L14_16k_l084__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 357.8s)
+2026-12-03 10:44:54,104 INFO entity_track_L14_16k_l084__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 454.0s)
+2026-12-03 10:52:27,665 INFO entity_track_L14_16k_l084__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 453.1s)
+2026-12-03 11:00:04,357 INFO entity_track_L14_16k_l084__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 452.8s)
+2026-12-03 11:00:06,904 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for add_chain L16 on 300 train pairs
+2026-12-03 11:02:08,126 INFO DAS v2 k=8 kl epoch 1/10: loss 0.7151
+2026-12-03 11:02:37,858 INFO DAS v2 k=8 kl epoch 2/10: loss 0.4983
+2026-12-03 11:03:07,649 INFO DAS v2 k=8 kl epoch 3/10: loss 0.4809
+2026-12-03 11:03:37,452 INFO DAS v2 k=8 kl epoch 4/10: loss 0.1804
+2026-12-03 11:04:07,225 INFO DAS v2 k=8 kl epoch 5/10: loss 0.2753
+2026-12-03 11:04:37,082 INFO DAS v2 k=8 kl epoch 6/10: loss 0.2435
+2026-12-03 11:05:06,886 INFO DAS v2 k=8 kl epoch 7/10: loss 0.1520
+2026-12-03 11:05:36,740 INFO DAS v2 k=8 kl epoch 8/10: loss 0.1533
+2026-12-03 11:06:06,455 INFO DAS v2 k=8 kl epoch 9/10: loss 0.1295
+2026-12-03 11:06:36,271 INFO DAS v2 k=8 kl epoch 10/10: loss 0.1170
+2026-12-03 11:09:55,414 INFO add_chain_L16_16k_l078 unit 4/7 (8 conditions, 71.4s)
+2026-12-03 11:10:53,667 INFO add_chain_L16_16k_l078 unit 7/7 (6 conditions, 58.2s)
+2026-12-03 11:12:08,745 INFO add_chain_L16_16k_l078__gain unit 2/7 (8 conditions, 73.1s)
+2026-12-03 11:13:22,026 INFO add_chain_L16_16k_l078__gain unit 6/7 (8 conditions, 73.2s)
+2026-12-03 11:14:37,360 INFO add_chain_L16_16k_l078__gaind unit 4/7 (8 conditions, 73.4s)
+2026-12-03 11:14:40,590 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L16 on 300 train pairs
+2026-12-03 11:17:04,232 INFO DAS v2 k=8 kl epoch 1/10: loss 2.2827
+2026-12-03 11:17:42,346 INFO DAS v2 k=8 kl epoch 2/10: loss 1.3970
+2026-12-03 11:18:20,379 INFO DAS v2 k=8 kl epoch 3/10: loss 1.4753
+2026-12-03 11:18:58,435 INFO DAS v2 k=8 kl epoch 4/10: loss 1.2819
+2026-12-03 11:19:36,410 INFO DAS v2 k=8 kl epoch 5/10: loss 1.0196
+2026-12-03 11:20:14,326 INFO DAS v2 k=8 kl epoch 6/10: loss 0.9801
+2026-12-03 11:20:52,308 INFO DAS v2 k=8 kl epoch 7/10: loss 0.9590
+2026-12-03 11:21:30,358 INFO DAS v2 k=8 kl epoch 8/10: loss 0.9088
+2026-12-03 11:22:08,354 INFO DAS v2 k=8 kl epoch 9/10: loss 0.8152
+2026-12-03 11:22:46,350 INFO DAS v2 k=8 kl epoch 10/10: loss 0.8386
+2026-12-03 11:25:00,468 INFO people_cities_L16_16k_l078__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 90.3s)
+2026-12-03 11:26:12,888 INFO people_cities_L16_16k_l078__fit-pc_en__eval-pc_en unit 7/7 (6 conditions, 72.3s)
+2026-12-03 11:27:46,024 INFO people_cities_L16_16k_l078__gain__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 90.8s)
+2026-12-03 11:29:17,172 INFO people_cities_L16_16k_l078__gain__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 91.0s)
+2026-12-03 11:30:50,575 INFO people_cities_L16_16k_l078__gaind__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 91.0s)
+2026-12-03 11:30:58,967 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L16 on 300 train pairs
+2026-12-03 11:34:07,990 INFO DAS v2 k=8 kl epoch 1/10: loss 2.1421
+2026-12-03 11:35:02,313 INFO DAS v2 k=8 kl epoch 2/10: loss 1.8838
+2026-12-03 11:35:56,500 INFO DAS v2 k=8 kl epoch 3/10: loss 1.7094
+2026-12-03 11:36:50,671 INFO DAS v2 k=8 kl epoch 4/10: loss 1.6007
+2026-12-03 11:37:44,857 INFO DAS v2 k=8 kl epoch 5/10: loss 1.4552
+2026-12-03 11:38:38,974 INFO DAS v2 k=8 kl epoch 6/10: loss 1.2561
+2026-12-03 11:39:33,072 INFO DAS v2 k=8 kl epoch 7/10: loss 1.2196
+2026-12-03 11:40:27,136 INFO DAS v2 k=8 kl epoch 8/10: loss 1.0831
+2026-12-03 11:41:21,257 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0146
+2026-12-03 11:42:15,340 INFO DAS v2 k=8 kl epoch 10/10: loss 0.9666
+2026-12-03 11:49:38,346 INFO entity_track_L16_16k_l078__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/7 (8 conditions, 391.9s)
+2026-12-03 11:54:53,192 INFO entity_track_L16_16k_l078__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 314.5s)
+2026-12-03 12:01:31,834 INFO entity_track_L16_16k_l078__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 395.0s)
+2026-12-03 12:08:07,897 INFO entity_track_L16_16k_l078__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 395.6s)
+2026-12-03 12:14:48,963 INFO entity_track_L16_16k_l078__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 397.3s)
+2026-12-03 12:14:51,773 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for add_chain L18 on 300 train pairs
+2026-12-03 12:16:43,620 INFO DAS v2 k=8 kl epoch 1/10: loss 0.7743
+2026-12-03 12:17:07,619 INFO DAS v2 k=8 kl epoch 2/10: loss 0.2400
+2026-12-03 12:17:31,627 INFO DAS v2 k=8 kl epoch 3/10: loss 0.2036
+2026-12-03 12:17:55,588 INFO DAS v2 k=8 kl epoch 4/10: loss 0.1570
+2026-12-03 12:18:19,485 INFO DAS v2 k=8 kl epoch 5/10: loss 0.2624
+2026-12-03 12:18:43,365 INFO DAS v2 k=8 kl epoch 6/10: loss 0.3025
+2026-12-03 12:19:07,327 INFO DAS v2 k=8 kl epoch 7/10: loss 0.2129
+2026-12-03 12:19:31,293 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0872
+2026-12-03 12:19:55,198 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0662
+2026-12-03 12:20:19,175 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0805
+2026-12-03 12:22:45,134 INFO add_chain_L18_16k_l074 unit 2/7 (8 conditions, 60.4s)
+2026-12-03 12:23:35,289 INFO add_chain_L18_16k_l074 unit 7/7 (6 conditions, 50.1s)
+2026-12-03 12:24:38,947 INFO add_chain_L18_16k_l074__gain unit 2/7 (8 conditions, 61.7s)
+2026-12-03 12:25:40,907 INFO add_chain_L18_16k_l074__gain unit 6/7 (8 conditions, 61.9s)
+2026-12-03 12:26:44,957 INFO add_chain_L18_16k_l074__gaind unit 4/7 (8 conditions, 62.1s)
+2026-12-03 12:27:50,173 INFO add_chain_L18_16k_l074__dgain unit 1/7 (8 conditions, 62.4s)
+2026-12-03 12:28:53,185 INFO add_chain_L18_16k_l074__dgain unit 5/7 (8 conditions, 62.9s)
+2026-12-03 12:29:57,900 INFO add_chain_L18_16k_l074__mgain unit 2/7 (8 conditions, 62.8s)
+2026-12-03 12:31:01,330 INFO add_chain_L18_16k_l074__mgain unit 6/7 (8 conditions, 63.3s)
+2026-12-03 12:39:01,132 INFO people_cities_L18_16k_l074__fit-pc_en__eval-pc_en unit 1/7 (8 conditions, 74.8s)
+2026-12-03 12:40:17,774 INFO people_cities_L18_16k_l074__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 76.5s)
+2026-12-03 12:41:37,462 INFO people_cities_L18_16k_l074__gain__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 77.2s)
+2026-12-03 12:42:58,424 INFO people_cities_L18_16k_l074__gaind__fit-pc_en__eval-pc_en unit 1/7 (8 conditions, 77.5s)
+2026-12-03 12:44:16,934 INFO people_cities_L18_16k_l074__gaind__fit-pc_en__eval-pc_en unit 5/7 (8 conditions, 78.4s)
+2026-12-03 12:45:37,463 INFO people_cities_L18_16k_l074__dgain__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 78.0s)
+2026-12-03 12:46:41,853 INFO people_cities_L18_16k_l074__dgain__fit-pc_en__eval-pc_en unit 7/7 (6 conditions, 64.3s)
+2026-12-03 12:48:02,784 INFO people_cities_L18_16k_l074__mgain__fit-pc_en__eval-pc_en unit 3/7 (8 conditions, 78.5s)
+2026-12-03 12:49:07,125 INFO people_cities_L18_16k_l074__mgain__fit-pc_en__eval-pc_en unit 7/7 (6 conditions, 64.3s)
+2026-12-03 13:04:17,167 INFO entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/7 (8 conditions, 331.0s)
+2026-12-03 13:08:54,251 INFO entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 276.7s)
+2026-12-03 13:14:40,086 INFO entity_track_L18_16k_l074__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 342.1s)
+2026-12-03 13:20:23,581 INFO entity_track_L18_16k_l074__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 343.1s)
+2026-12-03 13:26:12,420 INFO entity_track_L18_16k_l074__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 344.8s)
+2026-12-03 13:31:59,762 INFO entity_track_L18_16k_l074__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 343.7s)
+2026-12-03 13:37:45,228 INFO entity_track_L18_16k_l074__dgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 345.1s)
+2026-12-03 13:43:34,371 INFO entity_track_L18_16k_l074__mgain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 344.8s)
+2026-12-03 13:43:37,337 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for add_chain L20 on 300 train pairs
+2026-12-03 13:45:20,110 INFO DAS v2 k=8 kl epoch 1/10: loss 0.6320
+2026-12-03 13:45:38,442 INFO DAS v2 k=8 kl epoch 2/10: loss 0.1979
+2026-12-03 13:45:56,799 INFO DAS v2 k=8 kl epoch 3/10: loss 0.1144
+2026-12-03 13:46:15,249 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0788
+2026-12-03 13:46:33,594 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0527
+2026-12-03 13:46:51,912 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0764
+2026-12-03 13:47:10,220 INFO DAS v2 k=8 kl epoch 7/10: loss 0.1029
+2026-12-03 13:47:28,502 INFO DAS v2 k=8 kl epoch 8/10: loss 0.1994
+2026-12-03 13:47:46,820 INFO DAS v2 k=8 kl epoch 9/10: loss 0.1507
+2026-12-03 13:48:05,140 INFO DAS v2 k=8 kl epoch 10/10: loss 0.1505
+2026-12-03 13:52:14,388 INFO add_chain_L20_16k_l071 unit 3/7 (8 conditions, 48.8s)
+2026-12-03 13:52:56,411 INFO add_chain_L20_16k_l071 unit 7/7 (6 conditions, 42.0s)
+2026-12-03 13:53:48,928 INFO add_chain_L20_16k_l071__gain unit 2/7 (8 conditions, 50.5s)
+2026-12-03 13:54:40,045 INFO add_chain_L20_16k_l071__gain unit 6/7 (8 conditions, 51.0s)
+2026-12-03 13:55:33,247 INFO add_chain_L20_16k_l071__gaind unit 4/7 (8 conditions, 51.2s)
+2026-12-03 13:55:36,808 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L20 on 300 train pairs
+2026-12-03 13:57:36,218 INFO DAS v2 k=8 kl epoch 1/10: loss 2.3837
+2026-12-03 13:57:59,173 INFO DAS v2 k=8 kl epoch 2/10: loss 1.6872
+2026-12-03 13:58:22,073 INFO DAS v2 k=8 kl epoch 3/10: loss 1.6212
+2026-12-03 13:58:44,859 INFO DAS v2 k=8 kl epoch 4/10: loss 1.6537
+2026-12-03 13:59:07,678 INFO DAS v2 k=8 kl epoch 5/10: loss 1.6832
+2026-12-03 13:59:30,517 INFO DAS v2 k=8 kl epoch 6/10: loss 1.5953
+2026-12-03 13:59:53,412 INFO DAS v2 k=8 kl epoch 7/10: loss 1.6904
+2026-12-03 14:00:16,376 INFO DAS v2 k=8 kl epoch 8/10: loss 1.6161
+2026-12-03 14:00:39,317 INFO DAS v2 k=8 kl epoch 9/10: loss 1.5375
+2026-12-03 14:01:02,302 INFO DAS v2 k=8 kl epoch 10/10: loss 1.6264
+2026-12-03 14:02:23,450 INFO people_cities_L20_16k_l071__fit-pc_en__eval-pc_en unit 3/7 (8 conditions, 64.0s)
+2026-12-03 14:03:30,427 INFO people_cities_L20_16k_l071__gain__fit-pc_en__eval-pc_en unit 1/7 (8 conditions, 63.7s)
+2026-12-03 14:04:35,291 INFO people_cities_L20_16k_l071__gain__fit-pc_en__eval-pc_en unit 5/7 (8 conditions, 64.7s)
+2026-12-03 14:05:41,905 INFO people_cities_L20_16k_l071__gaind__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 64.2s)
+2026-12-03 14:06:47,031 INFO people_cities_L20_16k_l071__gaind__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 65.0s)
+2026-12-03 14:06:49,513 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for entity_track L20 on 300 train pairs
+2026-12-03 14:09:27,079 INFO DAS v2 k=8 kl epoch 1/10: loss 1.9821
+2026-12-03 14:10:00,071 INFO DAS v2 k=8 kl epoch 2/10: loss 1.6710
+2026-12-03 14:10:32,959 INFO DAS v2 k=8 kl epoch 3/10: loss 1.5364
+2026-12-03 14:11:05,906 INFO DAS v2 k=8 kl epoch 4/10: loss 1.4024
+2026-12-03 14:11:38,608 INFO DAS v2 k=8 kl epoch 5/10: loss 1.2564
+2026-12-03 14:12:11,207 INFO DAS v2 k=8 kl epoch 6/10: loss 1.1808
+2026-12-03 14:12:43,788 INFO DAS v2 k=8 kl epoch 7/10: loss 1.1656
+2026-12-03 14:13:16,468 INFO DAS v2 k=8 kl epoch 8/10: loss 1.1097
+2026-12-03 14:13:49,104 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0781
+2026-12-03 14:14:21,731 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0049
+2026-12-03 14:19:17,241 INFO entity_track_L20_16k_l071__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/7 (8 conditions, 271.4s)
+2026-12-03 14:23:51,687 INFO entity_track_L20_16k_l071__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 274.0s)
+2026-12-03 14:27:39,405 INFO entity_track_L20_16k_l071__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 227.4s)
+2026-12-03 14:32:27,833 INFO entity_track_L20_16k_l071__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/7 (8 conditions, 272.5s)
+2026-12-03 14:37:05,988 INFO entity_track_L20_16k_l071__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 277.7s)
+2026-12-03 14:41:46,734 INFO entity_track_L20_16k_l071__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 276.5s)
+2026-12-03 14:45:38,363 INFO entity_track_L20_16k_l071__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 231.3s)
+2026-12-03 14:45:40,076 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for add_chain L22 on 300 train pairs
+2026-12-03 14:47:10,535 INFO DAS v2 k=8 kl epoch 1/10: loss 0.4657
+2026-12-03 14:47:22,573 INFO DAS v2 k=8 kl epoch 2/10: loss 0.1994
+2026-12-03 14:47:34,589 INFO DAS v2 k=8 kl epoch 3/10: loss 0.1883
+2026-12-03 14:47:46,602 INFO DAS v2 k=8 kl epoch 4/10: loss 0.1124
+2026-12-03 14:47:58,623 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0996
+2026-12-03 14:48:10,653 INFO DAS v2 k=8 kl epoch 6/10: loss 0.1118
+2026-12-03 14:48:22,727 INFO DAS v2 k=8 kl epoch 7/10: loss 0.1621
+2026-12-03 14:48:34,791 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0772
+2026-12-03 14:48:46,811 INFO DAS v2 k=8 kl epoch 9/10: loss 0.1012
+2026-12-03 14:48:58,750 INFO DAS v2 k=8 kl epoch 10/10: loss 0.1625
+2026-12-03 14:49:56,948 INFO add_chain_L22_16k_l072 unit 3/7 (8 conditions, 38.8s)
+2026-12-03 14:50:36,619 INFO add_chain_L22_16k_l072 unit 6/7 (8 conditions, 39.6s)
+2026-12-03 14:51:18,157 INFO add_chain_L22_16k_l072__gain unit 2/7 (8 conditions, 39.5s)
+2026-12-03 14:51:58,439 INFO add_chain_L22_16k_l072__gain unit 5/7 (8 conditions, 40.2s)
+2026-12-03 14:52:41,110 INFO add_chain_L22_16k_l072__gaind unit 1/7 (8 conditions, 39.9s)
+2026-12-03 14:53:21,730 INFO add_chain_L22_16k_l072__gaind unit 4/7 (8 conditions, 40.5s)
+2026-12-03 14:53:57,185 INFO add_chain_L22_16k_l072__gaind unit 7/7 (6 conditions, 35.4s)
+2026-12-03 14:53:59,234 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for people_cities L22 on 300 train pairs
+2026-12-03 14:55:46,407 INFO DAS v2 k=8 kl epoch 1/10: loss 1.4166
+2026-12-03 14:56:01,784 INFO DAS v2 k=8 kl epoch 2/10: loss 1.1515
+2026-12-03 14:56:17,135 INFO DAS v2 k=8 kl epoch 3/10: loss 1.0918
+2026-12-03 14:56:32,468 INFO DAS v2 k=8 kl epoch 4/10: loss 0.9065
+2026-12-03 14:56:47,858 INFO DAS v2 k=8 kl epoch 5/10: loss 1.1054
+2026-12-03 14:57:03,250 INFO DAS v2 k=8 kl epoch 6/10: loss 0.9898
+2026-12-03 14:57:18,594 INFO DAS v2 k=8 kl epoch 7/10: loss 1.0414
+2026-12-03 14:57:33,943 INFO DAS v2 k=8 kl epoch 8/10: loss 1.2224
+2026-12-03 14:57:49,279 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0719
+2026-12-03 14:58:04,580 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0197
+2026-12-03 14:59:04,843 INFO people_cities_L22_16k_l072__fit-pc_en__eval-pc_en unit 3/7 (8 conditions, 49.6s)
+2026-12-03 14:59:54,875 INFO people_cities_L22_16k_l072__fit-pc_en__eval-pc_en unit 6/7 (8 conditions, 49.9s)
+2026-12-03 15:00:46,929 INFO people_cities_L22_16k_l072__gain__fit-pc_en__eval-pc_en unit 2/7 (8 conditions, 49.7s)
+2026-12-03 15:01:37,491 INFO people_cities_L22_16k_l072__gain__fit-pc_en__eval-pc_en unit 5/7 (8 conditions, 50.4s)
+2026-12-03 15:02:30,682 INFO people_cities_L22_16k_l072__gaind__fit-pc_en__eval-pc_en unit 1/7 (8 conditions, 49.8s)
+2026-12-03 15:03:21,329 INFO people_cities_L22_16k_l072__gaind__fit-pc_en__eval-pc_en unit 4/7 (8 conditions, 50.5s)
+2026-12-03 15:04:05,575 INFO people_cities_L22_16k_l072__gaind__fit-pc_en__eval-pc_en unit 7/7 (6 conditions, 44.2s)
+2026-12-03 15:04:07,874 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for entity_track L22 on 300 train pairs
+2026-12-03 15:06:26,625 INFO DAS v2 k=8 kl epoch 1/10: loss 1.8329
+2026-12-03 15:06:48,344 INFO DAS v2 k=8 kl epoch 2/10: loss 1.5116
+2026-12-03 15:07:10,065 INFO DAS v2 k=8 kl epoch 3/10: loss 1.3429
+2026-12-03 15:07:31,749 INFO DAS v2 k=8 kl epoch 4/10: loss 1.1955
+2026-12-03 15:07:53,479 INFO DAS v2 k=8 kl epoch 5/10: loss 1.1258
+2026-12-03 15:08:15,214 INFO DAS v2 k=8 kl epoch 6/10: loss 1.0024
+2026-12-03 15:08:36,953 INFO DAS v2 k=8 kl epoch 7/10: loss 0.9685
+2026-12-03 15:08:58,631 INFO DAS v2 k=8 kl epoch 8/10: loss 0.9128
+2026-12-03 15:09:20,283 INFO DAS v2 k=8 kl epoch 9/10: loss 0.8658
+2026-12-03 15:09:41,893 INFO DAS v2 k=8 kl epoch 10/10: loss 0.8233
+2026-12-03 15:13:31,637 INFO entity_track_L22_16k_l072__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/7 (8 conditions, 215.2s)
+2026-12-03 15:17:09,943 INFO entity_track_L22_16k_l072__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/7 (8 conditions, 217.9s)
+2026-12-03 15:20:50,551 INFO entity_track_L22_16k_l072__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/7 (8 conditions, 217.0s)
+2026-12-03 15:24:30,392 INFO entity_track_L22_16k_l072__gain__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/7 (8 conditions, 219.3s)
+2026-12-03 15:28:16,041 INFO entity_track_L22_16k_l072__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/7 (8 conditions, 217.8s)
+2026-12-03 15:31:56,305 INFO entity_track_L22_16k_l072__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/7 (8 conditions, 219.7s)
+2026-12-03 15:35:05,694 INFO entity_track_L22_16k_l072__gaind__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/7 (6 conditions, 189.1s)
+2026-12-03 15:35:05,862 INFO P42 -> /home2/prakhar2218/PRISM/runs/P42/9efb7c184920 (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-05 02:56:47 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch4/P42.yaml --profile server --stage 3 --worker P42_s3-3
+2026-12-05 02:56:55,994 WARNING HL_RESUME_COMMIT: the run hash uses 78fd5534ac (the interrupted run's commit); the code is 7a1b457f74
+2026-12-05 02:57:01,087 INFO cell add_chain_L6_16k_l070 done: process RSS 1.7 GiB, 1 bundles held
+2026-12-05 02:57:01,480 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1233, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 963, in run_stage3
+    bun = self.bundle(cell.task, cell.layer, sid, cell.fit_families)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 644, in bundle
+    sp = S.load_spans(self.spans_entry(task, layer), rows, tr, self.sae_entry(task, layer, sid))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 221, in load_spans
+    s = sae_entry.require_complete().read_all(["pair_index", "xh_A", "xh_B", "l0_A", "l0_B"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache sae_out/a8ce5e1b3539a1867ea2 is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/sae_out/a8ce5e1b3539a1867ea2)
+2026-12-05 02:57:01,625 INFO P42 -> /home2/prakhar2218/PRISM/runs/P42/9efb7c184920 (failed)
+
+=== attempt 2 2026-12-05 02:57:04 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch4/P42.yaml --profile server --stage 3 --worker P42_s3-3
+2026-12-05 02:57:11,875 WARNING HL_RESUME_COMMIT: the run hash uses 78fd5534ac (the interrupted run's commit); the code is 7a1b457f74
+2026-12-05 02:57:15,580 INFO cell add_chain_L6_16k_l070 done: process RSS 1.7 GiB, 1 bundles held
+2026-12-05 02:57:15,965 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1233, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 963, in run_stage3
+    bun = self.bundle(cell.task, cell.layer, sid, cell.fit_families)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 644, in bundle
+    sp = S.load_spans(self.spans_entry(task, layer), rows, tr, self.sae_entry(task, layer, sid))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 221, in load_spans
+    s = sae_entry.require_complete().read_all(["pair_index", "xh_A", "xh_B", "l0_A", "l0_B"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache sae_out/a8ce5e1b3539a1867ea2 is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/sae_out/a8ce5e1b3539a1867ea2)
+2026-12-05 02:57:16,102 INFO P42 -> /home2/prakhar2218/PRISM/runs/P42/9efb7c184920 (failed)

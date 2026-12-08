@@ -273,6 +273,14 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 2 "$R configs/batch6/P61.yaml --only-sae task=add_chain,layer=18" &
       lane 3 "$R configs/batch6/P63.yaml --only-sae task=add_chain,layer=18,addon=lin --only-sae task=add_chain,layer=18,addon=rlin --only-sae task=add_chain,layer=18,addon=linr256" &
       wait ;;
+    pilot-x10-server)          # controls box: iso / mirror / near / far slin + true scaled write-back
+      lane 0 "$R configs/batch7/P64.yaml --only-sae task=people_cities,layer=13,addon=NONE --only-sae task=people_cities,layer=13,addon=iso --only-sae task=people_cities,layer=13,addon=mslin" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch7/P64.yaml --smoke --only-sae task=people_cities,layer=13" &
+      lane 1 "$R configs/batch7/P64.yaml --only-sae task=people_cities,layer=13,addon=nrslin --only-sae task=people_cities,layer=13,addon=fslin --only-sae task=people_cities,layer=13,addon=isot" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/threshold_stats.py --config configs/batch7/P64.yaml --smoke --only-sae task=people_cities,layer=13" &
+      lane 2 "$R configs/batch7/P65.yaml --only-sae task=add_chain,layer=18,addon=lin --only-sae task=add_chain,layer=18,addon=slin --only-sae task=add_chain,layer=18,addon=mslin" \
+             "$PF --config configs/batch7/P65.yaml --only-sae task=add_chain,layer=18,addon=iso --eval-set generic/pile10k_100x128.json --diff-pairs 4" &
+      wait ;;
     pilot-x7-server)
       lane 0 "$R configs/batch5/P50.yaml --only-sae task=people_cities,layer=13" \
              "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P50.yaml --smoke --only-sae task=people_cities,layer=13" &

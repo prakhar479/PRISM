@@ -380,3 +380,41 @@ def test_linr_plin_grammar_and_semantics(base):
     shifted = torch.roll(X, 37, 0) @ lin["W"] + lin["c"]
     assert torch.allclose(a_p.addon(X, eps), shifted, atol=1e-5)
     assert float((eps - a_p.addon(X, eps)).pow(2).sum()) > float((eps - a_l.addon(X, eps)).pow(2).sum())      # decoupled x repairs less than the aligned x
+
+
+def test_iso_and_nslin(base):
+    for m, kind in (("iso", "iso"), ("nslin", "nslin")):
+        p = Dct.parse_addon(m)
+        assert p["kind"] == kind and p["needs_codes"] == (m == "nslin")
+    lin = Dct.fit_addon(base, chunks(n=3000), "lin")
+    iso = Dct.fit_addon(base, chunks(n=3000), "iso")
+    d = lin["W"].shape[0]
+    assert torch.allclose(iso["W"], iso["info"]["alpha"] * torch.eye(d), atol=1e-6)
+    isot = Dct.fit_addon(base, chunks(n=3000), "isot")
+    assert abs(isot["info"]["alpha"] - float(torch.trace(lin["W"])) / d) < 1e-5
+    Xc = torch.cat(chunks(n=3000)); from harness.sae import decompose
+    _, ee, _ = decompose(base, Xc)
+    mse = lambda al: float(((ee - ee.mean(0) - al * (Xc - Xc.mean(0))) ** 2).sum())      # scalar least squares (reg ~ 0 here): alpha is the minimiser
+    a0 = iso["info"]["alpha"]
+    assert mse(a0) <= mse(a0 + 0.05) + 1e-3 and mse(a0) <= mse(a0 - 0.05) + 1e-3
+    ns = Dct.fit_addon(base, chunks(n=3000), "nslin")
+    A = Dct.AddonDict(base, "nslin", ns["W"], ns["c"], ns["info"])
+    X = torch.cat(chunks(seed=3, n=500))
+    z = X @ base.W_enc_T.T + base.b_enc
+    assert torch.allclose(A.negacts(X), torch.relu(-z), atol=1e-5)
+    from harness.sae import decompose
+    _, eps, _ = decompose(base, X)
+    assert A.addon(X, eps).shape == X.shape and float((eps - A.addon(X, eps)).pow(2).sum()) < 1.02 * float(eps.pow(2).sum())
+
+
+def test_band_controls(base):
+    X = torch.cat(chunks(seed=4, n=500))
+    z = X @ base.W_enc_T.T + base.b_enc
+    th = base.threshold
+    for m in ("mslin", "nrslin", "fslin"):
+        assert Dct.parse_addon(m)["needs_codes"]
+    fit = Dct.fit_addon(base, chunks(n=3000), "mslin")
+    A = Dct.AddonDict(base, "mslin", fit["W"], fit["c"], fit["info"])
+    assert torch.allclose(A.bandacts(X, "mslin"), z * ((z < 0) & (z >= -th)), atol=1e-5)
+    near, far, sub = A.bandacts(X, "nrslin"), A.bandacts(X, "fslin"), A.subacts(X)
+    assert torch.allclose(near + far, sub, atol=1e-5)

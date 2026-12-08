@@ -1,0 +1,39 @@
+# CONTROLS BOX (batch 7, branch batch7-controls; docs/NEXT_BATCH7_PLAN.md): one Slurm job, 4 x RTX 2080 Ti, any node, ~8-10 h.
+#   P64 / P65  iso / isot (isotropic re-insertion of x), mslin (mirror band), nrslin / fslin (near / far halves of the sub-threshold band) vs lin / slin;
+#              true write-back scaled 25..300 % along U (full_along_U_s<p>): Gemma 3 L13/15/17 (72 cells) / Gemma 2 L12/18 (48)
+#   TS (CPU)   threshold_stats: sub-threshold density / mass / energy / jump per layer;  GP (CPU): along-U gain probe incl. energy share;  PF: fidelity with --diff-pairs
+tag: pilot-x10-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x10-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x10-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: P64_s1, config: configs/batch7/P64.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P65_s1, config: configs/batch7/P65.yaml, stage: "1", priority: 9, depends_on: [P64_s1]}
+
+  - {id: P64_s2, config: configs/batch7/P64.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P64_s1]}
+  - {id: P65_s2, config: configs/batch7/P65.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P65_s1]}
+
+  - {id: P64_s3, config: configs/batch7/P64.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P64_s2]}
+  - {id: P65_s3, config: configs/batch7/P65.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P65_s2, P64_s3]}
+
+  - {id: GP_P64, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch7/P64.yaml], depends_on: [P64_s3]}
+  - {id: GP_P65, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 8, args: [--config, configs/batch7/P65.yaml], depends_on: [P65_s3]}
+  - {id: TS_P64, kind: script, script: scripts/threshold_stats.py, gpu: none, priority: 9, args: [--config, configs/batch7/P64.yaml], depends_on: [P64_s2]}
+  - {id: TS_P65, kind: script, script: scripts/threshold_stats.py, gpu: none, priority: 8, args: [--config, configs/batch7/P65.yaml], depends_on: [P65_s2]}
+  - {id: PF_P64, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch7/P64.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P64_s2]}
+  - {id: PF_P65, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7,
+     args: [--config, configs/batch7/P65.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P65_s2]}
+
+  - {id: P64_fin, config: configs/batch7/P64.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P64_s3]}
+  - {id: P65_fin, config: configs/batch7/P65.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P65_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x10-server, --queue, queue/pilot-x10-server.yaml],
+     after_failed: true, depends_on: [P64_fin, P65_fin, GP_P64, GP_P65, TS_P64, TS_P65, PF_P64, PF_P65]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x10-server, --queue, queue/pilot-x10-server.yaml],
+     after_failed: true, depends_on: [bundle]}

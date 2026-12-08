@@ -369,3 +369,21 @@ def test_scaled_along_u_conditions_scale_only_the_u_write_back():
     # a reconstruction that is exactly 0.6 x along every direction: scaling by 1 / 0.6 would restore the full write-back (s167); s150 gets 90 % of the way
     full = C.build("full_along_U", sp, U) - sp.x_B
     assert torch.allclose(base * 1.5, full * 0.9, atol=1e-4)
+
+
+def test_full_scaled_conditions_scale_the_true_write_back():
+    """full_along_U_s<p> = x_B + (p / 100) P (x_A - x_B): the model's own response curve to the TRUE write-back (independent of the dictionary)."""
+    import torch
+    from harness import conditions as C
+    from harness.config import is_u_condition
+    g = torch.Generator().manual_seed(2)
+    n, d = 9, 8
+    sp = C.Spans(["a", "b"], np.array([0, 4, 9]), torch.zeros(n, dtype=torch.long), torch.zeros(n, dtype=torch.long), torch.randn(n, d, generator=g), torch.randn(n, d, generator=g))
+    sp.xh_A, sp.xh_B = sp.x_A * 0.6, sp.x_B * 0.6
+    sp.e_A, sp.e_B = sp.x_A - sp.xh_A, sp.x_B - sp.xh_B
+    U = torch.linalg.qr(torch.randn(d, 3, generator=g))[0]
+    full = C.build("full_along_U", sp, U) - sp.x_B
+    for p in C.FULL_SCALES:
+        name = f"full_along_U_s{p}"
+        assert name in C.CONDITIONS and is_u_condition(name)
+        assert torch.allclose(C.build(name, sp, U) - sp.x_B, full * (p / 100.0), atol=1e-5)

@@ -249,6 +249,8 @@ def _need(x, what):
 
 SCALES = (125, 150, 200, 300)                                            # batch 6: feat_A_along_U with the U-component of the reconstructed difference scaled by SCALES / 100
 SCALED_CONDITIONS = tuple(f"feat_A_along_U_s{p}" for p in SCALES)
+FULL_SCALES = (25, 50, 75, 125, 150, 200, 300)                           # batch 7: the model's OWN response curve to scaling the TRUE U-component (full_along_U with the write-back scaled by p / 100)
+FULL_SCALED_CONDITIONS = tuple(f"full_along_U_s{p}" for p in FULL_SCALES)
 POSITION_CONDITIONS = ("feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx")
 
 
@@ -299,6 +301,8 @@ def build(name: str, sp: Spans, U: Optional[torch.Tensor] = None, eps_mean_pos: 
         return xh_A + m + proj(U, e_A - m)                  # x̂_A + P ε_A + (I-P) ε̄_pos
     if name == "feat_A_along_U":
         return xh_B + proj(U, xh_A - xh_B) + e_B
+    if name in FULL_SCALED_CONDITIONS:                                  # response curve of the model to the TRUE write-back at scale p / 100
+        return sp.x_B + (int(name.rsplit("_s", 1)[1]) / 100.0) * proj(U, sp.x_A - sp.x_B)
     if name in SCALED_CONDITIONS:                                       # oracle test of 'pure attenuation along U': feat_A_along_U with the write-back scaled up
         return xh_B + (int(name.rsplit("_s", 1)[1]) / 100.0) * proj(U, xh_A - xh_B) + e_B
     if name in ("resampU_sameAns", "resampU_diffAns"):                   # P5: only the U-part of a donor's error
@@ -424,7 +428,7 @@ def select_latents_along_U(codes_A, codes_B, dec, U: torch.Tensor, coverage: flo
 CONDITIONS = ["clean_B", "full_A", "full_B", "feat_A_errB", "feat_B_errA", "feat_B_noise", "feat_A_zero",
               "feat_A_meanTask", "feat_A_meanPos", "feat_A_resampC_sameAns", "feat_A_resampC_diffAns", "feat_A_noise",
               "feat_A_covnoise", "repair", "repair_mean", "feat_A_along_U", "full_along_U", "subthresh",
-              "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx", *SCALED_CONDITIONS,
+              "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx", *SCALED_CONDITIONS, *FULL_SCALED_CONDITIONS,
               "steer_x1", "steer_x2", "steer_x4", "resampU_sameAns", "resampU_diffAns", "feat_codes_along_U"]
 PILOT_NAMES = {"feat_A_errB": "sae_only", "feat_B_errA": "error_only", "feat_B_noise": "noise_control",
                "feat_A_zero": "sae_splice", "full_A": "clean_full"}

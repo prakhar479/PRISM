@@ -489,6 +489,7 @@ def test_u_stats_planted():
     st2 = GP.u_stats(dx, rot, torch.ones(400, dtype=torch.bool), [U])
     assert st2["cos_U"] < 0.99 and abs(st2["gamma_U"] - 1.0) < 0.1
     assert abs(st["gamma_U_rowmed"] - 0.5) < 1e-5 and abs(st["cos_U_rowmed"] - 1.0) < 1e-5
+    assert abs(st["u_energy_share"] - float((dx @ U).pow(2).sum() / dx.pow(2).sum())) < 1e-5
     # energy-weighted ratio dominated by one huge, perfectly reconstructed row; the row-wise median sees the rest (object-tracking-like)
     big = torch.zeros(400, 16)
     big[0] = 1e3 * U[:, 0]
@@ -540,3 +541,19 @@ def test_attenuation_verdict_rule():
     assert G.attenuation_verdict(t({"a": .95, "b": .92, "c": .6}, {"a": .5, "b": .5, "c": .5}))[0] == "ATTENUATION"
     assert G.attenuation_verdict(t({"a": .6, "b": .7, "c": .95}, {"a": .5, "b": .5, "c": .5}))[0] == "NOT ATTENUATION"
     assert G.attenuation_verdict(t({"a": .8, "b": .8, "c": .8}, {"a": .5, "b": .5, "c": .5}))[0] == "PARTIAL"
+
+
+def test_threshold_stats_core():
+    """stats_for on a random JumpReLU: counts agree with a direct computation; a higher threshold hides more mass below it."""
+    import torch
+    import threshold_stats as TS
+    from harness import dicts as Dct
+    g = torch.Generator().manual_seed(0)
+    X = [torch.randn(300, 32, generator=g)]
+    lo = Dct.random_dict(32, 128, "jumprelu", seed=3, thr=0.2)
+    hi = Dct.random_dict(32, 128, "jumprelu", seed=3, thr=1.0)
+    a, b = TS.stats_for(lo, X, torch.device("cpu")), TS.stats_for(hi, X, torch.device("cpu"))
+    z = X[0] @ lo.W_enc_T.T + lo.b_enc
+    assert abs(a["l0"] - float((z > lo.threshold).sum() / 300)) < 1e-4
+    assert b["sub_pos"] > a["sub_pos"] and b["sub_mass"] > a["sub_mass"] and b["l0"] < a["l0"]
+    assert 0 < a["near_frac"] < 1 and a["n_rows"] == 300

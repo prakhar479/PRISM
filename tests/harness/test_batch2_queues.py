@@ -238,3 +238,21 @@ def test_batch6_configs_are_generated_valid_and_dry_run(capsys):
             assert {"slin", "lin", "rlin", "plin", "linr4", "linr256"} <= {cell.sae.addon for cell in c.cells if cell.sae.addon}
         rc = R.main(["--config", str(p), "--profile", "server", "--dry-run"])
         assert rc in (0, 2) and json.loads(capsys.readouterr().out)["jobs"], p
+
+
+def test_batch7_configs_and_queue(capsys):
+    from harness import run as R
+    from harness.config import ExpConfig
+    rc = subprocess.run([sys.executable, "scripts/make_batch7_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    for p in sorted((ROOT / "configs" / "batch7").glob("P*.yaml")):
+        c = ExpConfig.load(p)
+        assert {"lin", "slin", "iso", "isot", "mslin", "nrslin", "fslin"} <= {cell.sae.addon for cell in c.cells if cell.sae.addon}
+        assert {"full_along_U_s25", "full_along_U_s300"} <= set(c.directions.conditions)
+        rc = R.main(["--config", str(p), "--profile", "server", "--dry-run"])
+        assert rc in (0, 2) and json.loads(capsys.readouterr().out)["jobs"], p
+    import yaml
+    q = yaml.safe_load((ROOT / "queue" / "pilot-x10-server.yaml").read_text())
+    ids = {j["id"] for j in q["jobs"]}
+    assert all(d in ids for j in q["jobs"] for d in j.get("depends_on", []))
+    assert "pilot-x10-server)" in (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()

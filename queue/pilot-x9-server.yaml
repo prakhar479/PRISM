@@ -1,0 +1,47 @@
+# FINAL BOX (batch 6, branch batch6-final; docs/NEXT_BATCH6_PLAN.md): one Slurm job, 4 x RTX 2080 Ti, any node, ~12-14 h. Nothing else is planned after it.
+#   P60 / P61  oracle-scaled along-U write-back (s125 / s150 / s200 / s300) x three direction estimators (DAS rank 8 x3, DAS rank 1, difference of means): Gemma 3 (18 cells) / Gemma 2 (12)
+#   P62 / P63  lin and its controls in ONE run: rlin, plin (decoupled x), linr4-256 (rank curve), slin (sub-threshold): Gemma 3 L13/15/17 (81 cells) / Gemma 2 L12/18 (54)
+#   GP (CPU, after stage 3): whole-difference, along-U (all / ctx / LAST row) gain, cosine, length; PF with --diff-pairs for every add-on dictionary
+tag: pilot-x9-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x9-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x9-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: P60_s1, config: configs/batch6/P60.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P62_s1, config: configs/batch6/P62.yaml, stage: "1", priority: 10, depends_on: [P60_s1]}
+  - {id: P61_s1, config: configs/batch6/P61.yaml, stage: "1", priority: 9, depends_on: [P62_s1]}
+  - {id: P63_s1, config: configs/batch6/P63.yaml, stage: "1", priority: 9, depends_on: [P61_s1]}
+
+  - {id: P60_s2, config: configs/batch6/P60.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P60_s1]}
+  - {id: P62_s2, config: configs/batch6/P62.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P62_s1]}
+  - {id: P61_s2, config: configs/batch6/P61.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P61_s1]}
+  - {id: P63_s2, config: configs/batch6/P63.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P63_s1]}
+
+  - {id: P60_s3, config: configs/batch6/P60.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P60_s2]}
+  - {id: P62_s3, config: configs/batch6/P62.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P62_s2, P60_s3]}
+  - {id: P61_s3, config: configs/batch6/P61.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P61_s2, P62_s3]}
+  - {id: P63_s3, config: configs/batch6/P63.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P63_s2, P61_s3]}
+
+  - {id: GP_P60, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch6/P60.yaml], depends_on: [P60_s3]}
+  - {id: GP_P62, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch6/P62.yaml], depends_on: [P62_s3]}
+  - {id: PF_P62, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch6/P62.yaml, --eval-set, generic/pile10k_100x128_g3.json, --diff-pairs, "256"], depends_on: [P62_s2]}
+  - {id: GP_P61, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 8, args: [--config, configs/batch6/P61.yaml], depends_on: [P61_s3]}
+  - {id: GP_P63, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 8, args: [--config, configs/batch6/P63.yaml], depends_on: [P63_s3]}
+  - {id: PF_P63, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7,
+     args: [--config, configs/batch6/P63.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P63_s2]}
+
+  - {id: P60_fin, config: configs/batch6/P60.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P60_s3]}
+  - {id: P62_fin, config: configs/batch6/P62.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P62_s3]}
+  - {id: P61_fin, config: configs/batch6/P61.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P61_s3]}
+  - {id: P63_fin, config: configs/batch6/P63.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P63_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x9-server, --queue, queue/pilot-x9-server.yaml],
+     after_failed: true, depends_on: [P60_fin, P62_fin, P61_fin, P63_fin, GP_P60, GP_P62, GP_P61, GP_P63, PF_P62, PF_P63]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x9-server, --queue, queue/pilot-x9-server.yaml],
+     after_failed: true, depends_on: [bundle]}

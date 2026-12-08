@@ -1,4 +1,7 @@
-# Paper plan (updated 2026-12-08; first written 2026-12-04): ICML 2027 (abstract 14 Jan, paper 22 Jan)
+# Paper plan (final-box update 2026-12-10; updated 2026-12-08; first written 2026-12-04): ICML 2027 (abstract 14 Jan, paper 22 Jan)
+
+## Update 2026-12-10: the final box is in (docs/THE_STORY.md, catalogue A8)
+All pre-set rules resolved in favour of the mechanism title: plin ~ 0 (not mechanical), rank curve high-rank (rank-256 truncation < 1/3), slin repairs (Z in 8/9 Gemma 3 and 4/6 Gemma 2 cells), oracle scaling = attenuation (s* = 1/capture), rank-1 DAS agrees (difference of means invalid), last-row gain tracks capture on Gemma 3. Title: *"The Codes Forget What x Still Knows: Causal Information Lost by Sparse Dictionaries Sits Below the Threshold, in High Rank"* (keep 'below the threshold' with the Gemma 2 qualifier in the text). Data are frozen; remaining work is writing, reference verification and reproduction (THE_STORY.md section 7).
 
 ## Update 2026-12-09: audit by eight angles (docs/CONSOLIDATED_FINDINGS.md) and the final box
 The central claim is hardened, not changed: the last box (docs/NEXT_BATCH6_PLAN.md) adds plin (decoupled x), the rank curve, slin, the oracle scaling and a second estimator; the rules there decide the title. Positioning: Engels (linear predictability) is the closest prior; ours is the causal reading by depth / task, the null set and the rank. Cite Gurnee and explain the opposite sign on Gemma 3. Remove 'depth, not task' as a general claim (Gemma 3 only) and 'below the threshold' (untested).

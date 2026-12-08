@@ -12,6 +12,6 @@ Results branches (all pushed by the run boxes); analysis tables are in `../analy
 | P42, P21 (+ gain probes) | gain atlas, Gemma 2 depth atlas | Gemma 2 2B | results/b2-x8b-server-run-b5boxp-1 (pilot-x6b) | analysis/batch4_atlas2 |
 | P50, P53 | information ladder | Gemma 3 1B / 1B-IT | results/b2-x7-server-run-b5g3-2-1-g0b63ff9 | analysis/batch5_g3 |
 | P51, P52, P54 | information ladder (Gemma 2; dense Gemma 3; 65k Gemma 2) | | results/b2-x8b-server-run-b5boxp-1 (pilot-x8b) | analysis/batch5_g2 |
-| P60-P63 (final box) | oracle scaling, estimators, lin controls | Gemma 3 / Gemma 2 | NOT YET RUN (branch batch6-final) | -- |
+| P60-P63 (final box) | oracle scaling, estimators, lin controls incl. slin / plin / rank curve | Gemma 3 / Gemma 2 | results/b2-x9-server-run-b6-1 | analysis/batch6_final |
 
 Method (all experiments): DAS v2 (kl objective, rank 8, 3 independent seeds, held-out validity), 300 train / 150 test pairs per cell (object tracking 450), random-subspace nulls, pair bootstrap; add-ons fitted on generic text (pile10k) only, no labels. Code: `harness/`, analysis scripts `scripts/make_atlas.py`, `make_repair.py`, `make_gain.py`, `make_train.py`, `export_paper_tables.py`, `make_figures.py`. Tests: `pytest tests` (416 passed).

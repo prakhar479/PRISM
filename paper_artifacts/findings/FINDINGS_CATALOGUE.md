@@ -123,6 +123,21 @@ Corrections (the original rows above stay as written; read them through these): 
 | S51 | **Depth statistics.** Gemma 3: dip minima at normalised depth 0.52-0.60 in all three tasks, 21-35x the seed sd, stable under leave-one-block-out; layer explains 0.25-0.57 of cell variance depending on masking; width +0.033 [0.023, 0.044] (P21 65k-16k), +0.040 [0.015, 0.061] (P28), 262k-16k +0.071, L0 small-big -0.106 [-0.149, -0.062]; no metric beats the circular-shift null across depth (gap rho -0.85, splice/noise -0.81, p = 0.08, effective n ~ 9). | depth agent | the "common normalised-depth curve" across models is not supported |
 | S52 | **Positioning (literature agent; verify before citing).** Engels et al. (arXiv 2410.14670): about half the error vector and > 90 % of its norm are linearly predictable from x; Gurnee (AF 2024): spliced error 2.2-4.5x equal-norm noise; Marks et al. (2403.19647) error nodes; Paulo et al. (2501.18823) skip-transcoders; MIB (2504.13151) and 2409.04478: SAEs underperform on causal localisation. No paper measuring DAS-subspace capture of SAE reconstructions across layers was found. The PAPER_PLAN reference "arXiv 2503.17272" is unverified and removed. | literature agent | only Engels and the Gemma Scope 2 page were fetched |
 
+## A8. The final box (batch 6; results/b2-x9-server-run-b6-1; analysis/batch6_final; 2026-12-10)
+
+All six pre-set rules (docs/NEXT_BATCH6_PLAN.md) were evaluated; none was changed after seeing data.
+
+| id | finding | evidence | rule |
+|---|---|---|---|
+| S53 | **The recoverable information is the sub-threshold part.** `slin` (ridge on only z 1[0 < z <= thr]) changes capture by +0.14...+0.52 on Gemma 3 (9 cells; lin +0.25...+0.52) and +0.09...+0.19 on Gemma 2 (6 cells; lin +0.12...+0.44); CE delta 0.228 -> 0.122 (lin 0.152) on Gemma 3, 0.144 -> 0.071 (lin 0.077) on Gemma 2; generic difference gain 0.71 -> 0.92 / 0.65 -> 0.84. Verdict Z in 8 of 9 Gemma 3 cells and 4 of 6 Gemma 2 cells (X in the rest). On Gemma 2 slin recovers about half to two-thirds of lin's capture gain and all of its CE gain. | P62, P63 (+PF) | C18 holds (Z in >= 2 of 3 tasks on both models) |
+| S54 | **The lin effect is about THIS token's x, not mechanical.** `plin` (lin's map on another row's x): dcapture -0.01...+0.05 (CE 0.228 -> 0.307, FVU 0.201 -> 0.265); `rlin`: -0.01...+0.02 (CE 1.33). | P62, P63 | M not triggered: C7 stands |
+| S55 | **The repair is high-rank.** lin truncated to rank 4 / 16 / 64 / 256 recovers (median dcapture) 0.01 / 0.02 / 0.04 / 0.14 on Gemma 3 (lin 0.35-0.52 per cell) and 0.00 / 0.00 / 0.01 / 0.04 on Gemma 2; CE barely moves at rank 256 (0.228 -> 0.218). rank50 > 256 (d = 1152 / 2304) in every cell. | P62, P63 | C8: low-rank rejected |
+| S56 | **Pure attenuation along the causal subspace.** Scaling the reconstructed U-component by 1.25 / 1.5 / 2 / 3 raises capture almost linearly; the scale at which capture reaches 1 equals 1 / capture (corr 0.95 Gemma 3, 0.94 Gemma 2; median ratio 0.98 / 1.01); oracle gain s* 1.2 (clean layers) to **2.5 at the L15 dip** (object tracking and people-cities), 1.4-2.6 for IOI, 1.1-1.8 on Gemma 2. Object tracking's dip is attenuation too. | P60, P61 | C17: ATTENUATION in all tasks, both models |
+| S57 | **Estimator robustness.** Rank-1 DAS agrees with rank-8 DAS (per-cell Spearman 0.82 / 0.79, mean |diff| 0.10; depth-profile rho 0.5-1.0 per task); the rank-1 difference of means does not (0.37 / 0.09; negative where the full effect is small): capture is a DAS-family statement. | P60, P61 (G12) | C1: second DAS variant agrees, diffmean invalid |
+| S58 | **Answer-token statistics (Gemma 3).** Last-row gain along U tracks capture: Spearman 0.83 (OT), 0.77 (IOI), 0.83 (PC); cosine 0.89 / 0.49 / 0.89. On Gemma 2 (4 layers) the all-row statistic tracks capture (1.0) and the last-row does not. | P60, P61 GP | C4: met on Gemma 3 (3 of 3 >= 0.5) |
+
+Consequences: the central claim is now complete and each part has a control: *information in x* (S40, S47, S54) *that the dictionary zeroed below its thresholds* (S53), *high-rank* (S55), *aligned but attenuated along the task subspace* (S56, S58). docs/THE_STORY.md tells it in order.
+
 ## B. Closed directions (R): do not spend compute here
 
 | id | claim we expected | what the data said | evidence |

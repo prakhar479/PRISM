@@ -31,7 +31,7 @@ from harness import metrics as M
 
 GAP_MIN = 0.05
 CAP = "capture_feat_A_along_U"
-EXPS = ("P23", "P27", "P25", "P26", "P24", "P34", "P36", "P50", "P51", "P52", "P53", "P54")
+EXPS = ("P23", "P27", "P25", "P26", "P24", "P34", "P36", "P50", "P51", "P52", "P53", "P54", "P62", "P63")
 B5 = ("P50", "P51", "P52", "P53", "P54", "P62", "P63")                        # batch 5: the information ladder (lin / linxh / zlin / clin / thr<p>)
 LADDER = ("lin", "rlin", "plin", "linr4", "linr16", "linr64", "linr256", "linxh", "zlin", "clin", "slin", "thr0", "thr50", "thr75")
 B3 = ("P34", "P36")                                      # batch 3: the review-fixed rule (wsens in the best-of, 5 random draws, fail-closed, sanity cell)

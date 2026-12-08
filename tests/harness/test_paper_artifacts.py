@@ -17,9 +17,9 @@ def test_all_figures_draw_from_the_committed_tables(tmp_path):
     rc = subprocess.run([sys.executable, "scripts/make_figures.py", "--out", str(tmp_path)], cwd=ROOT, env=env, capture_output=True, text=True)
     assert rc.returncode == 0, rc.stderr[-1500:]
     pngs = sorted((tmp_path / "png").glob("*.png"))
-    assert len(pngs) == 16 and all(p.stat().st_size > 5000 for p in pngs)
+    assert len(pngs) == 22 and all(p.stat().st_size > 5000 for p in pngs)
     caps = (tmp_path / "CAPTIONS.md").read_text()
-    assert caps.count("### ") == 16 and "Fig 8. THE LADDER" in caps
+    assert caps.count("### ") == 22 and "Fig 8. THE LADDER" in caps
 
 
 @pytest.mark.skipif(not TABLES.exists(), reason="paper_artifacts live on the branch paper-artifacts")

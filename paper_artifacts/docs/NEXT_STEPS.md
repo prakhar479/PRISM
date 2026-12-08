@@ -1,4 +1,6 @@
-# Next steps (updated 2026-12-09)
+# Next steps (final, 2026-12-10): NO MORE EXPERIMENTS. Writing, reference verification, reproduction (docs/THE_STORY.md section 7).
+
+(Archive of earlier run instructions below.)
 
 State: batch 3 and 4 results are in and analysed (docs/FINDINGS_CATALOGUE.md A4 / A5, analysis/batch3_mechanism, analysis/batch3_repair2, analysis/batch4_partial). Three things are unfinished on the boxes (a host-RAM bug killed stage-3 workers; fixed): **P40** (batch4-train), **P42 + P21** (batch4-atlas2). Batch 5 (information ladder) is built on two new branches and can start in parallel on free boxes.
 

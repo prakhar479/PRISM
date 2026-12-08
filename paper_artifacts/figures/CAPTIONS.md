@@ -95,3 +95,39 @@ Fig 15. No fidelity metric is a demonstrated predictor of capture across depth (
 ![16_placebo](png/16_placebo.png)
 
 Fig 16. The deficit is not specific to the answer-relevant difference: placebo pairs and random subspaces show the same gain curve (within 0.07 at 8 of 13 layers; people-cities, Gemma 3).
+
+### 17_final_ladder
+
+![17_final_ladder](png/17_final_ladder.png)
+
+Fig 17. THE FINAL LADDER, controls in the same run as lin. Only reading x (lin) or the sub-threshold part of the encoder's pre-activations (slin) repairs capture; the same map on another token's x (plin) and a random map of the same norm (rlin) do nothing; a rank-256 truncation of lin recovers well under half of it. Gemma 3 L13/15/17 (9 cells) and Gemma 2 L12/18 (6 cells).
+
+### 18_rank_curve
+
+![18_rank_curve](png/18_rank_curve.png)
+
+Fig 18. How many dimensions does the repair need? A rank-256 truncation of the full-rank ridge on x recovers 10-35 % of the gain (d = 1152 / 2304): the information that matters is high-rank, as the oracle curve (Fig 11) also showed. One line per (task, layer) cell.
+
+### 19_scaling
+
+![19_scaling](png/19_scaling.png)
+
+Fig 19. Pure attenuation along the task subspace. Scaling up the reconstructed U-component raises capture almost linearly (left); the scale that restores capture to 1 equals 1 / capture (middle: points on the diagonal, r = 0.95, median ratio 0.98), including object tracking at its L15 dip, which needs a factor 2.5 (right). The attenuation is task-subspace-specific: a generic-text gain is ~1 (R10).
+
+### 20_control_fidelity
+
+![20_control_fidelity](png/20_control_fidelity.png)
+
+Fig 20. What each repair does to the dictionary itself. lin and slin lower CE and FVU and raise the generic difference gain (0.71 -> 0.92-0.94); plin (another token's x) and rlin (random map) make the reconstruction worse; truncated lin barely moves it. slin, which reads only what the JumpReLU zeroes, is as good as full lin.
+
+### 21_estimators
+
+![21_estimators](png/21_estimators.png)
+
+Fig 21. Estimator robustness. Rank-1 DAS agrees with the rank-8 DAS captures (Spearman 0.8, mean |diff| 0.10); the difference of means does not (0.1-0.4, negative where the full effect is small): it is not a valid causal-direction estimator for these multi-dimensional tasks, so capture is stated for DAS.
+
+### 22_last_row_final
+
+![22_last_row_final](png/22_last_row_final.png)
+
+Fig 22. On Gemma 3 the gain of the reconstruction along U measured on the ANSWER TOKEN tracks capture in all three tasks (Spearman 0.83 / 0.77 / 0.83), while the span-wide statistic (dominated by context rows) fails for object tracking. P60 plain dictionaries.

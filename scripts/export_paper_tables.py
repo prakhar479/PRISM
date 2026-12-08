@@ -109,6 +109,30 @@ def main() -> int:
     pf["d_fvu"] = pf.fvu - pf.base.map(b.fvu)
     m = t50[t50.addon != ""].merge(pf[["base", "addon", "d_ce", "d_fvu", "gamma_generic"]], on=["base", "addon"], how="left")
     m[["task", "layer", "addon", "dcapture", "closure_ref", "d_ce", "d_fvu", "gamma_generic"]].to_csv(out / "T17_ce_per_capture_gemma3_addons.csv", index=False)
+    # ---- final box (batch 6): ladder with controls, oracle scaling, estimators, last-row statistics, control fidelity
+    for exp in ("P62", "P63"):
+        read(f"batch6_final/ladder_{exp}.csv").assign(exp=exp).to_csv(out / f"T18_final_ladder_{exp}.csv", index=False)
+    for exp in ("P60", "P61"):
+        read(f"batch6_final/G11b_sstar_{exp}.csv").assign(exp=exp).to_csv(out / f"T19_oracle_scaling_{exp}.csv", index=False)
+        read(f"batch6_final/G12_estimators_{exp}.csv").assign(exp=exp).to_csv(out / f"T20_estimators_{exp}.csv", index=False)
+    R9 = runs_root(res, "x9")
+    pg9 = G.load_pg(R9)
+    runs9 = mp.load_runs(R9)
+    rows = []
+    for key in ("P60", "P61"):
+        t9 = mr.cell_rows(runs9[key], 1, key).groupby(["task", "layer"]).capture.mean().reset_index()
+        d9 = pg9[key]
+        d9 = d9[~d9["dict"].astype(str).str.contains("__")]
+        rows.append(d9[keep].merge(t9, on=["task", "layer"]).assign(exp=key))
+    pd.concat(rows).to_csv(out / "T21_along_U_by_row_group_final.csv", index=False)
+    pfr = []
+    for f in glob.glob(str(R9 / "PF" / "*" / "fidelity.csv")):
+        c9 = json.load(open(f.replace("fidelity.csv", "manifest.json")))["config"]["identity"]["config"]
+        if c9 in ("P62", "P63"):
+            pfr.append(pd.read_csv(f).assign(exp=c9))
+    pfr = pd.concat(pfr).drop_duplicates("dict")
+    pfr["addon"] = pfr["dict"].str.extract(r"__(.*)$")[0].fillna("base")
+    pfr[["exp", "dict", "layer", "addon", "ce_delta", "fvu", "gamma_generic", "l0"]].to_csv(out / "T22_control_fidelity.csv", index=False)
     print("tables:", sorted(p.name for p in out.glob("*.csv")))
     return 0
 

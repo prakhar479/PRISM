@@ -322,7 +322,126 @@ def fig_placebo():
     return fig, "Fig 16. The deficit is not specific to the answer-relevant difference: placebo pairs and random subspaces show the same gain curve (within 0.07 at 8 of 13 layers; people-cities, Gemma 3)."
 
 
-FIGS = [fig_atlas, fig_gap, fig_variance, fig_pairs, fig_alignment, fig_along_u, fig_last_row, fig_ladder, fig_lin_by_layer, fig_ce_capture, fig_oracle, fig_switch, fig_training, fig_noise, fig_metrics, fig_placebo]
+def _final_ladder():
+    return pd.concat([tab("T18_final_ladder_P62.csv").assign(model="Gemma 3 1B"), tab("T18_final_ladder_P63.csv").assign(model="Gemma 2 2B")])
+
+
+def fig_final_ladder():
+    l = _final_ladder()
+    rungs = ["d_lin", "d_slin", "d_plin", "d_rlin", "d_linr256", "d_linr64", "d_linr16", "d_linr4"]
+    names = ["lin\n(x)", "slin\n(sub-thr.\npart)", "plin\n(other\ntoken's x)", "rlin\n(random\nmap)", "lin\nrank 256", "rank\n64", "rank\n16", "rank\n4"]
+    cols = ["#009E73", "#E69F00", "#999999", "#999999", "#56B4E9", "#56B4E9", "#56B4E9", "#56B4E9"]
+    fig, ax = plt.subplots(1, 2, figsize=(10.2, 3.2), sharey=True)
+    rng = np.random.default_rng(1)
+    for a_, (m, g) in zip(ax, l.groupby("model")):
+        for i, r in enumerate(rungs):
+            v = g[r].dropna().values
+            a_.scatter(i + rng.uniform(-0.18, 0.18, len(v)), v, s=16, alpha=0.75, color=cols[i])
+            a_.hlines(np.median(v), i - 0.3, i + 0.3, color="k", lw=1.6)
+        a_.axhline(0, color="k", lw=0.6)
+        a_.axhline(0.15, color="#009E73", lw=0.8, ls="--")
+        a_.set_xticks(range(len(rungs)))
+        a_.set_xticklabels(names, fontsize=6.3)
+        a_.set_title(m)
+    ax[0].set_ylabel("change in capture (add-on - plain)")
+    return fig, "Fig 17. THE FINAL LADDER, controls in the same run as lin. Only reading x (lin) or the sub-threshold part of the encoder's pre-activations (slin) repairs capture; the same map on another token's x (plin) and a random map of the same norm (rlin) do nothing; a rank-256 truncation of lin recovers well under half of it. Gemma 3 L13/15/17 (9 cells) and Gemma 2 L12/18 (6 cells)."
+
+
+def fig_rank_curve():
+    l = _final_ladder()
+    ranks = [4, 16, 64, 256]
+    fig, ax = plt.subplots(1, 2, figsize=(9.0, 3.0), sharey=True)
+    for a_, (m, g) in zip(ax, l.groupby("model")):
+        for _, r in g.iterrows():
+            ys = [r[f"d_linr{k}"] for k in ranks] + [r["d_lin"]]
+            a_.plot(ranks + [1152 if m.startswith("Gemma 3") else 2304], ys, "o-", ms=3, lw=1, color=C.get(r["task"], "#555"), alpha=0.8)
+        a_.set_xscale("log")
+        a_.set_title(m)
+        a_.set_xlabel("rank of the correction (last point = full rank, lin)")
+    ax[0].set_ylabel("change in capture")
+    return fig, "Fig 18. How many dimensions does the repair need? A rank-256 truncation of the full-rank ridge on x recovers 10-35 % of the gain (d = 1152 / 2304): the information that matters is high-rank, as the oracle curve (Fig 11) also showed. One line per (task, layer) cell."
+
+
+def fig_scaling():
+    sc = pd.concat([tab("T19_oracle_scaling_P60.csv").assign(model="Gemma 3 1B"), tab("T19_oracle_scaling_P61.csv").assign(model="Gemma 2 2B")])
+    fig, ax = plt.subplots(1, 3, figsize=(11, 3.2))
+    xs = [1, 1.25, 1.5, 2, 3]
+    for task, g in sc[(sc.model == "Gemma 3 1B") & (sc.layer.isin([13, 15]))].groupby("task"):
+        for _, r in g.iterrows():
+            ax[0].plot(xs, [r[f"s{x}"] for x in (100, 125, 150, 200, 300)], "o-", ms=3, color=C[task], alpha=0.9 if r.layer == 15 else 0.45, label=f"{LBL[task]} L{r.layer}")
+    ax[0].axhline(1, color="k", lw=0.6)
+    ax[0].set_xlabel("scale of the reconstructed U-component")
+    ax[0].set_ylabel("capture")
+    ax[0].set_title("capture vs oracle scale (Gemma 3, dip layers)")
+    ax[0].legend(fontsize=5.8, ncol=2)
+    for model, mk in (("Gemma 3 1B", "o"), ("Gemma 2 2B", "s")):
+        g = sc[sc.model == model]
+        for task, gg in g.groupby("task"):
+            ax[1].scatter(1 / gg.s100.clip(lower=0.05), gg.s_star, s=22, marker=mk, color=C[task], alpha=0.85)
+    ax[1].plot([1, 3], [1, 3], "k--", lw=0.8)
+    ax[1].set_xlabel("1 / capture at scale 1")
+    ax[1].set_ylabel("scale at which capture reaches 1")
+    ax[1].set_title("pure attenuation: s* = 1 / capture (circles G3, squares G2)")
+    g3 = sc[sc.model == "Gemma 3 1B"]
+    for task, gg in g3.groupby("task"):
+        gg = gg.sort_values("layer")
+        ax[2].plot(gg.layer, gg.s_star, "o-", ms=3, color=C[task], label=LBL[task])
+    ax[2].set_xlabel("layer")
+    ax[2].set_ylabel("oracle gain along U (s*)")
+    ax[2].set_title("the attenuation factor by depth (Gemma 3)")
+    ax[2].legend(fontsize=7)
+    return fig, "Fig 19. Pure attenuation along the task subspace. Scaling up the reconstructed U-component raises capture almost linearly (left); the scale that restores capture to 1 equals 1 / capture (middle: points on the diagonal, r = 0.95, median ratio 0.98), including object tracking at its L15 dip, which needs a factor 2.5 (right). The attenuation is task-subspace-specific: a generic-text gain is ~1 (R10)."
+
+
+def fig_control_fidelity():
+    f = tab("T22_control_fidelity.csv")
+    order = ["base", "lin", "slin", "linr256", "linr64", "linr16", "linr4", "plin", "rlin"]
+    fig, ax = plt.subplots(1, 3, figsize=(11, 2.9))
+    for a_, (col, ttl) in zip(ax, (("ce_delta", "held-out CE delta (nats)"), ("fvu", "fraction of variance unexplained"), ("gamma_generic", "generic difference gain"))):
+        for j, (e, c) in enumerate((("P62", "#0072B2"), ("P63", "#E69F00"))):
+            m = f[f.exp == e].groupby("addon")[col].mean()
+            a_.bar(np.arange(len(order)) + j * 0.4 - 0.2, [m.get(o, np.nan) for o in order], 0.4, color=c, label=("Gemma 3 1B" if e == "P62" else "Gemma 2 2B"))
+        a_.set_xticks(range(len(order)))
+        a_.set_xticklabels(order, rotation=45, ha="right", fontsize=7)
+        a_.set_title(ttl)
+        if col == "ce_delta":
+            a_.set_yscale("symlog", linthresh=0.1)
+    ax[0].legend(fontsize=7)
+    return fig, "Fig 20. What each repair does to the dictionary itself. lin and slin lower CE and FVU and raise the generic difference gain (0.71 -> 0.92-0.94); plin (another token's x) and rlin (random map) make the reconstruction worse; truncated lin barely moves it. slin, which reads only what the JumpReLU zeroes, is as good as full lin."
+
+
+def fig_estimators():
+    e = pd.concat([tab("T20_estimators_P60.csv").assign(model="Gemma 3 1B"), tab("T20_estimators_P61.csv").assign(model="Gemma 2 2B")])
+    fig, ax = plt.subplots(1, 2, figsize=(8.4, 3.3), sharex=True, sharey=True)
+    for a_, col, ttl in ((ax[0], "das1", "rank-1 DAS"), (ax[1], "diffmean", "rank-1 difference of means")):
+        for task, g in e.groupby("task"):
+            a_.scatter(g.das8, g[col], s=18, color=C[task], alpha=0.85, label=LBL.get(task, task))
+        a_.plot([-1, 1.1], [-1, 1.1], "k--", lw=0.7)
+        a_.set_xlabel("capture, rank-8 DAS (3 seeds)")
+        a_.set_title(ttl)
+        a_.set_ylim(-1.1, 1.2)
+    ax[0].set_ylabel("capture with the other estimator")
+    ax[0].legend(fontsize=7)
+    return fig, "Fig 21. Estimator robustness. Rank-1 DAS agrees with the rank-8 DAS captures (Spearman 0.8, mean |diff| 0.10); the difference of means does not (0.1-0.4, negative where the full effect is small): it is not a valid causal-direction estimator for these multi-dimensional tasks, so capture is stated for DAS."
+
+
+def fig_last_row_final():
+    d = tab("T21_along_U_by_row_group_final.csv")
+    d = d[d.exp == "P60"]
+    fig, ax = plt.subplots(1, 3, figsize=(10.4, 3.0), sharey=True)
+    for a_, (task, g) in zip(ax, d.groupby("task")):
+        for grp, col, lab in (("all", "#222222", "all rows"), ("last", "#D55E00", "answer token")):
+            x = g[g.group == grp].sort_values("layer")
+            a_.plot(x.layer, x.gamma_U, "o-", ms=3, color=col, label=f"gain along U, {lab}")
+        x = g[g.group == "all"].sort_values("layer")
+        a_.plot(x.layer, x.capture, ":", color="#0072B2", lw=2, label="capture")
+        a_.set_title(LBL.get(task, task))
+        a_.set_xlabel("layer")
+    ax[0].legend(fontsize=6.3)
+    return fig, "Fig 22. On Gemma 3 the gain of the reconstruction along U measured on the ANSWER TOKEN tracks capture in all three tasks (Spearman 0.83 / 0.77 / 0.83), while the span-wide statistic (dominated by context rows) fails for object tracking. P60 plain dictionaries."
+
+
+FIGS = [fig_atlas, fig_gap, fig_variance, fig_pairs, fig_alignment, fig_along_u, fig_last_row, fig_ladder, fig_lin_by_layer, fig_ce_capture, fig_oracle, fig_switch, fig_training, fig_noise, fig_metrics, fig_placebo, fig_final_ladder, fig_rank_curve, fig_scaling, fig_control_fidelity, fig_estimators, fig_last_row_final]
 
 
 def main() -> int:

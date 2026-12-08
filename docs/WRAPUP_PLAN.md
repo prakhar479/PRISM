@@ -11,7 +11,8 @@ Decision: **no new experiment families after batch 5.** What is left is (1) fini
 | GP jobs of batch 5 | now read the cached DAS rotations (along-U gain / cosine, sparse expressibility) and so depend on stage 3 | rerun with `ONLY=GP_P50,GP_P51,GP_P52,GP_P53,GP_P54` after stage 3 is complete |
 A unit is "done" when: its queue row is `done`, `verify_pilot_runs.py` has no failure (warnings for capability-skipped cells are fine), and its results branch is pushed. Failures are retried at most twice per fix; a third failure is reported to me with the log, not retried blindly.
 
-## 2. Gap-filling batch 6 (only if a gate asks; at most 2 boxes x ~12 h)
+## 2. Batch 6 (decided 2026-12-08, built: docs/NEXT_BATCH6_PLAN.md; ONE box, ~12 h): oracle-scaled along-U write-back + slin -- the last experiments
+(earlier gap-filling triggers, kept for reference; none fired except the ladder's sub-threshold ambiguity)
 | trigger | batch-6 content |
 |---|---|
 | ladder verdict X but rlin ~ 0 not shown on Gemma 2 | `rlin` x 3 seeds (different random maps) on P51 cells |
@@ -35,8 +36,9 @@ Ranked by how much each could change the paper.
 |---|---|---|---|
 | F1 | Depth, not task, sets how much causal information the dictionary loses; the loss is diffuse across pairs | **supported** (S38, S39) | Gemma 2 replication (P21) |
 | F2 | Standard fidelity metrics order dictionaries within a layer but do not predict where depth hurts | **supported** (S18', S27) | along-U metric as the positive counterpart (agenda 6) |
-| F3 | The missing information is in x, not in the codes (linear skip repairs it; no function of the reconstruction does) | strong, **pending the null** | ladder (agenda 3) |
-| F4 | The causal directions at mid depth are not sparsely expressible by decoder atoms | **new, untested** | atom_stats (agenda 1) |
+| F3 | The missing information is in x, not in the codes (linear skip repairs it; random-map null, codes and reconstruction do not) | **supported** (S40, S41) | slin for the 'sub-threshold' refinement |
+| F4 | The causal directions are only weakly sparsely expressible (excess lowest at the Gemma 3 dip layers) | weak (S44) | -- |
+| F6 | Along the causal subspace the reconstruction is aligned but attenuated; its gain tracks capture (rho 0.9) | strong, **pending oracle scaling** (S43) | batch 6 P60 / P61 |
 | F5 | What does not work: gains, low-rank label-free subspaces, difference-loss fine-tuning; KL fine-tuning helps little | supported (negative) | P40 capture |
 The abstract names F1 + F3 (+ F4 if it holds) as the positive results and F2 / F5 as the cautions. If F3 returns M or C, the paper is F1 + F2 + F5 (+ F4): "a causal atlas and why fidelity metrics mislead".
 

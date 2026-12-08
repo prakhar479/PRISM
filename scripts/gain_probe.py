@@ -34,7 +34,7 @@ from harness.profile import REPO_ROOT, load_profile
 log = logging.getLogger("harness")
 FIELDS = ["task", "layer", "dict", "group", "n_pairs", "n_rows", "dx_energy_share", "gamma_whole", "gamma_rand_mean", "gamma_rand_sd",
           "gamma_rand_k", "cos_err_dx", "rel_dx_err", "gamma_both", "gamma_switch", "gamma_nothr", "n_both", "n_switch", "switch_energy_share",
-          "gamma_U", "cos_U", "length_U", "n_U", "atom_r2_k1", "atom_r2_k5", "atom_r2_k20", "atom_r2_rand_k5", "atom_r2_rand_k20", "atom_top1_cos"]
+          "gamma_U", "cos_U", "length_U", "n_U", "gamma_U_rowmed", "cos_U_rowmed", "atom_r2_k1", "atom_r2_k5", "atom_r2_k20", "atom_r2_rand_k5", "atom_r2_rand_k20", "atom_top1_cos"]
 
 
 def gamma_stats(dx, dxh, rows_mask, n_random: int, k: int, seed: int):
@@ -72,11 +72,16 @@ def u_stats(dx, dxh, rows_mask, Us):
         if den <= 0:
             continue
         num, nb = float((pa * pb).sum()), float((pb * pb).sum())
-        out.append((num / den, num / max(1e-30, (den * nb) ** 0.5), nb / den))
+        pr = (pa * pb).sum(1)
+        rden = (pa * pa).sum(1)
+        ok = rden > 1e-3 * float(rden.mean())                    # rows where the true U-component is not negligible
+        rcos = pr / ((rden * (pb * pb).sum(1)).clamp_min(1e-30)).sqrt()
+        out.append((num / den, num / max(1e-30, (den * nb) ** 0.5), nb / den,
+                    float((pr[ok] / rden[ok]).median()) if ok.any() else np.nan, float(rcos[ok].median()) if ok.any() else np.nan))
     if not out:
         return {}
-    m = np.mean(out, axis=0)
-    return dict(gamma_U=float(m[0]), cos_U=float(m[1]), length_U=float(m[2]), n_U=len(out))
+    m = np.nanmean(out, axis=0)
+    return dict(gamma_U=float(m[0]), cos_U=float(m[1]), length_U=float(m[2]), n_U=len(out), gamma_U_rowmed=float(m[3]), cos_U_rowmed=float(m[4]))
 
 
 def atom_stats(sae, Us, ks=(1, 5, 20), n_rand: int = 20, seed: int = 0):

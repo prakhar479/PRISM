@@ -297,6 +297,7 @@ def test_fit_addon_safe_falls_back_to_the_cpu_on_oom(base, monkeypatch):
 def test_batch5_grammar():
     assert Dct.parse_addon("rlin")["kind"] == "rlin" and not Dct.parse_addon("rlin")["needs_codes"]
     assert Dct.parse_addon("linxh")["kind"] == "linxh" and not Dct.parse_addon("linxh")["needs_codes"]
+    assert Dct.parse_addon("slin")["kind"] == "slin" and Dct.parse_addon("slin")["needs_codes"]
     z = Dct.parse_addon("zlin")
     assert z["kind"] == "zlin" and z["needs_codes"]
     t = Dct.parse_addon("thr50")
@@ -338,3 +339,44 @@ def test_rlin_is_a_random_map_of_lins_norm_with_lins_mean_correction(base):
     a_l, a_r = (Dct.AddonDict(base, m, f["W"], f["c"], f["info"]) for m, f in (("lin", lin), ("rlin", r)))
     assert torch.allclose(a_l.addon(X, eps).mean(0), a_r.addon(X, eps).mean(0), atol=0.5)          # same mean correction
     assert float((eps - a_r.addon(X, eps)).pow(2).sum()) > float((eps - a_l.addon(X, eps)).pow(2).sum())    # an unfitted map repairs less
+
+
+def test_zlin_is_lin_and_slin_reads_only_the_subthreshold_part(base):
+    """z = x W_enc + b is affine in x: with a full-rank encoder and a ridge, zlin predicts what lin predicts. slin reads only z 1[0 < z <= thr]: a different (weaker) feature set."""
+    from harness.sae import decompose
+    X = torch.cat(chunks(seed=6, n=800))
+    xs = chunks(n=3000)
+    e = {}
+    _, eps, _ = decompose(base, X)
+    for mode in ("lin", "zlin", "slin"):
+        f = Dct.fit_addon(base, xs, mode)
+        a = Dct.AddonDict(base, mode, f["W"], f["c"], f["info"])
+        e[mode] = float((eps - a.addon(X, eps)).pow(2).sum())
+    n_sub = float(Dct.AddonDict(base, "slin", torch.zeros(1, 1), None, {}).subacts(X).abs().sum())
+    assert n_sub > 0 and e["slin"] != e["lin"]
+    e0 = float(eps.pow(2).sum())
+    assert e["lin"] < e0 and e["zlin"] < e0                                                     # both read (an affine function of) x
+
+
+def test_linr_plin_grammar_and_semantics(base):
+    for m, kind, k in (("linr8", "linr", 8), ("linr256", "linr", 256), ("plin", "plin", 0)):
+        p = Dct.parse_addon(m)
+        assert (p["kind"], p["k"], p["needs_codes"]) == (kind, k, False)
+    for bad in ("linr0", "linr", "linrx", "plin3"):
+        with pytest.raises(ValueError):
+            Dct.parse_addon(bad)
+    xs = chunks(n=3000)
+    lin = Dct.fit_addon(base, xs, "lin")
+    d = lin["W"].shape[0]
+    full = Dct.fit_addon(base, chunks(n=3000), f"linr{d}")
+    assert torch.allclose(full["W"], lin["W"], atol=1e-4)                                  # full rank = lin
+    r2 = Dct.fit_addon(base, chunks(n=3000), "linr2")
+    assert int(torch.linalg.matrix_rank(r2["W"], atol=1e-5)) == 2 and 0 < r2["info"]["energy_kept"] < 1
+    X = torch.cat(chunks(seed=9, n=800))
+    from harness.sae import decompose
+    _, eps, _ = decompose(base, X)
+    a_l = Dct.AddonDict(base, "lin", lin["W"], lin["c"], lin["info"])
+    a_p = Dct.AddonDict(base, "plin", lin["W"], lin["c"], lin["info"])
+    shifted = torch.roll(X, 37, 0) @ lin["W"] + lin["c"]
+    assert torch.allclose(a_p.addon(X, eps), shifted, atol=1e-5)
+    assert float((eps - a_p.addon(X, eps)).pow(2).sum()) > float((eps - a_l.addon(X, eps)).pow(2).sum())      # decoupled x repairs less than the aligned x

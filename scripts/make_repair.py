@@ -32,8 +32,8 @@ from harness import metrics as M
 GAP_MIN = 0.05
 CAP = "capture_feat_A_along_U"
 EXPS = ("P23", "P27", "P25", "P26", "P24", "P34", "P36", "P50", "P51", "P52", "P53", "P54")
-B5 = ("P50", "P51", "P52", "P53", "P54")                        # batch 5: the information ladder (lin / linxh / zlin / clin / thr<p>)
-LADDER = ("lin", "rlin", "linxh", "zlin", "clin", "thr0", "thr50", "thr75")
+B5 = ("P50", "P51", "P52", "P53", "P54", "P62", "P63")                        # batch 5: the information ladder (lin / linxh / zlin / clin / thr<p>)
+LADDER = ("lin", "rlin", "plin", "linr4", "linr16", "linr64", "linr256", "linxh", "zlin", "clin", "slin", "thr0", "thr50", "thr75")
 B3 = ("P34", "P36")                                      # batch 3: the review-fixed rule (wsens in the best-of, 5 random draws, fail-closed, sanity cell)
 PRED = ("sens", "fis", "wsens")
 
@@ -170,31 +170,37 @@ def gain_rows(t: pd.DataFrame):
 
 def ladder(t: pd.DataFrame):
     """Information ladder, one row per (task, layer, base dictionary): capture change (dcapture) and closure of each add-on of LADDER.
-    Verdict per row (pre-set, docs/NEXT_BATCH5_PLAN.md):
-      X     the missing part is information in x: lin raises capture by >= 0.15 and neither linxh (a function of the reconstruction) nor clin (active codes) by more than 0.05
-      Z     it sits in the SUB-threshold pre-activations: zlin raises capture by >= 0.15 and by >= half of what lin does (or thr50 >= 0.10)
-      C     calibration (a function of the reconstruction repairs it): linxh >= 0.15
-      none  nothing reaches 0.15
-    A verdict X / X* / Z only counts when the null rlin (a random map of lin's size) moves capture by less than 0.05; otherwise it is reported as 'M' (lin's effect is mechanical)."""
+    zlin (ridge on ALL pre-activations) is an affine function of x, hence algebraically lin: it is reported as an identity check (|zlin - lin| <= 0.05), NOT as a rung.
+    Verdict per row (docs/NEXT_BATCH5_PLAN.md, corrected after batch 5):
+      M     the null rlin (a random map of lin's size) moves capture by >= 0.05 although lin / slin works: lin's effect is mechanical
+      C     calibration: a function of the reconstruction repairs it (linxh >= 0.15)
+      Z     the information is in the SUB-threshold part: slin >= 0.15 and >= half of lin (needs the slin rung; thr<p> decodes are NOT used: at L13 they add hundreds of latents, CE +7 nats)
+      X     information in x, absent from the codes and the reconstruction: lin >= 0.15 and neither linxh nor clin raises capture by more than 0.05
+      X*    lin works but a reconstruction-only map also moves capture by > 0.05
+      none  nothing reaches 0.15"""
     rows = []
     for (task, layer, base), g in t[t.addon != ""].groupby(["task", "layer", "base"]):
         d = {a: float(g[g.addon == a].dcapture.mean()) for a in LADDER if (g.addon == a).any()}
         c = {a: float(g[g.addon == a].closure_ref.mean()) for a in LADDER if (g.addon == a).any()}
         get = lambda a: d.get(a, np.nan)
-        lin, lx, zl, cl, t50, rl = get("lin"), get("linxh"), get("zlin"), get("clin"), get("thr50"), get("rlin")
-        if np.isfinite(rl) and rl >= 0.05 and max(lin, zl) >= 0.15:
-            v = "M"
+        lin, lx, sl, cl, t50, rl, zl = get("lin"), get("linxh"), get("slin"), get("clin"), get("thr50"), get("rlin"), get("zlin")
+        pl = get("plin")
+        if (np.isfinite(rl) and rl >= 0.05 or np.isfinite(pl) and pl >= 0.05) and max(lin, sl if np.isfinite(sl) else 0) >= 0.15:
+            v = "M"                                    # a random map or the same map on another token's x also moves capture: lin's effect is not about THIS token's x
         elif lx >= 0.15:
             v = "C"
-        elif zl >= 0.15 and (zl >= 0.5 * lin or t50 >= 0.10):
+        elif np.isfinite(sl) and sl >= 0.15 and sl >= 0.5 * lin:
             v = "Z"
         elif lin >= 0.15 and not (lx > 0.05 or cl > 0.05):
             v = "X"
         elif lin >= 0.15:
-            v = "X*"                                 # lin works but a reconstruction-only map also moves capture by > 0.05
+            v = "X*"
         else:
             v = "none"
-        rows.append({"task": task, "layer": layer, "base": base, **{f"d_{a}": d.get(a, np.nan) for a in LADDER}, **{f"clo_{a}": c.get(a, np.nan) for a in LADDER}, "verdict": v})
+        rk = [(int(a[4:]), get(a)) for a in LADDER if a.startswith("linr") and np.isfinite(get(a))]
+        rank50 = next((k_ for k_, v_ in sorted(rk) if lin > 0 and v_ >= 0.5 * lin), np.nan)       # smallest tested rank that recovers half of lin's capture gain
+        rows.append({"task": task, "layer": layer, "base": base, "rank50": rank50, **{f"d_{a}": d.get(a, np.nan) for a in LADDER}, **{f"clo_{a}": c.get(a, np.nan) for a in LADDER},
+                     "zlin_equals_lin": bool(np.isfinite(zl) and abs(zl - lin) <= 0.05), "verdict": v})
     return pd.DataFrame(rows)
 
 

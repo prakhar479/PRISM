@@ -186,6 +186,41 @@ def along_u(pg: pd.DataFrame, cap: pd.DataFrame, n_boot: int = 1000):
     return j[[c for c in keep if c in j]].sort_values(["task", "layer"]), pd.DataFrame(rows)
 
 
+SCALES = (100, 125, 150, 200, 300)
+
+
+def scale_table(rec, n_boot: int = 100):
+    """Capture of the along-U write-back with the reconstructed difference scaled by s / 100 (oracle; rank-8 DAS, mean over seeds), per (task, layer, dictionary, add-on)."""
+    conds = ("feat_A_along_U",) + tuple(f"feat_A_along_U_s{s}" for s in SCALES[1:])
+    cap = mp.capture_table(rec, das_ests(rec), conds, n_boot)
+    cols = {c: f"s{100 if c == 'feat_A_along_U' else int(c.rsplit('_s', 1)[1])}" for c in conds}
+    keep = ["task", "layer", "sae"] + [f"capture_{c}" for c in conds if f"capture_{c}" in cap]
+    t = cap[keep].groupby(["task", "layer", "sae"]).mean().reset_index().rename(columns={f"capture_{c}": cols[c] for c in conds})
+    t["best"] = t[[f"s{s}" for s in SCALES if f"s{s}" in t]].max(axis=1)
+    t["restored"] = t["best"] >= 0.9
+    return t
+
+
+def attenuation_verdict(t: pd.DataFrame, layers=DIP):
+    """Pre-set rule (docs/NEXT_BATCH6_PLAN.md): at the plain-dictionary cells of the dip layers, the deficit is ATTENUATION along U if the best scaled capture reaches >= 0.9 in >= 2 of 3 tasks
+    AND scaling raises capture by >= 0.15 over s100; it is NOT attenuation if the best scaled capture stays below 0.75 in >= 2 tasks."""
+    b = t[~t.sae.str.contains("__") & t.layer.isin(layers)]
+    out = {}
+    for task, g in b.groupby("task"):
+        out[task] = (float(g.best.mean()), float(g.s100.mean()))
+    win = sum(1 for v in out.values() if v[0] >= 0.9 and v[0] - v[1] >= 0.15)
+    fail = sum(1 for v in out.values() if v[0] < 0.75)
+    return ("ATTENUATION" if win >= 2 else "NOT ATTENUATION" if fail >= 2 else "PARTIAL"), out
+
+
+def estimator_table(rec, n_boot: int = 100):
+    """Capture of feat_A_along_U per direction estimator (rank-8 DAS seeds, rank-1 DAS, rank-1 difference of means): is the capture pattern an artefact of DAS?"""
+    ests = sorted(set(rec["pp"][rec["pp"].condition == "feat_A_along_U"].estimator) - {"random"})
+    cap = mp.capture_table(rec, ests, ("feat_A_along_U",), n_boot)
+    cap["family"] = [("diffmean" if e == "diffmean" else "das" + str(r)) for e, r in zip(cap.estimator, cap.r)]
+    return cap.groupby(["task", "layer", "sae", "family"]).capture_feat_A_along_U.mean().unstack("family").reset_index()
+
+
 def md(df, digits=2):
     return ["```", *df.round(digits).to_string().splitlines(), "```", ""]
 
@@ -208,6 +243,20 @@ def main() -> int:
             pf[cid] = pd.concat([pf[cid], pd.read_csv(f)]) if cid in pf else pd.read_csv(f)
     rep = ["# Batch-3 mechanism (exploratory, post hoc; scripts/make_gain.py)", ""]
     sae_cap = None
+    for key in ("P60", "P61"):
+        try:
+            if key in runs:
+                et = estimator_table(runs[key], a.boot)
+                et.to_csv(out / f"G12_estimators_{key}.csv", index=False)
+                rep += [f"## G12 capture by direction estimator ({key})", "", *md(et.set_index(["task", "layer", "sae"])), ""]
+                st = scale_table(runs[key], a.boot)
+                st.to_csv(out / f"G11_attenuation_{key}.csv", index=False)
+                lay = DIP if key == "P60" else (12, 18, 24)
+                v, per = attenuation_verdict(st, lay)
+                rep += [f"## G11 oracle scaling of the along-U write-back ({key}): capture at scale 1 / 1.25 / 1.5 / 2 / 3", "", *md(st.set_index(["task", "layer", "sae"])),
+                        f"- **verdict** (layers {lay}, plain dictionaries): {v}; per task (best scaled capture, plain capture): " + ", ".join(f"{k} {a_:.2f} / {b_:.2f}" for k, (a_, b_) in per.items()), ""]
+        except Exception as ex:  # noqa: BLE001
+            rep += [f"## G11 {key} failed ({type(ex).__name__}: {ex})", ""]
     try:
         if "P30" in runs:
             t = position_table(runs["P30"], a.boot)

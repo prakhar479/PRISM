@@ -457,12 +457,19 @@ def test_ladder_verdicts_and_alignment():
         return dict(task="t", layer=13, base="b", addon=addon, dcapture=d, closure_ref=d)
     base = lambda **kw: pd.DataFrame([row(a, kw.get(a, 0.0)) for a in R.LADDER])
     assert R.ladder(base(lin=0.4))["verdict"].iloc[0] == "X"
-    assert R.ladder(base(lin=0.4, zlin=0.35, thr50=0.2))["verdict"].iloc[0] == "Z"
+    no_slin = base(lin=0.4, zlin=0.4, thr50=0.2).query("addon != 'slin'")
+    assert R.ladder(no_slin)["verdict"].iloc[0] == "X"                                           # slin not run: thr<p> alone never gives Z (broken decodes)
+    assert R.ladder(base(lin=0.4, zlin=0.4, slin=0.35))["verdict"].iloc[0] == "Z"
+    assert R.ladder(base(lin=0.4, zlin=0.4, slin=0.02))["verdict"].iloc[0] == "X"                 # the sub-threshold part alone does not carry it
+    assert bool(R.ladder(base(lin=0.4, zlin=0.41))["zlin_equals_lin"].iloc[0])
     assert R.ladder(base(lin=0.4, linxh=0.3))["verdict"].iloc[0] == "C"
     assert R.ladder(base(lin=0.4, clin=0.1))["verdict"].iloc[0] == "X*"
     assert R.ladder(base(lin=0.05))["verdict"].iloc[0] == "none"
     assert R.ladder(base(lin=0.4, rlin=0.2))["verdict"].iloc[0] == "M"            # a random map of lin's size moves capture too: mechanical
     assert R.ladder(base(lin=0.4, rlin=0.01))["verdict"].iloc[0] == "X"
+    assert R.ladder(base(lin=0.4, plin=0.2))["verdict"].iloc[0] == "M"             # the same map on another token's x also helps: not about THIS token
+    r = R.ladder(base(lin=0.4, linr4=0.05, linr16=0.15, linr64=0.25, linr256=0.38))
+    assert r["rank50"].iloc[0] == 64                                              # smallest tested rank with >= half of lin's gain
     pg = pd.DataFrame({"group": ["all"], "layer": [13], "gamma_whole": [0.6], "rel_dx_err": [np.sqrt(0.5)]})     # length ratio 0.5 - 1 + 1.2 = 0.7
     a = G.alignment(pg).iloc[0]
     assert abs(a.length_ratio - 0.7) < 1e-9 and abs(a.cos - 0.6 / np.sqrt(0.7)) < 1e-9 and abs(a.gopt - 0.6 / 0.7) < 1e-9
@@ -481,6 +488,12 @@ def test_u_stats_planted():
     rot = dx @ P + 0.3 * torch.randn(400, 16, generator=g) @ P
     st2 = GP.u_stats(dx, rot, torch.ones(400, dtype=torch.bool), [U])
     assert st2["cos_U"] < 0.99 and abs(st2["gamma_U"] - 1.0) < 0.1
+    assert abs(st["gamma_U_rowmed"] - 0.5) < 1e-5 and abs(st["cos_U_rowmed"] - 1.0) < 1e-5
+    # energy-weighted ratio dominated by one huge, perfectly reconstructed row; the row-wise median sees the rest (object-tracking-like)
+    big = torch.zeros(400, 16)
+    big[0] = 1e3 * U[:, 0]
+    st3 = GP.u_stats(dx + big, 0.4 * dx + big, torch.ones(400, dtype=torch.bool), [U])
+    assert st3["gamma_U"] > 0.95 and abs(st3["gamma_U_rowmed"] - 0.4) < 0.05
 
 
 def test_atom_stats_sparse_vs_dense_directions():
@@ -510,3 +523,20 @@ def test_along_u_correlations():
     tab, cor = G.along_u(pd.DataFrame(rows), pd.DataFrame(caps), n_boot=50)
     r = cor.set_index(["task", "metric"]).rho
     assert abs(r[("pooled", "gamma_U")] - 1.0) < 1e-9 and abs(r[("a", "atom_excess")] - 1.0) < 1e-9 and len(tab) == 20
+
+
+def test_make_train_family_parses_run_keys():
+    import make_train as T
+    assert T.family("L18_klftd1_L18_16k") == "klftd1" and T.family("trained:klftd3r_L12_16k") == "klftd3r"
+    assert T.family("L24_mseft_L24_16k") == "mseft" and T.family("L24_klft_L24_16k") == "klft" and T.family("L24_klftr_L24_16k") == "klftr"
+    assert T.family("L18_16k_l074") == "gs" and T.family("L18_mseftd1_L18_16k") == "mseftd1" and T.family("L12_klftd10_L12_16k") == "klftd10"
+
+
+def test_attenuation_verdict_rule():
+    import pandas as pd
+    import make_gain as G
+    def t(best, plain):
+        return pd.DataFrame([dict(task=k, layer=13, sae="d", s100=plain[k], best=best[k]) for k in best])
+    assert G.attenuation_verdict(t({"a": .95, "b": .92, "c": .6}, {"a": .5, "b": .5, "c": .5}))[0] == "ATTENUATION"
+    assert G.attenuation_verdict(t({"a": .6, "b": .7, "c": .95}, {"a": .5, "b": .5, "c": .5}))[0] == "NOT ATTENUATION"
+    assert G.attenuation_verdict(t({"a": .8, "b": .8, "c": .8}, {"a": .5, "b": .5, "c": .5}))[0] == "PARTIAL"

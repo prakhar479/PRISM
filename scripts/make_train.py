@@ -14,6 +14,7 @@ Rules (written before the run; ties below ~0.07-0.1 in capture, S10; a cell coun
   T3  training subsumes the gain:         |capture(best difference dictionary + gain) - capture(best difference dictionary)| <= 0.05 in >= 3 of the cells.
   T4  the gain still matters for the published recipe: capture(klft + gain) - capture(klft) >= bar in >= 3 of the cells."""
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -29,11 +30,13 @@ MIN_EFFECT = 0.10
 DICTS = ("gs", "klft", "mseft", "klftd1", "klftd3", "mseftd1")
 
 
+TRAINED_RE = re.compile(r"(?:^|_|:)(mseftd1|klftd10|klftd3r|klftd3|klftd1|klftr|klft|mseft)_L\d+_16k")
+
+
 def family(base: str) -> str:
-    """'trained:klftd1_L18_16k' -> klftd1; a Gemma Scope name -> gs."""
-    if "trained:" in base or base.startswith("trained_"):
-        return base.split(":")[-1].split("_L")[0].replace("trained_", "")
-    return "gs"
+    """'L18_klftd1_L18_16k' / 'trained:klftd1_L18_16k' -> klftd1; a Gemma Scope name (L18_16k_l074) -> gs."""
+    m = TRAINED_RE.search(base)
+    return m.group(1) if m else "gs"
 
 
 def wide(t: pd.DataFrame, col: str) -> pd.DataFrame:

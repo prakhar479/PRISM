@@ -265,6 +265,14 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
              "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch4/P42.yaml --smoke --only-sae task=people_cities,layer=12" &
       lane 1 "$R configs/batch2/P21.yaml --only-sae layer=2 --only-sae layer=24" &
       wait ;;
+    pilot-x9-server)           # final box: oracle-scaled along-U write-back (3 estimators) + lin controls
+      lane 0 "$R configs/batch6/P60.yaml --only-sae task=people_cities,layer=13" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch6/P60.yaml --smoke --only-sae task=people_cities,layer=13" &
+      lane 1 "$R configs/batch6/P62.yaml --only-sae task=people_cities,layer=13,addon=NONE --only-sae task=people_cities,layer=13,addon=plin --only-sae task=people_cities,layer=13,addon=linr4 --only-sae task=people_cities,layer=13,addon=slin" \
+             "$PF --config configs/batch6/P62.yaml --only-sae task=people_cities,layer=13,addon=linr64 --eval-set generic/pile10k_100x128_g3.json --diff-pairs 4" &
+      lane 2 "$R configs/batch6/P61.yaml --only-sae task=add_chain,layer=18" &
+      lane 3 "$R configs/batch6/P63.yaml --only-sae task=add_chain,layer=18,addon=lin --only-sae task=add_chain,layer=18,addon=rlin --only-sae task=add_chain,layer=18,addon=linr256" &
+      wait ;;
     pilot-x7-server)
       lane 0 "$R configs/batch5/P50.yaml --only-sae task=people_cities,layer=13" \
              "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch5/P50.yaml --smoke --only-sae task=people_cities,layer=13" &

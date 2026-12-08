@@ -1,6 +1,22 @@
-# Next steps (2026-12-04)
+# Next steps (updated 2026-12-09)
 
 State: batch 3 and 4 results are in and analysed (docs/FINDINGS_CATALOGUE.md A4 / A5, analysis/batch3_mechanism, analysis/batch3_repair2, analysis/batch4_partial). Three things are unfinished on the boxes (a host-RAM bug killed stage-3 workers; fixed): **P40** (batch4-train), **P42 + P21** (batch4-atlas2). Batch 5 (information ladder) is built on two new branches and can start in parallel on free boxes.
+
+## 0. Status 2026-12-08
+Done and analysed: P40 (rerun), P42 + P21 (fresh node), batch 5 ladder (P50-P54). Nothing is running. **One box left: the final box** (`batch6-final`, queue pilot-x9, one 4-GPU job, ~12-14 h; docs/NEXT_BATCH6_PLAN.md):
+```bash
+# dev machine
+git push -u origin batch6-final && git tag -f run-b6-1 batch6-final && git push -f origin run-b6-1
+# any free box
+git fetch origin --tags && git checkout run-b6-1 && git status --short
+git archive origin/release golden_parts | tar x && grep -q golden_parts .git/info/exclude || echo 'golden_parts/' >> .git/info/exclude
+bash scripts/slurm_batch2.sbatch --check
+sbatch --time=04:00:00 scripts/slurm_batch2.sbatch --smoke          # every line SMOKE OK
+sbatch scripts/slurm_batch2.sbatch
+bash scripts/slurm_batch2.sbatch --record && git push -u origin HEAD       # when done; send me the branch
+```
+If a unit fails: `python scripts/rerun_plan.py --queue queue/pilot-x9-server.yaml` on that box.
+The sections below (A, B) are the earlier instructions, kept for reference; they are done.
 
 ## A. Finish the interrupted runs (fix is on `batch4-train` / `batch4-atlas2`, tags run-b4t-3 / run-b4a-2)
 ```bash

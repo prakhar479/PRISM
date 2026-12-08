@@ -48,7 +48,7 @@ KINDS = ("jumprelu", "topk", "gated")
 
 # --------------------------------------------------------------------------- add-on names
 _ADDON_RE = re.compile(r"^(?:(lin)|(clin)|(gaind?|dgain|mgain)|(mlp|cmlp)(\d+)|(o?)(var|fis|wsens|sens|rnd|pcx)(\d+)(?:s(\d+))?)$")
-_ADDON2_RE = re.compile(r"^(?:(linxh|zlin|rlin)|thr(\d{1,3}))$")
+_ADDON2_RE = re.compile(r"^(?:(linxh|zlin|rlin|slin|plin)|thr(\d{1,3})|linr(\d{1,4}))$")
 SUBSPACE_KINDS = ("var", "fis", "sens", "wsens", "rnd")
 GAIN_KINDS = ("gain", "gaind", "dgain", "mgain")
 
@@ -60,8 +60,12 @@ def parse_addon(mode: str) -> dict:
     gain / gaind: a SCALAR gain g on the reconstruction about its generic mean, x_hat' = x_hat + (g - 1)(x_hat - m): g fitted by regression of
     x on x_hat over generic tokens (gain) or of generic differences between two tokens (gaind): the minimal 'the reconstruction is too short'
     correction (batch 3: the mid-depth capture dip is largely a gain deficit on small differences).
+    linr<k> (batch 6): lin truncated to rank k (SVD of the fitted d x d map, lin's bias): how many dimensions does the repair need?
+    plin (batch 6): lin applied to the x of ANOTHER row (a 37-row shift): the same marginal correction, decoupled from this token: is lin's effect the information in THIS token's x?
     rlin (batch 5): the NULL of lin: a random d x d map with the same Frobenius norm as lin's (and lin's mean correction): reinjecting a linear function of x of the same size
     that has not been fitted to the error (is lin's effect mechanical?).
+    slin (batch 6): ridge on the SUB-threshold positive pre-activations only (what the dead zone discards). NOTE zlin (all pre-activations z = x W_enc + b) is an affine
+    function of x, so it is algebraically `lin`: batch 5 showed zlin == lin to 0.01 in every cell; the informative contrast is clin (active codes) vs slin (sub-threshold part).
     linxh / zlin / thr<p> (batch 5, 'information or calibration?'): linxh = ridge of eps on the RECONSTRUCTION x_hat (a function of the codes only: the matched control of
     lin, which reads x); zlin = ridge of eps on the dense PRE-ACTIVATIONS z = x W_enc + b (sub-threshold information included; clin reads only the active codes);
     thr<p> = decode with the JumpReLU thresholds scaled to p % (thr0 = ReLU, thr100 = the dictionary itself); nothing is fitted.
@@ -69,11 +73,13 @@ def parse_addon(mode: str) -> dict:
     d x d linear map (x_hat' = x_hat + (x_hat - m) A, A = M - I, M the ridge regression of dx on dx_hat): is the deficit a scalar, a per-axis or a structured effect?"""
     m2 = _ADDON2_RE.match(mode or "")
     if m2:                                                      # batch 5: linxh | zlin | thr<percent>
-        kind = m2.group(1) or "thr"
-        pct = int(m2.group(2)) if m2.group(2) is not None else 0
+        kind = m2.group(1) or ("thr" if m2.group(2) is not None else "linr")
+        pct = int(m2.group(2) if m2.group(2) is not None else m2.group(3) or 0)
         if kind == "thr" and not 0 <= pct <= 100:
             raise ValueError(f"thr<percent> needs 0 <= percent <= 100, got {mode!r}")
-        return {"kind": kind, "k": pct, "oracle": False, "needs_F": False, "needs_codes": kind in ("zlin", "thr"), "draw": 0}
+        if kind == "linr" and pct < 1:
+            raise ValueError(f"linr<k> needs k >= 1, got {mode!r}")
+        return {"kind": kind, "k": pct, "oracle": False, "needs_F": False, "needs_codes": kind in ("zlin", "slin", "thr"), "draw": 0}
     m = _ADDON_RE.match(mode or "")
     bad = (not m or (m.group(8) is not None and int(m.group(8)) < 1) or (m.group(5) is not None and int(m.group(5)) < 1)
            or (m.group(9) is not None and m.group(7) != "rnd"))
@@ -324,6 +330,12 @@ class AddonDict:
         We, be = b.W_enc_T.to(x32.device), b.b_enc.to(x32.device)
         return (x32.to(We.dtype) @ We.T + be).float()
 
+    def subacts(self, x32: torch.Tensor) -> torch.Tensor:
+        """The SUB-threshold positive pre-activations z 1[0 < z <= threshold] (exactly what the JumpReLU zeroes and a thr<p> decode would switch on)."""
+        z = self.preacts(x32)
+        th = self.base.threshold.to(x32.device)
+        return z * ((z > 0) & (z <= th))
+
     def _rows_step(self) -> int:
         n = int(self.base.W_enc_T.shape[0]) if self.spec["needs_codes"] else int(self.W.shape[0])
         return max(1, (256 * 2 ** 20) // max(1, n * 4 * 3))
@@ -341,8 +353,10 @@ class AddonDict:
             return (W[0, 0] - 1.0) * (xh - self.c.to(x32.device))
         if sp["kind"] == "linxh":                         # W d x d on the reconstruction: x_hat' = x_hat + x_hat W + c
             return (x32 - eps) @ W + self.c.to(x32.device)
-        if sp["kind"] in ("lin", "rlin") + SUBSPACE_KINDS:
-            return x32 @ W + self.c.to(x32.device)        # lin / rlin: W d x d; var / fis / sens / wsens / rnd: W = W_lin U U^T (predictor)
+        if sp["kind"] == "plin":                          # lin's map on the x of a different row (shift 37): same distribution, no relation to this token
+            return torch.roll(x32, 37, 0) @ W + self.c.to(x32.device)
+        if sp["kind"] in ("lin", "rlin", "linr") + SUBSPACE_KINDS:
+            return x32 @ W + self.c.to(x32.device)        # lin / rlin / linr: W d x d; var / fis / sens / wsens / rnd: W = W_lin U U^T (predictor)
         out = torch.empty_like(x32)
         step = self._rows_step()
         for a in range(0, len(x32), step):
@@ -354,8 +368,8 @@ class AddonDict:
                 d_f = (z * (z > th * (sp["k"] / 100.0))).float() - (z * (z > th)).float()
                 out[a:a + step] = d_f @ b.W_dec.to(xs.device).float()
                 continue
-            f = (self.preacts(xs) if sp["kind"] == "zlin" else self.codes(xs)) if sp["needs_codes"] else xs
-            if sp["kind"] in ("clin", "zlin"):
+            f = (self.preacts(xs) if sp["kind"] == "zlin" else self.subacts(xs) if sp["kind"] == "slin" else self.codes(xs)) if sp["needs_codes"] else xs
+            if sp["kind"] in ("clin", "zlin", "slin"):
                 out[a:a + step] = f @ W + self.c.to(x32.device)
             else:                                          # mlp / cmlp
                 e = {k: v.to(x32.device) for k, v in self.extra.items()}
@@ -457,7 +471,7 @@ def fit_addon(base, chunks: Iterable[torch.Tensor], mode: str, lam: float = ADDO
         U = V[:, torch.argsort(ev, descending=True)[:k]]
         share = float(ev.sort(descending=True).values[:k].sum() / ev.sum())
         return {"W": (U @ U.T).float(), "c": None, "info": {"mode": mode, "n_rows": n, "rank": k, "second_moment_share": share}}
-    if kind in ("clin", "zlin", "mlp", "cmlp"):
+    if kind in ("clin", "zlin", "slin", "mlp", "cmlp"):
         return _fit_codes_or_mlp(base, chunks, mode, sp, lam, device, seed)
     # ---- linear-like: lin and the k-dimensional subspaces
     XtX, XtE, EtE, sx, se, n = _moments(base, chunks, device, need_ee=kind in SUBSPACE_KINDS or kind == "linxh")
@@ -469,8 +483,14 @@ def fit_addon(base, chunks: Iterable[torch.Tensor], mode: str, lam: float = ADDO
     if not sp["oracle"] or kind == "lin":
         W = torch.linalg.solve(C + reg * torch.eye(C.shape[0], dtype=C.dtype, device=C.device), Ce)
         c = me - mx @ W
-    if kind == "lin":
+    if kind in ("lin", "plin"):
         return {"W": W.float().cpu(), "c": c.float().cpu(), "info": info}
+    if kind == "linr":                                     # rank-k truncation of lin's map (SVD), bias re-centred so the mean correction is unchanged
+        Uw, Sw, Vh = torch.linalg.svd(W.cpu().double(), full_matrices=False)
+        kk = min(k, len(Sw))
+        Wk = (Uw[:, :kk] * Sw[:kk]) @ Vh[:kk]
+        info.update(rank=kk, energy_kept=float((Sw[:kk] ** 2).sum() / (Sw ** 2).sum()))
+        return {"W": Wk.float(), "c": (me.cpu() - mx.cpu() @ Wk).float(), "info": info}
     if kind == "rlin":                                     # same size, no fit: Gaussian map scaled to lin's Frobenius norm, bias keeping lin's mean correction
         g = torch.Generator().manual_seed(int(seed))
         G = torch.randn(W.shape, generator=g, dtype=W.dtype)
@@ -582,7 +602,7 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
     tmp = AddonDict(base, mode, torch.zeros(1, 1))                # only for .codes()
     tmp.to_device(dev) if hasattr(base, "to_device") and sp["needs_codes"] else None
     kind = sp["kind"]
-    if kind in ("clin", "zlin"):
+    if kind in ("clin", "zlin", "slin"):
         n = int(base.W_enc_T.shape[0])
         FtF = torch.zeros(n, n, dtype=torch.float64, device=dev)          # accumulated in place: no n x n float64 temporaries
         FtE = sf = se = None
@@ -592,7 +612,7 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
             _, eps, _ = decompose(base, x, device=dev)
             step = max(1, (128 * 2 ** 20) // max(1, n * 4 * 3))
             for a in range(0, len(x), step):
-                f = tmp.preacts(x[a:a + step]) if kind == "zlin" else tmp.codes(x[a:a + step])
+                f = tmp.preacts(x[a:a + step]) if kind == "zlin" else tmp.subacts(x[a:a + step]) if kind == "slin" else tmp.codes(x[a:a + step])
                 e = eps[a:a + step]
                 FtF.add_(f.T @ f)                                          # float32 product, added into the float64 accumulator
                 fte = (f.T @ e).double()

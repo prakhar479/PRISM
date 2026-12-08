@@ -347,3 +347,25 @@ def test_select_cells_conjunction():
     assert len(got) == 2 and {x.layer for x in got} == {13} and {x.sae.addon for x in got} == {"wsens32"}     # 2 tasks
     assert len(select_cells(c, ["layer=13,addon=NONE", "layer=15,addon=gain"])) == 4
     assert select_cells(c, ["layer=99,addon=gain"]) == []
+
+
+def test_scaled_along_u_conditions_scale_only_the_u_write_back():
+    """feat_A_along_U_s<p> = x_B + (p / 100) P (x_hat_A - x_hat_B): s100-equivalent is the plain condition; the scaling touches the U-component only; every scaled name is a valid U condition."""
+    import torch
+    from harness import conditions as C
+    from harness.config import is_u_condition
+    g = torch.Generator().manual_seed(1)
+    n, d = 9, 8
+    ptr = np.array([0, 4, 9])
+    sp = C.Spans(["a", "b"], ptr, torch.zeros(n, dtype=torch.long), torch.zeros(n, dtype=torch.long), torch.randn(n, d, generator=g), torch.randn(n, d, generator=g))
+    sp.xh_A, sp.xh_B = sp.x_A * 0.6, sp.x_B * 0.6
+    sp.e_A, sp.e_B = sp.x_A - sp.xh_A, sp.x_B - sp.xh_B
+    U = torch.linalg.qr(torch.randn(d, 3, generator=g))[0]
+    base = C.build("feat_A_along_U", sp, U) - sp.x_B                   # P (xh_A - xh_B)
+    for p in C.SCALES:
+        name = f"feat_A_along_U_s{p}"
+        assert name in C.CONDITIONS and is_u_condition(name)
+        assert torch.allclose(C.build(name, sp, U) - sp.x_B, base * (p / 100.0), atol=1e-5)
+    # a reconstruction that is exactly 0.6 x along every direction: scaling by 1 / 0.6 would restore the full write-back (s167); s150 gets 90 % of the way
+    full = C.build("full_along_U", sp, U) - sp.x_B
+    assert torch.allclose(base * 1.5, full * 0.9, atol=1e-4)

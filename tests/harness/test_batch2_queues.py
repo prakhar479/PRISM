@@ -89,8 +89,8 @@ def test_batch3_queue_selectors_and_smoke_recipes_match_cells():
     text = (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
     body = text[text.index("pilot-x3-server)"):text.index('*) echo "ERROR: no smoke recipe')]
     n = 0
-    for cmd in re.findall(r'"([^"]*configs/batch[2345]/P\d+\.yaml[^"]*)"', body):
-        cfg = re.search(r"configs/batch[2345]/P\d+\.yaml", cmd).group(0)
+    for cmd in re.findall(r'"([^"]*configs/batch[23456]/P\d+\.yaml[^"]*)"', body):
+        cfg = re.search(r"configs/batch[23456]/P\d+\.yaml", cmd).group(0)
         sels = re.findall(r"--only-sae (\S+)", cmd)
         if sels:
             n += 1
@@ -221,3 +221,20 @@ def test_boxp_queues_exist_on_the_boxp_branch_and_sort_ladder_first():
     assert sorted(names) == ["pilot-x6b-server.yaml", "pilot-x8b-server.yaml"]
     text = (ROOT / "scripts" / "slurm_boxp.sbatch").read_text()
     assert text.index("pilot-x8b-server.yaml") < text.index("pilot-x6b-server.yaml")           # the wrapper runs the ladder first
+
+
+def test_batch6_configs_are_generated_valid_and_dry_run(capsys):
+    from harness import run as R
+    from harness.config import ExpConfig
+    rc = subprocess.run([sys.executable, "scripts/make_batch6_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    files = sorted((ROOT / "configs" / "batch6").glob("P*.yaml"))
+    assert {f.stem for f in files} == {"P60", "P61", "P62", "P63"}
+    for p in files:
+        c = ExpConfig.load(p)
+        if p.stem in ("P60", "P61"):
+            assert {"feat_A_along_U_s125", "feat_A_along_U_s300"} <= set(c.directions.conditions) and "diffmean" in c.directions.estimators
+        else:
+            assert {"slin", "lin", "rlin", "plin", "linr4", "linr256"} <= {cell.sae.addon for cell in c.cells if cell.sae.addon}
+        rc = R.main(["--config", str(p), "--profile", "server", "--dry-run"])
+        assert rc in (0, 2) and json.loads(capsys.readouterr().out)["jobs"], p

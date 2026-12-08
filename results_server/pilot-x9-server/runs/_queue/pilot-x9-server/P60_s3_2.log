@@ -1,0 +1,250 @@
+
+=== attempt 1 2026-12-08 15:07:17 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch6/P60.yaml --profile server --stage 3 --worker P60_s3-2
+2026-12-08 15:07:28,040 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for people_cities L9 on 300 train pairs
+2026-12-08 15:07:34,298 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 15:07:34,548 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 15:07:37,643 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 4775.88it/s]
+2026-12-08 15:07:38,428 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-08 15:07:38,796 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 15:07:39,046 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 15:07:42,038 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-08 15:09:09,385 INFO DAS v2 k=8 kl epoch 1/10: loss 1.9609
+2026-12-08 15:09:36,025 INFO DAS v2 k=8 kl epoch 2/10: loss 0.9206
+2026-12-08 15:10:02,715 INFO DAS v2 k=8 kl epoch 3/10: loss 1.0569
+2026-12-08 15:10:29,476 INFO DAS v2 k=8 kl epoch 4/10: loss 1.2016
+2026-12-08 15:10:56,167 INFO DAS v2 k=8 kl epoch 5/10: loss 1.0600
+2026-12-08 15:11:22,856 INFO DAS v2 k=8 kl epoch 6/10: loss 1.0903
+2026-12-08 15:11:49,549 INFO DAS v2 k=8 kl epoch 7/10: loss 1.1166
+2026-12-08 15:12:16,284 INFO DAS v2 k=8 kl epoch 8/10: loss 1.1528
+2026-12-08 15:12:43,010 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0660
+2026-12-08 15:13:09,768 INFO DAS v2 k=8 kl epoch 10/10: loss 0.8920
+2026-12-08 15:15:11,787 INFO people_cities_L9_gs2_1b_all_L9_16k_small__fit-pc_en__eval-pc_en unit 1/12 (8 conditions, 50.0s)
+2026-12-08 15:16:02,759 INFO people_cities_L9_gs2_1b_all_L9_16k_small__fit-pc_en__eval-pc_en unit 11/12 (8 conditions, 50.9s)
+2026-12-08 15:16:02,759 INFO cell people_cities_L9_gs2_1b_all_L9_16k_small__fit-pc_en__eval-pc_en done: process RSS 6.9 GiB, 1 bundles held
+2026-12-08 15:16:04,627 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for entity_track L9 on 300 train pairs
+2026-12-08 15:17:46,258 INFO DAS v2 k=8 kl epoch 1/10: loss 1.2385
+2026-12-08 15:18:25,027 INFO DAS v2 k=8 kl epoch 2/10: loss 0.8551
+2026-12-08 15:19:03,805 INFO DAS v2 k=8 kl epoch 3/10: loss 0.8947
+2026-12-08 15:19:42,511 INFO DAS v2 k=8 kl epoch 4/10: loss 0.8413
+2026-12-08 15:20:21,154 INFO DAS v2 k=8 kl epoch 5/10: loss 0.6615
+2026-12-08 15:20:59,805 INFO DAS v2 k=8 kl epoch 6/10: loss 0.5898
+2026-12-08 15:21:38,436 INFO DAS v2 k=8 kl epoch 7/10: loss 0.5088
+2026-12-08 15:22:17,112 INFO DAS v2 k=8 kl epoch 8/10: loss 0.5059
+2026-12-08 15:22:55,753 INFO DAS v2 k=8 kl epoch 9/10: loss 0.4908
+2026-12-08 15:23:34,416 INFO DAS v2 k=8 kl epoch 10/10: loss 0.4723
+2026-12-08 15:29:53,760 INFO entity_track_L9_gs2_1b_all_L9_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/12 (8 conditions, 216.6s)
+2026-12-08 15:33:33,687 INFO entity_track_L9_gs2_1b_all_L9_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 12/12 (8 conditions, 219.8s)
+2026-12-08 15:33:33,688 INFO cell entity_track_L9_gs2_1b_all_L9_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 15:33:35,088 INFO cell ioi_control_L9_gs2_1b_all_L9_16k_small done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 15:33:37,993 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L11 on 300 train pairs
+2026-12-08 15:34:51,430 INFO DAS v2 k=8 kl epoch 1/10: loss 1.7852
+2026-12-08 15:35:15,419 INFO DAS v2 k=8 kl epoch 2/10: loss 1.1386
+2026-12-08 15:35:39,382 INFO DAS v2 k=8 kl epoch 3/10: loss 1.1521
+2026-12-08 15:36:03,345 INFO DAS v2 k=8 kl epoch 4/10: loss 1.0488
+2026-12-08 15:36:27,307 INFO DAS v2 k=8 kl epoch 5/10: loss 1.0350
+2026-12-08 15:36:51,187 INFO DAS v2 k=8 kl epoch 6/10: loss 1.3208
+2026-12-08 15:37:15,066 INFO DAS v2 k=8 kl epoch 7/10: loss 1.4647
+2026-12-08 15:37:38,975 INFO DAS v2 k=8 kl epoch 8/10: loss 1.0836
+2026-12-08 15:38:02,874 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0662
+2026-12-08 15:38:26,765 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0301
+2026-12-08 15:39:45,844 INFO people_cities_L11_gs2_1b_all_L11_16k_small__fit-pc_en__eval-pc_en unit 2/12 (8 conditions, 45.8s)
+2026-12-08 15:39:45,846 INFO cell people_cities_L11_gs2_1b_all_L11_16k_small__fit-pc_en__eval-pc_en done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 15:39:49,969 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L11 on 300 train pairs
+2026-12-08 15:41:24,461 INFO DAS v2 k=8 kl epoch 1/10: loss 1.2916
+2026-12-08 15:41:59,076 INFO DAS v2 k=8 kl epoch 2/10: loss 0.7999
+2026-12-08 15:42:33,651 INFO DAS v2 k=8 kl epoch 3/10: loss 0.7911
+2026-12-08 15:43:08,213 INFO DAS v2 k=8 kl epoch 4/10: loss 0.6205
+2026-12-08 15:43:42,770 INFO DAS v2 k=8 kl epoch 5/10: loss 0.4944
+2026-12-08 15:44:17,242 INFO DAS v2 k=8 kl epoch 6/10: loss 0.4675
+2026-12-08 15:44:51,713 INFO DAS v2 k=8 kl epoch 7/10: loss 0.4589
+2026-12-08 15:45:26,197 INFO DAS v2 k=8 kl epoch 8/10: loss 0.3324
+2026-12-08 15:46:00,645 INFO DAS v2 k=8 kl epoch 9/10: loss 0.3566
+2026-12-08 15:46:35,118 INFO DAS v2 k=8 kl epoch 10/10: loss 0.2619
+2026-12-08 15:50:50,033 INFO entity_track_L11_gs2_1b_all_L11_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/12 (8 conditions, 196.0s)
+2026-12-08 15:54:07,966 INFO entity_track_L11_gs2_1b_all_L11_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 12/12 (8 conditions, 197.8s)
+2026-12-08 15:54:07,967 INFO cell entity_track_L11_gs2_1b_all_L11_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 15:54:16,924 INFO ioi_control_L11_gs2_1b_all_L11_16k_small unit 7/12 (8 conditions, 7.8s)
+2026-12-08 15:54:16,925 INFO cell ioi_control_L11_gs2_1b_all_L11_16k_small done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 15:54:18,117 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for people_cities L13 on 300 train pairs
+2026-12-08 15:55:26,011 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0053
+2026-12-08 15:55:47,106 INFO DAS v2 k=8 kl epoch 2/10: loss 1.0315
+2026-12-08 15:56:08,216 INFO DAS v2 k=8 kl epoch 3/10: loss 0.9852
+2026-12-08 15:56:29,289 INFO DAS v2 k=8 kl epoch 4/10: loss 1.0174
+2026-12-08 15:56:50,377 INFO DAS v2 k=8 kl epoch 5/10: loss 1.0073
+2026-12-08 15:57:11,444 INFO DAS v2 k=8 kl epoch 6/10: loss 1.0947
+2026-12-08 15:57:32,479 INFO DAS v2 k=8 kl epoch 7/10: loss 1.0082
+2026-12-08 15:57:53,504 INFO DAS v2 k=8 kl epoch 8/10: loss 1.0308
+2026-12-08 15:58:14,553 INFO DAS v2 k=8 kl epoch 9/10: loss 1.1153
+2026-12-08 15:58:35,584 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0895
+2026-12-08 15:59:36,311 INFO people_cities_L13_gs2_1b_all_L13_16k_small__fit-pc_en__eval-pc_en unit 1/12 (8 conditions, 40.9s)
+2026-12-08 15:59:36,313 INFO cell people_cities_L13_gs2_1b_all_L13_16k_small__fit-pc_en__eval-pc_en done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 15:59:39,511 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L13 on 300 train pairs
+2026-12-08 16:01:07,004 INFO DAS v2 k=8 kl epoch 1/10: loss 1.0892
+2026-12-08 16:01:37,403 INFO DAS v2 k=8 kl epoch 2/10: loss 0.6462
+2026-12-08 16:02:07,827 INFO DAS v2 k=8 kl epoch 3/10: loss 0.7168
+2026-12-08 16:02:38,225 INFO DAS v2 k=8 kl epoch 4/10: loss 0.8790
+2026-12-08 16:03:08,583 INFO DAS v2 k=8 kl epoch 5/10: loss 0.8564
+2026-12-08 16:03:38,871 INFO DAS v2 k=8 kl epoch 6/10: loss 0.7140
+2026-12-08 16:04:09,140 INFO DAS v2 k=8 kl epoch 7/10: loss 0.5766
+2026-12-08 16:04:39,429 INFO DAS v2 k=8 kl epoch 8/10: loss 0.6069
+2026-12-08 16:05:09,700 INFO DAS v2 k=8 kl epoch 9/10: loss 0.4679
+2026-12-08 16:05:39,958 INFO DAS v2 k=8 kl epoch 10/10: loss 0.4943
+2026-12-08 16:09:25,911 INFO entity_track_L13_gs2_1b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/12 (8 conditions, 173.9s)
+2026-12-08 16:12:21,377 INFO entity_track_L13_gs2_1b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 12/12 (8 conditions, 175.3s)
+2026-12-08 16:12:21,378 INFO cell entity_track_L13_gs2_1b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:12:30,971 INFO ioi_control_L13_gs2_1b_all_L13_16k_small unit 1/12 (8 conditions, 6.9s)
+2026-12-08 16:12:30,972 INFO cell ioi_control_L13_gs2_1b_all_L13_16k_small done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:12:33,689 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for people_cities L15 on 300 train pairs
+2026-12-08 16:13:36,223 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0945
+2026-12-08 16:13:54,370 INFO DAS v2 k=8 kl epoch 2/10: loss 1.0126
+2026-12-08 16:14:12,473 INFO DAS v2 k=8 kl epoch 3/10: loss 1.0430
+2026-12-08 16:14:30,581 INFO DAS v2 k=8 kl epoch 4/10: loss 1.1188
+2026-12-08 16:14:48,705 INFO DAS v2 k=8 kl epoch 5/10: loss 1.1854
+2026-12-08 16:15:06,763 INFO DAS v2 k=8 kl epoch 6/10: loss 1.0644
+2026-12-08 16:15:24,811 INFO DAS v2 k=8 kl epoch 7/10: loss 1.0123
+2026-12-08 16:15:42,852 INFO DAS v2 k=8 kl epoch 8/10: loss 1.0415
+2026-12-08 16:16:00,909 INFO DAS v2 k=8 kl epoch 9/10: loss 1.1109
+2026-12-08 16:16:18,977 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0414
+2026-12-08 16:17:20,225 INFO people_cities_L15_gs2_1b_all_L15_16k_small__fit-pc_en__eval-pc_en unit 1/12 (8 conditions, 35.4s)
+2026-12-08 16:17:20,227 INFO cell people_cities_L15_gs2_1b_all_L15_16k_small__fit-pc_en__eval-pc_en done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:17:23,421 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L15 on 300 train pairs
+2026-12-08 16:18:43,613 INFO DAS v2 k=8 kl epoch 1/10: loss 1.2753
+2026-12-08 16:19:09,812 INFO DAS v2 k=8 kl epoch 2/10: loss 0.7741
+2026-12-08 16:19:35,993 INFO DAS v2 k=8 kl epoch 3/10: loss 0.7613
+2026-12-08 16:20:02,169 INFO DAS v2 k=8 kl epoch 4/10: loss 0.7492
+2026-12-08 16:20:28,297 INFO DAS v2 k=8 kl epoch 5/10: loss 0.7408
+2026-12-08 16:20:54,405 INFO DAS v2 k=8 kl epoch 6/10: loss 0.5816
+2026-12-08 16:21:20,499 INFO DAS v2 k=8 kl epoch 7/10: loss 0.6773
+2026-12-08 16:21:46,608 INFO DAS v2 k=8 kl epoch 8/10: loss 0.4945
+2026-12-08 16:22:12,725 INFO DAS v2 k=8 kl epoch 9/10: loss 0.4625
+2026-12-08 16:22:38,823 INFO DAS v2 k=8 kl epoch 10/10: loss 0.3867
+2026-12-08 16:25:55,076 INFO entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/12 (8 conditions, 152.0s)
+2026-12-08 16:25:55,078 INFO cell entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:25:56,241 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for ioi_control L15 on 300 train pairs
+2026-12-08 16:26:36,268 INFO DAS v2 k=8 kl epoch 1/10: loss 1.2795
+2026-12-08 16:26:39,895 INFO DAS v2 k=8 kl epoch 2/10: loss 0.0531
+2026-12-08 16:26:43,528 INFO DAS v2 k=8 kl epoch 3/10: loss 0.0218
+2026-12-08 16:26:47,158 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0119
+2026-12-08 16:26:50,792 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0080
+2026-12-08 16:26:54,427 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0059
+2026-12-08 16:26:58,058 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0048
+2026-12-08 16:27:01,691 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0041
+2026-12-08 16:27:05,324 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0036
+2026-12-08 16:27:08,955 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0032
+2026-12-08 16:27:19,645 INFO DAS: training das1v2_kl_s0 (k=1, 10 epochs, lr 0.01, seed 0) for ioi_control L15 on 300 train pairs
+2026-12-08 16:27:57,618 INFO DAS v2 k=1 kl epoch 1/10: loss 2.9578
+2026-12-08 16:28:00,745 INFO DAS v2 k=1 kl epoch 2/10: loss 1.2913
+2026-12-08 16:28:03,872 INFO DAS v2 k=1 kl epoch 3/10: loss 0.8542
+2026-12-08 16:28:07,000 INFO DAS v2 k=1 kl epoch 4/10: loss 0.5929
+2026-12-08 16:28:10,129 INFO DAS v2 k=1 kl epoch 5/10: loss 0.5118
+2026-12-08 16:28:13,259 INFO DAS v2 k=1 kl epoch 6/10: loss 0.5160
+2026-12-08 16:28:16,392 INFO DAS v2 k=1 kl epoch 7/10: loss 0.4935
+2026-12-08 16:28:19,531 INFO DAS v2 k=1 kl epoch 8/10: loss 0.4770
+2026-12-08 16:28:22,662 INFO DAS v2 k=1 kl epoch 9/10: loss 0.5080
+2026-12-08 16:28:25,794 INFO DAS v2 k=1 kl epoch 10/10: loss 0.4730
+2026-12-08 16:28:41,897 INFO ioi_control_L15_gs2_1b_all_L15_16k_small unit 2/12 (8 conditions, 6.0s)
+2026-12-08 16:28:41,899 INFO cell ioi_control_L15_gs2_1b_all_L15_16k_small done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:28:43,540 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for people_cities L17 on 300 train pairs
+2026-12-08 16:29:40,786 INFO DAS v2 k=8 kl epoch 1/10: loss 2.2150
+2026-12-08 16:29:56,030 INFO DAS v2 k=8 kl epoch 2/10: loss 0.9667
+2026-12-08 16:30:11,256 INFO DAS v2 k=8 kl epoch 3/10: loss 0.9210
+2026-12-08 16:30:26,490 INFO DAS v2 k=8 kl epoch 4/10: loss 1.1261
+2026-12-08 16:30:41,736 INFO DAS v2 k=8 kl epoch 5/10: loss 0.7576
+2026-12-08 16:30:57,007 INFO DAS v2 k=8 kl epoch 6/10: loss 0.7978
+2026-12-08 16:31:12,318 INFO DAS v2 k=8 kl epoch 7/10: loss 0.7023
+2026-12-08 16:31:27,642 INFO DAS v2 k=8 kl epoch 8/10: loss 0.5352
+2026-12-08 16:31:42,965 INFO DAS v2 k=8 kl epoch 9/10: loss 0.5769
+2026-12-08 16:31:58,275 INFO DAS v2 k=8 kl epoch 10/10: loss 0.5333
+2026-12-08 16:32:44,756 INFO people_cities_L17_gs2_1b_all_L17_16k_small__fit-pc_en__eval-pc_en unit 4/12 (8 conditions, 30.6s)
+2026-12-08 16:32:44,758 INFO cell people_cities_L17_gs2_1b_all_L17_16k_small__fit-pc_en__eval-pc_en done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:32:46,758 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L17 on 300 train pairs
+2026-12-08 16:34:00,378 INFO DAS v2 k=8 kl epoch 1/10: loss 1.2530
+2026-12-08 16:34:22,450 INFO DAS v2 k=8 kl epoch 2/10: loss 0.7778
+2026-12-08 16:34:44,507 INFO DAS v2 k=8 kl epoch 3/10: loss 0.8199
+2026-12-08 16:35:06,577 INFO DAS v2 k=8 kl epoch 4/10: loss 0.8146
+2026-12-08 16:35:28,552 INFO DAS v2 k=8 kl epoch 5/10: loss 0.7737
+2026-12-08 16:35:50,489 INFO DAS v2 k=8 kl epoch 6/10: loss 0.5821
+2026-12-08 16:36:12,452 INFO DAS v2 k=8 kl epoch 7/10: loss 0.5999
+2026-12-08 16:36:34,415 INFO DAS v2 k=8 kl epoch 8/10: loss 0.5351
+2026-12-08 16:36:56,338 INFO DAS v2 k=8 kl epoch 9/10: loss 0.5230
+2026-12-08 16:37:18,270 INFO DAS v2 k=8 kl epoch 10/10: loss 0.4576
+2026-12-08 16:40:05,843 INFO entity_track_L17_gs2_1b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/12 (8 conditions, 130.0s)
+2026-12-08 16:40:05,846 INFO cell entity_track_L17_gs2_1b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:40:06,870 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for ioi_control L17 on 300 train pairs
+2026-12-08 16:40:44,883 INFO DAS v2 k=8 kl epoch 1/10: loss 1.3674
+2026-12-08 16:40:48,045 INFO DAS v2 k=8 kl epoch 2/10: loss 0.1766
+2026-12-08 16:40:51,212 INFO DAS v2 k=8 kl epoch 3/10: loss 0.0774
+2026-12-08 16:40:54,379 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0426
+2026-12-08 16:40:57,553 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0304
+2026-12-08 16:41:00,748 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0228
+2026-12-08 16:41:03,926 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0185
+2026-12-08 16:41:07,101 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0162
+2026-12-08 16:41:10,273 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0140
+2026-12-08 16:41:13,449 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0129
+2026-12-08 16:41:22,313 INFO DAS: training das1v2_kl_s0 (k=1, 10 epochs, lr 0.01, seed 0) for ioi_control L17 on 300 train pairs
+2026-12-08 16:41:58,589 INFO DAS v2 k=1 kl epoch 1/10: loss 3.3875
+2026-12-08 16:42:01,251 INFO DAS v2 k=1 kl epoch 2/10: loss 1.6834
+2026-12-08 16:42:03,915 INFO DAS v2 k=1 kl epoch 3/10: loss 1.1598
+2026-12-08 16:42:06,579 INFO DAS v2 k=1 kl epoch 4/10: loss 1.0453
+2026-12-08 16:42:09,243 INFO DAS v2 k=1 kl epoch 5/10: loss 1.0743
+2026-12-08 16:42:11,909 INFO DAS v2 k=1 kl epoch 6/10: loss 1.0402
+2026-12-08 16:42:14,573 INFO DAS v2 k=1 kl epoch 7/10: loss 1.0045
+2026-12-08 16:42:17,242 INFO DAS v2 k=1 kl epoch 8/10: loss 1.0076
+2026-12-08 16:42:19,913 INFO DAS v2 k=1 kl epoch 9/10: loss 1.0055
+2026-12-08 16:42:22,581 INFO DAS v2 k=1 kl epoch 10/10: loss 0.9579
+2026-12-08 16:42:36,186 INFO ioi_control_L17_gs2_1b_all_L17_16k_small unit 3/12 (8 conditions, 5.2s)
+2026-12-08 16:42:36,188 INFO cell ioi_control_L17_gs2_1b_all_L17_16k_small done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:42:39,938 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for people_cities L22 on 300 train pairs
+2026-12-08 16:43:24,007 INFO DAS v2 k=8 kl epoch 1/10: loss 1.6375
+2026-12-08 16:43:31,992 INFO DAS v2 k=8 kl epoch 2/10: loss 0.7219
+2026-12-08 16:43:39,980 INFO DAS v2 k=8 kl epoch 3/10: loss 0.6929
+2026-12-08 16:43:47,962 INFO DAS v2 k=8 kl epoch 4/10: loss 0.7570
+2026-12-08 16:43:55,978 INFO DAS v2 k=8 kl epoch 5/10: loss 0.7399
+2026-12-08 16:44:03,924 INFO DAS v2 k=8 kl epoch 6/10: loss 0.8680
+2026-12-08 16:44:11,858 INFO DAS v2 k=8 kl epoch 7/10: loss 0.7338
+2026-12-08 16:44:19,794 INFO DAS v2 k=8 kl epoch 8/10: loss 0.8336
+2026-12-08 16:44:27,722 INFO DAS v2 k=8 kl epoch 9/10: loss 0.7943
+2026-12-08 16:44:35,652 INFO DAS v2 k=8 kl epoch 10/10: loss 0.7927
+2026-12-08 16:45:06,299 INFO people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en unit 4/12 (8 conditions, 17.5s)
+2026-12-08 16:45:06,301 INFO cell people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:45:09,676 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L22 on 300 train pairs
+2026-12-08 16:46:05,353 INFO DAS v2 k=8 kl epoch 1/10: loss 0.9341
+2026-12-08 16:46:16,924 INFO DAS v2 k=8 kl epoch 2/10: loss 0.5704
+2026-12-08 16:46:28,483 INFO DAS v2 k=8 kl epoch 3/10: loss 0.5031
+2026-12-08 16:46:40,042 INFO DAS v2 k=8 kl epoch 4/10: loss 0.5205
+2026-12-08 16:46:51,574 INFO DAS v2 k=8 kl epoch 5/10: loss 0.6773
+2026-12-08 16:47:03,105 INFO DAS v2 k=8 kl epoch 6/10: loss 0.5848
+2026-12-08 16:47:14,600 INFO DAS v2 k=8 kl epoch 7/10: loss 0.5236
+2026-12-08 16:47:26,088 INFO DAS v2 k=8 kl epoch 8/10: loss 0.5542
+2026-12-08 16:47:37,568 INFO DAS v2 k=8 kl epoch 9/10: loss 0.6578
+2026-12-08 16:47:49,055 INFO DAS v2 k=8 kl epoch 10/10: loss 0.6352
+2026-12-08 16:49:21,971 INFO entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/12 (8 conditions, 75.1s)
+2026-12-08 16:49:21,973 INFO cell entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:49:23,245 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for ioi_control L22 on 300 train pairs
+2026-12-08 16:49:55,929 INFO DAS v2 k=8 kl epoch 1/10: loss 1.5855
+2026-12-08 16:49:57,935 INFO DAS v2 k=8 kl epoch 2/10: loss 0.2207
+2026-12-08 16:49:59,939 INFO DAS v2 k=8 kl epoch 3/10: loss 0.1212
+2026-12-08 16:50:01,942 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0596
+2026-12-08 16:50:03,947 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0344
+2026-12-08 16:50:05,952 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0229
+2026-12-08 16:50:07,975 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0154
+2026-12-08 16:50:10,046 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0129
+2026-12-08 16:50:12,109 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0111
+2026-12-08 16:50:14,218 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0099
+2026-12-08 16:50:19,718 INFO DAS: training das1v2_kl_s0 (k=1, 10 epochs, lr 0.01, seed 0) for ioi_control L22 on 300 train pairs
+2026-12-08 16:50:58,546 INFO DAS v2 k=1 kl epoch 1/10: loss 4.8349
+2026-12-08 16:51:00,119 INFO DAS v2 k=1 kl epoch 2/10: loss 3.6975
+2026-12-08 16:51:01,691 INFO DAS v2 k=1 kl epoch 3/10: loss 3.3808
+2026-12-08 16:51:03,263 INFO DAS v2 k=1 kl epoch 4/10: loss 3.2832
+2026-12-08 16:51:04,837 INFO DAS v2 k=1 kl epoch 5/10: loss 3.2523
+2026-12-08 16:51:06,411 INFO DAS v2 k=1 kl epoch 6/10: loss 3.2168
+2026-12-08 16:51:07,984 INFO DAS v2 k=1 kl epoch 7/10: loss 3.2384
+2026-12-08 16:51:09,557 INFO DAS v2 k=1 kl epoch 8/10: loss 3.2852
+2026-12-08 16:51:11,128 INFO DAS v2 k=1 kl epoch 9/10: loss 3.2851
+2026-12-08 16:51:12,701 INFO DAS v2 k=1 kl epoch 10/10: loss 3.2767
+2026-12-08 16:51:21,025 INFO ioi_control_L22_gs2_1b_all_L22_16k_small unit 4/12 (8 conditions, 3.1s)
+2026-12-08 16:51:24,175 INFO ioi_control_L22_gs2_1b_all_L22_16k_small unit 12/12 (8 conditions, 3.1s)
+2026-12-08 16:51:24,175 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small done: process RSS 6.8 GiB, 1 bundles held
+2026-12-08 16:51:24,264 INFO P60 -> /home2/prakhar2218/PRISM/runs/P60/9030b724b6ec (worker_done)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

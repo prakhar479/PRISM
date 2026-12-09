@@ -2,7 +2,7 @@
 
 Status 2026-12-08. Source: a ten-role review (PI, skeptic, statistician, mechanism, causal, miner, theorist, literature, applications, writer; three rounds; notes in `paper_artifacts/team/`).
 Scope of every claim: Gemma Scope (Gemma 2 2B) and Gemma Scope 2 (Gemma 3 1B) JumpReLU residual SAEs, rank-8 DAS, tasks PC / OT / IOI (+ add_chain on Gemma 2; refusal descriptive).
-Statistician's round-3 pipeline for the box is pending; this document will be revised when P64/P65 return.
+The box-analysis script (`scripts/analyze_batch7.py`, tested on P62/P63 with placeholder arms only) is ready; this document will be revised when P64/P65 return.
 
 ## 1. The one-paragraph result
 Replacing a residual stream by its SAE reconstruction removes a task's causal variable to a depth- and model-dependent extent. On Gemma 3 the capture of a rank-8 DAS subspace falls
@@ -49,5 +49,5 @@ One dictionary family per model (model, recipe and L0 confounded); DAS is a part
 ~438 add-on cells analysed post hoc (primary contrasts declared, Bonferroni); the 96-d toy is a predictive model, not an empirical surprise; two small models. Not yet done: second dictionary family, downstream demo, larger model.
 
 ## 7. Open items
-Statistician: contrast script + hierarchical two-part regression (E2). Causal: mediated share / flip capture columns in T01 (E3). PI + skeptic: rule-3 script against P60 with fixed clean-layer reference (E4). Writer: swappable abstracts, T18 column rename, plin sentence (E5).
+Statistician (done): `scripts/analyze_batch7.py` computes C1 (lin-iso >= 0.15), C2a (slin - 2 mslin), C2b (near - 1.5 far), C3 (true write-back at p = capture; UNTESTABLE if the grid lacks p below capture) with layer-cluster 98.75 % CIs; MDD ~0.10 (Gemma 3), 0.12 (Gemma 2), only 3+2 layers; the two-part regression is descriptive and needs pooling with P50-P54 lin cells; the density-matched check comes from threshold_stats. Causal: mediated share / flip capture columns in T01 (E3). PI + skeptic: rule-3 script against P60 with fixed clean-layer reference (E4). Writer: swappable abstracts, T18 column rename, plin sentence (E5).
 Miner: is lin's deficit-specific part predictable from anything label-free? Mechanism: fraction of z < 0 and slin's per-row density (comes from `threshold_stats`).

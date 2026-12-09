@@ -48,6 +48,8 @@ KINDS = ("jumprelu", "topk", "gated")
 
 # --------------------------------------------------------------------------- add-on names
 _ADDON_RE = re.compile(r"^(?:(lin)|(clin)|(gaind?|dgain|mgain)|(mlp|cmlp)(\d+)|(o?)(var|fis|wsens|sens|rnd|pcx)(\d+)(?:s(\d+))?)$")
+BAND_KINDS = ("mslin", "nrslin", "fslin", "hslin", "h2slin")                        # slin controls (batch 7), all fitted like slin
+CODE_RIDGE_KINDS = ("clin", "zlin", "slin", "nslin") + BAND_KINDS
 _ADDON2_RE = re.compile(r"^(?:(linxh|zlin|rlin|slin|plin|iso|isot|nslin|mslin|nrslin|fslin|hslin|h2slin)|thr(\d{1,3})|linr(\d{1,4}))$")
 SUBSPACE_KINDS = ("var", "fis", "sens", "wsens", "rnd")
 GAIN_KINDS = ("gain", "gaind", "dgain", "mgain")
@@ -81,7 +83,7 @@ def parse_addon(mode: str) -> dict:
             raise ValueError(f"thr<percent> needs 0 <= percent <= 100, got {mode!r}")
         if kind == "linr" and pct < 1:
             raise ValueError(f"linr<k> needs k >= 1, got {mode!r}")
-        return {"kind": kind, "k": pct, "oracle": False, "needs_F": False, "needs_codes": kind in ("zlin", "slin", "nslin", "mslin", "nrslin", "fslin", "hslin", "h2slin", "thr"), "draw": 0}
+        return {"kind": kind, "k": pct, "oracle": False, "needs_F": False, "needs_codes": kind in ("zlin", "slin", "nslin", "thr") + BAND_KINDS, "draw": 0}
     m = _ADDON_RE.match(mode or "")
     bad = (not m or (m.group(8) is not None and int(m.group(8)) < 1) or (m.group(5) is not None and int(m.group(5)) < 1)
            or (m.group(9) is not None and m.group(7) != "rnd"))
@@ -385,8 +387,8 @@ class AddonDict:
                 d_f = (z * (z > th * (sp["k"] / 100.0))).float() - (z * (z > th)).float()
                 out[a:a + step] = d_f @ b.W_dec.to(xs.device).float()
                 continue
-            f = (self.preacts(xs) if sp["kind"] == "zlin" else self.subacts(xs) if sp["kind"] == "slin" else self.negacts(xs) if sp["kind"] == "nslin" else self.bandacts(xs, sp["kind"]) if sp["kind"] in ("mslin", "nrslin", "fslin", "hslin", "h2slin") else self.codes(xs)) if sp["needs_codes"] else xs
-            if sp["kind"] in ("clin", "zlin", "slin", "nslin") + ("mslin", "nrslin", "fslin", "hslin", "h2slin"):
+            f = (self.preacts(xs) if sp["kind"] == "zlin" else self.subacts(xs) if sp["kind"] == "slin" else self.negacts(xs) if sp["kind"] == "nslin" else self.bandacts(xs, sp["kind"]) if sp["kind"] in BAND_KINDS else self.codes(xs)) if sp["needs_codes"] else xs
+            if sp["kind"] in CODE_RIDGE_KINDS:
                 out[a:a + step] = f @ W + self.c.to(x32.device)
             else:                                          # mlp / cmlp
                 e = {k: v.to(x32.device) for k, v in self.extra.items()}
@@ -488,7 +490,7 @@ def fit_addon(base, chunks: Iterable[torch.Tensor], mode: str, lam: float = ADDO
         U = V[:, torch.argsort(ev, descending=True)[:k]]
         share = float(ev.sort(descending=True).values[:k].sum() / ev.sum())
         return {"W": (U @ U.T).float(), "c": None, "info": {"mode": mode, "n_rows": n, "rank": k, "second_moment_share": share}}
-    if kind in ("clin", "zlin", "slin", "nslin", "mslin", "nrslin", "fslin", "hslin", "h2slin", "mlp", "cmlp"):
+    if kind in CODE_RIDGE_KINDS + ("mlp", "cmlp"):
         return _fit_codes_or_mlp(base, chunks, mode, sp, lam, device, seed)
     # ---- linear-like: lin and the k-dimensional subspaces
     XtX, XtE, EtE, sx, se, n = _moments(base, chunks, device, need_ee=kind in SUBSPACE_KINDS or kind == "linxh")
@@ -625,7 +627,7 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
     tmp = AddonDict(base, mode, torch.zeros(1, 1))                # only for .codes()
     tmp.to_device(dev) if hasattr(base, "to_device") and sp["needs_codes"] else None
     kind = sp["kind"]
-    if kind in ("clin", "zlin", "slin", "nslin", "mslin", "nrslin", "fslin"):
+    if kind in CODE_RIDGE_KINDS:
         n = int(base.W_enc_T.shape[0])
         FtF = torch.zeros(n, n, dtype=torch.float64, device=dev)          # accumulated in place: no n x n float64 temporaries
         FtE = sf = se = None
@@ -635,7 +637,7 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
             _, eps, _ = decompose(base, x, device=dev)
             step = max(1, (128 * 2 ** 20) // max(1, n * 4 * 3))
             for a in range(0, len(x), step):
-                f = tmp.preacts(x[a:a + step]) if kind == "zlin" else tmp.subacts(x[a:a + step]) if kind == "slin" else tmp.negacts(x[a:a + step]) if kind == "nslin" else tmp.bandacts(x[a:a + step], kind) if kind in ("mslin", "nrslin", "fslin", "hslin", "h2slin") else tmp.codes(x[a:a + step])
+                f = tmp.preacts(x[a:a + step]) if kind == "zlin" else tmp.subacts(x[a:a + step]) if kind == "slin" else tmp.negacts(x[a:a + step]) if kind == "nslin" else tmp.bandacts(x[a:a + step], kind) if kind in BAND_KINDS else tmp.codes(x[a:a + step])
                 e = eps[a:a + step]
                 FtF.add_(f.T @ f)                                          # float32 product, added into the float64 accumulator
                 fte = (f.T @ e).double()

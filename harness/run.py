@@ -469,7 +469,7 @@ class Runner:
         parts = dict(resid=r.key, base=self.sae_key(sid.base()), mode=sid.addon, lam=ADDON_LAMBDA, max_rows=ADDON_MAX_ROWS)
         p = parse_addon(sid.addon)
         if p["kind"] not in ("lin", "pcx"):                 # batch-2 modes: keyed by their inputs and fit version
-            parts["fit_version"] = 2
+            parts["fit_version"] = 3 if p["kind"] in ("hslin", "h2slin") else 2        # 3: the box-7 fit of hslin / h2slin went down the MLP path (no bias) and was cached as complete
             if p["needs_F"]:
                 parts["sens"] = self.sensitivity_entry(sid.layer).key
         return self.cache.entry("addon", **parts)

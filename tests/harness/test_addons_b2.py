@@ -427,3 +427,16 @@ def test_random_half_controls(base):
     h, h2, sub = A.bandacts(X, "hslin"), A.bandacts(X, "h2slin"), A.subacts(X)
     assert torch.allclose(h + h2, sub, atol=1e-5) and float(h.abs().sum()) > 0 and float(h2.abs().sum()) > 0
     assert torch.equal(h, A.bandacts(X, "hslin"))                   # the half is fixed
+
+
+@pytest.mark.parametrize("kind", ["slin", "mslin", "nrslin", "fslin", "hslin", "h2slin", "iso", "isot"])
+def test_every_batch7_addon_fits_applies_and_decomposes(base, kind):
+    """Box-7 regression: hslin / h2slin were missing from the code-ridge branch, fell through to the MLP path and came back with no bias (AttributeError in stage 2)."""
+    from harness.sae import decompose
+    fit = Dct.fit_addon(base, chunks(n=3000), kind)
+    assert fit["c"] is not None and fit["W"].shape == (base.W_enc_T.shape[1],) * 2 and "extra" not in fit or not fit.get("extra")
+    A = Dct.AddonDict(base, kind, fit["W"], fit["c"], fit["info"])
+    X = torch.cat(chunks(seed=8, n=300))
+    xh, eps, l0 = decompose(A, X)
+    assert torch.isfinite(xh).all() and xh.shape == X.shape
+    assert Dct.parse_addon(kind)["kind"] == kind

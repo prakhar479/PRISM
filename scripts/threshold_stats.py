@@ -71,6 +71,11 @@ def stats_for(base, chunks, device):
             "jump_mean": float((th / sig).mean()), "mean_z_active": sz_act / max(1, n_act), "mean_z_sub": sz_sub / max(1, n_sub)}
 
 
+def runner_args(a):
+    """CPU job (queue `gpu: none`): cpu_only keeps the Runner off the profile's CUDA device (batch-7 box: 'profile asks for cuda but CUDA is not available')."""
+    return types.SimpleNamespace(tiny=a.tiny, smoke=a.smoke, dry_run=False, finalize_only=False, cpu_only=True, worker=None, config=a.config, allow_dirty=a.allow_dirty)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
@@ -90,7 +95,7 @@ def main(argv=None) -> int:
         cfg = dataclasses.replace(cfg, cells=select_cells(cfg.cells, a.only_sae))
     prof = load_profile("dev" if a.tiny else a.profile)
     prof.apply_env()
-    args = types.SimpleNamespace(tiny=a.tiny, smoke=a.smoke, dry_run=False, finalize_only=False, cpu_only=False, worker=None, config=a.config, allow_dirty=a.allow_dirty)
+    args = runner_args(a)
     R = Runner(cfg, prof, args)
     git = provenance.git_state()
     if git["dirty"] and not (a.allow_dirty or a.tiny):

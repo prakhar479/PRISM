@@ -1,5 +1,6 @@
 """scripts/make_atlas.py and scripts/make_repair.py on tiny runs (plumbing and bookkeeping; the numbers of a random model mean nothing)."""
 import subprocess
+import types
 import sys
 from pathlib import Path
 
@@ -603,3 +604,9 @@ def test_analyze_titration_recovers_a_planted_curve(tmp_path):
     at.main()
     t = pd.read_csv(tmp_path / "o" / "titration_cells.csv")
     assert abs(t.rise[0] - 0.5) < 1e-6 and abs(t.cap_25[0] - 0.4) < 1e-6 and abs(t.cap_1000[0] - 0.9) < 1e-6
+
+
+def test_threshold_stats_runs_cpu_only():
+    import threshold_stats as ts
+    a = types.SimpleNamespace(tiny=False, smoke=False, config="c.yaml", allow_dirty=False)
+    assert ts.runner_args(a).cpu_only is True

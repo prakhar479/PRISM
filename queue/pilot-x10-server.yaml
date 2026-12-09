@@ -1,4 +1,4 @@
-# CONTROLS BOX (batch 7, branch batch7-controls; docs/NEXT_BATCH7_PLAN.md): one Slurm job, 4 x RTX 2080 Ti, any node, ~12-14 h.
+# CONTROLS BOX (batch 7, branch batch7-controls; docs/NEXT_BATCH7_PLAN.md): one Slurm job (stage 3 order: P66 titration Gemma 3, P64, P67 titration Gemma 2, P65: the decisive runs first), 4 x RTX 2080 Ti, any node, ~12-14 h.
 #   P66 / P67  MAGNITUDE TITRATION on every atlas layer (Gemma 3 L9-22 / Gemma 2 L6-24), plain dictionaries; P64/P65 carry it too (redundant)
 #   P64 / P65  iso / isot (isotropic re-insertion of x), mslin (mirror band), nrslin / fslin (near / far halves of the sub-threshold band) vs lin / slin;
 #              true write-back scaled 25..300 % along U (full_along_U_s<p>): Gemma 3 L13/15/17 (72 cells) / Gemma 2 L12/18 (48)
@@ -25,10 +25,10 @@ jobs:
   - {id: P66_s2, config: configs/batch7/P66.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P66_s1]}
   - {id: P67_s2, config: configs/batch7/P67.yaml, stage: "2", slices: auto, priority: 8, depends_on: [P67_s1]}
 
-  - {id: P64_s3, config: configs/batch7/P64.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P64_s2]}
-  - {id: P65_s3, config: configs/batch7/P65.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P65_s2, P64_s3]}
-  - {id: P66_s3, config: configs/batch7/P66.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P66_s2, P65_s3]}
-  - {id: P67_s3, config: configs/batch7/P67.yaml, stage: "3", workers: auto, priority: 8, depends_on: [P67_s2, P66_s3]}
+  - {id: P66_s3, config: configs/batch7/P66.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P66_s2]}
+  - {id: P64_s3, config: configs/batch7/P64.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P64_s2, P66_s3]}
+  - {id: P67_s3, config: configs/batch7/P67.yaml, stage: "3", workers: auto, priority: 8, depends_on: [P67_s2, P64_s3]}
+  - {id: P65_s3, config: configs/batch7/P65.yaml, stage: "3", workers: auto, priority: 7, depends_on: [P65_s2, P67_s3]}
 
   - {id: GP_P64, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 9, args: [--config, configs/batch7/P64.yaml], depends_on: [P64_s3]}
   - {id: GP_P65, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 8, args: [--config, configs/batch7/P65.yaml], depends_on: [P65_s3]}

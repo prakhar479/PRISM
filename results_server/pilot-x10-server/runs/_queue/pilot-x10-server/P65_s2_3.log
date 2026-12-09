@@ -1,0 +1,73 @@
+
+=== attempt 1 2026-12-09 19:48:25 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch7/P65.yaml --profile server --stage 2 --stage2-slice 3/4
+2026-12-09 19:49:40,768 INFO add-on L12_16k_l082__hslin fitted on 262144 generic rows (68s)
+2026-12-09 19:49:40,797 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1240, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 561, in run_stage2
+    self._stage2_group(sid, jobs, est)
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 587, in _stage2_group
+    S.stage2(self.cache, self.spans_entry(t, L), sae, self.sae_key(sid), dev, est.block_latents)
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 237, in stage2
+    return _stage2_fill(cache, spans_entry, sae, sae_key, device, block_latents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 250, in _stage2_fill
+    xh_A, _, l0_A = decompose(sae, s["x_A"], block_latents=block_latents, device=device)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/sae/__init__.py", line 113, in decompose
+    return custom(X, block_latents=block_latents, device=device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/dicts.py", line 405, in decompose_rows
+    a = self.addon(x32, e2).reshape(eps.shape)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/dicts.py", line 390, in addon
+    out[a:a + step] = f @ W + self.c.to(x32.device)
+                              ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'to'
+2026-12-09 19:49:40,927 INFO P65 -> /home2/prakhar2218/PRISM/runs/P65/48dbebb2b3f6 (failed)
+
+=== attempt 2 2026-12-09 19:49:43 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch7/P65.yaml --profile server --stage 2 --stage2-slice 3/4
+2026-12-09 19:49:52,153 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1240, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 561, in run_stage2
+    self._stage2_group(sid, jobs, est)
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 587, in _stage2_group
+    S.stage2(self.cache, self.spans_entry(t, L), sae, self.sae_key(sid), dev, est.block_latents)
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 237, in stage2
+    return _stage2_fill(cache, spans_entry, sae, sae_key, device, block_latents)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 250, in _stage2_fill
+    xh_A, _, l0_A = decompose(sae, s["x_A"], block_latents=block_latents, device=device)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/sae/__init__.py", line 113, in decompose
+    return custom(X, block_latents=block_latents, device=device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/dicts.py", line 405, in decompose_rows
+    a = self.addon(x32, e2).reshape(eps.shape)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/dicts.py", line 390, in addon
+    out[a:a + step] = f @ W + self.c.to(x32.device)
+                              ^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'to'
+2026-12-09 19:49:52,244 INFO P65 -> /home2/prakhar2218/PRISM/runs/P65/48dbebb2b3f6 (failed)

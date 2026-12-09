@@ -8,6 +8,8 @@ Batch 7 = the CONTROLS box the research-team review asked for (one 4-GPU job). S
   iso    scalar re-insertion of x (alpha = scalar ridge of eps on x): is lin more than an isotropic un-shrink?  (isot = tr(W_lin)/d variant)
   mslin  ridge on the MIRROR band z in [-theta, 0);  nrslin / fslin = ridge on the NEAR (theta/2, theta] / FAR (0, theta/2] halves of the sub-threshold band: is it the dead zone or capacity?
   full_along_U_s<p>  the TRUE write-back x_B + p P_U(x_A - x_B), p = 25..300 %: how does the behaviour respond to a SHORTER / LONGER along-U step (the correct attenuation test: compare with feat_A_along_U_s<p>)
+  feat_A_tit_s<p>  MAGNITUDE TITRATION: x_B + (p/100)(x_A - x_B) through the SAE, p = 25..1000, vs full_along_U_s<p> (P64-P67; P66/P67 = every atlas layer, the clean layers are the negative control)
+  hslin / h2slin  slin restricted to a random half of the latents / its complement (capacity control with the same band)
   threshold_stats.py (CPU): per-layer sub-threshold density, mass, energy, jump size; gain_probe: + energy share of the difference in U."""
 import argparse
 import sys
@@ -19,12 +21,12 @@ import make_batch2_configs as B2
 import make_batch3_configs as B3
 import make_batch5_configs as B5
 import make_batch6_configs as B6
-from harness.conditions import FULL_SCALED_CONDITIONS
+from harness.conditions import FULL_SCALED_CONDITIONS, TIT_CONDITIONS
 from harness.profile import REPO_ROOT
 
 OUT = REPO_ROOT / "configs" / "batch7"
-CONDS = ["feat_A_along_U", "full_along_U", *B6.SCALED, *FULL_SCALED_CONDITIONS]
-CONTROLS = ["lin", "slin", "iso", "isot", "mslin", "nrslin", "fslin"]
+CONDS = ["feat_A_along_U", "full_along_U", *B6.SCALED, *FULL_SCALED_CONDITIONS, *TIT_CONDITIONS]
+CONTROLS = ["lin", "slin", "iso", "isot", "mslin", "nrslin", "fslin", "hslin", "h2slin"]
 
 
 def configs() -> dict:
@@ -38,6 +40,16 @@ def configs() -> dict:
     cells = [c for L in B6.LAYERS_CTRL_G2 for t in B5.TASKS_G2 for c in B5.with_ladder(t, L, B2.g2(L), CONTROLS)]
     out["P65"] = B2.base("P65", "iso_band_controls_gemma2",
                          "P64 on Gemma 2 2B (16k) at layers 12 / 18: running sum / people-cities / object tracking.",
+                         B2.G2_PS, cells=cells, generic=B2.G2_GENERIC, conditions=B5.BASE_CONDS, directions=dirs)
+    # redundancy: the titration (and the scaled true write-back) on EVERY layer of the atlas, plain dictionaries, so that the clean layers are the negative control
+    cells = [B2.cell(t, L, B3.d3(L)) for L in B6.LAYERS_SCALE_G3 for t in B3.TASKS3]
+    out["P66"] = B2.base("P66", "titration_gemma3",
+                         "MAGNITUDE TITRATION, Gemma 3 1B small L0, layers 9-22 x 3 tasks: the residual x_B + (p/100)(x_A - x_B), p = 25..1000, goes through the SAE and its along-U part is written back "
+                         "(feat_A_tit_s<p>); compare with the true write-back at the same scale (full_along_U_s<p>). Dead-zone account: capture rises with p at the dip and stays flat at clean layers.",
+                         B3.G3_PS, model="gemma-3-1b-pt", cells=cells, generic=B2.G3_GENERIC, conditions=B5.BASE_CONDS, directions=dirs)
+    cells = [B2.cell(t, L, B2.g2(L)) for L in B5.LAYERS_G2 for t in B5.TASKS_G2]
+    out["P67"] = B2.base("P67", "titration_gemma2",
+                         "P66 on Gemma 2 2B (16k): running sum / people-cities / object tracking at layers 6 / 12 / 18 / 24.",
                          B2.G2_PS, cells=cells, generic=B2.G2_GENERIC, conditions=B5.BASE_CONDS, directions=dirs)
     return out
 

@@ -387,3 +387,27 @@ def test_full_scaled_conditions_scale_the_true_write_back():
         name = f"full_along_U_s{p}"
         assert name in C.CONDITIONS and is_u_condition(name)
         assert torch.allclose(C.build(name, sp, U) - sp.x_B, full * (p / 100.0), atol=1e-5)
+
+
+def test_titration_conditions():
+    """feat_A_tit_s<p>: the interpolated residual goes through the dictionary and its along-U part is written back; p = 100 is feat_A_along_U."""
+    import torch
+    from harness import conditions as C
+    from harness.config import is_u_condition
+    g = torch.Generator().manual_seed(5)
+    n, d = 9, 8
+    sp = C.Spans(["a", "b"], np.array([0, 4, 9]), torch.zeros(n, dtype=torch.long), torch.zeros(n, dtype=torch.long), torch.randn(n, d, generator=g), torch.randn(n, d, generator=g))
+    sp.xh_A, sp.xh_B = sp.x_A * 0.6, sp.x_B * 0.6
+    sp.e_A, sp.e_B = sp.x_A - sp.xh_A, sp.x_B - sp.xh_B
+    U = torch.linalg.qr(torch.randn(d, 3, generator=g))[0]
+    for p in C.TIT_SCALES:
+        name = f"feat_A_tit_s{p}"
+        assert name in C.CONDITIONS and is_u_condition(name)
+        xl = C.titration_input(sp, name)
+        assert torch.allclose(xl, sp.x_B + (p / 100.0) * (sp.x_A - sp.x_B), atol=1e-6)
+        lin = lambda x: 0.6 * x                                           # a linear 'dictionary': the titration is then the scaled feat_A_along_U
+        got = C.build(name, sp, U, xh_lam=lin(xl))
+        assert torch.allclose(got - sp.xh_B - sp.e_B, (p / 100.0) * (C.build("feat_A_along_U", sp, U) - sp.xh_B - sp.e_B), atol=1e-5)
+    import pytest
+    with pytest.raises(Exception):
+        C.build("feat_A_tit_s200", sp, U)                                 # needs the runner-supplied reconstruction

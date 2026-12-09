@@ -48,7 +48,7 @@ KINDS = ("jumprelu", "topk", "gated")
 
 # --------------------------------------------------------------------------- add-on names
 _ADDON_RE = re.compile(r"^(?:(lin)|(clin)|(gaind?|dgain|mgain)|(mlp|cmlp)(\d+)|(o?)(var|fis|wsens|sens|rnd|pcx)(\d+)(?:s(\d+))?)$")
-_ADDON2_RE = re.compile(r"^(?:(linxh|zlin|rlin|slin|plin|iso|isot|nslin|mslin|nrslin|fslin)|thr(\d{1,3})|linr(\d{1,4}))$")
+_ADDON2_RE = re.compile(r"^(?:(linxh|zlin|rlin|slin|plin|iso|isot|nslin|mslin|nrslin|fslin|hslin|h2slin)|thr(\d{1,3})|linr(\d{1,4}))$")
 SUBSPACE_KINDS = ("var", "fis", "sens", "wsens", "rnd")
 GAIN_KINDS = ("gain", "gaind", "dgain", "mgain")
 
@@ -81,7 +81,7 @@ def parse_addon(mode: str) -> dict:
             raise ValueError(f"thr<percent> needs 0 <= percent <= 100, got {mode!r}")
         if kind == "linr" and pct < 1:
             raise ValueError(f"linr<k> needs k >= 1, got {mode!r}")
-        return {"kind": kind, "k": pct, "oracle": False, "needs_F": False, "needs_codes": kind in ("zlin", "slin", "nslin", "mslin", "nrslin", "fslin", "thr"), "draw": 0}
+        return {"kind": kind, "k": pct, "oracle": False, "needs_F": False, "needs_codes": kind in ("zlin", "slin", "nslin", "mslin", "nrslin", "fslin", "hslin", "h2slin", "thr"), "draw": 0}
     m = _ADDON_RE.match(mode or "")
     bad = (not m or (m.group(8) is not None and int(m.group(8)) < 1) or (m.group(5) is not None and int(m.group(5)) < 1)
            or (m.group(9) is not None and m.group(7) != "rnd"))
@@ -337,9 +337,13 @@ class AddonDict:
         return torch.relu(-self.preacts(x32))
 
     def bandacts(self, x32: torch.Tensor, kind: str) -> torch.Tensor:
-        """Controls for slin (batch 7), ridge-fitted exactly like slin: mslin = the MIRROR band z in [-theta, 0); nrslin = the NEAR half (theta/2, theta]; fslin = the FAR half (0, theta/2]."""
+        """Controls for slin (batch 7), ridge-fitted exactly like slin: mslin = the MIRROR band z in [-theta, 0); hslin / h2slin = the sub-threshold band restricted to a random half of the latents / its complement; nrslin = the NEAR half (theta/2, theta]; fslin = the FAR half (0, theta/2]."""
         z = self.preacts(x32)
         th = self.base.threshold.to(x32.device)
+        if kind in ("hslin", "h2slin"):                       # random half of the latents (fixed seed) / its complement: the capacity control with the SAME sub-threshold band
+            half = torch.rand(z.shape[-1], generator=torch.Generator().manual_seed(20261209)) < 0.5
+            half = (half if kind == "hslin" else ~half).to(z.device)
+            return z * ((z > 0) & (z <= th) & half)
         m = {"mslin": (z < 0) & (z >= -th), "nrslin": (z > th / 2) & (z <= th), "fslin": (z > 0) & (z <= th / 2)}[kind]
         return z * m
 
@@ -381,8 +385,8 @@ class AddonDict:
                 d_f = (z * (z > th * (sp["k"] / 100.0))).float() - (z * (z > th)).float()
                 out[a:a + step] = d_f @ b.W_dec.to(xs.device).float()
                 continue
-            f = (self.preacts(xs) if sp["kind"] == "zlin" else self.subacts(xs) if sp["kind"] == "slin" else self.negacts(xs) if sp["kind"] == "nslin" else self.bandacts(xs, sp["kind"]) if sp["kind"] in ("mslin", "nrslin", "fslin") else self.codes(xs)) if sp["needs_codes"] else xs
-            if sp["kind"] in ("clin", "zlin", "slin", "nslin") + ("mslin", "nrslin", "fslin"):
+            f = (self.preacts(xs) if sp["kind"] == "zlin" else self.subacts(xs) if sp["kind"] == "slin" else self.negacts(xs) if sp["kind"] == "nslin" else self.bandacts(xs, sp["kind"]) if sp["kind"] in ("mslin", "nrslin", "fslin", "hslin", "h2slin") else self.codes(xs)) if sp["needs_codes"] else xs
+            if sp["kind"] in ("clin", "zlin", "slin", "nslin") + ("mslin", "nrslin", "fslin", "hslin", "h2slin"):
                 out[a:a + step] = f @ W + self.c.to(x32.device)
             else:                                          # mlp / cmlp
                 e = {k: v.to(x32.device) for k, v in self.extra.items()}
@@ -484,7 +488,7 @@ def fit_addon(base, chunks: Iterable[torch.Tensor], mode: str, lam: float = ADDO
         U = V[:, torch.argsort(ev, descending=True)[:k]]
         share = float(ev.sort(descending=True).values[:k].sum() / ev.sum())
         return {"W": (U @ U.T).float(), "c": None, "info": {"mode": mode, "n_rows": n, "rank": k, "second_moment_share": share}}
-    if kind in ("clin", "zlin", "slin", "nslin", "mslin", "nrslin", "fslin", "mlp", "cmlp"):
+    if kind in ("clin", "zlin", "slin", "nslin", "mslin", "nrslin", "fslin", "hslin", "h2slin", "mlp", "cmlp"):
         return _fit_codes_or_mlp(base, chunks, mode, sp, lam, device, seed)
     # ---- linear-like: lin and the k-dimensional subspaces
     XtX, XtE, EtE, sx, se, n = _moments(base, chunks, device, need_ee=kind in SUBSPACE_KINDS or kind == "linxh")
@@ -631,7 +635,7 @@ def _fit_codes_or_mlp(base, chunks, mode: str, sp: dict, lam: float, device, see
             _, eps, _ = decompose(base, x, device=dev)
             step = max(1, (128 * 2 ** 20) // max(1, n * 4 * 3))
             for a in range(0, len(x), step):
-                f = tmp.preacts(x[a:a + step]) if kind == "zlin" else tmp.subacts(x[a:a + step]) if kind == "slin" else tmp.negacts(x[a:a + step]) if kind == "nslin" else tmp.bandacts(x[a:a + step], kind) if kind in ("mslin", "nrslin", "fslin") else tmp.codes(x[a:a + step])
+                f = tmp.preacts(x[a:a + step]) if kind == "zlin" else tmp.subacts(x[a:a + step]) if kind == "slin" else tmp.negacts(x[a:a + step]) if kind == "nslin" else tmp.bandacts(x[a:a + step], kind) if kind in ("mslin", "nrslin", "fslin", "hslin", "h2slin") else tmp.codes(x[a:a + step])
                 e = eps[a:a + step]
                 FtF.add_(f.T @ f)                                          # float32 product, added into the float64 accumulator
                 fte = (f.T @ e).double()

@@ -418,3 +418,12 @@ def test_band_controls(base):
     assert torch.allclose(A.bandacts(X, "mslin"), z * ((z < 0) & (z >= -th)), atol=1e-5)
     near, far, sub = A.bandacts(X, "nrslin"), A.bandacts(X, "fslin"), A.subacts(X)
     assert torch.allclose(near + far, sub, atol=1e-5)
+
+
+def test_random_half_controls(base):
+    X = torch.cat(chunks(seed=6, n=400))
+    fit = Dct.fit_addon(base, chunks(n=3000), "hslin")
+    A = Dct.AddonDict(base, "hslin", fit["W"], fit["c"], fit["info"])
+    h, h2, sub = A.bandacts(X, "hslin"), A.bandacts(X, "h2slin"), A.subacts(X)
+    assert torch.allclose(h + h2, sub, atol=1e-5) and float(h.abs().sum()) > 0 and float(h2.abs().sum()) > 0
+    assert torch.equal(h, A.bandacts(X, "hslin"))                   # the half is fixed

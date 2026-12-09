@@ -557,3 +557,49 @@ def test_threshold_stats_core():
     assert abs(a["l0"] - float((z > lo.threshold).sum() / 300)) < 1e-4
     assert b["sub_pos"] > a["sub_pos"] and b["sub_mass"] > a["sub_mass"] and b["l0"] < a["l0"]
     assert 0 < a["near_frac"] < 1 and a["n_rows"] == 300
+
+
+def test_titration_end_to_end_on_the_tiny_model(tmp_path):
+    """feat_A_tit_s<p> and full_along_U_s<p> run through stage 3 (the interpolated residual is decomposed by the cell's dictionary)."""
+    from harness import run as R
+    d = yaml.safe_load((ROOT / "configs" / "batch7" / "P66.yaml").read_text())
+    base = [c for c in d["cells"] if c["task"] == "people_cities"][0]
+    d["cells"] = [{**base, "layer": 1, "sae": {"width": "16k", "l0": 40, "rule": "explicit"}}]
+    d["prompt_sets"] = {"people_cities": d["prompt_sets"]["people_cities"]}
+    d.update(bootstrap=20, smoke_pairs=5)
+    d["directions"].update(estimators=["das8v2_kl_s0"], random_seeds=0)
+    cfg = tmp_path / "P66_tiny.yaml"
+    cfg.write_text(yaml.safe_dump(d))
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
+    import glob
+    conds = set()
+    for f in glob.glob(str(ROOT / "tests" / "_tiny_runs" / "**" / "*P66*" / "**" / "*.parquet"), recursive=True):
+        conds |= set(pd.read_parquet(f, columns=["condition"]).condition)
+    assert {"feat_A_tit_s25", "feat_A_tit_s1000", "full_along_U_s1000"} <= conds, sorted(conds)[:10]
+
+
+def test_analyze_titration_recovers_a_planted_curve(tmp_path):
+    """Planted: the true write-back is linear in p; features-only returns 0.4 p at small p and 0.9 p at large p, so capture(p) rises 0.4 -> 0.9."""
+    import analyze_titration as at
+    rng = np.random.default_rng(0)
+    rows = []
+    ps = {25: 0.4, 50: 0.45, 100: 0.6, 200: 0.75, 400: 0.9, 800: 0.9, 1000: 0.9}
+    for pid in range(30):
+        base = rng.normal()
+        rows.append(dict(pair_id=pid, condition="clean_B", estimator="none", D=base))
+        for e in ("das8v2_kl_s0", "das8v2_kl_s1"):
+            for p, c in ps.items():
+                tr = 2.0 * p / 100
+                nm = lambda pre: ("feat_A_along_U" if p == 100 else f"feat_A_tit_s{p}") if pre else ("full_along_U" if p == 100 else f"full_along_U_s{p}")
+                rows.append(dict(pair_id=pid, condition=nm(True), estimator=e, D=base + c * tr))
+                rows.append(dict(pair_id=pid, condition=nm(False), estimator=e, D=base + tr))
+    d = pd.DataFrame(rows)
+    d["task"], d["layer"], d["sae"], d["f_pilot"] = "people_cities", 15, "g", True
+    d["logit_A"], d["logit_B"] = d.D, 0.0
+    root = tmp_path / "runs" / "P66" / "h"
+    root.mkdir(parents=True)
+    d.to_parquet(root / "per_pair.parquet")
+    sys.argv = ["analyze_titration.py", "--runs", str(tmp_path), "--exps", "P66:g3", "--boot", "30", "--out", str(tmp_path / "o")]
+    at.main()
+    t = pd.read_csv(tmp_path / "o" / "titration_cells.csv")
+    assert abs(t.rise[0] - 0.5) < 1e-6 and abs(t.cap_25[0] - 0.4) < 1e-6 and abs(t.cap_1000[0] - 0.9) < 1e-6

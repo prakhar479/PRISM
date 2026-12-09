@@ -247,8 +247,8 @@ def test_batch7_configs_and_queue(capsys):
     assert rc.returncode == 0, rc.stdout + rc.stderr
     for p in sorted((ROOT / "configs" / "batch7").glob("P*.yaml")):
         c = ExpConfig.load(p)
-        assert {"lin", "slin", "iso", "isot", "mslin", "nrslin", "fslin"} <= {cell.sae.addon for cell in c.cells if cell.sae.addon}
-        assert {"full_along_U_s25", "full_along_U_s300"} <= set(c.directions.conditions)
+        assert (p.stem in ("P66", "P67")) or {"lin", "slin", "iso", "isot", "mslin", "nrslin", "fslin", "hslin", "h2slin"} <= {cell.sae.addon for cell in c.cells if cell.sae.addon}
+        assert {"full_along_U_s25", "full_along_U_s1000", "feat_A_tit_s25", "feat_A_tit_s1000"} <= set(c.directions.conditions)
         rc = R.main(["--config", str(p), "--profile", "server", "--dry-run"])
         assert rc in (0, 2) and json.loads(capsys.readouterr().out)["jobs"], p
     import yaml

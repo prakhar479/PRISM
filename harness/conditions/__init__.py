@@ -249,8 +249,10 @@ def _need(x, what):
 
 SCALES = (125, 150, 200, 300)                                            # batch 6: feat_A_along_U with the U-component of the reconstructed difference scaled by SCALES / 100
 SCALED_CONDITIONS = tuple(f"feat_A_along_U_s{p}" for p in SCALES)
-FULL_SCALES = (25, 50, 75, 125, 150, 200, 300)                           # batch 7: the model's OWN response curve to scaling the TRUE U-component (full_along_U with the write-back scaled by p / 100)
+FULL_SCALES = (25, 50, 75, 125, 150, 200, 300, 400, 600, 800, 1000)                           # batch 7: the model's OWN response curve to scaling the TRUE U-component (full_along_U with the write-back scaled by p / 100)
 FULL_SCALED_CONDITIONS = tuple(f"full_along_U_s{p}" for p in FULL_SCALES)
+TIT_SCALES = (25, 50, 200, 400, 800, 1000)                              # batch 7: MAGNITUDE TITRATION. The patched residual x_B + (p/100)(x_A - x_B) goes THROUGH the SAE; its along-U part is written back (100 = feat_A_along_U)
+TIT_CONDITIONS = tuple(f"feat_A_tit_s{p}" for p in TIT_SCALES)         # compare with the TRUE write-back at the same scale: full_along_U_s<p> (same denominator: the model's response is not linear in p)
 POSITION_CONDITIONS = ("feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx")
 
 
@@ -269,7 +271,7 @@ def row_mask(sp: Spans, where: str) -> torch.Tensor:
 def build(name: str, sp: Spans, U: Optional[torch.Tensor] = None, eps_mean_pos: Optional[torch.Tensor] = None,
           eps_mean_task: Optional[torch.Tensor] = None, eps_C: Optional[torch.Tensor] = None,
           eta: Optional[torch.Tensor] = None, codes_A=None, sae=None, alpha: Optional[float] = None,
-          slot_error: str = "B", latents: Optional[torch.Tensor] = None) -> Optional[torch.Tensor]:
+          slot_error: str = "B", latents: Optional[torch.Tensor] = None, xh_lam: Optional[torch.Tensor] = None) -> Optional[torch.Tensor]:
     """Patch rows [M, d] for condition `name` (None = no patch, i.e. clean_B)."""
     xh_A, xh_B, e_A, e_B = sp.xh_A, sp.xh_B, sp.e_A, sp.e_B
     if name == "clean_B":
@@ -301,6 +303,8 @@ def build(name: str, sp: Spans, U: Optional[torch.Tensor] = None, eps_mean_pos: 
         return xh_A + m + proj(U, e_A - m)                  # x̂_A + P ε_A + (I-P) ε̄_pos
     if name == "feat_A_along_U":
         return xh_B + proj(U, xh_A - xh_B) + e_B
+    if name in TIT_CONDITIONS:                                          # xh_lam = SAE(x_B + lam (x_A - x_B)), supplied by the runner
+        return xh_B + proj(U, _need(xh_lam, "xh_lam") - xh_B) + e_B
     if name in FULL_SCALED_CONDITIONS:                                  # response curve of the model to the TRUE write-back at scale p / 100
         return sp.x_B + (int(name.rsplit("_s", 1)[1]) / 100.0) * proj(U, sp.x_A - sp.x_B)
     if name in SCALED_CONDITIONS:                                       # oracle test of 'pure attenuation along U': feat_A_along_U with the write-back scaled up
@@ -428,7 +432,12 @@ def select_latents_along_U(codes_A, codes_B, dec, U: torch.Tensor, coverage: flo
 CONDITIONS = ["clean_B", "full_A", "full_B", "feat_A_errB", "feat_B_errA", "feat_B_noise", "feat_A_zero",
               "feat_A_meanTask", "feat_A_meanPos", "feat_A_resampC_sameAns", "feat_A_resampC_diffAns", "feat_A_noise",
               "feat_A_covnoise", "repair", "repair_mean", "feat_A_along_U", "full_along_U", "subthresh",
-              "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx", *SCALED_CONDITIONS, *FULL_SCALED_CONDITIONS,
+              "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx", *SCALED_CONDITIONS, *FULL_SCALED_CONDITIONS, *TIT_CONDITIONS,
               "steer_x1", "steer_x2", "steer_x4", "resampU_sameAns", "resampU_diffAns", "feat_codes_along_U"]
 PILOT_NAMES = {"feat_A_errB": "sae_only", "feat_B_errA": "error_only", "feat_B_noise": "noise_control",
                "feat_A_zero": "sae_splice", "full_A": "clean_full"}
+
+
+def titration_input(sp: Spans, name: str) -> torch.Tensor:
+    """The residual that feat_A_tit_s<p> sends through the dictionary: x_B + (p/100)(x_A - x_B)."""
+    return sp.x_B + (int(name.rsplit("_s", 1)[1]) / 100.0) * (sp.x_A - sp.x_B)

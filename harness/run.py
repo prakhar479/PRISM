@@ -904,6 +904,13 @@ class Runner:
                                               "source": key[1], "r": key[2], "seed": key[3], **info})
                 tA, tBc = m["test"]
                 return C.build(n, test, eps_C=C.codes_writeback(tA, tBc, m["dec"], m["sets"][key]))
+            if n in C.TIT_CONDITIONS:                           # magnitude titration: the interpolated residual goes through this cell's dictionary
+                from harness.sae import decompose
+                if getattr(self, "_tit_sae", (None,))[0] != self._cur_sid.key:       # one dictionary at a time (the cell's own)
+                    self._tit_sae = (self._cur_sid.key, self.get_sae(self._cur_sid))
+                sae = self._tit_sae[1]
+                xh = decompose(sae, C.titration_input(test, n), device=self.device)[0].cpu()
+                return C.build(n, test, U=U, xh_lam=xh)
             mean_pos = bun.mean_err.per_row(test) if n == "repair_mean" else None
             return C.build(n, test, U=U, eps_mean_pos=mean_pos)
         if spec["kind"] == "noise":

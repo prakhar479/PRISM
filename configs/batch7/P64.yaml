@@ -99,6 +99,26 @@ cells:
   - pc_en
   eval_families:
   - pc_en
+- task: people_cities
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: hslin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: h2slin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
 - task: entity_track
   layer: 13
   sae:
@@ -165,6 +185,22 @@ cells:
   role: exploratory
   fit_families: *id001
   eval_families: *id001
+- task: entity_track
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: hslin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: h2slin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
 - task: ioi_control
   layer: 13
   sae:
@@ -212,6 +248,18 @@ cells:
     dict: gs2_1b_all_L13_16k_small
     addon: fslin
   role: exploratory
+- task: ioi_control
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: hslin
+  role: exploratory
+- task: ioi_control
+  layer: 13
+  sae:
+    dict: gs2_1b_all_L13_16k_small
+    addon: h2slin
+  role: exploratory
 - task: people_cities
   layer: 15
   sae:
@@ -291,6 +339,26 @@ cells:
   - pc_en
   eval_families:
   - pc_en
+- task: people_cities
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: hslin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: h2slin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
 - task: entity_track
   layer: 15
   sae:
@@ -354,6 +422,22 @@ cells:
   role: exploratory
   fit_families: *id001
   eval_families: *id001
+- task: entity_track
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: hslin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: h2slin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
 - task: ioi_control
   layer: 15
   sae:
@@ -401,6 +485,18 @@ cells:
     dict: gs2_1b_all_L15_16k_small
     addon: fslin
   role: exploratory
+- task: ioi_control
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: hslin
+  role: exploratory
+- task: ioi_control
+  layer: 15
+  sae:
+    dict: gs2_1b_all_L15_16k_small
+    addon: h2slin
+  role: exploratory
 - task: people_cities
   layer: 17
   sae:
@@ -480,6 +576,26 @@ cells:
   - pc_en
   eval_families:
   - pc_en
+- task: people_cities
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: hslin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: h2slin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
 - task: entity_track
   layer: 17
   sae:
@@ -543,6 +659,22 @@ cells:
   role: exploratory
   fit_families: *id001
   eval_families: *id001
+- task: entity_track
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: hslin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: h2slin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
 - task: ioi_control
   layer: 17
   sae:
@@ -589,6 +721,18 @@ cells:
   sae:
     dict: gs2_1b_all_L17_16k_small
     addon: fslin
+  role: exploratory
+- task: ioi_control
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: hslin
+  role: exploratory
+- task: ioi_control
+  layer: 17
+  sae:
+    dict: gs2_1b_all_L17_16k_small
+    addon: h2slin
   role: exploratory
 generic:
   set: generic/pile10k_6000x128_skip100_g3.json
@@ -612,6 +756,16 @@ directions:
   - full_along_U_s150
   - full_along_U_s200
   - full_along_U_s300
+  - full_along_U_s400
+  - full_along_U_s600
+  - full_along_U_s800
+  - full_along_U_s1000
+  - feat_A_tit_s25
+  - feat_A_tit_s50
+  - feat_A_tit_s200
+  - feat_A_tit_s400
+  - feat_A_tit_s800
+  - feat_A_tit_s1000
   ranks:
   - 8
   estimators:

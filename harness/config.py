@@ -10,7 +10,7 @@ from typing import Dict, List, Optional
 
 import yaml
 
-from harness.conditions import CONDITIONS, is_steer
+from harness.conditions import CONDITIONS, FULL_SCALED_CONDITIONS, TIT_CONDITIONS, is_steer
 from harness.tasks import FILTERS
 
 ESTIMATORS = ("pca_pooled", "answer_sep", "pca_pos_centered", "pca_slot_centered_pairdiff", "das1", "das2", "das4", "das8")
@@ -18,7 +18,7 @@ U_CONDITIONS = ("repair", "repair_mean", "feat_A_along_U", "full_along_U", "stee
                 "resampU_sameAns", "resampU_diffAns", "feat_codes_along_U",
                 "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx",
                 "feat_A_along_U_s125", "feat_A_along_U_s150", "feat_A_along_U_s200", "feat_A_along_U_s300",
-                "full_along_U_s25", "full_along_U_s50", "full_along_U_s75", "full_along_U_s125", "full_along_U_s150", "full_along_U_s200", "full_along_U_s300")
+                *FULL_SCALED_CONDITIONS, *TIT_CONDITIONS)
 CODE_CONDITIONS = ("feat_codes_along_U",)        # need stage-2 active codes of A and B (P0 write-back operator)
 DAS_DEFAULTS = {"epochs": 3, "lr": 1e-2}          # E9/E10/E16 rotations (cache keys unchanged for plain das<k>)
 _DAS_RE = re.compile(r"^das(\d+)(?:_e(\d+))?(?:_lr([0-9.]+e-?\d+|[0-9.]+))?(?:_s(\d+))?$")

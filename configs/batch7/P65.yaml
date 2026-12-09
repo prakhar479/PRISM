@@ -81,6 +81,22 @@ cells:
     rule: explicit
     addon: fslin
   role: exploratory
+- task: add_chain
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: hslin
+  role: exploratory
+- task: add_chain
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: h2slin
+  role: exploratory
 - task: people_cities
   layer: 12
   sae:
@@ -171,6 +187,30 @@ cells:
     l0: 82
     rule: explicit
     addon: fslin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: hslin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: h2slin
   role: exploratory
   fit_families:
   - pc_en
@@ -258,6 +298,26 @@ cells:
   role: exploratory
   fit_families: *id001
   eval_families: *id001
+- task: entity_track
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: hslin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 12
+  sae:
+    width: 16k
+    l0: 82
+    rule: explicit
+    addon: h2slin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
 - task: add_chain
   layer: 18
   sae:
@@ -321,6 +381,22 @@ cells:
     rule: explicit
     addon: fslin
   role: exploratory
+- task: add_chain
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: hslin
+  role: exploratory
+- task: add_chain
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: h2slin
+  role: exploratory
 - task: people_cities
   layer: 18
   sae:
@@ -416,6 +492,30 @@ cells:
   - pc_en
   eval_families:
   - pc_en
+- task: people_cities
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: hslin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
+- task: people_cities
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: h2slin
+  role: exploratory
+  fit_families:
+  - pc_en
+  eval_families:
+  - pc_en
 - task: entity_track
   layer: 18
   sae:
@@ -492,6 +592,26 @@ cells:
     l0: 74
     rule: explicit
     addon: fslin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: hslin
+  role: exploratory
+  fit_families: *id001
+  eval_families: *id001
+- task: entity_track
+  layer: 18
+  sae:
+    width: 16k
+    l0: 74
+    rule: explicit
+    addon: h2slin
   role: exploratory
   fit_families: *id001
   eval_families: *id001
@@ -517,6 +637,16 @@ directions:
   - full_along_U_s150
   - full_along_U_s200
   - full_along_U_s300
+  - full_along_U_s400
+  - full_along_U_s600
+  - full_along_U_s800
+  - full_along_U_s1000
+  - feat_A_tit_s25
+  - feat_A_tit_s50
+  - feat_A_tit_s200
+  - feat_A_tit_s400
+  - feat_A_tit_s800
+  - feat_A_tit_s1000
   ranks:
   - 8
   estimators:

@@ -1,0 +1,58 @@
+
+=== attempt 1 2026-12-09 22:10:28 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P67.yaml
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 130, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 94, in main
+    R = Runner(cfg, prof, args)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 131, in __init__
+    self.device = pick_device(prof, args)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 90, in pick_device
+    return resolve_device(prof.device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/device.py", line 44, in resolve_device
+    raise RuntimeError(f"profile asks for {spec} but CUDA is not available")
+RuntimeError: profile asks for cuda but CUDA is not available
+
+=== attempt 2 2026-12-09 22:10:32 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P67.yaml
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 130, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 94, in main
+    R = Runner(cfg, prof, args)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 131, in __init__
+    self.device = pick_device(prof, args)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 90, in pick_device
+    return resolve_device(prof.device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/device.py", line 44, in resolve_device
+    raise RuntimeError(f"profile asks for {spec} but CUDA is not available")
+RuntimeError: profile asks for cuda but CUDA is not available
+
+=== attempt 1 2026-12-10 10:59:22 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P67.yaml
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 135, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 117, in main
+    r_.require_complete()
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/4a45f0f7b598871dc01e is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/generic_resid/4a45f0f7b598871dc01e)
+
+=== attempt 2 2026-12-10 10:59:30 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P67.yaml
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 135, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/threshold_stats.py", line 117, in main
+    r_.require_complete()
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/4a45f0f7b598871dc01e is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/generic_resid/4a45f0f7b598871dc01e)

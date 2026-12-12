@@ -1,0 +1,84 @@
+2026-12-09 17:08:19,610 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-09 17:08:19,921 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-09 17:08:20,215 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-09 17:08:21,558 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-09 17:09:08,035 INFO stage1 shard 1/1 (60 pairs)
+2026-12-09 17:09:25,592 INFO stage1 shard 1/1 (60 pairs)
+2026-12-09 17:09:31,083 INFO stage1 shard 1/1 (60 pairs)
+2026-12-09 17:09:35,101 INFO stage1 shard 1/1 (60 pairs)
+2026-12-09 17:09:36,162 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_4/width_16k/average_l0_124/params.npz "HTTP/1.1 302 Found"
+2026-12-09 17:09:36,440 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-09 17:09:51,407 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_8/width_16k/average_l0_71/params.npz "HTTP/1.1 302 Found"
+2026-12-09 17:10:06,316 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_10/width_16k/average_l0_77/params.npz "HTTP/1.1 302 Found"
+2026-12-09 17:10:19,110 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_14/width_16k/average_l0_84/params.npz "HTTP/1.1 302 Found"
+2026-12-09 17:10:31,448 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_16/width_16k/average_l0_78/params.npz "HTTP/1.1 302 Found"
+2026-12-09 17:10:43,704 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_20/width_16k/average_l0_71/params.npz "HTTP/1.1 302 Found"
+2026-12-09 17:11:03,877 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-09 17:11:04,176 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-09 17:11:04,461 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-09 17:11:05,936 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-09 17:11:50,762 INFO entity_track_L4_16k_l0124 unit 1/1 (8 conditions, 28.4s)
+2026-12-09 17:11:50,762 INFO cell entity_track_L4_16k_l0124 done: process RSS 4.5 GiB, 1 bundles held
+2026-12-09 17:12:16,027 INFO entity_track_L8_16k_l071 unit 1/1 (8 conditions, 24.5s)
+2026-12-09 17:12:16,027 INFO cell entity_track_L8_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:12:38,874 INFO entity_track_L10_16k_l077 unit 1/1 (8 conditions, 22.2s)
+2026-12-09 17:12:38,874 INFO cell entity_track_L10_16k_l077 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:12:59,372 INFO entity_track_L12_16k_l082 unit 1/1 (8 conditions, 19.8s)
+2026-12-09 17:12:59,372 INFO cell entity_track_L12_16k_l082 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:13:17,510 INFO entity_track_L14_16k_l084 unit 1/1 (8 conditions, 17.5s)
+2026-12-09 17:13:17,510 INFO cell entity_track_L14_16k_l084 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:13:33,296 INFO entity_track_L16_16k_l078 unit 1/1 (8 conditions, 15.2s)
+2026-12-09 17:13:33,297 INFO cell entity_track_L16_16k_l078 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:13:46,748 INFO entity_track_L18_16k_l074 unit 1/1 (8 conditions, 12.8s)
+2026-12-09 17:13:46,749 INFO cell entity_track_L18_16k_l074 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:13:57,851 INFO entity_track_L20_16k_l071 unit 1/1 (8 conditions, 10.4s)
+2026-12-09 17:13:57,852 INFO cell entity_track_L20_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:14:11,666 INFO add_chain_L4_16k_l0124 unit 1/1 (8 conditions, 13.2s)
+2026-12-09 17:14:11,666 INFO cell add_chain_L4_16k_l0124 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:14:23,411 INFO add_chain_L8_16k_l071 unit 1/1 (8 conditions, 11.1s)
+2026-12-09 17:14:23,411 INFO cell add_chain_L8_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:14:34,113 INFO add_chain_L10_16k_l077 unit 1/1 (8 conditions, 10.0s)
+2026-12-09 17:14:34,113 INFO cell add_chain_L10_16k_l077 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:14:43,687 INFO add_chain_L12_16k_l082 unit 1/1 (8 conditions, 9.0s)
+2026-12-09 17:14:43,688 INFO cell add_chain_L12_16k_l082 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:14:52,233 INFO add_chain_L14_16k_l084 unit 1/1 (8 conditions, 7.9s)
+2026-12-09 17:14:52,234 INFO cell add_chain_L14_16k_l084 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:14:59,695 INFO add_chain_L16_16k_l078 unit 1/1 (8 conditions, 6.9s)
+2026-12-09 17:14:59,696 INFO cell add_chain_L16_16k_l078 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:06,186 INFO add_chain_L18_16k_l074 unit 1/1 (8 conditions, 5.8s)
+2026-12-09 17:15:06,187 INFO cell add_chain_L18_16k_l074 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:11,636 INFO add_chain_L20_16k_l071 unit 1/1 (8 conditions, 4.8s)
+2026-12-09 17:15:11,636 INFO cell add_chain_L20_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:18,454 INFO var_binding_L4_16k_l0124 unit 1/1 (8 conditions, 6.2s)
+2026-12-09 17:15:18,455 INFO cell var_binding_L4_16k_l0124 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:24,278 INFO var_binding_L8_16k_l071 unit 1/1 (8 conditions, 5.2s)
+2026-12-09 17:15:24,278 INFO cell var_binding_L8_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:29,576 INFO var_binding_L10_16k_l077 unit 1/1 (8 conditions, 4.7s)
+2026-12-09 17:15:29,576 INFO cell var_binding_L10_16k_l077 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:34,408 INFO var_binding_L12_16k_l082 unit 1/1 (8 conditions, 4.2s)
+2026-12-09 17:15:34,409 INFO cell var_binding_L12_16k_l082 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:38,725 INFO var_binding_L14_16k_l084 unit 1/1 (8 conditions, 3.7s)
+2026-12-09 17:15:38,726 INFO cell var_binding_L14_16k_l084 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:42,579 INFO var_binding_L16_16k_l078 unit 1/1 (8 conditions, 3.2s)
+2026-12-09 17:15:42,579 INFO cell var_binding_L16_16k_l078 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:45,913 INFO var_binding_L18_16k_l074 unit 1/1 (8 conditions, 2.7s)
+2026-12-09 17:15:45,913 INFO cell var_binding_L18_16k_l074 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:48,788 INFO var_binding_L20_16k_l071 unit 1/1 (8 conditions, 2.3s)
+2026-12-09 17:15:48,788 INFO cell var_binding_L20_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:51,525 INFO ioi_control_L4_16k_l0124 unit 1/1 (8 conditions, 2.1s)
+2026-12-09 17:15:51,525 INFO cell ioi_control_L4_16k_l0124 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:53,921 INFO ioi_control_L8_16k_l071 unit 1/1 (8 conditions, 1.8s)
+2026-12-09 17:15:53,922 INFO cell ioi_control_L8_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:56,150 INFO ioi_control_L10_16k_l077 unit 1/1 (8 conditions, 1.7s)
+2026-12-09 17:15:56,150 INFO cell ioi_control_L10_16k_l077 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:15:58,254 INFO ioi_control_L12_16k_l082 unit 1/1 (8 conditions, 1.5s)
+2026-12-09 17:15:58,254 INFO cell ioi_control_L12_16k_l082 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:16:00,166 INFO ioi_control_L14_16k_l084 unit 1/1 (8 conditions, 1.3s)
+2026-12-09 17:16:00,166 INFO cell ioi_control_L14_16k_l084 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:16:01,953 INFO ioi_control_L16_16k_l078 unit 1/1 (8 conditions, 1.2s)
+2026-12-09 17:16:01,953 INFO cell ioi_control_L16_16k_l078 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:16:03,522 INFO ioi_control_L18_16k_l074 unit 1/1 (8 conditions, 1.0s)
+2026-12-09 17:16:03,522 INFO cell ioi_control_L18_16k_l074 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:16:04,938 INFO ioi_control_L20_16k_l071 unit 1/1 (8 conditions, 0.8s)
+2026-12-09 17:16:04,938 INFO cell ioi_control_L20_16k_l071 done: process RSS 4.6 GiB, 1 bundles held
+2026-12-09 17:18:37,911 INFO E1 -> /home2/prakhar2218/PRISM/runs/E1/4de3832820a2 (complete)

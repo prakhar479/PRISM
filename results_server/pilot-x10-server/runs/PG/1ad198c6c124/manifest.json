@@ -1,0 +1,53 @@
+{
+ "exp_id": "PG",
+ "run_hash": "1ad198c6c124",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "gain_probe.csv",
+ "config": {
+  "name": "gain_probe",
+  "identity": {
+   "exp": "PG",
+   "config": "P30",
+   "config_hash": "df4f44fc3841",
+   "all_test": false,
+   "n_random": 20,
+   "rank": 8,
+   "tiny": false,
+   "smoke": false
+  },
+  "source_config": "configs/batch3/P30.yaml"
+ },
+ "git": {
+  "commit": "6d4d68830a2be0e563fb3beacdee71d63460569a",
+  "branch": "HEAD",
+  "tags": [
+   "run-b3m-2"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "model": {
+  "name": "gemma-3-1b-pt",
+  "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "created": "2026-12-03T00:10:07+0530",
+ "wall_time_s": 217.8
+}

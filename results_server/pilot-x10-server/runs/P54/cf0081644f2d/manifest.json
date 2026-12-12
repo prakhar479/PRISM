@@ -1,0 +1,2712 @@
+{
+ "exp_id": "P54",
+ "run_hash": "cf0081644f2d",
+ "status": "complete",
+ "stages": [
+  "finalize"
+ ],
+ "smoke": false,
+ "tiny": false,
+ "created": "2026-12-07T11:19:41+0530",
+ "wall_time_s": 406.6,
+ "config": {
+  "exp_id": "P54",
+  "name": "information_ladder_wide_gemma2",
+  "description": "Does the ladder's verdict survive a WIDER dictionary? Gemma 2 2B 65k (layers 12 / 18): lin, linxh, thr50 (the Gram matrices of clin / zlin do not fit at 65k).",
+  "kind": "patch_grid",
+  "model": "gemma-2-2b",
+  "model_revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "prompt_sets": {
+   "add_chain": "prompt_sets/add_chain_pilot.jsonl.gz",
+   "people_cities": "prompt_sets/people_cities_en.jsonl.gz",
+   "entity_track": "prompt_sets/entity_track_p11.jsonl.gz",
+   "ioi_control": "prompt_sets/ioi_control_pilot.jsonl.gz"
+  },
+  "cells": [
+   {
+    "task": "add_chain",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "lin"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "rlin"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "linxh"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "thr50"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "people_cities",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "lin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "rlin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "linxh"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "thr50"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "lin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "rlin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "linxh"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 12,
+    "sae": {
+     "width": "65k",
+     "l0": 72,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "thr50"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "add_chain",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "lin"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "rlin"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "linxh"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "add_chain",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "thr50"
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "people_cities",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "lin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "rlin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "linxh"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "people_cities",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "thr50"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "lin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "rlin"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "linxh"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 18,
+    "sae": {
+     "width": "65k",
+     "l0": 64,
+     "rule": "explicit",
+     "dict": null,
+     "addon": "thr50"
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   }
+  ],
+  "n_train": 300,
+  "n_test": 150,
+  "filters": [
+   "f_pilot"
+  ],
+  "fit_filter": "f_pilot",
+  "conditions": [
+   "feat_A_errB",
+   "feat_A_meanPos",
+   "feat_B_errA"
+  ],
+  "noise_seeds": [
+   0
+  ],
+  "directions": {
+   "conditions": [
+    "feat_A_along_U",
+    "full_along_U"
+   ],
+   "ranks": [
+    8
+   ],
+   "estimators": [
+    "das8v2_kl_s0",
+    "das8v2_kl_s1",
+    "das8v2_kl_s2"
+   ],
+   "sources": [
+    "same_task"
+   ],
+   "random_seeds": 5,
+   "r_max": 8
+  },
+  "generic": {
+   "set": "generic/pile10k_6000x128_skip100.json",
+   "skip_positions": 4
+  },
+  "generic_l0": false,
+  "subthresh": null,
+  "bootstrap": 1000,
+  "seed": 0,
+  "smoke_pairs": 10,
+  "pilot_reference": null,
+  "notes": [
+   "batch 2 (docs/NEXT_BATCH_PLAN.md): exploratory, post hoc; generated by scripts/make_batch2_configs.py"
+  ]
+ },
+ "config_file": "configs/batch5/P54.yaml",
+ "profile": {
+  "name": "server",
+  "device": "cuda",
+  "model_dtype": "bfloat16",
+  "sae_dtype": "float32",
+  "sae_bf16_min_width": "524k",
+  "sae_placement": "auto",
+  "cache_root": "<cache_root>",
+  "data_root": "data",
+  "runs_root": "runs",
+  "hf_home": "<hf_home>",
+  "cache_spill": [
+   "<cache_spill>"
+  ],
+  "cache_spill_min_gb": 8,
+  "offline": false,
+  "batch_size": 16,
+  "max_batch_size": 64,
+  "max_batch_tokens": 9216,
+  "gpu_mem_cap_gb": null,
+  "cpu_workers": 2,
+  "offload_embed": false,
+  "cpu_threads": 4,
+  "min_free_gb": 10,
+  "vram_headroom_gb": 0.6,
+  "allowed_experiments": [
+   "E0",
+   "E1",
+   "E2",
+   "E2r",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9",
+   "E9b",
+   "E10",
+   "E10b",
+   "E11",
+   "E12",
+   "E13",
+   "E14",
+   "E16",
+   "E17",
+   "E18",
+   "E19",
+   "E20",
+   "E22",
+   "P0",
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P7",
+   "P8",
+   "P9",
+   "P11",
+   "P12",
+   "P13",
+   "P14",
+   "P20",
+   "P21",
+   "P22",
+   "P23",
+   "P24",
+   "P25",
+   "P26",
+   "P27",
+   "P28",
+   "P30",
+   "P31",
+   "P32",
+   "P33",
+   "P34",
+   "P35",
+   "P36",
+   "P40",
+   "P42",
+   "P43",
+   "P44",
+   "P50",
+   "P51",
+   "P52",
+   "P53",
+   "P54",
+   "PT"
+  ],
+  "allow_real_model": true,
+  "sources": [
+   "profiles/server.yaml",
+   "profiles/local.yaml",
+   "env:HF_HOME",
+   "env:HL_MAX_BATCH_TOKENS",
+   "env:HL_CPU_THREADS"
+  ]
+ },
+ "git": {
+  "commit": "c0221980b7ae61d76fe9b2fbbb8e41aae023d6a0",
+  "branch": "HEAD",
+  "tags": [
+   "run-b5boxp-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "machine": {
+  "hostname": "gnode075",
+  "os": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "device": "cpu",
+  "torch": "2.14.1+cu126",
+  "torch_cuda": "12.6",
+  "nvidia_driver": "570.211.01\n570.211.01\n570.211.01\n570.211.01"
+ },
+ "model": {
+  "name": "gemma-2-2b",
+  "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "sae_revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+ "prompt_sets": {
+  "add_chain": {
+   "hash": "ae62178213dffbfc",
+   "file": "prompt_sets/add_chain_pilot.jsonl.gz",
+   "n": 1350
+  },
+  "people_cities": {
+   "hash": "a4949540460d0325",
+   "file": "prompt_sets/people_cities_en.jsonl.gz",
+   "n": 1350
+  },
+  "entity_track": {
+   "hash": "4e34090299540cf3",
+   "file": "prompt_sets/entity_track_p11.jsonl.gz",
+   "n": 8100
+  },
+  "ioi_control": {
+   "hash": "f73bac64dc74edac",
+   "file": "prompt_sets/ioi_control_pilot.jsonl.gz",
+   "n": 900
+  }
+ },
+ "generic": {
+  "hash": "20d36fb4d910e102",
+  "file": "generic/pile10k_6000x128_skip100.json",
+  "skip": 4
+ },
+ "seeds": {
+  "seed": 0,
+  "noise_seeds": [
+   0
+  ],
+  "random_seeds": 5
+ },
+ "timings": {},
+ "budget": {
+  "max_tokens": 9216,
+  "backoffs": 0
+ },
+ "peak_gpu_gb": 0.0,
+ "cells": [
+  {
+   "cell": "add_chain_L12_65k_l072",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    75.33863067626953,
+    75.61896514892578
+   ],
+   "rel_err_norm_test": 0.38284510374069214,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L12_65k_l072__lin",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "lin"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    75.33863067626953,
+    75.61896514892578
+   ],
+   "rel_err_norm_test": 0.3025158643722534,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L12_65k_l072__rlin",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "rlin"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    75.33863067626953,
+    75.61896514892578
+   ],
+   "rel_err_norm_test": 0.5327534675598145,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L12_65k_l072__linxh",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "linxh"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    75.33863067626953,
+    75.61896514892578
+   ],
+   "rel_err_norm_test": 0.3904842138290405,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L12_65k_l072__thr50",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "thr50"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    75.33863067626953,
+    75.61896514892578
+   ],
+   "rel_err_norm_test": 0.37558645009994507,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L12_65k_l072__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    83.17826080322266,
+    83.04533386230469
+   ],
+   "rel_err_norm_test": 0.4014515280723572,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L12_65k_l072__lin__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "lin"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    83.17826080322266,
+    83.04533386230469
+   ],
+   "rel_err_norm_test": 0.335001677274704,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L12_65k_l072__rlin__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "rlin"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    83.17826080322266,
+    83.04533386230469
+   ],
+   "rel_err_norm_test": 0.5564987659454346,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L12_65k_l072__linxh__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "linxh"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    83.17826080322266,
+    83.04533386230469
+   ],
+   "rel_err_norm_test": 0.41360798478126526,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L12_65k_l072__thr50__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "thr50"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    83.17826080322266,
+    83.04533386230469
+   ],
+   "rel_err_norm_test": 0.3984258472919464,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L12_65k_l072__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    78.07594299316406,
+    78.14300537109375
+   ],
+   "rel_err_norm_test": 0.4023122489452362,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L12_65k_l072__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "lin"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    78.07594299316406,
+    78.14300537109375
+   ],
+   "rel_err_norm_test": 0.32068705558776855,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L12_65k_l072__rlin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "rlin"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    78.07594299316406,
+    78.14300537109375
+   ],
+   "rel_err_norm_test": 0.5514222979545593,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L12_65k_l072__linxh__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "linxh"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    78.07594299316406,
+    78.14300537109375
+   ],
+   "rel_err_norm_test": 0.41684624552726746,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L12_65k_l072__thr50__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 12,
+    "width": "65k",
+    "l0": 72,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "thr50"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    78.07594299316406,
+    78.14300537109375
+   ],
+   "rel_err_norm_test": 0.37646782398223877,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L18_65k_l064",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    59.576560974121094,
+    59.53710174560547
+   ],
+   "rel_err_norm_test": 0.37170007824897766,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L18_65k_l064__lin",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "lin"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    59.576560974121094,
+    59.53710174560547
+   ],
+   "rel_err_norm_test": 0.3018892705440521,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L18_65k_l064__rlin",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "rlin"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    59.576560974121094,
+    59.53710174560547
+   ],
+   "rel_err_norm_test": 0.4580058455467224,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L18_65k_l064__linxh",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "linxh"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    59.576560974121094,
+    59.53710174560547
+   ],
+   "rel_err_norm_test": 0.3775443434715271,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "add_chain_L18_65k_l064__thr50",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "thr50"
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "7cc34e25b8356245",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9689,
+     "f_both_correct": 0.9411,
+     "f_pilot": 0.6989
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9622,
+     "f_both_correct": 0.9356,
+     "f_pilot": 0.6133
+    }
+   },
+   "mean_l0_test": [
+    59.576560974121094,
+    59.53710174560547
+   ],
+   "rel_err_norm_test": 0.34786757826805115,
+   "mean_pos_coverage": {
+    "slot": 739,
+    "offset": 959,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L18_65k_l064__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    48.090667724609375,
+    48.185298919677734
+   ],
+   "rel_err_norm_test": 0.3593970835208893,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L18_65k_l064__lin__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "lin"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    48.090667724609375,
+    48.185298919677734
+   ],
+   "rel_err_norm_test": 0.2888568639755249,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L18_65k_l064__rlin__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "rlin"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    48.090667724609375,
+    48.185298919677734
+   ],
+   "rel_err_norm_test": 0.44547489285469055,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L18_65k_l064__linxh__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "linxh"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    48.090667724609375,
+    48.185298919677734
+   ],
+   "rel_err_norm_test": 0.36509084701538086,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L18_65k_l064__thr50__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "thr50"
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "fa37ceac4259eb86",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.95,
+     "f_both_correct": 0.9222,
+     "f_pilot": 0.9178
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9578,
+     "f_both_correct": 0.94,
+     "f_pilot": 0.9378
+    }
+   },
+   "mean_l0_test": [
+    48.090667724609375,
+    48.185298919677734
+   ],
+   "rel_err_norm_test": 0.33573678135871887,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L18_65k_l064__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    49.69219207763672,
+    49.69769287109375
+   ],
+   "rel_err_norm_test": 0.36374953389167786,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L18_65k_l064__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "lin"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    49.69219207763672,
+    49.69769287109375
+   ],
+   "rel_err_norm_test": 0.2962152659893036,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L18_65k_l064__rlin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "rlin"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    49.69219207763672,
+    49.69769287109375
+   ],
+   "rel_err_norm_test": 0.45463523268699646,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L18_65k_l064__linxh__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "linxh"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    49.69219207763672,
+    49.69769287109375
+   ],
+   "rel_err_norm_test": 0.371452271938324,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L18_65k_l064__thr50__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "sae": {
+    "layer": 18,
+    "width": "65k",
+    "l0": 64,
+    "repo": "google/gemma-scope-2b-pt-res",
+    "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+    "source": "gemma_scope",
+    "name": "",
+    "arch": "jumprelu",
+    "files": [],
+    "addon": "thr50"
+   },
+   "fit_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "eval_families": [
+    "ot_placed_dest",
+    "ot_bin_dest",
+    "ot_drawer_dest"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 450
+   },
+   "n_test_union": 450,
+   "n_train": 300,
+   "fitset_digest": "6c10851239e55f57",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7507,
+     "f_both_correct": 0.6496,
+     "f_pilot": 0.7472
+    },
+    "train:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7633,
+     "f_both_correct": 0.6594,
+     "f_pilot": 0.7583
+    },
+    "train:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6661,
+     "f_both_correct": 0.565,
+     "f_pilot": 0.6606
+    },
+    "train:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8228,
+     "f_both_correct": 0.7244,
+     "f_pilot": 0.8228
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.75,
+     "f_both_correct": 0.6556,
+     "f_pilot": 0.7448
+    },
+    "test:ot_bin_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.7844,
+     "f_both_correct": 0.69,
+     "f_pilot": 0.78
+    },
+    "test:ot_drawer_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.6444,
+     "f_both_correct": 0.5589,
+     "f_pilot": 0.6333
+    },
+    "test:ot_placed_dest": {
+     "f_none": 1.0,
+     "f_A_correct": 0.8211,
+     "f_both_correct": 0.7178,
+     "f_pilot": 0.8211
+    }
+   },
+   "mean_l0_test": [
+    49.69219207763672,
+    49.69769287109375
+   ],
+   "rel_err_norm_test": 0.3392871618270874,
+   "mean_pos_coverage": {
+    "slot": 1688,
+    "offset": 3039,
+    "task": 0
+   }
+  }
+ ],
+ "allow_dirty": false,
+ "worker": null,
+ "resources": {
+  "device_memory": null,
+  "resolved": {
+   "gpu_mem_cap_gb": null,
+   "offload_embed": false,
+   "max_batch_size": 64
+  },
+  "rules": {
+   "gpu_mem_cap_gb": "no GPU",
+   "offload_embed": "GPU >= 16 GiB (or none)",
+   "batch": "no GPU: CPU defaults"
+  },
+  "cpu_threads": 4
+ },
+ "machine_probe": {
+  "source": "nvidia-smi + /proc",
+  "gpus": [],
+  "ram_total_bytes": 135025577984,
+  "ram_available_bytes": 126140014592,
+  "cpu_logical": 40,
+  "cpu_affinity": 34,
+  "cpu_physical": 17,
+  "disk_free_bytes": 523618754560,
+  "cuda_visible_devices": ""
+ },
+ "filters_overridden": null
+}

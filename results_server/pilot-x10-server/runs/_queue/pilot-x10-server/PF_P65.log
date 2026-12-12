@@ -1,0 +1,30 @@
+
+=== attempt 1 2026-12-11 02:16:01 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch7/P65.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-11 02:16:08,806 INFO PF: 20 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<03:05,  1.55it/s]Loading weights:  32%|███▏      | 91/288 [00:03<00:07, 27.56it/s]Loading weights:  32%|███▏      | 93/288 [00:04<00:08, 22.03it/s]Loading weights:  35%|███▌      | 102/288 [00:05<00:12, 15.00it/s]Loading weights:  36%|███▌      | 104/288 [00:07<00:19,  9.56it/s]Loading weights:  78%|███████▊  | 224/288 [00:07<00:01, 46.31it/s]Loading weights:  84%|████████▍ | 242/288 [00:15<00:03, 12.19it/s]Loading weights:  88%|████████▊ | 254/288 [00:18<00:03,  9.21it/s]Loading weights:  91%|█████████ | 262/288 [00:20<00:02,  8.79it/s]Loading weights:  93%|█████████▎| 268/288 [00:26<00:04,  4.95it/s]Loading weights:  97%|█████████▋| 278/288 [00:29<00:02,  4.48it/s]Loading weights:  98%|█████████▊| 281/288 [00:29<00:01,  4.67it/s]Loading weights: 100%|██████████| 288/288 [00:29<00:00,  9.75it/s]
+2026-12-11 02:16:48,308 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-11 02:16:48,592 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-11 02:16:48,841 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-11 02:16:50,708 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-11 02:18:33,935 INFO L12_16k_l082: CE delta 0.1167, recovered(mean) 0.9855, FVU 0.2447, L0 84.5 (80s)
+2026-12-11 02:19:28,009 INFO L12_16k_l082__lin: CE delta 0.0582, recovered(mean) 0.9928, FVU 0.1285, L0 84.5 (53s)
+2026-12-11 02:20:22,929 INFO L12_16k_l082__slin: CE delta 0.0537, recovered(mean) 0.9933, FVU 0.1526, L0 84.5 (54s)
+2026-12-11 02:21:16,848 INFO L12_16k_l082__iso: CE delta 0.0784, recovered(mean) 0.9903, FVU 0.1841, L0 84.5 (53s)
+2026-12-11 02:22:10,764 INFO L12_16k_l082__isot: CE delta 0.0798, recovered(mean) 0.9901, FVU 0.2358, L0 84.5 (53s)
+2026-12-11 02:23:05,467 INFO L12_16k_l082__mslin: CE delta 0.0744, recovered(mean) 0.9908, FVU 0.1925, L0 84.5 (54s)
+2026-12-11 02:24:00,123 INFO L12_16k_l082__nrslin: CE delta 0.0706, recovered(mean) 0.9913, FVU 0.1957, L0 84.5 (54s)
+2026-12-11 02:24:54,815 INFO L12_16k_l082__fslin: CE delta 0.0713, recovered(mean) 0.9912, FVU 0.1903, L0 84.5 (54s)
+2026-12-11 02:25:49,465 INFO L12_16k_l082__hslin: CE delta 0.0670, recovered(mean) 0.9917, FVU 0.1852, L0 84.5 (54s)
+2026-12-11 02:26:44,118 INFO L12_16k_l082__h2slin: CE delta 0.0712, recovered(mean) 0.9912, FVU 0.1841, L0 84.5 (54s)
+2026-12-11 02:27:45,892 INFO L18_16k_l074: CE delta 0.1716, recovered(mean) 0.9792, FVU 0.2021, L0 75.7 (61s)
+2026-12-11 02:28:43,301 INFO L18_16k_l074__lin: CE delta 0.0959, recovered(mean) 0.9884, FVU 0.1262, L0 75.7 (57s)
+2026-12-11 02:29:41,470 INFO L18_16k_l074__slin: CE delta 0.0885, recovered(mean) 0.9893, FVU 0.1434, L0 75.7 (58s)
+2026-12-11 02:30:38,997 INFO L18_16k_l074__iso: CE delta 0.1135, recovered(mean) 0.9862, FVU 0.1603, L0 75.7 (57s)
+2026-12-11 02:31:36,311 INFO L18_16k_l074__isot: CE delta 0.1058, recovered(mean) 0.9871, FVU 0.1829, L0 75.7 (57s)
+2026-12-11 02:32:34,605 INFO L18_16k_l074__mslin: CE delta 0.1215, recovered(mean) 0.9852, FVU 0.1665, L0 75.7 (58s)
+2026-12-11 02:33:32,853 INFO L18_16k_l074__nrslin: CE delta 0.1144, recovered(mean) 0.9861, FVU 0.1717, L0 75.7 (58s)
+2026-12-11 02:34:31,315 INFO L18_16k_l074__fslin: CE delta 0.1194, recovered(mean) 0.9855, FVU 0.1709, L0 75.7 (58s)
+2026-12-11 02:35:29,587 INFO L18_16k_l074__hslin: CE delta 0.1149, recovered(mean) 0.9860, FVU 0.1659, L0 75.7 (58s)
+2026-12-11 02:36:27,875 INFO L18_16k_l074__h2slin: CE delta 0.1121, recovered(mean) 0.9864, FVU 0.1654, L0 75.7 (58s)
+2026-12-11 02:36:28,621 INFO PF 0c80f0be5e97 -> /home2/prakhar2218/PRISM/runs/PF/0c80f0be5e97 (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

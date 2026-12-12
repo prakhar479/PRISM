@@ -161,4 +161,7 @@ for line in (B7 / "ts_log.txt").read_text().splitlines():
     if m:
         ts.append(dict(dictionary=short_dict(m.group(1)) + f" ({m.group(1).split('_')[0]})", l0=float(m.group(2)), sub_pos=float(m.group(3)), sub_ratio=float(m.group(4)), near_frac=float(m.group(5)), sub_energy=float(m.group(6))))
 ltable(pd.DataFrame(ts), "thrstats", "Threshold statistics of the five dictionaries of the controls on generic text: mean active latents ($L_0$), mean latents with $0<z\\le\\theta$ (sub\\_pos), their ratio, share of those with $z>\\theta/2$ (near\\_frac), and the energy ratio of the hidden to the kept decode (sub\\_energy).", "tab:thrstats", nd=2)
+lp = pd.read_csv(B7 / "ts11" / "locator_permutation.csv")
+lp = lp.assign(model=lp.model.map({"g3": "Gemma 3", "g2": "Gemma 2"}))
+ltable(lp, "locator", "Label-free dictionary statistics against the task-averaged deficit, per layer (26 Gemma 3 / 12 Gemma 2 layers): Spearman $\\rho$ raw and after removing a quadratic depth trend, with circular-shift permutation $p$-values (18 tests, unadjusted).", "tab:locator", heads={"rho_raw": "rho raw", "p_raw": "p raw", "rho_det": "rho detrended", "p_det": "p detrended"}, nd=2)
 print("wrote", len(list(OUT.glob("tab_*.tex"))), "tables")

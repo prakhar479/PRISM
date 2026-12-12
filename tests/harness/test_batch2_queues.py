@@ -56,7 +56,7 @@ def test_batch2_queue_resolves(qpath):
     assert repos & {"google/gemma-2-2b", "google/gemma-3-1b-pt"}
     assert len(t["saes"]) >= 2
     ids = {j.id for j in q.jobs}
-    assert "bundle" in ids and "publish" in ids and all(f"{c.split('/')[-1][:-5]}_fin" in ids for c in q.configs() if not c.endswith(("P32.yaml", "P44.yaml")))   # the placebo sets have no stage 3
+    assert "bundle" in ids and "publish" in ids and all(f"{c.split('/')[-1][:-5]}_fin" in ids for c in q.configs() if not c.endswith(("P32.yaml", "P44.yaml", "P68.yaml", "P69.yaml")))   # the placebo sets have no stage 3; P68/P69 are stage-1-only (CPU threshold_stats reads their caches)
     # every experiment of the queue is allowed by every profile
     for prof in ("dev", "run", "server"):
         allowed = yaml.safe_load((ROOT / "profiles" / f"{prof}.yaml").read_text())["allowed_experiments"]
@@ -264,3 +264,24 @@ def test_batch7_configs_and_queue(capsys):
         c = ExpConfig.load(ROOT / "configs" / "batch7" / f"{p}.yaml")
         assert {"isot"} == {cell.sae.addon for cell in c.cells if cell.sae.addon}
         assert R.main(["--config", str(ROOT / "configs" / "batch7" / f"{p}.yaml"), "--profile", "server", "--dry-run"]) in (0, 2) and json.loads(capsys.readouterr().out)["jobs"]
+
+
+def test_batch8_architecture_configs_and_queue(capsys):
+    """P70 / P71 (architecture box): seven SAEBench architectures x two L0 + Gemma Scope, 3 tasks, titration + ladder; queue resolves; dry runs plan jobs."""
+    from harness import run as R
+    from harness.config import ExpConfig
+    rc = subprocess.run([sys.executable, "scripts/make_batch8_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    c70 = ExpConfig.load(ROOT / "configs" / "batch8" / "P70.yaml")
+    c71 = ExpConfig.load(ROOT / "configs" / "batch8" / "P71.yaml")
+    dicts = {cell.sae.dict for cell in c70.cells if cell.sae.dict}
+    assert len(dicts) == 14 and {d.split("_16k")[0] for d in dicts} == {"sb_standard", "sb_topk", "sb_batchtopk", "sb_jumprelu", "sb_gated", "sb_matryoshka", "sb_p_anneal"}
+    assert len(c70.cells) == 45 and len(c71.cells) == 135 and {cell.sae.addon for cell in c71.cells if cell.sae.addon} == {"lin", "isot"}
+    assert {"feat_A_tit_s25", "feat_A_tit_s200", "full_along_U_s25", "full_along_U_s200"} <= set(c70.directions.conditions) and c70.directions.random_seeds == 0
+    import yaml
+    q = yaml.safe_load((ROOT / "queue" / "pilot-x12-server.yaml").read_text())
+    ids = [j["id"] for j in q["jobs"]]
+    assert all(d in ids[:i] for i, j in enumerate(q["jobs"]) for d in j.get("depends_on", []))
+    assert "pilot-x12-server)" in (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
+    for p in ("P70", "P71"):
+        assert R.main(["--config", str(ROOT / "configs" / "batch8" / f"{p}.yaml"), "--profile", "server", "--dry-run"]) in (0, 2) and json.loads(capsys.readouterr().out)["jobs"]

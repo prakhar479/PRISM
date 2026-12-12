@@ -1,0 +1,35 @@
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrrr}
+\caption{Label-free dictionary statistics against the task-averaged deficit, per layer (26 Gemma 3 / 12 Gemma 2 layers): Spearman $\rho$ raw and after removing a quadratic depth trend, with circular-shift permutation $p$-values (18 tests, unadjusted).}\label{tab:locator}\\
+\toprule
+model & stat & rho raw & p raw & rho detrended & p detrended \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\small\textit{(continued)}}\\
+\toprule
+model & stat & rho raw & p raw & rho detrended & p detrended \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Gemma 3 & alpha\_isot & 0.66 & 0.04 & 0.36 & 0.85 \\
+Gemma 3 & alpha\_iso & 0.46 & 0.62 & 0.33 & 0.35 \\
+Gemma 3 & l0 & 0.42 & 0.65 & -0.14 & 0.73 \\
+Gemma 3 & sub\_pos & 0.79 & 0.04 & 0.70 & 0.19 \\
+Gemma 3 & sub\_ratio & 0.62 & 0.31 & 0.69 & 0.15 \\
+Gemma 3 & near\_frac & 0.15 & 0.88 & -0.43 & 0.50 \\
+Gemma 3 & sub\_energy & 0.50 & 0.54 & 0.15 & 0.58 \\
+Gemma 3 & mirror & 0.43 & 0.65 & 0.64 & 0.15 \\
+Gemma 3 & jump\_mean & 0.87 & 0.04 & 0.75 & 0.08 \\
+Gemma 2 & alpha\_isot & 0.26 & 0.58 & -0.06 & 0.92 \\
+Gemma 2 & alpha\_iso & 0.79 & 0.08 & 0.07 & 0.92 \\
+Gemma 2 & l0 & -0.49 & 0.08 & -0.09 & 0.92 \\
+Gemma 2 & sub\_pos & 0.50 & 0.25 & 0.00 & 1.00 \\
+Gemma 2 & sub\_ratio & 0.58 & 0.17 & 0.16 & 0.83 \\
+Gemma 2 & near\_frac & -0.25 & 0.58 & -0.07 & 1.00 \\
+Gemma 2 & sub\_energy & 0.52 & 0.33 & 0.17 & 0.83 \\
+Gemma 2 & mirror & 0.62 & 0.08 & 0.03 & 1.00 \\
+Gemma 2 & jump\_mean & 0.75 & 0.08 & 0.17 & 0.92 \\
+\end{longtable}
+\normalsize

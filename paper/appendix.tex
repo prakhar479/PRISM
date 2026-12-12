@@ -115,6 +115,9 @@ Five checks requested during review, computed from the stored per-pair results w
 \end{itemize}
 Not done: a Gaussianity and tail check of the pre-activations (needs activations that were not stored) and a cross-task subspace null.
 
+\section{Do dictionary statistics locate the deficit?}\label{app:locator}
+Statistics computed from generic text only (pre-activations on 10k generic sequences; no task data) for every layer of the Gemma~3 small-$L_0$ dictionary (26 layers) and every second layer of Gemma~2 (12 layers) were compared with the task-averaged deficit $1-\mathrm{capture}$ of the atlas: the scalar $\alpha_{\text{isot}}=\mathrm{tr}(W_{\lin})/d$ and its ridge version, $L_0$, the density of sub-threshold positive entries (sub\_pos) and their ratio to $L_0$, the share near threshold, the hidden-to-kept energy ratio, the mirror-band density, and the mean threshold over the standard deviation of the pre-activations ($\theta/\sigma$). \Cref{tab:locator} gives Spearman correlations raw and after removing a quadratic depth trend, with circular-shift permutation $p$-values (which keep the autocorrelation of both series; with 26 layers the smallest attainable $p$ is 0.038). Gemma~3: $\theta/\sigma$ has the largest raw correlation (0.87, $p=0.038$) and the largest detrended one (0.75, $p=0.077$); $\alpha_{\text{isot}}$ and sub\_pos are 0.66 / 0.79 raw ($p=0.038$) but 0.36 ($p=0.85$) and 0.70 ($p=0.19$) detrended. Gemma~2: nothing survives detrending (all $|\rho|\le0.17$). With 18 statistic$\times$model tests and no pre-registration, the one candidate ($\theta/\sigma$ on Gemma~3) is a hypothesis for other dictionaries, not a finding; the pre-registered candidate $\alpha_{\text{isot}}$ is not supported.
+\input{tables/tab_locator}
 \section{Hypothesis ledger}\label{app:hyp}
 \begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Every hypothesis tested and its current verdict (updated after the controls).}\label{tab:hyp}

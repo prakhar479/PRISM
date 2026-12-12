@@ -273,6 +273,13 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 2 "$R configs/batch6/P61.yaml --only-sae task=add_chain,layer=18" &
       lane 3 "$R configs/batch6/P63.yaml --only-sae task=add_chain,layer=18,addon=lin --only-sae task=add_chain,layer=18,addon=rlin --only-sae task=add_chain,layer=18,addon=linr256" &
       wait ;;
+    pilot-x12-server)          # architecture box: one dictionary per architecture, plain + ladder + titration
+      lane 0 "$R configs/batch8/P70.yaml --only-sae task=people_cities,dict=sb_standard_16k_L12_l054 --only-sae task=people_cities,dict=sb_topk_16k_L12_l040 --only-sae task=people_cities,dict=sb_jumprelu_16k_L12_l040" &
+      lane 1 "$R configs/batch8/P70.yaml --only-sae task=add_chain,dict=sb_batchtopk_16k_L12_l080 --only-sae task=add_chain,dict=sb_gated_16k_L12_l083 --only-sae task=add_chain,dict=sb_matryoshka_16k_L12_l040" &
+      lane 2 "$R configs/batch8/P71.yaml --only-sae task=people_cities,dict=sb_p_anneal_16k_L12_l054,addon=lin --only-sae task=people_cities,dict=sb_p_anneal_16k_L12_l054,addon=isot" \
+             "$PF --config configs/batch8/P70.yaml --only-sae task=people_cities,dict=sb_topk_16k_L12_l040 --eval-set generic/pile10k_100x128.json --diff-pairs 4" &
+      lane 3 "CUDA_VISIBLE_DEVICES= $H scripts/threshold_stats.py --config configs/batch8/P70.yaml --smoke --only-sae task=people_cities,dict=sb_jumprelu_16k_L12_l040" &
+      wait ;;
     pilot-x11-server)          # scale-statistics atlas: stage 1 of two layers + the CPU threshold_stats job
       lane 0 "$R configs/batch7/P68.yaml --only-sae layer=13,addon=NONE --only-sae layer=13,addon=isot" \
              "CUDA_VISIBLE_DEVICES= $H scripts/threshold_stats.py --config configs/batch7/P68.yaml --smoke --only-sae layer=13,addon=NONE" &

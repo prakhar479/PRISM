@@ -131,3 +131,21 @@ def test_publish_copies_finals_splits_big_files_and_skips_parts(tmp_path):
     parts = sorted((out / "runs/E0/abc123def456").glob("per_pair.parquet.part-*"))
     assert len(parts) >= 2
     assert hashlib.sha256(b"".join(p.read_bytes() for p in parts)).hexdigest() == meta["files"][big]["sha256"]
+
+
+def test_threshold_stats_runs_are_collected_by_the_queue_scope(tmp_path):
+    """Regression (box x11: 'published 0 runs', exit 1): TS runs live in runs/TS/<hash> and carry no config block; the queue scope must
+    match them through the threshold_stats script job, and the run glob must include the T* directory."""
+    src = tmp_path / "runs"
+    d = src / "TS" / "a6152dd0f013"
+    d.mkdir(parents=True)
+    (d / "threshold_stats.csv").write_text("layer,dict\n0,x\n")
+    (d / "manifest.json").write_text(json.dumps({"exp_id": "TS", "run_hash": "a6152dd0f013", "status": "complete", "smoke": False, "tiny": False,
+                                                "git": {"commit": "f" * 40}}))
+    code = ("import sys; sys.path.insert(0, 'scripts'); import bundle_results as b; from harness.profile import load_profile; "
+            "files, runs, head = b.collect(load_profile(), 't', False, {('TS', None)}); "
+            "print(len(runs), sorted(str(a) for _, a in files))")
+    r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "HL_RUNS_ROOT": str(src)}, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.startswith("1 ") and "runs/TS/a6152dd0f013/threshold_stats.csv" in r.stdout
+    assert b"TS" in open(ROOT / "scripts" / "bundle_results.py", "rb").read() and '"scripts/threshold_stats.py": ("TS", None)' in (ROOT / "scripts" / "bundle_results.py").read_text()

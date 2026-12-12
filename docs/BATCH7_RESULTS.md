@@ -45,3 +45,11 @@ Under the plan's own mapping this is outcome (b) (mirror ~ slin: retract the sub
 ## 6. Thesis the data support, and what is still needed
 Thesis: **SAE reconstructions attenuate small causal steps, in a step-size-dependent but spatially isotropic way; the lost signal is recoverable from the encoder input by a scalar re-insertion, not from the sparse code.** Candidate title: "Sparse Autoencoders Shrink Small Causal Steps".
 Remaining (cheap): (1) run `pilot-x11-server` (stage 1 of 38 layers + CPU `threshold_stats` with alpha_iso / alpha_isot / mirror density): turns the 5-point descriptive Gemma 3 vs Gemma 2 pattern into 38 layers and tests alpha_isot as a label-free locator; (2) [done: flip capture of isot .93 vs lin .87 on Gemma 3] ; (3) figures: capture(p) curves per layer, arms bar chart with the identity annotated. If (1) fails the paper is a careful measurement + negative-results paper; if it succeeds it also contains a label-free locator.
+
+
+## Addendum (2026-12-12): P68/P69 scale statistics and the label-free locator
+
+Queue pilot-x11 ran on run-b7-3 (no Gaussianity fields). The publish step collected 0 runs (TS runs live in runs/TS and P68/P69 are stage-1 only, no manifest); the CSVs were exported by hand (branch results/x11-ts-csv; copies in analysis/batch7/ts11/). Script: analysis/batch7/locator.py.
+- alpha_isot vs the task-mean deficit per layer: Gemma 3 (26 layers) raw Spearman 0.66 (circular-shift p 0.038), detrended 0.36 (p 0.85); Gemma 2 (12 layers) 0.26 / -0.06. Fit on one model and applied to the other: rho 0.26 (g3->g2), 0.66 (g2->g3); rmse 0.09-0.12 on deficits of mean 0.19-0.22.
+- Best statistic: theta/sigma on Gemma 3 (raw 0.87, p 0.038; detrended 0.75, p 0.077); on Gemma 2 raw 0.75 (p 0.083), detrended 0.17. 18 tests, post hoc.
+- Verdict: the alpha_isot locator is NOT supported; no dictionary statistic locates the deficit once depth is removed. Claim register: "fidelity-not-locator" extended to dictionary-scale statistics; "alpha_isot locator" dropped; theta/sigma is a hypothesis only.

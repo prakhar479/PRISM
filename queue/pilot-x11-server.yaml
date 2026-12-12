@@ -1,0 +1,23 @@
+# SCALE-STATISTICS ATLAS (batch 7b; docs/BATCH7_RESULTS.md): one small Slurm job, any node, ~2-3 h. Stage 1 only (generic residual caches of every layer), then CPU threshold_stats:
+#   P68  Gemma 3 1B small L0, all 26 layers;  P69  Gemma 2 2B 16k, layers 2..24 step 2:  l0, sub-threshold density, MIRROR density, alpha_iso, alpha_isot = tr(W_lin)/d per layer.
+# Purpose: (1) the label-free locator candidate alpha_isot vs the atlas dip; (2) density of the mirror control; (3) the clean-layer statistics the first box lost.
+tag: pilot-x11-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x11-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x11-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: P68_s1, config: configs/batch7/P68.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P69_s1, config: configs/batch7/P69.yaml, stage: "1", priority: 9, depends_on: [P68_s1]}
+
+  - {id: TS_P68, kind: script, script: scripts/threshold_stats.py, gpu: none, priority: 10, args: [--config, configs/batch7/P68.yaml], depends_on: [P68_s1]}
+  - {id: TS_P69, kind: script, script: scripts/threshold_stats.py, gpu: none, priority: 9, args: [--config, configs/batch7/P69.yaml], depends_on: [P69_s1]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x11-server, --queue, queue/pilot-x11-server.yaml],
+     after_failed: true, depends_on: [TS_P68, TS_P69]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x11-server, --queue, queue/pilot-x11-server.yaml],
+     after_failed: true, depends_on: [bundle]}

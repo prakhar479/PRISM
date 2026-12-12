@@ -51,6 +51,17 @@ def configs() -> dict:
     out["P67"] = B2.base("P67", "titration_gemma2",
                          "P66 on Gemma 2 2B (16k): running sum / people-cities / object tracking at layers 6 / 12 / 18 / 24.",
                          B2.G2_PS, cells=cells, generic=B2.G2_GENERIC, conditions=B5.BASE_CONDS, directions=dirs)
+    # label-free scale statistics on EVERY atlas layer (CPU after stage 1): threshold_stats incl. alpha_iso / alpha_isot / mirror density. One task per layer; an isot cell
+    # makes stage 1 cache the generic residuals of that layer (a base-only cell does not: the clean-layer TS jobs of the first box failed on exactly that).
+    cells = [c for L in range(26) for c in B5.with_ladder("people_cities", L, B3.d3(L), ["isot"])]
+    out["P68"] = B2.base("P68", "scale_stats_atlas_gemma3",
+                         "Label-free per-layer scale statistics (threshold_stats: l0, sub-threshold density, mirror density, alpha_iso, alpha_isot = tr(W_lin)/d) on all 26 layers of Gemma 3 1B (small L0). "
+                         "Tests the candidate locator: does alpha_isot (the along-U shortfall an isotropic un-shrink removes) predict the atlas dip?",
+                         {"people_cities": B3.G3_PS["people_cities"]}, model="gemma-3-1b-pt", cells=cells, generic=B2.G3_GENERIC, conditions=B5.BASE_CONDS, directions=B2.directions(B2.DAS3[:1]))
+    cells = [c for L in range(2, 25, 2) for c in B5.with_ladder("people_cities", L, B2.g2(L), ["isot"])]
+    out["P69"] = B2.base("P69", "scale_stats_atlas_gemma2",
+                         "P68 on Gemma 2 2B (16k), layers 2, 4, ..., 24.",
+                         {"people_cities": B2.G2_PS["people_cities"]}, cells=cells, generic=B2.G2_GENERIC, conditions=B5.BASE_CONDS, directions=B2.directions(B2.DAS3[:1]))
     return out
 
 

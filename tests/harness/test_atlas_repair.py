@@ -558,6 +558,11 @@ def test_threshold_stats_core():
     assert abs(a["l0"] - float((z > lo.threshold).sum() / 300)) < 1e-4
     assert b["sub_pos"] > a["sub_pos"] and b["sub_mass"] > a["sub_mass"] and b["l0"] < a["l0"]
     assert 0 < a["near_frac"] < 1 and a["n_rows"] == 300
+    assert abs(a["mirror"] - float(((z < 0) & (z >= -lo.threshold)).sum() / 300)) < 1e-4 and abs(a["mirror_ratio"] - a["mirror"] / a["sub_pos"]) < 1e-6
+    from harness import dicts as Dct2                                          # the scalars main() adds (same calls)
+    mk = lambda: [X[0]]
+    ai, at = (float(Dct2.fit_addon_safe(lo, mk, m, device=torch.device("cpu"))["info"]["alpha"]) for m in ("iso", "isot"))
+    assert np.isfinite(ai) and np.isfinite(at)
 
 
 def test_titration_end_to_end_on_the_tiny_model(tmp_path):

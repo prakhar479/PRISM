@@ -245,7 +245,7 @@ def test_batch7_configs_and_queue(capsys):
     from harness.config import ExpConfig
     rc = subprocess.run([sys.executable, "scripts/make_batch7_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
     assert rc.returncode == 0, rc.stdout + rc.stderr
-    for p in sorted((ROOT / "configs" / "batch7").glob("P*.yaml")):
+    for p in sorted((ROOT / "configs" / "batch7").glob("P6[4-7].yaml")):
         c = ExpConfig.load(p)
         assert (p.stem in ("P66", "P67")) or {"lin", "slin", "iso", "isot", "mslin", "nrslin", "fslin", "hslin", "h2slin"} <= {cell.sae.addon for cell in c.cells if cell.sae.addon}
         assert {"full_along_U_s25", "full_along_U_s1000", "feat_A_tit_s25", "feat_A_tit_s1000"} <= set(c.directions.conditions)
@@ -256,3 +256,11 @@ def test_batch7_configs_and_queue(capsys):
     ids = {j["id"] for j in q["jobs"]}
     assert all(d in ids for j in q["jobs"] for d in j.get("depends_on", []))
     assert "pilot-x10-server)" in (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
+    q11 = yaml.safe_load((ROOT / "queue" / "pilot-x11-server.yaml").read_text())
+    ids11 = [j["id"] for j in q11["jobs"]]
+    assert all(d in ids11[:i] for i, j in enumerate(q11["jobs"]) for d in j.get("depends_on", []))
+    assert "pilot-x11-server)" in (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
+    for p in ("P68", "P69"):
+        c = ExpConfig.load(ROOT / "configs" / "batch7" / f"{p}.yaml")
+        assert {"isot"} == {cell.sae.addon for cell in c.cells if cell.sae.addon}
+        assert R.main(["--config", str(ROOT / "configs" / "batch7" / f"{p}.yaml"), "--profile", "server", "--dry-run"]) in (0, 2) and json.loads(capsys.readouterr().out)["jobs"]

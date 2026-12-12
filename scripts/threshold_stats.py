@@ -12,6 +12,9 @@ For every distinct (layer, dictionary) of the config's cells, over the cached ge
   sub_mass         sum of z over sub-threshold positives / sum of z over active entries (mass hidden below the threshold relative to mass kept)
   sub_energy       |sum_{0<z<=theta} z d_i|^2 / |sum_{z>theta} z d_i|^2  (energy of the hidden decode relative to the kept decode; d_i decoder rows)
   jump_mean        mean theta / sigma(z) over latents (threshold height in units of the latent's own spread)
+  mirror           mean number of latents with -theta <= z < 0 per row (the density of the mirror-band control mslin); mirror_ratio = mirror / sub_pos
+  alpha_iso        scalar ridge alpha of the error on x (the `iso` add-on);  alpha_isot = tr(W_lin)/d (the `isot` add-on: lin's mean gain). capture(iso arm) = capture(base) + alpha exactly, so
+                   alpha_isot is a LABEL-FREE per-layer estimate of the along-U shortfall that an isotropic un-shrink removes (candidate locator, tested against the atlas)
 Needs the generic caches of the run (stage 1) on the node; no task data, no labels. Output: <runs_root>/TS/<hash>/threshold_stats.csv + manifest."""
 import argparse
 import csv
@@ -32,14 +35,14 @@ from harness import provenance
 from harness.profile import REPO_ROOT, load_profile
 
 log = logging.getLogger("harness")
-FIELDS = ["layer", "dict", "n_rows", "l0", "sub_pos", "sub_ratio", "q50", "q90", "near_frac", "sub_mass", "sub_energy", "jump_mean", "mean_z_active", "mean_z_sub"]
+FIELDS = ["layer", "dict", "n_rows", "l0", "sub_pos", "sub_ratio", "q50", "q90", "near_frac", "sub_mass", "sub_energy", "jump_mean", "mean_z_active", "mean_z_sub", "mirror", "mirror_ratio", "alpha_iso", "alpha_isot"]
 
 
 def stats_for(base, chunks, device):
     """Streaming statistics of one dictionary over generic residual chunks. Pure function of (base, chunks): the unit-tested core."""
     import torch
     We, be, th, Wd = (base.W_enc_T.to(device).float(), base.b_enc.to(device).float(), base.threshold.to(device).float(), base.W_dec.to(device).float())
-    n = n_act = n_sub = n_near = 0
+    n = n_act = n_sub = n_near = n_mir = 0
     sz_act = sz_sub = 0.0
     e_hid = e_kept = 0.0
     ratios = []
@@ -53,6 +56,7 @@ def stats_for(base, chunks, device):
             n += len(z)
             n_act += int(act.sum())
             n_sub += int(sub.sum())
+            n_mir += int(((z < 0) & (z >= -th)).sum())
             sz_act += float((z * act).sum())
             sz_sub += float((z * sub).sum())
             r = (z / th.clamp_min(1e-8))[sub]
@@ -68,7 +72,7 @@ def stats_for(base, chunks, device):
     sig = (zs2 / n - (zs / n) ** 2).clamp_min(1e-12).sqrt().float()
     return {"n_rows": n, "l0": n_act / n, "sub_pos": n_sub / n, "sub_ratio": n_sub / max(1, n_act), "q50": float(np.median(r)), "q90": float(np.quantile(r, 0.9)),
             "near_frac": n_near / max(1, n_sub), "sub_mass": sz_sub / max(1e-30, sz_act), "sub_energy": e_hid / max(1e-30, e_kept),
-            "jump_mean": float((th / sig).mean()), "mean_z_active": sz_act / max(1, n_act), "mean_z_sub": sz_sub / max(1, n_sub)}
+            "mirror": n_mir / n, "mirror_ratio": n_mir / max(1, n_sub), "jump_mean": float((th / sig).mean()), "mean_z_active": sz_act / max(1, n_act), "mean_z_sub": sz_sub / max(1, n_sub)}
 
 
 def runner_args(a):
@@ -81,6 +85,7 @@ def main(argv=None) -> int:
     ap.add_argument("--config", required=True)
     ap.add_argument("--profile", default=os.environ.get("HL_PROFILE", "server"))
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--no-alpha", action="store_true", help="skip the iso / isot scalar fits (two d x d moment passes per dictionary)")
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
     ap.add_argument("--only-sae", action="append", default=None)
@@ -118,6 +123,10 @@ def main(argv=None) -> int:
         chunks = R._capped_shards(r_, Dct.ADDON_MAX_ROWS)
         dev = R.device if not a.tiny else torch.device("cpu")
         st = stats_for(base, chunks, dev)
+        if not a.no_alpha:                                   # the isotropic arms' scalars (fitted exactly as the add-ons: generic rows, lin's regularisation)
+            mk = lambda: R._capped_shards(r_, Dct.ADDON_MAX_ROWS)
+            st["alpha_iso"] = float(Dct.fit_addon_safe(base, mk, "iso", device=dev)["info"]["alpha"])
+            st["alpha_isot"] = float(Dct.fit_addon_safe(base, mk, "isot", device=dev)["info"]["alpha"])
         rows.append({"layer": sid.layer, "dict": sid.key, **st})
         log.info("%s: l0 %.1f sub_pos %.1f sub_ratio %.2f near_frac %.2f sub_energy %.2f", sid.key, st["l0"], st["sub_pos"], st["sub_ratio"], st["near_frac"], st["sub_energy"])
     with (run_dir / "threshold_stats.csv").open("w", newline="") as fh:

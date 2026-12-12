@@ -191,7 +191,9 @@ def main():
             p, lo, hi = g('C2b_near_over_far_ratio_of_sums', m); pn, lon, _ = g('C2b_near_minus_1.5far', m); ver.append(f"[{m}] C2b near-1.5*far {pn:+.3f} (lo {lon:+.3f}) [decision]; ratio {p:.2f} [{lo:.2f},{hi:.2f}] -> " + ('PASS' if pn >= 0 and lon > 0 else 'FAIL') + ' (density-matching from threshold_stats still to be checked separately)')
         if 'C3_true_at_p=capture_minus_capture' in out:
             p, lo, hi = g('C3_true_at_p=capture_minus_capture', m); bracket = all(boots[(m,) + k]['curves']['true'][0].min() < cap_(m, k, 0, 'base') for k in cells[m])
-            ver.append(f"[{m}] C3 true(p=cap)-cap {p:+.3f} [{lo:+.3f},{hi:+.3f}] -> " + ('UNTESTABLE: the true-scaling grid has no p below the capture in some cells (T(p) anchored on the line 0..1)' if not bracket else None) or ('PURE ATTENUATION wording allowed (CI inside +-0.05)' if lo > -0.05 and hi < 0.05 else 'state: mean attenuation plus pair-specific residual'))
+            verdict = ('UNTESTABLE: the true-scaling grid has no p below the capture in some cells (T(p) anchored on the line 0..1)' if not bracket else
+                       ('PURE ATTENUATION wording allowed (CI inside +-0.05)' if lo > -0.05 and hi < 0.05 else 'state: mean attenuation plus pair-specific residual'))
+            ver.append(f"[{m}] C3 true(p=cap)-cap {p:+.3f} [{lo:+.3f},{hi:+.3f}] -> " + verdict)
     for l in log + [''] + ver: print(l)
     print(json.dumps({k: v for k, v in out.items()}, indent=1, default=float)[:6000])
     Path(a.out, 'contrasts.json').write_text(json.dumps(out, indent=1, default=float)); Path(a.out, 'verdicts.txt').write_text('\n'.join(log + [''] + ver))

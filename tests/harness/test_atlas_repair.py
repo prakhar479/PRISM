@@ -563,6 +563,12 @@ def test_threshold_stats_core():
     mk = lambda: [X[0]]
     ai, at = (float(Dct2.fit_addon_safe(lo, mk, m, device=torch.device("cpu"))["info"]["alpha"]) for m in ("iso", "isot"))
     assert np.isfinite(ai) and np.isfinite(at)
+    # Gaussianity fields: Gaussian inputs through a linear encoder give pre-activations that are Gaussian, so the ratios are ~1 and the excess kurtosis ~0
+    assert abs(a["kurt_med"]) < 0.6 and abs(a["skew_med"]) < 0.5
+    assert 0.6 < a["gauss_act_ratio"] < 1.6 and 0.6 < a["gauss_sub_ratio"] < 1.6
+    # heavy-tailed inputs raise the kurtosis
+    Xh = [torch.randn(300, 32, generator=g) ** 3]
+    assert TS.stats_for(lo, Xh, torch.device("cpu"))["kurt_med"] > a["kurt_med"] + 1
 
 
 def test_titration_end_to_end_on_the_tiny_model(tmp_path):

@@ -1,0 +1,94 @@
+# R2 numerical audit of paper/main.tex and paper/appendix.tex
+
+Auditor notes. Read-only audit. Recomputed from `analysis/batch7/{arms_cells,arms_flips,titration_le2_cells}.csv`, `paper_artifacts/tables/T01..T22`, and cross-checked against `analysis/batch7/{contrasts.json,verdicts.txt,ts_log.txt}`, `docs/BATCH7_RESULTS.md`, `docs/FINAL_TEAM_REPORT.md`, `docs/CONSOLIDATED_FINDINGS.md`, `docs/CLAIMS_LEDGER.md`, `docs/THE_STORY.md`, `paper_artifacts/team/r1-r3`.
+Status codes: OK, WRONG, WRONG-SCOPE (number real, attached to the wrong model/task/subset or over-generalised), UNVERIFIABLE (no recomputable source, or source is only a team note).
+Abbreviations: g3 = Gemma 3 1B (Gemma Scope 2), g2 = Gemma 2 2B (Gemma Scope). "box" = batch-7 controls box (g3 L13/15/17 x PC/OT/IOI = 9 cells; g2 L12/18 x add_chain/OT/PC = 6 cells).
+
+## A. Numbers that are WRONG or WRONG-SCOPE (the ones that matter)
+
+| # | Where | Claim in paper | Status | Correct value | Source |
+|---|---|---|---|---|---|
+| A1 | Abstract; Sec 4 text | doubling the step restores all flips "at every layer we test" (and 86-90% logit effect "at every layer") | WRONG-SCOPE | 86/90% and 1.02/1.03 are layer-pooled means. Per layer cap(2): g3 L9 .89, L11 .94, L13 .91, L15 .85, L17 .79, L22 .79; g2 L6 .995, L12 .995, L18 .87, L24 .73. Per-layer flip(2): .87 (g3 L9) ... 1.13; g2 L24 .93. Cell range cap(2) .57-1.02, flip(2) .68-1.47. Only 11/18 g3 and 8/12 g2 cells have rise >= 0.2. | titration_le2_cells.csv (recomputed) |
+| A2 | Abstract, Table 1, Fig 1 caption, Sec 2 | "0.37-0.49 at layer 15 (PC, OT)" | WRONG | At L15, small-L0: OT 0.370, PC 0.385 (range 0.37-0.39). 0.49 is PC at **L14** (0.489) or OT at L15 with the **denser** dictionary (0.487; PC dense 0.607). Correct: "0.37-0.39 at layer 15 (0.37-0.49 over layers 14-15)". The same wrong range is copied through the team docs. | T01_atlas.csv |
+| A3 | Abstract, Sec 3 | features-only write-back flips "2% and 13%" of the true flips (PC, OT, L15) | PC OK; OT UNVERIFIABLE/conflicting | PC L15: batch-7 flip capture base = 0.017 (ok, 2%; P35 also 0.02). OT L15: batch-7 flip capture of the base dictionary = 0.293 (arms_flips.csv), P50 `gap_flip` = 0.288. I found no CSV giving 0.13 (it only appears in pi/causal notes, where 0.12-0.13 may be an absolute flip rate, not a ratio to the true flips 0.42). Do not print 13% until traced. | arms_flips.csv; T04 |
+| A4 | Abstract; Fig 3 caption; Sec 5 | band/random-half ridges "recover most of it" | WRONG-SCOPE (true for g3 only, and only for some bands) | Share of lin's capture **gain over base** (box means): g3 slin .92, mirror .80, far .78, rand-half .72/.74, **near .47**, iso .49. g2 slin .54, mirror .52, far .39, near .31, rand-half .36/.35, iso .72. "70-100% of lin" in BATCH7_RESULTS is a ratio of capture *levels* (includes base .55/.77). On g2 no band recovers more than ~half of lin's gain; only isot (1.16x) does. | arms_cells.csv (recomputed) |
+| A5 | Sec 5 isotropic bullet | scalar ridge alpha ~ 0.19 and alpha = tr(W_lin)/d ~ 0.41 | WRONG-SCOPE | g3 only: iso gain .188, isot .413. g2: iso .211, isot .341 (g2 isot overshoots lin: 1.107 vs 1.061). | arms_cells.csv |
+| A6 | Sec 5 isotropic bullet | C1 "+0.094 [0.001, 0.17] on Gemma 2" next to g2 arm means over 6 cells | WRONG-SCOPE (cell count) | verdicts.txt says g2 contrasts use **5 cells / 2 layers**; the six-cell mean lin-iso from arms_cells.csv is +0.083 (the 5-cell +0.094 matches only if one cell is dropped, probably OT L12). C2a/C2b g2 values (-0.148, -0.078) do match 6 cells. State "5 cells" or re-run on 6. | verdicts.txt; arms_cells.csv |
+| A7 | Sec 3, "answer token" | "capture tracks gamma_U (Spearman 0.92 PC, 0.97 IOI-type cells)" on Gemma 2 | WRONG | 0.92 = P42 (g2, 24 cells, all tasks pooled), 0.97 = P51 (g2, 12 cells, all tasks pooled). 0.93 (PC) / 0.90 (IOI) are the **Gemma 3** per-task values; Gemma 3 OT is the exception (rho -0.67). Per-task g2 recompute (P42): add_chain 1.0 (n=8), PC 0.93, OT 0.83. | CLAIMS_LEDGER C17; T08b/T08c/T08 |
+| A8 | Sec 5 rank-law bullet | "k <= 64 recovers < 15%" | WRONG-SCOPE | median fraction: g3 k=64 10.3% (cell max 30.6%), g2 3.4% (max 5.8%). Rank-256: g3 20-59% (median 31%), g2 10-23% (median 14%). Say "median 10% (g3) / 3% (g2) at k=64". | T18_final_ladder_P62/P63 |
+| A9 | Appendix Table `tab:hyp` H10 | "rank 256 < 1/3" | WRONG-SCOPE | g3 median .31, max .59 (source range 10-35% is the median spread). Use "rank 256 recovers a median 31% (g3) / 14% (g2)". | T18 |
+| A10 | Sec 6 scale statistics | sparser dictionary hides "~65x (Gemma 3)" vs "~7-10x (Gemma 2)" | WRONG-SCOPE | g3 sub_ratio = 65.3 (L13), 54.8 (L15), 36.0 (L17); g2 = 10.3 (L12), 6.6 (L18). 65x is the L13 maximum. Write "36-65x vs 7-10x". Counts 1411/1233/842, 875/497 and L0 22 vs 80 are OK. | ts_log.txt |
+| A11 | Appendix atlas "Reading" | PC and OT capture "$\ge0.9$ in layers 0-7" | WRONG | small-L0: PC >= 0.9 only at L0-3 (L4 .89, L5 .78, L7 .78); OT drops to .86 at L4, .93/.90/.91 at L5-7. Both >= 0.9 at layers 0-3 only (OT also at 5-7). Same "(L0-7)" wording is in the team docs. Abstract's "$\ge0.9$ in early layers" is fine if "early" = 0-3. | T01_atlas.csv |
+| A12 | Appendix atlas | "layer x task interaction is large on Gemma 2, so ... holds on Gemma 3 only" | WRONG / not supported | T02 cumulative R^2: layer+task .615 (g3), .670 (g2); layer x task .838 (g3), .926 (g2): interaction increment .22 (g3) vs .26 (g2), i.e. not different. What differs is the **task main effect**: 0.056 (g3) vs 0.21 (g2). Reword to use the task share. | T02 |
+| A13 | Sec 5 last paragraph | "Across 58 cells ... about half of lin tracks the FVU it removes" | UNVERIFIABLE interpretation | Coefficients 0.77 [0.44,1.25], 0.50 [0.34,0.77], 0.01 [-0.07,0.10] match FINAL_TEAM_REPORT (14 layer clusters). The 58 cells = 54 lin cells + 4 refusal cells (g3-IT) and pool both models, but Sec 5 header says 54. My OLS from T04 (dFVU = fvu_base - fvu_lin, deficit = 1 - base capture) gives 0.94 / 0.48 / 0.09, within the CIs but a different spec; with it the mean contributions are FVU term ~0.06-0.07 (about 20-25% of the mean gain 0.285) and deficit term ~0.13 (46%), not "half" from FVU. "About half" comes from the team note ("half generic, half deficit-specific"), and the deficit-specific half no longer survives vs isot. Say "lin's gain loads on both the FVU removed and the deficit" and state n=58 includes refusal. | FINAL_TEAM_REPORT l.30; T04 |
+| A14 | Sec 6 "not explain" | gamma_whole/gamma_no-thr "flat while capture falls 1.0 to 0.68 on Gemma 3" | WRONG-SCOPE | ratio is flat 0.45-0.57 only over L0-10; it then falls to 0.31-0.52 at L12-25 (L24: 0.31). Capture falls 1.0 to 0.57 (PC small-L0 L0-L10). Add "at layers 0-10". | T06_switch_decomposition_gemma3.csv, FINAL_TEAM_REPORT l.58 |
+| A15 | Sec 5 limitation / Limitations (v) / Appendix | "About 438 add-on cells" | WRONG | T03b has 438 **rows**, of which 54 are baseline rows and 384 are add-on rows (lin 54, linxh 54, rlin 54, thr50 54, clin 48, zlin 48, thr0 36, thr75 36) across 54 distinct cells in P50-P54 (P53 refusal absent from T03b). Write "about 380 add-on fits (438 rows including baselines)" or "about 440 cell x readout evaluations". | T03b_lin_pair_bootstrap.csv |
+| A16 | Discussion | loss is "up to half at mid-depth" | WRONG | capture 0.37-0.39 at L15 means 61-63% lost; the box g3 mean is 0.55 (45% lost). Use "up to ~60%". | T01 |
+| A17 | Appendix Table `tab:verdicts` row C2b | row label "near - 1.5 far" shows "near/far = 0.61, 0.80" | WRONG (label/value mismatch) | the contrast is -0.268 [-0.407,-0.151] (g3) / -0.078 [-0.107,-0.040] (g2); the ratios 0.61/0.80 are descriptive. Put the contrasts in the cells and the ratios in a note. | contrasts.json |
+| A18 | Appendix `tab:index` P62/P63 | "slin ~ lin" | WRONG-SCOPE | g3 only (slin/lin gain .56-1.16, median ~.96). g2: 0.35-0.71 (mean .54, ledger .54 [.41,.63]). | T18 P62/P63 |
+| A19 | Abstract | "on Gemma 2 2B and Gemma 3 1B with Gemma Scope JumpReLU dictionaries" | WRONG-SCOPE (Gemma 2 vs 3 mixing) | Gemma 3 uses **Gemma Scope 2**. Sec 2 says it correctly. Write "Gemma Scope / Gemma Scope 2". | T01; Sec 2 |
+| A20 | Sec 3 Robustness (iv) | "placebo pairs ... generic deficit at 8 of 13 layers" | WRONG-SCOPE (unlabelled model) | 13 layers = Gemma 3 small-L0 (T09_placebo_vs_real); say Gemma 3. | T09 |
+
+Minor: Sec 2 "cosine 0.26-0.6" omits that IOI reaches 0.68 (causal r1 #14); Appendix Protocol says "300 train / 150 test pairs" but OT cells have n = 450 test pairs (T01, arms_cells n=450); Sec 5 "any ~700-1400 entries" is the g3 sub_pos range (g2 497-875); "no rise (late layers)" is rise +0.047 (g3 L22) and +0.015 (g2 L24), not <= 0 as BATCH7 states.
+
+## B. Numbers checked and OK
+
+| Where | Claim | Status | Value / source |
+|---|---|---|---|
+| Sec 2, Tab 1 | 252 atlas cells; no-effect gate removes 0 of 252 | OK | T01: 156 g3 (78+78) + 96 g2 (48+48); no_effect sum = 0 |
+| Sec 2 | 150 pairs/cell, 450 OT; g3 26 layers; g2 layers 2-24 | OK | T01 |
+| Sec 2 | mediated share 0.5-0.7 | OK (team note only, cited) | FINAL_TEAM_REPORT l.12 |
+| Sec 2 | seed capture sd 0.005-0.018 | OK | causal r1 #14 |
+| Sec 3 | g3 dip contrast 0.27 [0.09, 0.37]; denser +0.09 (g3), +0.03 (g2) | OK | FINAL_TEAM_REPORT l.17, l.19 |
+| Sec 3 | g2 decline to 0.58-0.75 | OK | T01 (IOI L24 .58; add_chain L22 .75; OT .75) |
+| Sec 3 / App | fidelity: relative-error rho -0.86; 6-13 effective layers | OK | FINAL_TEAM_REPORT l.25 |
+| Sec 3 / App | layer explains .57 (g3) / .47 (g2) of variance | OK | T02 |
+| Sec 3 | last-row gamma_U 0.31, cos_U 0.43 at L15; 0.84 and 0.97 at L17 (OT g3) | OK | T16 (.306,.433; .840,.968). T21 (re-run) gives .35/.52 at L15 and .85/.97 at L17; pick one and cite |
+| Sec 3 | context rows ~89% | OK | 3727/4177 = 89.2% (T16) |
+| Sec 3 / App | g2 cos_U 0.95-0.99, length 0.46-0.86 | OK for P42 | .954-.995; .455-.861. P51 range is .937-.995 and .374-.861 |
+| Sec 3 / App | median s* x capture 0.998 (g3), 1.015 (g2) | OK | FINAL_TEAM_REPORT l.49 |
+| Sec 3 | replicate median 0.031 (max 0.23); placebo 8/13; refusal rank-1 >= 0.9 except 0.73 at L12 | OK | FINDINGS_CATALOGUE S17, S24, S46 |
+| Sec 4 Table `tab:step` | all 12 means and 12 layer-cluster intervals (g3 .53 [.46,.62] / .63 [.54,.72] / .86 [.81,.90]; g2 .63 [.58,.69] / .80 [.76,.85] / .90 [.80,.995]); flips .51 to 1.02, .65 to 1.03 | OK | recomputed means exactly (.527, .626, .859 / .632, .795, .898; flips .508, 1.024 / .646, 1.034); my own 2000-draw layer-cluster bootstrap reproduces the intervals to +-0.005 |
+| Sec 4 | rise +0.33 [0.21, 0.43] g3; +0.27 [0.10, 0.39] g2 | OK | .332 [.211,.429]; .266 [.095,.387] |
+| Sec 4 | rise 0.39 at dip layers (L13/15/17) and 0.39 at L9-11 | OK | .391 vs .387 |
+| Sec 4 | L15 PC true response .11/.27/.57/.77 | OK | BATCH7_RESULTS s3 |
+| Sec 4 / App | rule 4: 9/9 dip cells, mean rise 0.54; clean-layer L22 0.44-1.05 | OK | TITRATION.md (P66: .443-1.045, mean .541) |
+| Sec 4 abstract | quarter step recovers ~53-63% | OK | .527 / .632 |
+| Sec 5 | lin +0.29 [0.25,0.33] (54 cells); rlin 0.000 [-0.003,0.003]; plin +0.005 (<=4% of lin); clin -0.068 [-0.091,-0.043]; linxh -0.053 [-0.073,-0.032] | OK (team stats; T03 means .285, -.001, -.067, -.055 over 58 incl. refusal) | statistician r3, FINAL_TEAM_REPORT l.29-36. plin 0.005 is 1.7% of lin; "<=4%" is the one-cell max |
+| Sec 5 | corr rises in 15/15 cells | OK (source: P62/P63 box) | FINAL_TEAM_REPORT l.45 |
+| Sec 5 arms means | g3 (9 cells): .550, .935, .963, .737, .903, .858, .732, .850, .828/.835; g2 (6 cells): .767, 1.061, 1.107, .978, .925, .920, .857, .881, .872/.870 | OK | recomputed from arms_cells.csv, exact |
+| Sec 5 flips | g3 base .39, lin .87, isot .93 | OK | .390, .865, .928 (g2: .576, 1.067, 1.131) |
+| Sec 5 C1 g3 | +0.198 [0.14, 0.27] | OK | contrasts.json .1980 [.1397,.2733]; recompute .1980 |
+| Sec 5 C2 | slin/mslin 1.14, 1.03; near/far .61, .80; C2a -0.264/-0.148; C2b -0.268/-0.078 | OK | contrasts.json; recomputed from gains over base (ratios of mean gains) |
+| Sec 5 C3 | g3 -0.023 [-0.073, 0.038]; g2 +0.003 [-0.030, 0.032] | OK | contrasts.json |
+| Sec 5 | far holds ~7x more entries; near ~5x more effective per entry | OK (note, not re-derivable here) | BATCH7_RESULTS s3.2 |
+| Sec 5 rank law | p = 0.73 [0.62,0.90] (g3, n=9); 1.00 [0.94,1.12] (g2, n=6) | OK | my per-cell fit through origin: median 0.73 (g3, d=1152) and 0.97 (g2, d=2304); CIs from theorist r3 |
+| Sec 6 | counts 1411/1233/842 and 875/497; L0 ~22 vs ~80 | OK | ts_log.txt (1410.8, 1233.3, 841.6; 875.2, 497.0; L0 21.6-23.4 vs 75.3-84.8) |
+| Sec 6 | switch share 0.83-1.0; Spearman 0.34 (CI spans 0) | OK | T06/T06b (.826-.999); Spearman is on last rows, n=30, g3 [-0.09,0.74] |
+| Sec 7 / App | gains -0.025 [-0.028,-0.021], -0.044, -0.062 | OK | FINAL_TEAM_REPORT l.48 |
+| Sec 7 / App | KL+MSE CE -27%, capture +0.02..+0.05, floor .031, one cell +0.22; label-free k<=32 median .001-.006 | OK | T15 (CE -26..-31%); CONSOLIDATED_FINDINGS. Fine-tunes are g2 only (state it) |
+| App | verdict table C1, C3, rule 4 entries | OK | as above |
+| App | DAS seed sd .011, bootstrap half-width .014 | OK | CONSOLIDATED_FINDINGS l.44 |
+| App | noise: g2 2-5x, g3 0.16-1.03x, wrong token ~2x | UNVERIFIABLE column mapping | T10 contains g3 only; 0.16-1.03 equals `splice_over_perturb`, while `splice_over_noise` = 0.11-0.39. Confirm which column is "equal-norm Gaussian noise". g2 1.9-5.4x is from THE_STORY only |
+| App | PRISM flip gap .147; P0 .06-.13 | OK (THE_STORY l.152-153) | not re-derivable |
+| App | placeholders (P68/P69, mediated-share column) | TODO markers present, not numbers | |
+
+## C. Prioritised fix list (exact replacement text)
+
+1. **Abstract, doubling sentence (A1).** Replace "doubling the natural step restores $\sim$86--90\% of the logit effect and all flips at every layer we test, while a quarter step is recovered only $\sim$53--63\%" with
+   "doubling the natural step restores on average $\sim$86--90\% of the logit effect (per layer 0.73--1.0) and essentially all flips, while a quarter step is recovered only $\sim$53--63\%".
+   Sec 4 sentence "Doubling the step restores ... essentially all flips" keep, and add "(layer means 0.73--1.0 for capture, 0.87--1.13 for flips)". Also change Fig 2 caption "Capture rises steeply with $p$ at every layer" to "at all layers except the last (Gemma 3 L22, Gemma 2 L24), where the true response saturates".
+2. **L15 range (A2), abstract, Table 1, Fig 1 caption, Sec 2.** "$0.37$--$0.49$ at layer~15" -> "$0.37$--$0.39$ at layer~15 ($0.49$--$0.61$ with the denser dictionary)". In Sec 1 Table row: "(to 0.37--0.39)". The abstract's "$\ge0.9$ in early layers" -> "$\ge0.9$ at layers 0--3".
+3. **Flip percentage (A3).** Until the OT number is traced: abstract/Table 1/Sec 3 -> "flips only 2\% (people--cities) of the pairs the true write-back flips, and 29\% for object tracking" (0.293 from arms_flips.csv, same pairs as the box) or drop the OT figure. If 13% is kept, it must be traced to a CSV first.
+4. **"recover most of it" (A4), abstract and Fig 3 caption.** Abstract: "ridges on the mirror band, the far half of the sub-threshold band or a random half of the latents recover most of it" -> "ridges on the mirror band, the far half or a random half of the latents recover 72--80\% of the \texttt{lin} gain on Gemma~3 (35--52\% on Gemma~2, where only the scalar \texttt{isot} matches \texttt{lin})". Fig 3 caption: "every band ... recovers most of the loss" -> "every band except the near half recovers 70--90\% of lin's gain on Gemma 3 (near: 47\%); on Gemma 2 bands recover 31--54\%". Sec 5 bullet "any $\sim$700--1400 entries span the relevant space" -> add "(on Gemma 3; on Gemma 2 bands recover only about half)". Also soften the "isotropic" claim accordingly: Gemma 2 iso (0.72 of lin gain) and bands are well below lin, only isot reaches it.
+5. **Spearman labels (A7).** "(Spearman 0.92 PC, 0.97 IOI-type cells)" -> "(Spearman 0.92 over the 24 P42 cells and 0.97 over the 12 P51 cells; on Gemma~3 0.93 for people--cities and 0.90 for IOI, object tracking being the exception)".
+6. **Isotropic bullet scope (A5, A6).** "($\alpha\approx0.19$)" -> "($\alpha\approx0.19$ on Gemma 3, 0.21 on Gemma 2)"; "$\alpha=\mathrm{tr}(W_{\texttt{lin}})/d\approx0.41$" -> "$\approx0.41$ (Gemma 3; 0.34 on Gemma 2)". For C1 Gemma 2 add "(5 cells)" or re-run with 6 (+0.083).
+7. **Rank law (A8, A9).** Sec 5: "$k\le64$ recovers $<15\%$" -> "$k=64$ recovers a median 10\% (Gemma 3; at most 31\%) and 3\% (Gemma 2)"; Appendix H10 "refuted (rank 256 $<\frac13$)" -> "refuted (rank 256 recovers a median 31\% (G3) / 14\% (G2))". Because the Gemma 3 CI [0.62, 0.90] excludes 1, change "Along the task subspace the repair is that of a typical direction, consistent with the rank law" to "... exactly isotropic on Gemma 2 (p=1.00), mildly steeper on Gemma 3 (p=0.73)".
+8. **Scale statistics (A10).** "$\sim$65$\times$ (Gemma 3)" -> "$\sim$36--65$\times$ (Gemma 3, L17--L13)".
+9. **Appendix atlas wording (A11, A12).** "$\ge0.9$ in layers 0--7" -> "$\ge0.9$ in layers 0--3"; replace "the layer$\times$task interaction is large on Gemma 2, so ``the same depth curve for all tasks'' holds on Gemma 3 only" with "task explains 0.21 of the variance on Gemma 2 against 0.06 on Gemma 3, so the same depth curve for all tasks holds on Gemma 3 only".
+10. **Regression sentence (A13).** "Across 58 cells (54 \texttt{lin} cells plus 4 refusal cells), $\Delta_{\texttt{lin}}=\ldots$, i.e.\ \texttt{lin}'s gain loads on both the FVU it removes and the deficit; the deficit-specific part is not distinguishable from an isotropic scalar (\texttt{isot}) on the box." Delete "about half of \texttt{lin} tracks the FVU it removes" (it does not follow from the coefficients: mean $\Delta$FVU is only $\approx0.07$).
+11. **Theory scope (A14).** "is flat while capture falls from 1.0 to 0.68 on Gemma 3" -> "is flat ($0.45$--$0.57$) over layers 0--10 of Gemma 3 while capture falls from 1.0 to 0.57".
+12. **438 (A15).** Limitations (v) and App Notes: "About 438 add-on cells" -> "About 380 add-on fits (438 table rows including 54 baselines)"; keep "post hoc".
+13. **Discussion (A16).** "by up to half at mid-depth" -> "by up to about 60\% at mid-depth (capture 0.37--0.39)".
+14. **Appendix table fixes (A17, A18, A19, A20).** `tab:verdicts` C2b row: Gemma 3 "$-0.268$ [$-0.407$, $-0.151$] (near/far 0.61)", Gemma 2 "$-0.078$ [$-0.107$, $-0.040$] (0.80)". `tab:index` P62/P63: "slin $\approx$ lin (Gemma 3), $\approx$ half (Gemma 2)". Abstract: "Gemma Scope / Gemma Scope~2 JumpReLU dictionaries". Sec 3 (iv): "at 8 of 13 Gemma 3 layers".
+15. **Housekeeping.** Add "(Gemma 2 only)" to the KL fine-tune numbers; resolve T16 vs T21 for the last-row gamma_U/cos_U (.31/.43 vs .35/.52) and cite one; confirm the T10 noise column before keeping "0.16--1.03x"; correct "no rise" to "no rise beyond +0.05" for L22/L24; protocol line "300 train / 150 test" vs OT n=450.

@@ -1,0 +1,82 @@
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllrlrrrr}
+\caption{Oracle rank curve: closure of the whole-residual gap and change in capture when the true error is projected on its top-$k$ variance subspace, against lin (k = 0 row).}\label{tab:oracle}\\
+\toprule
+model & exp & task & layer & rung & k & closure & dcapture & capture \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\small\textit{(continued)}}\\
+\toprule
+model & exp & task & layer & rung & k & closure & dcapture & capture \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+gemma3-1b & P34 & entity\_track & 13 & lin & 0 & 0.668 & 0.355 & 0.884 \\
+gemma3-1b & P34 & entity\_track & 13 & oracle var k=1152 & 1152 & 1.000 & 0.471 & 1.000 \\
+gemma3-1b & P34 & entity\_track & 13 & oracle var k=128 & 128 & 0.003 & 0.114 & 0.644 \\
+gemma3-1b & P34 & entity\_track & 13 & oracle var k=32 & 32 & -0.002 & 0.055 & 0.584 \\
+gemma3-1b & P34 & entity\_track & 13 & oracle var k=512 & 512 & 0.192 & 0.299 & 0.829 \\
+gemma3-1b & P34 & entity\_track & 15 & lin & 0 & 0.733 & 0.444 & 0.816 \\
+gemma3-1b & P34 & entity\_track & 15 & oracle var k=1152 & 1152 & 1.000 & 0.628 & 1.000 \\
+gemma3-1b & P34 & entity\_track & 15 & oracle var k=128 & 128 & 0.033 & 0.129 & 0.501 \\
+gemma3-1b & P34 & entity\_track & 15 & oracle var k=32 & 32 & 0.005 & 0.053 & 0.425 \\
+gemma3-1b & P34 & entity\_track & 15 & oracle var k=512 & 512 & 0.139 & 0.373 & 0.745 \\
+gemma3-1b & P34 & entity\_track & 17 & lin & 0 & 1.881 & 0.240 & 1.081 \\
+gemma3-1b & P34 & entity\_track & 17 & oracle var k=1152 & 1152 & 1.000 & 0.160 & 1.000 \\
+gemma3-1b & P34 & entity\_track & 17 & oracle var k=128 & 128 & 0.087 & 0.032 & 0.873 \\
+gemma3-1b & P34 & entity\_track & 17 & oracle var k=32 & 32 & 0.014 & 0.008 & 0.848 \\
+gemma3-1b & P34 & entity\_track & 17 & oracle var k=512 & 512 & 0.376 & 0.102 & 0.942 \\
+gemma3-1b & P34 & entity\_track & 22 & lin & 0 & 3.549 & 0.445 & 1.237 \\
+gemma3-1b & P34 & entity\_track & 22 & oracle var k=1152 & 1152 & 1.000 & 0.207 & 1.000 \\
+gemma3-1b & P34 & entity\_track & 22 & oracle var k=128 & 128 & 0.048 & 0.041 & 0.833 \\
+gemma3-1b & P34 & entity\_track & 22 & oracle var k=32 & 32 & 0.034 & 0.018 & 0.811 \\
+gemma3-1b & P34 & entity\_track & 22 & oracle var k=512 & 512 & 0.296 & 0.128 & 0.921 \\
+gemma3-1b & P34 & entity\_track & 7 & lin & 0 & -- & 0.112 & 1.066 \\
+gemma3-1b & P34 & entity\_track & 7 & oracle var k=1152 & 1152 & -- & 0.045 & 1.000 \\
+gemma3-1b & P34 & entity\_track & 7 & oracle var k=128 & 128 & -- & 0.001 & 0.956 \\
+gemma3-1b & P34 & entity\_track & 7 & oracle var k=32 & 32 & -- & -0.031 & 0.923 \\
+gemma3-1b & P34 & entity\_track & 7 & oracle var k=512 & 512 & -- & 0.040 & 0.994 \\
+gemma3-1b & P34 & people\_cities & 13 & lin & 0 & 0.503 & 0.344 & 0.793 \\
+gemma3-1b & P34 & people\_cities & 13 & oracle var k=1152 & 1152 & 1.000 & 0.551 & 1.000 \\
+gemma3-1b & P34 & people\_cities & 13 & oracle var k=128 & 128 & 0.014 & 0.104 & 0.553 \\
+gemma3-1b & P34 & people\_cities & 13 & oracle var k=32 & 32 & 0.003 & 0.070 & 0.520 \\
+gemma3-1b & P34 & people\_cities & 13 & oracle var k=512 & 512 & 0.094 & 0.214 & 0.663 \\
+gemma3-1b & P34 & people\_cities & 15 & lin & 0 & 0.502 & 0.421 & 0.800 \\
+gemma3-1b & P34 & people\_cities & 15 & oracle var k=1152 & 1152 & 1.000 & 0.622 & 1.000 \\
+gemma3-1b & P34 & people\_cities & 15 & oracle var k=128 & 128 & 0.018 & 0.067 & 0.445 \\
+gemma3-1b & P34 & people\_cities & 15 & oracle var k=32 & 32 & 0.002 & 0.011 & 0.389 \\
+gemma3-1b & P34 & people\_cities & 15 & oracle var k=512 & 512 & 0.090 & 0.225 & 0.603 \\
+gemma3-1b & P34 & people\_cities & 17 & lin & 0 & 0.882 & 0.393 & 0.965 \\
+gemma3-1b & P34 & people\_cities & 17 & oracle var k=1152 & 1152 & 1.000 & 0.428 & 1.000 \\
+gemma3-1b & P34 & people\_cities & 17 & oracle var k=128 & 128 & 0.124 & 0.111 & 0.683 \\
+gemma3-1b & P34 & people\_cities & 17 & oracle var k=32 & 32 & 0.026 & 0.029 & 0.601 \\
+gemma3-1b & P34 & people\_cities & 17 & oracle var k=512 & 512 & 0.498 & 0.352 & 0.924 \\
+gemma3-1b & P34 & people\_cities & 22 & lin & 0 & 4.100 & 0.422 & 1.274 \\
+gemma3-1b & P34 & people\_cities & 22 & oracle var k=1152 & 1152 & 1.000 & 0.148 & 1.000 \\
+gemma3-1b & P34 & people\_cities & 22 & oracle var k=128 & 128 & 0.214 & 0.037 & 0.889 \\
+gemma3-1b & P34 & people\_cities & 22 & oracle var k=32 & 32 & 0.075 & 0.015 & 0.867 \\
+gemma3-1b & P34 & people\_cities & 22 & oracle var k=512 & 512 & 0.780 & 0.115 & 0.968 \\
+gemma3-1b & P34 & people\_cities & 7 & lin & 0 & 0.517 & 0.176 & 0.955 \\
+gemma3-1b & P34 & people\_cities & 7 & oracle var k=1152 & 1152 & 1.000 & 0.221 & 1.000 \\
+gemma3-1b & P34 & people\_cities & 7 & oracle var k=128 & 128 & 0.340 & 0.081 & 0.861 \\
+gemma3-1b & P34 & people\_cities & 7 & oracle var k=32 & 32 & 0.018 & -0.006 & 0.774 \\
+gemma3-1b & P34 & people\_cities & 7 & oracle var k=512 & 512 & 0.937 & 0.204 & 0.983 \\
+gemma2-2b & P36 & add\_chain & 18 & lin & 0 & 1.069 & 0.277 & 1.031 \\
+gemma2-2b & P36 & add\_chain & 18 & oracle var k=128 & 128 & 0.074 & 0.015 & 0.768 \\
+gemma2-2b & P36 & add\_chain & 18 & oracle var k=2304 & 2304 & 1.000 & 0.247 & 1.000 \\
+gemma2-2b & P36 & add\_chain & 18 & oracle var k=32 & 32 & 0.012 & 0.003 & 0.756 \\
+gemma2-2b & P36 & add\_chain & 18 & oracle var k=512 & 512 & 0.274 & 0.063 & 0.816 \\
+gemma2-2b & P36 & entity\_track & 12 & lin & 0 & -- & 0.326 & 1.083 \\
+gemma2-2b & P36 & entity\_track & 12 & oracle var k=128 & 128 & -- & 0.012 & 0.770 \\
+gemma2-2b & P36 & entity\_track & 12 & oracle var k=2304 & 2304 & -- & 0.243 & 1.000 \\
+gemma2-2b & P36 & entity\_track & 12 & oracle var k=32 & 32 & -- & 0.001 & 0.758 \\
+gemma2-2b & P36 & entity\_track & 12 & oracle var k=512 & 512 & -- & 0.065 & 0.822 \\
+gemma2-2b & P36 & people\_cities & 12 & lin & 0 & 0.704 & 0.331 & 1.013 \\
+gemma2-2b & P36 & people\_cities & 12 & oracle var k=128 & 128 & 0.047 & 0.022 & 0.704 \\
+gemma2-2b & P36 & people\_cities & 12 & oracle var k=2304 & 2304 & 1.000 & 0.318 & 1.000 \\
+gemma2-2b & P36 & people\_cities & 12 & oracle var k=32 & 32 & 0.008 & 0.004 & 0.685 \\
+gemma2-2b & P36 & people\_cities & 12 & oracle var k=512 & 512 & 0.205 & 0.083 & 0.765 \\
+\end{longtable}
+\normalsize

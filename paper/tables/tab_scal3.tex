@@ -1,0 +1,35 @@
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrrrr}
+\caption{Oracle rescaling along $U$, Gemma 3 (P60): capture of the features-only write-back with its $U$-component scaled by $s$ (rank-8 DAS only); $s^*$: interpolated scale restoring capture 1.}\label{tab:scal3}\\
+\toprule
+task & layer & $s{=}1$ & s125 & s150 & s200 & s300 & s\_star & lin\_pred \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\small\textit{(continued)}}\\
+\toprule
+task & layer & $s{=}1$ & s125 & s150 & s200 & s300 & s\_star & lin\_pred \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+entity\_track & 9 & 0.799 & 1.023 & 1.188 & 1.405 & 1.634 & 1.224 & 1.251 \\
+entity\_track & 11 & 0.693 & 0.903 & 1.078 & 1.323 & 1.615 & 1.389 & 1.444 \\
+entity\_track & 13 & 0.541 & 0.733 & 0.895 & 1.146 & 1.434 & 1.710 & 1.848 \\
+entity\_track & 15 & 0.365 & 0.508 & 0.649 & 0.870 & 1.113 & 2.535 & 2.740 \\
+entity\_track & 17 & 0.835 & 1.018 & 1.181 & 1.454 & 1.833 & 1.226 & 1.197 \\
+entity\_track & 22 & 0.801 & 1.005 & 1.214 & 1.658 & 2.621 & 1.243 & 1.248 \\
+ioi\_control & 9 & 0.679 & 0.862 & 0.969 & 1.067 & 1.095 & 1.656 & 1.473 \\
+ioi\_control & 11 & 0.721 & 0.894 & 1.007 & 1.130 & 1.195 & 1.484 & 1.387 \\
+ioi\_control & 13 & 0.424 & 0.564 & 0.689 & 0.882 & 1.119 & 2.497 & 2.359 \\
+ioi\_control & 15 & 0.744 & 0.912 & 1.040 & 1.182 & 1.226 & 1.422 & 1.343 \\
+ioi\_control & 17 & 0.478 & 0.598 & 0.705 & 0.878 & 1.096 & 2.560 & 2.093 \\
+ioi\_control & 22 & 0.789 & 1.002 & 1.206 & 1.587 & 2.284 & 1.248 & 1.268 \\
+people\_cities & 9 & 0.656 & 0.844 & 1.010 & 1.268 & 1.554 & 1.484 & 1.524 \\
+people\_cities & 11 & 0.408 & 0.560 & 0.699 & 0.947 & 1.283 & 2.158 & 2.451 \\
+people\_cities & 13 & 0.461 & 0.607 & 0.744 & 0.970 & 1.248 & 2.109 & 2.168 \\
+people\_cities & 15 & 0.367 & 0.492 & 0.614 & 0.835 & 1.146 & 2.530 & 2.723 \\
+people\_cities & 17 & 0.553 & 0.716 & 0.880 & 1.199 & 1.752 & 1.687 & 1.810 \\
+people\_cities & 22 & 0.824 & 1.039 & 1.252 & 1.666 & 2.420 & 1.205 & 1.214 \\
+\end{longtable}
+\normalsize

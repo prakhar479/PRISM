@@ -1,0 +1,41 @@
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrrr}
+\caption{Along the causal subspace, Gemma 3 (span-pooled over all rows; context rows dominate, so cos$_U$ here overstates the answer-token alignment; see Table~\ref{tab:rowgroups}).}\label{tab:alongu3}\\
+\toprule
+task & layer & capture & g\_whole & g\_U & cos\_U & length\_U & atom\_excess \\
+\midrule
+\endfirsthead
+\multicolumn{8}{l}{\small\textit{(continued)}}\\
+\toprule
+task & layer & capture & g\_whole & g\_U & cos\_U & length\_U & atom\_excess \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+entity\_track & 7 & 0.904 & 0.973 & 0.982 & 0.994 & 0.976 & 0.348 \\
+entity\_track & 9 & 0.777 & 0.988 & 0.990 & 0.998 & 0.984 & 0.311 \\
+entity\_track & 11 & 0.608 & 0.994 & 0.997 & 0.998 & 0.996 & 0.256 \\
+entity\_track & 13 & 0.532 & 0.989 & 0.990 & 0.998 & 0.982 & 0.210 \\
+entity\_track & 15 & 0.393 & 0.999 & 0.993 & 0.996 & 0.996 & 0.075 \\
+entity\_track & 17 & 0.839 & 0.985 & 0.982 & 0.996 & 0.972 & 0.141 \\
+entity\_track & 20 & 0.838 & 0.967 & 0.905 & 0.973 & 0.866 & 0.179 \\
+entity\_track & 22 & 0.798 & 0.935 & 0.880 & 0.959 & 0.843 & 0.139 \\
+ioi\_control & 7 & 0.847 & 0.813 & 0.809 & 0.965 & 0.702 & 0.126 \\
+ioi\_control & 9 & 0.686 & 0.666 & 0.725 & 0.961 & 0.569 & 0.121 \\
+ioi\_control & 11 & 0.704 & 0.564 & 0.658 & 0.931 & 0.500 & 0.081 \\
+ioi\_control & 13 & 0.460 & 0.405 & 0.455 & 0.793 & 0.329 & 0.093 \\
+ioi\_control & 15 & 0.777 & 0.596 & 0.800 & 0.900 & 0.790 & 0.086 \\
+ioi\_control & 17 & 0.524 & 0.595 & 0.640 & 0.892 & 0.515 & 0.057 \\
+ioi\_control & 20 & 0.724 & 0.569 & 0.673 & 0.928 & 0.526 & 0.128 \\
+ioi\_control & 22 & 0.812 & 0.604 & 0.750 & 0.930 & 0.650 & 0.128 \\
+people\_cities & 7 & 0.776 & 0.803 & 0.809 & 0.968 & 0.699 & 0.209 \\
+people\_cities & 9 & 0.674 & 0.643 & 0.691 & 0.962 & 0.516 & 0.196 \\
+people\_cities & 11 & 0.483 & 0.448 & 0.527 & 0.902 & 0.341 & 0.127 \\
+people\_cities & 13 & 0.467 & 0.435 & 0.516 & 0.875 & 0.347 & 0.097 \\
+people\_cities & 15 & 0.377 & 0.378 & 0.435 & 0.836 & 0.271 & 0.038 \\
+people\_cities & 17 & 0.573 & 0.552 & 0.566 & 0.907 & 0.390 & 0.080 \\
+people\_cities & 20 & 0.785 & 0.522 & 0.708 & 0.882 & 0.644 & 0.064 \\
+people\_cities & 22 & 0.848 & 0.543 & 0.768 & 0.877 & 0.767 & 0.069 \\
+\end{longtable}
+\normalsize

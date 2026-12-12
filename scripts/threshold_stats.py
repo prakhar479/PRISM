@@ -35,7 +35,7 @@ from harness import provenance
 from harness.profile import REPO_ROOT, load_profile
 
 log = logging.getLogger("harness")
-FIELDS = ["layer", "dict", "n_rows", "l0", "sub_pos", "sub_ratio", "q50", "q90", "near_frac", "sub_mass", "sub_energy", "jump_mean", "mean_z_active", "mean_z_sub", "mirror", "mirror_ratio", "alpha_iso", "alpha_isot"]
+FIELDS = ["layer", "dict", "n_rows", "l0", "sub_pos", "sub_ratio", "q50", "q90", "near_frac", "sub_mass", "sub_energy", "jump_mean", "mean_z_active", "mean_z_sub", "mirror", "mirror_ratio", "kurt_med", "skew_med", "gauss_sub_ratio", "gauss_act_ratio", "alpha_iso", "alpha_isot"]
 
 
 def stats_for(base, chunks, device):
@@ -46,7 +46,7 @@ def stats_for(base, chunks, device):
     sz_act = sz_sub = 0.0
     e_hid = e_kept = 0.0
     ratios = []
-    zs = zs2 = None
+    zs = zs2 = zs3 = zs4 = None
     for X in chunks:
         x = X.reshape(-1, X.shape[-1]).float().to(device)
         for a in range(0, len(x), 2048):
@@ -68,11 +68,23 @@ def stats_for(base, chunks, device):
             e_kept += float((kept ** 2).sum())
             zs = z.sum(0).double() if zs is None else zs + z.sum(0).double()
             zs2 = (z.double() ** 2).sum(0) if zs2 is None else zs2 + (z.double() ** 2).sum(0)
+            zs3 = (z.double() ** 3).sum(0) if zs3 is None else zs3 + (z.double() ** 3).sum(0)
+            zs4 = (z.double() ** 4).sum(0) if zs4 is None else zs4 + (z.double() ** 4).sum(0)
     r = np.concatenate(ratios) if ratios else np.array([np.nan])
     sig = (zs2 / n - (zs / n) ** 2).clamp_min(1e-12).sqrt().float()
+    # Gaussianity of the pre-activations (reviewer request): per-latent skew / excess kurtosis from raw moments, and the observed counts of
+    # active / sub-threshold entries against the counts a per-latent Gaussian N(mean, var) would give (ratio > 1: heavier tails than Gaussian).
+    m1, m2, m3, m4 = zs / n, zs2 / n, zs3 / n, zs4 / n
+    var = (m2 - m1 ** 2).clamp_min(1e-12)
+    skew = (m3 - 3 * m1 * m2 + 2 * m1 ** 3) / var ** 1.5
+    kurt = (m4 - 4 * m1 * m3 + 6 * m1 ** 2 * m2 - 3 * m1 ** 4) / var ** 2 - 3
+    thd, sd = th.double(), var.sqrt()
+    cdf = lambda t: 0.5 * (1 + torch.erf((t - m1) / (sd * 2 ** 0.5)))
+    pred_act = float((1 - cdf(thd)).sum())
+    pred_sub = float((cdf(thd) - cdf(torch.zeros_like(thd))).sum())
     return {"n_rows": n, "l0": n_act / n, "sub_pos": n_sub / n, "sub_ratio": n_sub / max(1, n_act), "q50": float(np.median(r)), "q90": float(np.quantile(r, 0.9)),
             "near_frac": n_near / max(1, n_sub), "sub_mass": sz_sub / max(1e-30, sz_act), "sub_energy": e_hid / max(1e-30, e_kept),
-            "mirror": n_mir / n, "mirror_ratio": n_mir / max(1, n_sub), "jump_mean": float((th / sig).mean()), "mean_z_active": sz_act / max(1, n_act), "mean_z_sub": sz_sub / max(1, n_sub)}
+            "mirror": n_mir / n, "mirror_ratio": n_mir / max(1, n_sub), "kurt_med": float(kurt.median()), "skew_med": float(skew.median()), "gauss_sub_ratio": (n_sub / n) / max(1e-12, pred_sub), "gauss_act_ratio": (n_act / n) / max(1e-12, pred_act), "jump_mean": float((th / sig).mean()), "mean_z_active": sz_act / max(1, n_act), "mean_z_sub": sz_sub / max(1, n_sub)}
 
 
 def runner_args(a):

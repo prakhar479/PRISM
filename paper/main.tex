@@ -1,113 +1,182 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.75in,columnsep=0.25in]{geometry}
-\usepackage{times,amsmath,amssymb,graphicx,booktabs,xcolor,hyperref,natbib,microtype,caption}
-\captionsetup{font=small,labelfont=bf}
-\emergencystretch=3em
-\newcommand{\todo}[1]{{\color{red}[\textbf{TODO:} #1]}}
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs,longtable,amsmath,amssymb,mathtools,amsthm,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\Urlmuskip=0mu plus 1mu\relax
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2026}
+\usepackage[capitalize,noabbrev]{cleveref}
 \newcommand{\capt}{\mathrm{cap}}
 \newcommand{\R}{\mathbb{R}}
-\title{Sparse Autoencoders Shrink Small Causal Steps\\\large (working title; draft of 2026-12-12)}
-\author{Anonymous authors}
-\date{}
+\newcommand{\lin}{\texttt{lin}}
+\icmltitlerunning{JumpReLU Sparse Autoencoders Shrink Small Causal Steps}
 \begin{document}
-\maketitle
+\twocolumn[
+\icmltitle{JumpReLU Sparse Autoencoders Shrink Small Causal Steps}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@example.com}
+\icmlkeywords{sparse autoencoders, mechanistic interpretability, causal evaluation}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
-Interpretability work often replaces a model's residual stream $x$ by a sparse-autoencoder (SAE) reconstruction $\hat x$ and reasons about the features.
-We ask how much of a \emph{causal task variable} survives. For each task we fit a rank-8 distributed-alignment subspace $U$ and define \emph{capture} as the effect of writing back only the SAE's reconstruction of $U$ divided by the effect of the true write-back, layer by layer, on Gemma~2~2B and Gemma~3~1B with Gemma Scope JumpReLU dictionaries.
-Capture is far from~1 and depends on depth and model: on Gemma~3 it falls from $\ge0.9$ in early layers to $0.37$--$0.49$ at layer~15 (people--cities, object tracking), where the features-only write-back flips only 2\% and 13\% as many pairs as the true one, and no standard fidelity metric locates the loss.
-The loss is a function of \emph{step size}: doubling the natural step restores $\sim$86--90\% of the logit effect and all flips at every layer we test, while a quarter step is recovered only $\sim$53--63\%; linear shrinkage predicts a flat curve.
-The lost signal is recoverable from the encoder's input, not from what the dictionary keeps: a label-free ridge on $x$ raises capture by $+0.29$, whereas the same ridge on the active codes or the reconstruction lowers it, and a random map or another row's map does nothing.
-Controls show this repair is \emph{isotropic and not band-specific}: one scalar re-insertion of $x$ at the ridge's mean gain does as well as the full linear map, and ridges on the mirror band, the far half of the sub-threshold band or a random half of the latents recover most of it, so we do \emph{not} attribute the loss to the JumpReLU dead zone specifically.
-We give a regression-dilution account of thresholded codes that predicts the step-size dependence and the rank law (rank-$k$ repair $\approx(k/d)^p$), and list what it does not explain.
+Circuit analyses increasingly run a language model on a sparse autoencoder's (SAE) reconstruction $\hat x$ of the residual stream $x$, but variance explained and loss recovered say little about whether the variable the model uses for a task survives.
+We measure this causally. For each task we find a rank-8 causal subspace $U$ and define \emph{capture} as the answer-logit effect of writing back only the SAE's reconstruction of $U$, divided by the effect of the true write-back (capture $=1$: nothing lost).
+On Gemma~2~2B and Gemma~3~1B with Gemma Scope and Gemma Scope~2 JumpReLU dictionaries, capture is well below 1 and depends on depth and model: on Gemma~3 it falls from $\ge0.9$ at layers 0--3 to $0.37$--$0.39$ at layer~15 for people--cities and object tracking.
+The loss depends on the \emph{size} of the step: averaged over the layers we test, a step twice the natural size is recovered about 86--90\% and a quarter step 53--63\% (a post hoc range, $p\le2$); a constant shrinkage would give a flat curve, a compressive readout would not.
+A ridge from the encoder input $x$ to the reconstruction error, fitted on generic text, raises capture by $+0.29$, whereas the same ridge on the active codes or on $\hat x$ lowers it. The repair is nearly isotropic: one scalar re-insertion of $x$ matches the full linear map, and ridges on bands of the pre-activations other than the dead zone recover 72--80\% of its gain on Gemma~3 (35--52\% on Gemma~2), so we do not attribute the loss to the JumpReLU dead zone.
+The deficit is not specific to the answer variable (placebo pairs show a similar one), and we did not demonstrate that any label-free fidelity statistic locates it.
+A regression-dilution account of thresholded codes is consistent with the step-size curve and a rank law for the repair; we state what it does not explain.
 \end{abstract}
 
 \section{Introduction}
-SAEs are used to decompose activations into interpretable features, and circuit analyses increasingly run the model on the reconstruction $\hat x$ \citep{bricken2023monosemanticity,cunningham2023sparse,marks2025sparse}. Standard checks (variance explained, loss recovered) say little about whether the variable the model \emph{uses} for a task survives. We measure this directly.
+Sparse autoencoders (SAEs) decompose activations into sparse, often interpretable features, and circuit analyses increasingly run the model on the reconstruction $\hat x$ in place of the residual stream $x$ \citep{bricken2023monosemanticity,cunningham2023sparse,marks2025sparse}. This assumes the reconstruction keeps what the model uses for a task. Variance explained and loss recovered average over all directions and tokens; they say little about the \emph{small, task-specific differences} that circuits act on. We ask the question causally: if we copy the part of a minimal-pair difference that lies in a task subspace, how much of the behavioural effect survives when the copy passes through the SAE?
 
-\paragraph{Capture.} For a minimal pair $(A,B)$ and a task subspace $U$ found by distributed alignment search \citep{geiger2023das}, the \emph{true write-back} patches $P_U(x_A-x_B)$ into $B$'s run; the \emph{features-only write-back} patches $P_U(\hat x_A-\hat x_B)$ while keeping $B$'s SAE error. Capture is the ratio of the mean effects on the answer logit difference (Sec.~\ref{sec:setup}); the \emph{gap} is the behaviour lost when only $\hat x$ is copied.
+\begin{figure*}[t]\centering
+\begin{tikzpicture}[font=\small,>=Stealth,box/.style={draw,rounded corners,inner sep=4pt,align=center},node distance=7mm]
+\node[box] (xa) {residual $x_A$\\(prompt $A$)};
+\node[box,below=4mm of xa] (xb) {residual $x_B$\\(prompt $B$)};
+\node[box,right=14mm of xa] (da) {$\hat x_A$};
+\node[box,right=14mm of xb] (db) {$\hat x_B$};
+\draw[->] (xa)--node[above]{SAE}(da); \draw[->] (xb)--node[above]{SAE}(db);
+\node[box,right=14mm of da,fill=blue!8] (tr) {\textbf{true write-back}\\ run $B$ with $x_B+P_U(x_A-x_B)$};
+\node[box,right=14mm of db,fill=orange!12] (fe) {\textbf{features-only write-back}\\ run $B$ with $x_B+P_U(\hat x_A-\hat x_B)$};
+\draw[->] (da)--(fe); \draw[->] (db)--(fe);
+\draw[->] (xa.north) -- ++(0,5mm) -| (tr.north);
+\node[box,right=12mm of tr] (e1) {effect $E_{\text{true}}$};
+\node[box,right=12mm of fe] (e2) {effect $E_{\text{feat}}$};
+\draw[->] (tr)--(e1); \draw[->] (fe)--(e2);
+\node[right=10mm of $(e1)!0.5!(e2)$,align=left] {$\capt=E_{\text{feat}}/E_{\text{true}}$\\[-1pt]{\scriptsize effects: mean change of the}\\[-2pt]{\scriptsize answer-logit difference vs.\ clean $B$}};
+\end{tikzpicture}
+\caption{Capture. For a minimal pair $(A,B)$ and a task subspace $U$, the true write-back patches the residual-stream difference along $U$ into $B$'s run; the features-only write-back patches the difference of the SAE reconstructions (keeping $B$'s own SAE error). Capture is the ratio of their mean effects on the answer-logit difference; $1-\capt$ is the deficit.}
+\label{fig:method}\end{figure*}
 
-\paragraph{What we find.}
-(1) Capture is depth- and model-dependent, much larger in behaviour than in logits, and not predicted by fidelity statistics (Sec.~\ref{sec:atlas}).
-(2) The loss depends on the \emph{size} of the step along $U$ at every layer (Sec.~\ref{sec:step}).
-(3) It is recoverable from the encoder's input by a label-free ridge but not from what the dictionary keeps; the repair is isotropic and not specific to the sub-threshold band (Sec.~\ref{sec:ladder}).
-(4) A regression-dilution account of thresholded codes explains the pattern's shape, with stated limits (Sec.~\ref{sec:theory}).
-We also report the negatives: scalar, per-axis and matrix gains, label-free low-rank subspaces, KL fine-tuning and a difference-aware loss do not repair capture (Sec.~\ref{sec:neg}).
+\paragraph{What we find.} SAE reconstructions \emph{shrink small causal steps}: the shrinkage depends on the step size and on depth, fidelity scores did not locate it, and the lost signal is recoverable from the encoder's input but not from the sparse code.
+\begin{enumerate}\setlength\itemsep{0pt}\setlength\topsep{1pt}
+\item \textbf{Capture is far from 1 and depends on depth and model} (\cref{sec:atlas}); at Gemma~3 layer 15 the features-only write-back flips 2\% (people--cities) and 29\% (object tracking) as many answers as the true one.
+\item \textbf{The loss depends on step size} (\cref{sec:step}): a $2\times$ step is recovered about 86--90\%, a $\tfrac14$ step 53--63\%.
+\item \textbf{What restores it} (\cref{sec:ladder}): a label-free ridge from $x$ to the SAE error raises capture by $+0.29$; the same ridge on the codes or on $\hat x$ lowers it; the repair is nearly isotropic and not specific to the dead zone.
+\item \textbf{A regression-dilution account} of thresholded codes (\cref{sec:theory}) is consistent with the step-size shape and a rank law; a compressive readout would give a similar curve, so it does not isolate the mechanism.
+\end{enumerate}
+We also report negative results: gains, label-free low-rank subspaces, KL fine-tuning and a difference-aware loss do not repair capture (\cref{sec:neg}).
 
-\paragraph{What we do not claim.} A ridge on $x$ re-inserts part of $x$ by construction (Sec.~\ref{sec:ladder}), so ``the information is in $x$'' is not a finding; the finding is which readouts restore it. We do not claim the dead zone is the cause (Sec.~\ref{sec:ladder}), and our dictionary families are two (Gemma Scope, Gemma Scope 2), so model, dictionary recipe and sparsity (mean $L_0\approx22$ vs $\approx80$) are confounded.
+\paragraph{Scope.} A ridge on $x$ re-inserts part of $x$ by construction, so ``the information is in $x$'' is not the finding; the finding is which readouts restore capture, and that the repair is isotropic (an affine skip would behave the same). We study two dictionary families (\cref{sec:setup}), so model, recipe and sparsity (mean $L_0\approx80$ vs $\approx22$) are confounded; we describe two model$\times$dictionary combinations, not a property of ``Gemma~3''. We do not claim that fidelity metrics cannot work, that the repair is a useful interpretability tool, or that the JumpReLU dead zone is the cause.
 
 \section{Setup}\label{sec:setup}
-\paragraph{Models and dictionaries.} Gemma~2~2B with Gemma Scope \citep{lieberum2024gemmascope} 16k JumpReLU residual SAEs ($L_0\approx80$), layers $2$--$24$; Gemma~3~1B with Gemma Scope~2 JumpReLU residual SAEs (small-$L_0$, $L_0\approx22$, and a denser variant), all 26 layers \citep{rajamanoharan2024jumping,gemmateam2024gemma2}.
-\paragraph{Tasks and pairs.} People--cities (PC), object tracking (OT), indirect-object identification (IOI) \citep{wang2023interpretability}, and add-chain (Gemma~2). Pairs are minimal pairs that differ in the task variable; 150 pairs per cell (450 for OT). A behavioural filter (no-effect gate) removes 0 of 252 atlas cells and is depth-invariant.
-\paragraph{Subspace.} Rank-8 DAS with a KL objective, 3 seeds, a held-out validity gate and random-subspace nulls. The subspace mediates 0.5--0.7 of the clean A/B effect in PC/OT; we print this mediated share beside captures in the appendix \todo{add mediated-share column to Table~A1}. Different seeds find different subspaces (cosine 0.26--0.6) but capture varies by 0.005--0.018, so capture is a property of (layer, dictionary, step size), not of one rotation.
-\paragraph{Capture.} With $D=\ell_A-\ell_B$ the answer logit difference, $\capt=\mathbb E[D(\text{features-only})-D(\text{clean }B)]\,/\,\mathbb E[D(\text{true write-back})-D(\text{clean }B)]$, averaged over seeds; we also report \emph{flip capture} (share of pairs whose top-1 becomes the A answer, relative to the true write-back). Capture can exceed 1.
-\paragraph{Add-on readouts (the ladder).} Maps fitted on generic text (Pile 10k, no labels) that add a correction to $\hat x$: \texttt{lin} (ridge from $x$ to the error $\varepsilon=x-\hat x$), \texttt{rlin} (random map of equal norm), \texttt{plin} (\texttt{lin}'s map applied to the \emph{difference of the row 37 positions earlier}), \texttt{linxh} (ridge on $\hat x$), \texttt{clin} (on the active codes), \texttt{slin} (on the positive sub-threshold pre-activations $z\mathbb 1[0<z\le\theta]$), \texttt{linr$k$} (rank-$k$ truncation of \texttt{lin}), \texttt{iso} and \texttt{isot} (scalar re-insertion $\hat x+\alpha(x-m)$; \texttt{iso}: scalar ridge, \texttt{isot}: $\alpha=\mathrm{tr}(W_{\texttt{lin}})/d$), and the band controls \texttt{mslin} (mirror band $-\theta\le z<0$), near/far halves of the sub-threshold band, and a random half of the latents.
+\paragraph{Models and dictionaries.} Gemma~2~2B with Gemma Scope \citep{lieberum2024gemmascope} 16k (and 65k) JumpReLU residual SAEs, mean $L_0\approx80$, even layers 2--24; Gemma~3~1B with Gemma Scope~2 \citep{mcdougall2025gemmascope2,gemmateam2025gemma3} residual SAEs, a small-$L_0$ ($\approx22$) and a denser variant, all 26 layers. A JumpReLU SAE computes pre-activations $z=W_ex+b$, codes $f_i=z_i\mathbb 1[z_i>\theta_i]$ with learned thresholds $\theta_i$, and $\hat x=W_df+b_d$ \citep{rajamanoharan2024jumping}. We call latents with $0<z_i\le\theta_i$ the \emph{dead zone} (sub-threshold band).
+\paragraph{Tasks and pairs.} People--cities (PC: which city a person lives in), object tracking (OT: which box holds an object), indirect-object identification (IOI) \citep{wang2023interpretability}, and add-chain (Gemma~2). Each minimal pair $(A,B)$ differs in the task variable; 150 test pairs per cell (more for OT in some runs). A behavioural gate removed 0 of 252 atlas cells.
+\paragraph{Subspace.} A rank-8 subspace $U$ from distributed alignment search \citep{geiger2023das} (KL objective, 3 seeds, held-out validity gate, random-subspace nulls). It mediates 0.5--0.7 of the clean A/B effect in PC/OT, so capture is the capture of that effect. Different seeds find different directions (cosine 0.26--0.6) yet capture varies by $\le0.018$.
+\paragraph{Capture.} Let $P_U$ be the orthogonal projector onto $U$ and $\Delta=\ell_A-\ell_B$ the answer logit difference (answer $A$ minus answer $B$),
+\begin{equation}\capt=\frac{\mathbb E[\Delta(x_B+P_U(\hat x_A-\hat x_B))-\Delta(B)]}{\mathbb E[\Delta(x_B+P_U(x_A-x_B))-\Delta(B)]},\end{equation}
+averaged over DAS seeds; capture can exceed 1 (overshoot). The ratio is stable: on the step-size layers the denominator is at least 22 standard errors from 0 and the pair-bootstrap interval of capture is at most 0.055 wide (\cref{app:extra}). \emph{Flip capture} is the share of pairs whose top-1 answer becomes $A$'s under the numerator's write-back, relative to the denominator's. The \emph{deficit} is $1-\capt$.
+\paragraph{Readouts.} We compare maps fitted on 10k generic Pile text (no task labels) that add a correction to $\hat x$ (\cref{tab:readouts}; setup in \cref{tab:setup}). By construction \lin\ is $x+[\hat x-L(x)]$ with $L$ the ridge predictor of $\hat x$ from $x$ \citep{engels2025dark}: it re-inserts part of $x$, so only the \emph{contrasts} between readouts are informative.
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Readouts compared. All are ridge maps fitted on generic text; the output is added to $\hat x$.}\label{tab:readouts}
+\begin{tabular}{lp{5.4cm}}\toprule
+name & ridge input $\to$ error $\varepsilon=x-\hat x$\\\midrule
+\texttt{lin} & $x$ \\
+\texttt{rlin}, \texttt{plin} & random map of equal norm; \lin's map on the row 37 positions earlier\\
+\texttt{linxh}, \texttt{clin} & $\hat x$; active codes $f$\\
+\texttt{slin} & positive sub-threshold $z\mathbb 1[0<z\le\theta]$\\
+\texttt{isot}, \texttt{iso} & scalar: $\hat x+\alpha(x-m)$, $\alpha=\mathrm{tr}(W_{\lin})/d$ / scalar ridge\\
+mirror & $z\mathbb 1[-\theta\le z<0]$ (not in the dead zone)\\
+near, far & halves of the dead zone: $z>\theta/2$ / $z\le\theta/2$\\
+random half & a random half of the latents (and its complement)\\\bottomrule
+\end{tabular}\end{table}
 
-\section{Capture depends on depth and model, and is not predicted by fidelity}\label{sec:atlas}
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figs/fig_atlas.pdf}
-\caption{Capture of the rank-8 causal subspace by depth. Gemma~3: people--cities and object tracking fall from $\ge0.9$ to $0.37$--$0.49$ at layer 15 (sparser dictionary); IOI has isolated drops at layers 13 and 17 with the sparser dictionary only. Gemma~2 declines gradually to $0.58$--$0.75$. Values above 1 are overshoot. \todo{regenerate with the final caption and mediated share}}
-\label{fig:atlas}\end{figure}
-\paragraph{Atlas.} Fig.~\ref{fig:atlas}. The Gemma~3 dip contrast (mid-depth vs.\ shallow) is $0.27$ [0.09, 0.37] (task-cluster interval); a denser dictionary raises capture ($+0.09$ Gemma~3, $+0.03$ Gemma~2). Model, recipe and $L_0$ are confounded, so we describe two model$\times$dictionary combinations, not a property of ``Gemma~3''.
-\paragraph{Behaviour.} At Gemma~3 layer 15 the features-only write-back flips 2\% (PC) and 13\% (OT) as many pairs as the true write-back; the depth minimum is the same under logit, probability and flip metrics.
-\paragraph{Fidelity does not locate the loss.} No label-free statistic we measured (FVU, CE increase, relative error, $L_0$, generic-text difference gain, switch counts, linear predictability of the error) adds out-of-block predictive value for capture over a smooth depth trend; within a layer, fidelity orders dictionaries (relative-error $\rho=-0.86$). With 6--13 effective layers the test is underpowered, so the wording is ``not demonstrated''. A dictionary that passes standard checks can still have capture $0.37$--$0.49$.
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Experimental setup. Cells are (layer, task, dictionary) combinations; capture uses 3 DAS seeds per cell.}\label{tab:setup}
+\begin{tabular}{lllllll}\toprule
+model & dictionary & mean $L_0$ & layers & tasks & atlas cells & test pairs/cell\\\midrule
+Gemma 3 1B & Gemma Scope 2, 16k, small $L_0$ & 22 & 0--25 & PC, OT, IOI & 78 & 150 (OT: 150--450)\\
+Gemma 3 1B & Gemma Scope 2, 16k, denser & -- & 0--25 & PC, OT, IOI & 78 & same\\
+Gemma 2 2B & Gemma Scope, 16k & $\approx$80 & even 2--24 & PC, OT, IOI, add-chain & 48 & same\\
+Gemma 2 2B & Gemma Scope, 65k & -- & even 2--24 & PC, OT, IOI, add-chain & 48 & same\\\bottomrule
+\end{tabular}\end{table*}
+
+\section{Capture depends on depth and model, and fidelity does not locate it}\label{sec:atlas}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{figs/fig_atlas.pdf}
+\caption{Capture of the rank-8 causal subspace by layer (mean over 3 DAS seeds; 252 cells). Gemma~3: people--cities and object tracking fall from $\ge0.9$ (layers 0--3) to a minimum at layers 13--17 (0.37--0.39 at layer 15 with the small-$L_0$ dictionary; the denser dictionary, dashed, reaches 0.49--0.61); IOI has isolated drops at layers 13 and 17 with the sparse dictionary only. Gemma~2 declines gradually, with task minima of 0.58--0.75. Values above 1 are overshoot.}
+\label{fig:atlas}\end{figure*}
+\paragraph{Atlas.} \Cref{fig:atlas} (all values in \cref{app:atlas}). The Gemma~3 dip contrast (mid-depth minus shallow) is $0.27$ [0.09, 0.37] (task-cluster interval); a denser dictionary raises capture on Gemma~3 ($+0.09$ [0.07, 0.12] averaged over all 26 layers and three tasks; $+0.14$ over layers 9--22; $+0.10$ to $+0.18$ by task at layers 13--17), and the wider Gemma~2 dictionary raises it by $+0.03$. Model, recipe and $L_0$ are confounded.
+\paragraph{Behaviour.} At Gemma~3 layer 15 the features-only write-back flips 2\% (PC) and 29\% (OT) as many answers as the true write-back (which flips 38\% and 42\% of pairs); the depth minimum is the same under logit, probability and flip metrics.
+\paragraph{Where the loss sits.} Along $U$, let $\cos_U$ be the cosine between the reconstructed and the true difference, $\ell_U$ the ratio of their lengths and $\gamma_U$ the regression gain of one on the other. On Gemma~2, $\cos_U=0.95$--$0.99$, $\ell_U=0.46$--$0.86$ and $\gamma_U=0.65$--$0.92$; capture tracks $\gamma_U$ (Spearman 0.92 over 24 cells, 0.97 over 12). On Gemma~3 object tracking, span-pooled statistics are $\sim\!89\%$ context rows and look fine, but on the \emph{last} row, where the answer is read, $\gamma_U=0.31$ and $\cos_U=0.43$ at layer 15, returning to $0.84$ and $0.97$ at layer 17. At the natural step the reconstructed difference along $U$ is an aligned, shortened copy: scaling it by $s^*=1/\capt$ restores capture 1 (median $s^*\!\cdot\!\capt$ 0.998 and 1.015).
+\paragraph{Fidelity does not locate the loss.} No label-free statistic we measured (fraction of variance unexplained (FVU), cross-entropy (CE) increase when splicing the reconstruction, relative error, $L_0$, generic-text gain, switch counts) adds predictive value for capture over a smooth depth trend (all Spearman intervals, a layer-block bootstrap, span 0; \cref{tab:metrics}); within a layer fidelity orders dictionaries (relative error $\rho=-0.86$). With 6--13 effective layers (layers after removing the depth trend) the test is underpowered, so the conclusion is \emph{not demonstrated}. On Gemma~3 FVU rises monotonically with depth (0.02 to 0.31) while capture recovers after layer 17, and at layer 15 (FVU 0.23, CE $+0.25$ nats) capture is $0.37$--$0.39$.
+\paragraph{The deficit is not answer-specific.} Placebo pairs that differ in answer-irrelevant content have a whole-difference gain close to real pairs' on average (placebo minus real $-0.005$ [$-0.055$, $+0.041$] over 13 Gemma~3 layers), but the sign is layer-dependent (placebo higher by about $0.05$ at layers 3--16, lower by about $0.12$ at layers 17--22; within $0.07$ at 8 of 13 layers), so we claim only that the deficit is not specific to the answer variable, not that the two gains are equal. The loss is also diffuse across pairs. We therefore read capture as a property of how a thresholded code transmits a small step along $U$, not of the task variable's meaning; the task subspace is where we measure it because that is where it changes behaviour.
 
 \section{The loss depends on step size}\label{sec:step}
-For $p\in\{\tfrac14,\tfrac12,1,2\}$ we pass the residual $x_B+p(x_A-x_B)$ through the SAE, write back its component along $U$, and divide by the \emph{true} write-back at the same $p$ (so the model's own non-linearity cancels). Fig.~\ref{fig:step} and Table~\ref{tab:step}.
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figs/fig_stepsize.pdf}
-\caption{Capture against step size $p$ (multiples of the natural difference) for every layer$\times$task cell (grey) and means. Capture rises steeply with $p$ at every layer; a linear shrinkage predicts a flat line. The dip layers sit lower, with the same slope.}
-\label{fig:step}\end{figure}
+For $p\in\{\tfrac14,\tfrac12,1,2\}$ we pass the residual $x_B+p(x_A-x_B)$ through the SAE, write back its component along $U$, and divide by the \emph{true} write-back at the same $p$, so the model's own response cancels in the ratio.
+\begin{figure*}[t]\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_stepsize.pdf}
+\caption{Post hoc ($p\le2$). Capture against step size $p$ for every layer$\times$task cell (grey) and means for the dip layers (orange; Gemma~3 L13/15/17, Gemma~2 L12/18) and the other layers (blue). Capture rises with $p$ in most cells; it is flat or falling at the last layers (Gemma~3 L22, Gemma~2 L24), where the true response saturates. Dip layers sit lower.}
+\label{fig:step}\end{figure*}
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccc}\toprule
+\caption{Post hoc ($p\le2$). Mean capture by step size with layer-cluster percentile intervals (6 and 4 layers; descriptive), and flip capture at $p=1,2$ (undefined at small $p$).}\label{tab:step}
+\scriptsize\begin{tabular}{lcccc}\toprule
  & $p{=}\tfrac14$ & $p{=}1$ & $p{=}2$ & flips $1\to2$\\\midrule
 Gemma 3 (6 layers) & .53 [.46,.62] & .63 [.54,.72] & .86 [.81,.90] & .51 $\to$ 1.02\\
 Gemma 2 (4 layers) & .63 [.58,.69] & .80 [.76,.85] & .90 [.80,.995] & .65 $\to$ 1.03\\\bottomrule
-\end{tabular}
-\caption{Mean capture by step size with layer-cluster 95\% intervals; flip capture at $p{=}1$ and $p{=}2$ (undefined at small $p$, where the true write-back flips nothing).}
-\label{tab:step}\end{table}
-Doubling the step restores $\sim$86--90\% of the logit effect and essentially all flips; the natural step recovers only $\sim$51--65\% of the flips. The rise from $p=\tfrac14$ to $2$ is $+0.33$ [0.21, 0.43] (Gemma 3) and $+0.27$ [0.10, 0.39] (Gemma 2), and is the same at the dip layers (0.39) and at layers 9--11 (0.39); the atlas dip is a shift of one curve, not a separate phenomenon. Late layers (Gemma 3 L22, Gemma 2 L24) show no rise within $p\le2$ because the true response saturates there.
-\paragraph{A caveat on the range.} We pre-registered a comparison of $p=\tfrac14$ with $p=4$. The model's own response to the true write-back is monotone only up to $p\approx2$ (at layer 15 PC it is $.11,.27,.57,.77$ of the clean effect at $p=\tfrac14,\tfrac12,1,2$ and then falls; at layers 17 and 22 it explodes), so ratios at $p\ge4$ are uninterpretable. The $p\le2$ analysis is post hoc. Under the pre-registered rule the dip half passed (9/9 cells) and the ``flat at clean layers'' half failed. A threshold code predicts this shape; any compressive nonlinearity would too, so the result does not isolate the dead zone.
+\end{tabular}\end{table}
+\Cref{fig:step,tab:step}: doubling the step restores on average 86--90\% of the logit effect (per layer 0.73--1.0) and nearly all flips (layer means 0.87--1.13); the natural step recovers 51--65\% of the flips. The rise from $p=\tfrac14$ to $2$ is $+0.33$ [0.21, 0.43] (Gemma~3) and $+0.27$ [0.10, 0.39] (Gemma~2) and is as large at the dip layers (0.39) as at layers 9--11 (0.39), so the atlas dip is mostly a shift of one curve. Late layers show no rise beyond $+0.05$ within $p\le2$.
+\paragraph{Caveats.} We pre-registered a comparison of $p=\tfrac14$ with $p=4$. The model's own response to the true write-back is monotone only up to $p\approx2$ (at layer 15 PC: $.11,.27,.57,.77$ of the clean effect at $p=\tfrac14,\tfrac12,1,2$, then falling; at layers 17 and 22 it explodes), so ratios at $p\ge4$ are uninterpretable and the $p\le2$ analysis is post hoc. A within-distribution check (capture by tertile of the clean effect) is confounded by selection on a term shared with the ratio and is uninformative: top minus bottom is $+0.03$ [$-0.01$, $+0.08$] (Gemma~3) and $+0.02$ [$-0.01$, $+0.04$] (Gemma~2) (\cref{app:extra}). Under the registered rule the dip half passed (9/9 cells) and the ``flat at clean layers'' half failed. At $p=2$ the input is also further from the SAE's training distribution. A constant shrinkage would give a flat curve, but a rising curve is expected under a threshold \emph{and} under other compressive readouts, so the result establishes size dependence, not the dead zone.
 
-\section{What restores capture: the ladder}\label{sec:ladder}
-\paragraph{Identity.} With the ridge penalty $\to0$, \texttt{lin} rebuilds the reconstruction as $x+[\hat x-L(x)]$, $L$ the best affine predictor of $\hat x$ from $x$. It re-inserts part of $x$ by construction, so only the contrasts between readouts are informative.
-\paragraph{Contrasts (change in capture, 54 cells, layer-cluster intervals).}
-\texttt{lin} $+0.29$ [0.25, 0.33]; \texttt{rlin} $0.000$ [$-0.003$, 0.003]; \texttt{plin} $+0.005$ ($\le4\%$ of \texttt{lin}); \texttt{clin} (active codes) $-0.068$ [$-0.091$, $-0.043$]; \texttt{linxh} (reconstruction) $-0.053$ [$-0.073$, $-0.032$]. A random map and a wrong-row map do nothing; maps of what the dictionary keeps make capture \emph{worse}. The repair is also pair-specific: its correlation with the true write-back rises in 15/15 cells, which no common gain can do.
-
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{figs/fig_arms.pdf}
-\caption{Capture of the features-only write-back for each readout (bars: mean over cells; dots: cells). A single scalar re-insertion (\texttt{isot}) does as well as the full linear map, and every band of the encoder pre-activations (sub-threshold, mirror, near, far, random half) recovers most of the loss.}
-\label{fig:arms}\end{figure}
-\paragraph{Controls from the pre-registered box.} Fig.~\ref{fig:arms}. Mean capture on Gemma~3 (9 cells): dictionary alone $.550$, \texttt{lin} $.935$, \texttt{isot} $.963$, \texttt{iso} $.737$, \texttt{slin} $.903$, mirror band $.858$, near half $.732$, far half $.850$, random half $.828/.835$; Gemma~2 (6 cells): $.767$, $1.061$, $1.107$, $.978$, $.925$, $.920$, $.857$, $.881$, $.872/.870$. Flip capture tells the same story (Gemma~3: dictionary $.39$, \texttt{lin} $.87$, \texttt{isot} $.93$).
-\begin{itemize}\setlength\itemsep{0pt}
-\item \textbf{Isotropic account.} For the scalar arms capture is exactly $\capt_{\text{base}}+\alpha$ (the patch adds $\alpha$ times the true write-back), so the question is how large $\alpha$ the linear map delivers along $U$. The pre-registered scalar ridge ($\alpha\approx0.19$) falls short of \texttt{lin} (C1: $+0.198$ [0.14, 0.27] on Gemma~3, $+0.094$ [0.001, 0.17] on Gemma~2), but $\alpha=\mathrm{tr}(W_{\texttt{lin}})/d\approx0.41$ recovers \emph{at least as much} as \texttt{lin}. Along the task subspace the repair is that of a typical direction, consistent with the rank law below.
-\item \textbf{No band specificity.} Pre-registered, slin $\ge2\times$ mirror and near $\ge1.5\times$ far both failed (slin/mirror $=1.14$ and $1.03$; near/far $=0.61$ and $0.80$). Bands are not density-matched (the far half holds $\sim7\times$ more entries; per entry, near is $\sim5\times$ more effective), so this shows specificity is \emph{not established}, not that the dead zone is irrelevant: any $\sim$700--1400 entries of the pre-activations span the relevant space.
-\item \textbf{Rank law.} A rank-$k$ truncation of \texttt{lin} recovers $\approx(k/d)^p$ of its gain, $p=0.73$ [0.62, 0.90] (Gemma~3, $n{=}9$), $1.00$ [0.94, 1.12] (Gemma~2, $n{=}6$); $k\le64$ recovers $<15\%$. Label-free $k\le32$ subspaces (Fisher, sensitivity, variance) equal random ones.
+\section{What restores capture}\label{sec:ladder}
+\paragraph{Contrasts (change in capture, 54 cells; layer-cluster intervals).} \lin\ $+0.29$ [0.25, 0.33]; \texttt{rlin} $0.000$ [$-0.003$, 0.003]; \texttt{plin} $+0.005$ ($\le4\%$ of \lin); \texttt{clin} $-0.068$ [$-0.091$, $-0.043$]; \texttt{linxh} $-0.053$ [$-0.073$, $-0.032$]. A random map and a wrong-row map do nothing; maps of what the dictionary keeps make capture worse. The repair is pair-specific (its correlation with the true write-back rises in 15/15 cells), which a common gain cannot produce. \lin\ buys capture at about 4.4 per nat of CE against 0.3--2 for KL fine-tuning.
+\begin{figure*}[t]\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_arms.pdf}
+\caption{Pre-registered controls (the share table below is post hoc). Capture at the natural step for each readout (bars: mean; dots: cells). One scalar re-insertion (\texttt{isot}) matches the full linear map; every band except the near half also recovers much of the loss on Gemma~3, less on Gemma~2.}
+\label{fig:arms}\end{figure*}
+\paragraph{Pre-registered controls.} \Cref{fig:arms}. Mean capture, Gemma~3 (9 cells): dictionary alone $.550$, \lin\ $.935$, \texttt{isot} $.963$, \texttt{iso} $.737$, \texttt{slin} $.903$, mirror $.858$, near $.732$, far $.850$, random half $.828/.835$. Gemma~2 (6 cells): $.767$, $1.061$, $1.107$, $.978$, $.925$, $.920$, $.857$, $.881$, $.872/.870$. Flip capture agrees (Gemma~3: $.39$, $.87$, $.93$ for dictionary, \lin, \texttt{isot}).
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Share of \lin's gain over the dictionary alone recovered by each readout.}\label{tab:shares}
+\begin{tabular}{lcccccc}\toprule
+ & isot & slin & mirror & far & rand.\ half & near\\\midrule
+Gemma 3 & 1.07 & .92 & .80 & .78 & .72--.74 & .47\\
+Gemma 2 & 1.16 & .54 & .52 & .39 & .35--.36 & .31\\\bottomrule
+\end{tabular}\end{table}
+\begin{itemize}\setlength\itemsep{0pt}\setlength\topsep{1pt}
+\item \textbf{Isotropy.} For the scalar readouts capture is exactly $\capt_{\text{base}}+\alpha$ (the patch adds $\alpha$ times the true write-back). The pre-registered scalar ridge ($\alpha\approx0.19$ on Gemma~3, 0.21 on Gemma~2) falls short of \lin\ (scalar-ridge test C1: $+0.198$ [0.140, 0.273] on Gemma~3; $+0.094$ [0.001, 0.170] on Gemma~2 (5 cells), $+0.083$ over all 6), but $\alpha=\mathrm{tr}(W_{\lin})/d\approx0.41$ (Gemma~3; 0.34 on Gemma~2) recovers at least as much as \lin. The rank law below shows \lin\ is not a uniformly isotropic map on Gemma~3 ($\beta<1$).
+\item \textbf{No band specificity.} Pre-registered: slin $\ge2\times$ mirror and near $\ge1.5\times$ far both failed (slin/mirror $1.14$, $1.03$; near/far $0.61$, $0.80$). The bands are not density-matched (on Gemma~3 the far half holds $\sim7\times$ more entries; near is $\sim5\times$ more effective per entry), so specificity is \emph{not established}. On Gemma~3 every band except near recovers 72--92\% of \lin's gain (\cref{tab:shares}); on Gemma~2 only the scalar \texttt{isot} matches \lin.
+\item \textbf{Rank law.} A rank-$k$ truncation of \lin\ recovers $\approx(k/d)^\beta$ of its gain, $\beta=0.73$ [0.62, 0.90] (Gemma~3, $n{=}9$; excludes 1), $1.00$ [0.94, 1.12] (Gemma~2, $n{=}6$); $k=64$ recovers a median 10\% (at most 31\%) on Gemma~3 and 3\% on Gemma~2. Label-free $k\le32$ subspaces equal random ones.
 \end{itemize}
-Across 58 cells $\Delta_{\texttt{lin}}=0.77\,[0.44,1.25]\,\Delta\mathrm{FVU}+0.50\,[0.34,0.77]\,\text{deficit}+0.01$, i.e.\ about half of \texttt{lin} tracks the FVU it removes. Against the \texttt{isot} comparator the remainder is not distinguishable from an isotropic scalar on this box.
+Across 58 cells (54 \lin\ cells plus 4 refusal) $\Delta_{\lin}=0.77\,[0.44,1.25]\,\Delta\mathrm{FVU}+0.50\,[0.34,0.77]\,\text{deficit}+0.01$: \lin's gain loads on both the FVU it removes and the deficit; the deficit-specific part is not distinguishable from an isotropic scalar on this box.
 
 \section{A regression-dilution account}\label{sec:theory}
-Let $\hat x=D\,f(x)$ with $f=z\,\mathbb 1[z>\theta]$ and small shifts $\delta$ along $U$ with locally Gaussian pre-activations.
-\textbf{(1) Dilution.} By Stein's lemma $\mathbb E[\hat x(x+\delta)-\hat x(x)]=B\delta$ with $B=\mathrm{Cov}(\hat x,x)\Sigma^{-1}$, so the along-$U$ gain is a regression slope $R^2_U<1$. If $\hat x\approx\mathbb E[x\mid\text{codes}]$ then regressing $x$ on $\hat x$ has slope 1, so \emph{no gain on $\hat x$ can help}, as observed.
-\textbf{(2) Jump law.} Per feature the expected gain is $\Phi(u)+\tau\varphi(u)$ ($u=(\mu-\theta)/\sigma$ standardised distance, $\tau$ the jump height in units of $\sigma$): below threshold the gain is the (inflated) false-positive rate, and it grows with the shift size; differences are switch-dominated (observed share $0.83$--$1.0$). This predicts attenuation that falls with step size, the shape of Fig.~\ref{fig:step}; linear dilution alone predicts a flat curve.
-\textbf{(3) Repairs.} A ridge on a function of the codes or $\hat x$ multiplies the along-$U$ gain by $(1+s)$ with $s<0$ (winner's-curse slope), explaining \texttt{clin}/\texttt{linxh}; a ridge on $x$ restores gain in proportion to the directions it spans, giving $(k/d)^p$.
-\paragraph{What the theory does not explain.} Depth dependence of the dense encoder--decoder map (the ratio $\gamma_{\text{whole}}/\gamma_{\text{no thr.}}$ is flat while capture falls from 1.0 to 0.68 on Gemma~3); the ordering of cells by the along-$U$ gain (Spearman 0.34, CI spanning 0); and the Gemma~3 dip itself. The titration ($p\le2$) agrees with Prop.~2 but a compressive readout gives the same shape. A 96-d Gaussian toy reproduces all of (1)--(3), so we present the account as a general property of thresholded codes, shown on production dictionaries, not as a surprise about JumpReLU.
-\paragraph{Dictionary-level scale statistics.} On the five box dictionaries, the number of latents with $0<z\le\theta$ per token is $1411/1233/842$ at Gemma~3 L13/15/17 against $875/497$ at Gemma~2 L12/18, with $L_0\approx22$ vs $\approx80$: the sparser dictionary hides $\sim$65$\times$ (Gemma~3) vs $\sim$7--10$\times$ (Gemma~2) as many positive pre-activations as it keeps. This is descriptive (five dictionaries). \todo{P68/P69: per-layer statistics on all 38 layers and the candidate label-free locator $\alpha_{\text{isot}}=\mathrm{tr}(W_{\texttt{lin}})/d$ against the atlas}
+This section is a heuristic, not a theorem; the derivations are in \cref{app:theory}. Let $\hat x=W_d f(x)+b_d$ with $f=z\mathbb 1[z>\theta]$ and small shifts $\delta$ along $U$, with locally Gaussian pre-activations.
+\textbf{(1) Dilution.} By Stein's lemma $\mathbb E[\hat x(x+\delta)-\hat x(x)]=G\delta$ with $G=\mathrm{Cov}(\hat x,x)\Sigma^{-1}$, a regression slope below 1 along $U$ (cf.\ the regression-dilution discussion of \citealp{wright2024suppression}). If $\hat x\approx\mathbb E[x\mid\text{codes}]$, regressing $x$ on $\hat x$ has slope 1, so no gain on $\hat x$ can help, as observed.
+\textbf{(2) Jump law.} Per feature the expected gain is $\Phi(u)+\tau\varphi(u)$ ($u=(\mu-\theta)/\sigma$, $\tau$ the jump height in units of $\sigma$): below threshold it is the false-positive rate, rising with step size, and differences are switch-dominated (observed share 0.83--1.0). This is consistent with attenuation that falls with step size.
+\textbf{(3) Repairs.} A ridge on a function of the codes or $\hat x$ multiplies the along-$U$ gain by $(1+s)$ with $s<0$ (winner's-curse slope), explaining \texttt{clin}/\texttt{linxh}; a ridge on $x$ restores gain in proportion to the directions spanned, giving $(k/d)^\beta$.
+\paragraph{What it does not explain.} The depth dependence of the encoder--decoder map (the ratio $\gamma_{\text{whole}}/\gamma_{\text{no thr.}}$ is flat, 0.45--0.57, over layers 0--10 of Gemma~3 while capture falls from 1.0 to 0.57); the ordering of cells by along-$U$ gain (Spearman 0.34, interval spanning 0); and the Gemma~3 dip itself. A Gaussian toy reproduces the sign of (1)--(3) but not the size of the step-size effect (\cref{app:theory}), so we present it as a general property of thresholded codes, consistent with production dictionaries, not as a JumpReLU-specific surprise. Dictionary statistics are descriptive: latents with $0<z\le\theta$ per token are 1411/1233/842 at Gemma~3 L13/15/17 ($36$--$65\times$ the active count) against 875/497 at Gemma~2 L12/18 ($7$--$10\times$).
 
 \section{Negative results}\label{sec:neg}
-Scalar, per-axis and matrix gains \emph{lower} capture ($-0.025$ [$-0.028$, $-0.021$], $-0.044$, $-0.062$), as expected if $\hat x\approx\mathbb E[x\mid\text{codes}]$. KL+MSE fine-tuning moves capture by $+0.02$ to $+0.05$ (replicate floor 0.031; one cell $+0.22$) at $-27\%$ CE; MSE-only does nothing; our difference-aware loss makes dictionaries worse. Label-free $k\le32$ subspaces are equivalent to random.
+Scalar, per-axis and matrix gains lower capture ($-0.025$ [$-0.028$, $-0.021$], $-0.044$, $-0.062$), as expected if $\hat x\approx\mathbb E[x\mid\text{codes}]$. On Gemma~2, KL+MSE fine-tuning moves capture by $+0.02$ to $+0.05$ (replicate floor 0.031; one cell $+0.22$) at $-27\%$ CE; MSE-only does nothing; our difference-aware loss makes dictionaries worse. Label-free $k\le32$ subspaces (Fisher, sensitivity, variance) equal random ones. PCA at equal rank reproduces the Gemma~3 drop but not the late recovery (not fidelity-matched).
 
 \section{Related work}
-\paragraph{SAE error and shrinkage.} \citet{engels2025dark} show SAE error is large and partly linearly predictable from $x$ (their $\mathrm{Sae}(x)+\text{LinearError}(x)$ is the estimator class of our \texttt{lin}); they measure cross-entropy, not a causal variable. \citet{gurnee2024pathological} and \citet{wright2024suppression} study norm and feature-suppression shrinkage under L1 training; gated and JumpReLU SAEs address magnitude shrinkage of active latents \citep{rajamanoharan2024gated,rajamanoharan2024jumping}; TopK variants carry an implicit threshold \citep{gao2024scaling,bussmann2024batchtopk}. Our object is different: attenuation of small \emph{differences along a causal subspace}, with a step-size curve.
-\paragraph{Causal evaluation of SAEs and subspaces.} Interchange interventions and DAS \citep{geiger2023das} underlie causal evaluations; \citet{makelov2024subspace} warn that subspace patches can act through dormant pathways, which is why we report capture of the \emph{DAS-subspace effect} and its seed stability, not of the variable's representation. \todo{add SAEBench / MIB comparisons after verifying}
-\paragraph{Skips and other repairs.} Skip transcoders add an affine skip from the input \citep{paulo2025transcoders}; Gemma Scope~2 ships them. We do not propose a repair; we show which readouts restore causal capture and that the repair is isotropic. Crosscoder work on sparsity artifacts \citep{minder2025crosscoders} and Matryoshka training \citep{bussmann2025matryoshka} (Gemma Scope~2 is Matryoshka-trained, confounded with model here) are adjacent.
+\paragraph{SAE error and shrinkage.} \citet{engels2025dark} show SAE error is large and partly linearly predictable from $x$ (their linear-error estimator is our \lin) but that the nonlinear part drives the cross-entropy increase; we measure a causal variable and find the linear-from-$x$ part restores it, a different quantity. \citet{gurnee2024pathological} shows reconstruction error is more damaging than norm-matched noise and not explained by norm shrinkage. \citet{wright2024suppression} study feature suppression in L1 SAEs and relate fine-tuning to regression dilution; our dilution account concerns a different object, the slope of $\hat x$ on $x$ along a causal subspace, and adds the thresholded step-size law. Gated, JumpReLU, TopK and BatchTopK variants reduce magnitude shrinkage of active latents \citep{rajamanoharan2024gated,rajamanoharan2024jumping,gao2024scaling,bussmann2024batchtopk}.
+\paragraph{Intervention strength.} Strength is a known confound in SAE interventions. \citet{zhang2026strength} show that comparing patches across SAE codes requires a strength control (norm matching or KL calibration) and patch feature-group differences on top of the native residual. \citet{guo2026discovery} show first-order intervention attribution tracks small steering steps and breaks down at larger ones, with the JumpReLU threshold entering through the edit, and \citet{li2026margin} show that top-$k$ selection changes depend on the scaling factor. These works study the effect of an edit; we study what a \emph{reconstruction write-back} does to a small causal difference along a DAS subspace, and show a step-size curve with a thresholded onset that ridge-on-$x$ and isotropic readouts remove. Error-preserving patches \citep{hoang2026fega} avoid the issue by re-adding the original error; our full write-back readout does not.
+\paragraph{Causal evaluation.} Interchange interventions and DAS \citep{geiger2023das} underlie MIB \citep{mueller2025mib}; SAEBench \citep{karvonen2025saebench} and \citet{makelov2025principled} evaluate SAEs by proxy and supervised criteria; \citet{makelov2024subspace} warn that subspace patches can act through dormant pathways, so we report capture of the \emph{DAS-subspace effect} and its seed stability.
+\paragraph{Skips and other dictionaries.} Skip transcoders add an affine skip from MLP input to output \citep{paulo2025transcoders}; Gemma Scope~2 ships transcoders and Matryoshka-trained residual SAEs \citep{bussmann2025matryoshka,mcdougall2025gemmascope2}. Our residual SAEs have no skip and we do not propose one: \texttt{isot} is the readout a skip would add, so the isotropy result is expected rather than surprising. Crosscoders \citep{minder2025crosscoders} are adjacent.
 
-\section{Limitations}
-(i) One dictionary family per model; model, recipe and sparsity are confounded. (ii) DAS subspaces are partial mediators (0.5--0.7), so capture is the capture of an effect. (iii) Depth statistics rest on 6--13 effective layers and are descriptive. (iv) The repairs are not sparse dictionaries and no downstream use is shown. (v) About 438 add-on cells were analysed post hoc; the primary contrasts were declared in advance (Bonferroni over four) and the $p\le2$ titration restriction is post hoc. (vi) The pre-registered box failed two of its four rules and the band-density control was not matched. (vii) Two small models. (viii) Not done: a second dictionary family, larger models, a downstream demonstration.
+\section{Discussion and limitations}
+\paragraph{Implications.} On Gemma~3 a reconstruction loses about 60\% of a causal effect at mid-depth (capture 0.37--0.39 at FVU 0.23), and more for smaller steps; fidelity scores did not flag where. Studies that patch SAE reconstructions should report step-size-resolved causal checks next to FVU and CE. The scalar re-insertion repairs the readout but is not a sparse dictionary, so we do not recommend it as an interpretability tool.
+\paragraph{Limitations.} (i) One dictionary family per model; model, recipe and $L_0$ are confounded, and we did not test TopK or gated SAEs. (ii) DAS subspaces mediate 0.5--0.7 of the effect. (iii) Depth statistics rest on 6--13 effective layers and are descriptive. (iv) About 380 add-on fits were analysed post hoc; the primary contrasts were declared in advance (Bonferroni over four), the $p\le2$ restriction is post hoc, and of the pre-registered controls only the scalar-ridge test on Gemma~3 and the dip half of the titration rule passed (the band tests and the clean-layer half failed). (v) The theory is a heuristic and the label-free fidelity test is underpowered; whether a label-free statistic such as $\alpha_{\text{isot}}$ predicts capture across layers is not established here. (vi) Two small models; no downstream use of a repair is shown.
 
-\section{Conclusion}
-Replacing $x$ by $\hat x$ loses a size-dependent share of a task's causal variable, invisible to fidelity metrics, deepest at mid-depth on Gemma~3, and recoverable from the encoder's input by an essentially isotropic re-insertion but not from the sparse code. The most useful next steps are a label-free predictor of where this happens \todo{P68/P69} and tests on other dictionary families.
+\section*{Conclusion}
+Replacing $x$ by $\hat x$ loses a step-size-dependent share of a task's causal variable, not shown to be detected by fidelity metrics, deepest at mid-depth on Gemma~3, and recoverable from the encoder input by an essentially isotropic re-insertion but not from the sparse code. Tests on other dictionary families and a label-free predictor of where this happens are the most useful next steps.
 
-\bibliographystyle{plainnat}
+\section*{Impact Statement}
+This paper evaluates interpretability tooling; we see no direct societal risk. The result that standard fidelity metrics did not locate causal loss argues for caution when SAE reconstructions are used for safety-relevant analyses.
+
+\bibliographystyle{icml2026}
 \bibliography{refs}
+
+\appendix
+\onecolumn
+\input{appendix}
 \end{document}

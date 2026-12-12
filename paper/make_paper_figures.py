@@ -9,14 +9,14 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper" / "figs"
 A = ROOT / "analysis" / "batch7"
-plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6, "pdf.fonttype": 42})
+plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6, "pdf.fonttype": 42})
 BLUE, ORANGE, GREY = "#0072B2", "#D55E00", "#7f7f7f"
 
 # ---- Fig: capture vs step size (p <= 2)
 t = pd.read_csv(A / "titration_le2_cells.csv")
 ps = [0.25, 0.5, 1, 2]
 cols = ["cap_25", "cap_50", "cap_100", "cap_200"]
-fig, axs = plt.subplots(1, 2, figsize=(6.4, 2.4), sharey=True)
+fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.5), sharey=True)
 for ax, (m, name) in zip(axs, (("g3", "Gemma 3 1B (small L0)"), ("g2", "Gemma 2 2B (16k)"))):
     s = t[t.model == m]
     for (task, layer), g in s.groupby(["task", "layer"]):
@@ -27,15 +27,15 @@ for ax, (m, name) in zip(axs, (("g3", "Gemma 3 1B (small L0)"), ("g2", "Gemma 2 
     ax.plot(ps, dip[cols].mean().values, color=ORANGE, lw=2, marker="o", ms=3.5, label="dip / mid layers (mean)")
     ax.axhline(1, color="k", lw=0.5, ls=":")
     ax.set_xscale("log", base=2); ax.set_xticks(ps); ax.set_xticklabels(["1/4", "1/2", "1", "2"])
-    ax.set_xlabel("step size p (multiples of the natural A$-$B difference)"); ax.set_title(name, fontsize=8)
+    ax.set_xlabel("step size $p$ (multiples of the natural difference)"); ax.set_title(name, fontsize=8)
 axs[0].set_ylabel("capture"); axs[0].legend(frameon=False, fontsize=7, loc="lower right"); axs[0].set_ylim(0, 1.15)
 fig.tight_layout(); fig.savefig(OUT / "fig_stepsize.pdf"); plt.close(fig)
 
 # ---- Fig: repair arms
 c = pd.read_csv(A / "arms_cells.csv")
-arms = [("base", "dictionary\nalone"), ("lin", "lin\n(ridge on x)"), ("isot", "isot\n(one scalar)"), ("iso", "iso\n(scalar ridge)"), ("slin", "slin\n(sub-thr.)"),
-        ("mslin", "mirror\nband"), ("nrslin", "near\nhalf"), ("fslin", "far\nhalf"), ("hslin", "random\nhalf")]
-fig, axs = plt.subplots(1, 2, figsize=(6.6, 2.5), sharey=True)
+arms = [("base", "dict.\nalone"), ("lin", "lin"), ("isot", "isot"), ("iso", "iso"), ("slin", "slin"),
+        ("mslin", "mirror"), ("nrslin", "near"), ("fslin", "far"), ("hslin", "rand.\nhalf")]
+fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
 for ax, (m, name) in zip(axs, (("g3", "Gemma 3 (9 cells)"), ("g2", "Gemma 2 (6 cells)"))):
     s = c[c.model == m]
     x = np.arange(len(arms))
@@ -43,8 +43,24 @@ for ax, (m, name) in zip(axs, (("g3", "Gemma 3 (9 cells)"), ("g2", "Gemma 2 (6 c
     for i, (a, _) in enumerate(arms):
         ax.plot(np.full(len(s), i) + np.linspace(-0.2, 0.2, len(s)), s[a].values, ".", color="k", ms=2.5, alpha=0.6)
     ax.axhline(1, color="k", lw=0.5, ls=":")
-    ax.set_xticks(x); ax.set_xticklabels([l for _, l in arms], fontsize=6)
+    ax.set_xticks(x); ax.set_xticklabels([l for _, l in arms], fontsize=6.5)
     ax.set_title(name, fontsize=8)
 axs[0].set_ylabel("capture"); axs[0].set_ylim(0, 1.3)
 fig.tight_layout(); fig.savefig(OUT / "fig_arms.pdf"); plt.close(fig)
+# ---- Fig: atlas (capture by depth), regenerated from paper_artifacts/tables/T01_atlas.csv
+T = pd.read_csv(ROOT / "paper_artifacts" / "tables" / "T01_atlas.csv")
+fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+tcol = {"people_cities": "#0072B2", "entity_track": "#D55E00", "ioi_control": "#009E73", "add_chain": "#CC79A7"}
+tname = {"people_cities": "people-cities", "entity_track": "object tracking", "ioi_control": "IOI", "add_chain": "add-chain"}
+for ax, (m, dsel, title) in zip(axs, (("gemma3-1b", ["small L0", "big L0"], "Gemma 3 1B (Gemma Scope 2)"), ("gemma2-2b", ["16k"], "Gemma 2 2B (Gemma Scope, 16k)"))):
+    for task, col in tcol.items():
+        for k, d in enumerate(dsel):
+            g = T[(T.model == m) & (T.task == task) & (T.dictionary == d)].groupby("layer").capture.mean()
+            if len(g):
+                ax.plot(g.index, g.values, color=col, lw=1.6 if k == 0 else 1.0, ls="-" if k == 0 else "--", alpha=1 if k == 0 else 0.6,
+                        label=(tname[task] if k == 0 else None))
+    ax.axhline(1, color="k", lw=0.5, ls=":"); ax.set_xlabel("layer"); ax.set_title(title, fontsize=9)
+axs[0].set_ylabel("capture"); axs[0].legend(frameon=False, fontsize=7, loc="lower left"); axs[1].legend(frameon=False, fontsize=7, loc="lower left"); axs[0].set_ylim(0, 1.3)
+axs[0].text(0.98, 0.04, "solid: small $L_0$; dashed: big $L_0$", transform=axs[0].transAxes, ha="right", fontsize=6.5)
+fig.tight_layout(); fig.savefig(OUT / "fig_atlas.pdf"); plt.close(fig)
 print("wrote", sorted(p.name for p in OUT.glob("*.pdf")))

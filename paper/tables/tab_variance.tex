@@ -1,0 +1,22 @@
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrr}
+\caption{Share of cell variance in capture explained by each factor (descriptive; df-adjusted $\omega^2$ is smaller for layer: 0.48 Gemma 3, 0.39 Gemma 2).}\label{tab:variance}\\
+\toprule
+term & gemma3-1b (P20) & gemma2-2b (P21) \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\small\textit{(continued)}}\\
+\toprule
+term & gemma3-1b (P20) & gemma2-2b (P21) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+layer & 0.566 & 0.470 \\
+task & 0.056 & 0.210 \\
+dictionary & 0.099 & 0.038 \\
+layer+task & 0.615 & 0.670 \\
+layer x task & 0.838 & 0.926 \\
+\end{longtable}
+\normalsize

@@ -1,0 +1,9 @@
+
+=== attempt 1 2026-12-13 05:09:41 slots=['1']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch8/P71.yaml --profile server --stage 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:45,  2.72it/s]Loading weights:  17%|█▋        | 49/288 [00:01<00:06, 35.87it/s]Loading weights:  20%|██        | 58/288 [00:02<00:09, 25.29it/s]Loading weights:  28%|██▊       | 80/288 [00:03<00:08, 23.85it/s]Loading weights:  32%|███▏      | 92/288 [00:03<00:07, 26.32it/s]Loading weights:  39%|███▉      | 113/288 [00:03<00:05, 32.62it/s]Loading weights:  41%|████      | 117/288 [00:05<00:11, 14.63it/s]Loading weights:  44%|████▍     | 126/288 [00:05<00:09, 17.69it/s]Loading weights:  62%|██████▏   | 179/288 [00:05<00:02, 48.75it/s]Loading weights:  74%|███████▎  | 212/288 [00:06<00:01, 71.09it/s]Loading weights:  85%|████████▌ | 245/288 [00:06<00:00, 96.68it/s]Loading weights:  97%|█████████▋| 279/288 [00:06<00:00, 122.92it/s]Loading weights: 100%|██████████| 288/288 [00:06<00:00, 46.03it/s] 
+2026-12-13 05:10:03,115 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-13 05:10:03,372 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-13 05:10:03,623 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-13 05:10:05,853 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-13 05:10:36,047 INFO P71 -> /home2/prakhar2218/PRISM/runs/P71/363da8f4affb (stage1_complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

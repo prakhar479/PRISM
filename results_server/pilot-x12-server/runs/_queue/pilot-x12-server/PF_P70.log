@@ -1,0 +1,30 @@
+
+=== attempt 1 2026-12-13 08:07:20 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch8/P70.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-13 08:07:27,421 INFO PF: 15 dictionaries to do, 0 done
+2026-12-13 08:07:39,260 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:55<4:24:45, 55.35s/it]Loading weights: 100%|██████████| 288/288 [00:55<00:00,  5.20it/s]
+2026-12-13 08:08:36,049 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-13 08:08:36,326 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-13 08:08:36,577 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-13 08:08:36,827 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-13 08:08:37,067 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-13 08:08:37,312 INFO HTTP Request: GET https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-13 08:08:37,552 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-13 08:08:39,177 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-13 08:09:52,615 INFO L12_sb_standard_16k_L12_l054: CE delta 0.3875, recovered(mean) 0.9520, FVU 0.3253, L0 54.3 (51s)
+2026-12-13 08:10:45,566 INFO L12_sb_standard_16k_L12_l0106: CE delta 0.2235, recovered(mean) 0.9723, FVU 0.2801, L0 104.7 (52s)
+2026-12-13 08:11:39,067 INFO L12_sb_topk_16k_L12_l040: CE delta 0.1828, recovered(mean) 0.9773, FVU 0.2741, L0 40.0 (53s)
+2026-12-13 08:12:33,105 INFO L12_sb_topk_16k_L12_l080: CE delta 0.1099, recovered(mean) 0.9864, FVU 0.2299, L0 80.0 (53s)
+2026-12-13 08:13:28,057 INFO L12_sb_batchtopk_16k_L12_l040: CE delta 0.1651, recovered(mean) 0.9795, FVU 0.2701, L0 39.9 (54s)
+2026-12-13 08:14:23,610 INFO L12_sb_batchtopk_16k_L12_l080: CE delta 0.1022, recovered(mean) 0.9873, FVU 0.2267, L0 79.7 (55s)
+2026-12-13 08:15:18,304 INFO L12_sb_jumprelu_16k_L12_l040: CE delta 0.1715, recovered(mean) 0.9787, FVU 0.2765, L0 41.0 (54s)
+2026-12-13 08:16:13,023 INFO L12_sb_jumprelu_16k_L12_l080: CE delta 0.1037, recovered(mean) 0.9871, FVU 0.2280, L0 81.7 (54s)
+2026-12-13 08:17:08,741 INFO L12_sb_gated_16k_L12_l051: CE delta 0.1620, recovered(mean) 0.9799, FVU 0.2665, L0 51.6 (55s)
+2026-12-13 08:18:04,004 INFO L12_sb_gated_16k_L12_l083: CE delta 0.1075, recovered(mean) 0.9867, FVU 0.2331, L0 83.6 (55s)
+2026-12-13 08:18:58,834 INFO L12_sb_matryoshka_16k_L12_l040: CE delta 0.1762, recovered(mean) 0.9782, FVU 0.2936, L0 40.2 (54s)
+2026-12-13 08:19:53,794 INFO L12_sb_matryoshka_16k_L12_l080: CE delta 0.1072, recovered(mean) 0.9867, FVU 0.2502, L0 80.3 (54s)
+2026-12-13 08:20:49,247 INFO L12_sb_p_anneal_16k_L12_l054: CE delta 0.2138, recovered(mean) 0.9735, FVU 0.2904, L0 53.5 (55s)
+2026-12-13 08:21:44,796 INFO L12_sb_p_anneal_16k_L12_l083: CE delta 0.1612, recovered(mean) 0.9800, FVU 0.2638, L0 82.6 (55s)
+2026-12-13 08:22:38,170 INFO L12_16k_l082: CE delta 0.1167, recovered(mean) 0.9855, FVU 0.2447, L0 84.5 (53s)
+2026-12-13 08:22:38,962 INFO PF 35ecc8758f59 -> /home2/prakhar2218/PRISM/runs/PF/35ecc8758f59 (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

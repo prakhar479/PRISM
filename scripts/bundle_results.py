@@ -34,7 +34,7 @@ def sha256(p: Path) -> str:
 SCRIPT_EXPS = {"scripts/run_fidelity.py": ("E12", "fidelity_by_language"), "scripts/run_behaviour.py": ("E13", "behaviour_by_language"),
                "scripts/run_dict_fidelity.py": ("PF", "dict_fidelity"), "scripts/train_dictionary.py": ("PD", "trained_dictionary"),
                "scripts/gain_probe.py": ("PG", "gain_probe"), "scripts/run_noise_protocol.py": ("PN", "noise_protocol"),
-               "scripts/threshold_stats.py": ("TS", None)}        # TS manifests carry no config block: matched on exp_id alone
+               "scripts/threshold_stats.py": ("TS", None), "scripts/perturbation_gain.py": ("TS", None), "scripts/toy_sparse_shrinkage.py": ("TY", None)}        # matched on exp_id alone (TS manifests of newer code carry config.name = threshold_stats)
 
 
 def queue_scope(queue_path):
@@ -58,7 +58,7 @@ def collect(prof, tag: str, all_commits: bool, scope=None):
         if m.get("tiny"):
             continue
         if scope is not None:
-            if (m.get("exp_id"), (m.get("config") or {}).get("name")) not in scope:
+            if (m.get("exp_id"), (m.get("config") or {}).get("name")) not in scope and (m.get("exp_id"), None) not in scope:      # (exp, None): any config name
                 print(f"  skipped (not in this queue's scope): {man.parent}  exp_id={m.get('exp_id')} config={(m.get('config') or {}).get('name')}", file=sys.stderr)
                 continue
         elif not all_commits and m["git"]["commit"] != head:

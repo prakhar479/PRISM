@@ -285,3 +285,41 @@ def test_batch8_architecture_configs_and_queue(capsys):
     assert "pilot-x12-server)" in (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
     for p in ("P70", "P71"):
         assert R.main(["--config", str(ROOT / "configs" / "batch8" / f"{p}.yaml"), "--profile", "server", "--dry-run"]) in (0, 2) and json.loads(capsys.readouterr().out)["jobs"]
+
+
+def test_batch9_generality_and_calibration_configs_and_queue(capsys):
+    """P72-P75 (generality + calibration box): L0 dose-response at four depths, architectures at 4k/65k, lin/isot calibration across step sizes; one queue."""
+    from harness import run as R
+    from harness.config import ExpConfig
+    rc = subprocess.run([sys.executable, "scripts/make_batch9_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    cs = {p: ExpConfig.load(ROOT / "configs" / "batch9" / f"{p}.yaml") for p in ("P72", "P73", "P74", "P75", "P76", "P77")}
+    assert len(cs["P73"].cells) == 60 and len(cs["P72"].cells) == 84 and len(cs["P74"].cells) == 54 and len(cs["P75"].cells) == 36
+    assert {cell.sae.addon for cell in cs["P74"].cells} == {None, "lin", "isot"}
+    assert len(cs["P76"].cells) == 18 and len(cs["P77"].cells) == 12 and {cell.sae.addon for cell in cs["P76"].cells} == {None}
+    assert {"feat_A_along_U_s125", "feat_A_along_U_s150", "feat_A_along_U_s200", "feat_A_along_U_s300"} <= set(cs["P76"].directions.conditions) and "feat_A_along_U_s200" not in cs["P74"].directions.conditions
+    assert len({cell.sae.dict for cell in cs["P72"].cells}) == 28
+    for c in cs.values():
+        assert {"feat_A_tit_s25", "feat_A_tit_s200", "full_along_U_s25", "full_along_U_s200"} <= set(c.directions.conditions) and c.directions.random_seeds == 0
+    import yaml
+    q = yaml.safe_load((ROOT / "queue" / "pilot-x13-server.yaml").read_text())
+    ids = [j["id"] for j in q["jobs"]]
+    assert all(d in ids[:i] for i, j in enumerate(q["jobs"]) for d in j.get("depends_on", []))
+    assert all(j in ids for j in ("PGP_P72", "PGP_P73", "PGP_P74", "PGP_P75", "GP_P76", "GP_P77", "P76_fin", "P77_fin"))
+    assert "pilot-x13-server)" in (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
+    assert "TOY" in ids and (ROOT / "scripts" / "toy_sparse_shrinkage.py").exists() and "toy_sparse_shrinkage.py" in (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
+    assert "scripts/toy_sparse_shrinkage.py" in (ROOT / "scripts" / "bundle_results.py").read_text()
+    for p in cs:
+        assert R.main(["--config", str(ROOT / "configs" / "batch9" / f"{p}.yaml"), "--profile", "server", "--dry-run"]) in (0, 2) and json.loads(capsys.readouterr().out)["jobs"]
+
+
+def test_toy_sparse_shrinkage_smoke(tmp_path):
+    """The ground-truth toy runs end to end (tiny config) and writes the columns the analysis reads."""
+    rc = subprocess.run([sys.executable, "scripts/toy_sparse_shrinkage.py", "--smoke", "--out", str(tmp_path), "--workers", "1"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    import pandas as pd
+    d = pd.read_csv(tmp_path / "toy_results.csv")
+    assert {"sae", "pca", "dense_ae"} == set(d.family) and {"standard", "topk", "batchtopk", "jumprelu", "gated", "matryoshka"} <= set(d.arch)
+    assert {"cap_0.0625", "cap_1.0", "cap_16.0", "cap_lin_1.0", "cap_isot_1.0", "stein_gain", "alpha_isot", "fvu", "l0"} <= set(d.columns)
+    pca = d[d.arch == "pca"].iloc[0]
+    assert abs(pca["cap_0.0625"] - pca["cap_16.0"]) < 1e-3          # a linear readout cannot depend on the step size

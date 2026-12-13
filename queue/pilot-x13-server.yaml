@@ -1,0 +1,66 @@
+# GENERALITY + CALIBRATION BOX (batch 9; scripts/make_batch9_configs.py; docs/NEXT_BATCH9_PLAN.md): ONE Slurm job to leave running, 4 x RTX 2080 Ti, ~16-22 h, resumable (rerun the same sbatch line).
+# Stage-3 order (decisive first): P73 -> P72 -> P74 -> P75; every config is finalised and published even if a later one is cut off.
+#   P73  Gemma Scope 16k, layers 6/12/18/24, all five L0 variants, 3 tasks: L0 dose-response at four depths                      (60 cells)
+#   P72  SAEBench architectures x widths 4k and 65k at Gemma 2 layer 12, 3 tasks: does the P70 result hold at other widths     (84 cells)
+#   P74  CALIBRATION DEMO Gemma 3: lin / isot corrected feature-only write-back vs the true one, p = 1/4..2, 6 layers x 3 tasks   (54 cells)
+#   P75  the same on Gemma 2, 4 layers x 3 tasks                                                                                 (36 cells)
+#   P76/P77  GAIN-MATCHED ARM: base cells of P74/P75 with the feature-only write-back scaled 1.25-3x (capture at the label-free scale 1/gamma)           (18 + 12 cells)
+#   PGP  CPU perturbation-gain probe (scripts/perturbation_gain.py) of every dictionary of P72-P75 on generic text; GP: gain on the real pair differences
+#   PF   fidelity (FVU, CE) of every dictionary of P72 and P73
+#   TOY  CPU-only ground-truth toy (scripts/toy_sparse_shrinkage.py, 12 units on 6 CPU cores, about 2-6 h, concurrent with the GPU work): sparse architectures vs PCA / dense-AE controls at matched FVU
+tag: pilot-x13-server
+profile: server
+parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
+jobs:
+  - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x13-server.yaml]}
+  - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all,
+     args: [--queue, queue/pilot-x13-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
+
+  - {id: TOY, kind: script, script: scripts/toy_sparse_shrinkage.py, gpu: none, priority: 1, args: [--config, grid, --workers, "6"], depends_on: [prefetch]}
+
+  - {id: P73_s1, config: configs/batch9/P73.yaml, stage: "1", priority: 10, depends_on: [preflight]}
+  - {id: P72_s1, config: configs/batch9/P72.yaml, stage: "1", priority: 9, depends_on: [P73_s1]}
+  - {id: P75_s1, config: configs/batch9/P75.yaml, stage: "1", priority: 7, depends_on: [P72_s1]}
+  - {id: P74_s1, config: configs/batch9/P74.yaml, stage: "1", priority: 8, depends_on: [P75_s1]}
+  - {id: P76_s1, config: configs/batch9/P76.yaml, stage: "1", priority: 6, depends_on: [P74_s1]}
+  - {id: P77_s1, config: configs/batch9/P77.yaml, stage: "1", priority: 5, depends_on: [P76_s1]}
+
+  - {id: P73_s2, config: configs/batch9/P73.yaml, stage: "2", slices: auto, priority: 10, depends_on: [P73_s1]}
+  - {id: P72_s2, config: configs/batch9/P72.yaml, stage: "2", slices: auto, priority: 9, depends_on: [P72_s1]}
+  - {id: P74_s2, config: configs/batch9/P74.yaml, stage: "2", slices: auto, priority: 8, depends_on: [P74_s1]}
+  - {id: P75_s2, config: configs/batch9/P75.yaml, stage: "2", slices: auto, priority: 7, depends_on: [P75_s1]}
+  - {id: P76_s2, config: configs/batch9/P76.yaml, stage: "2", slices: auto, priority: 6, depends_on: [P76_s1]}
+  - {id: P77_s2, config: configs/batch9/P77.yaml, stage: "2", slices: auto, priority: 5, depends_on: [P77_s1]}
+
+  - {id: P73_s3, config: configs/batch9/P73.yaml, stage: "3", workers: auto, priority: 10, depends_on: [P73_s2]}
+  - {id: P72_s3, config: configs/batch9/P72.yaml, stage: "3", workers: auto, priority: 9, depends_on: [P72_s2, P73_s3]}
+  - {id: P74_s3, config: configs/batch9/P74.yaml, stage: "3", workers: auto, priority: 8, depends_on: [P74_s2, P72_s3]}
+  - {id: P75_s3, config: configs/batch9/P75.yaml, stage: "3", workers: auto, priority: 7, depends_on: [P75_s2, P74_s3]}
+  - {id: P76_s3, config: configs/batch9/P76.yaml, stage: "3", workers: auto, priority: 6, depends_on: [P76_s2, P75_s3]}
+  - {id: P77_s3, config: configs/batch9/P77.yaml, stage: "3", workers: auto, priority: 5, depends_on: [P77_s2, P76_s3]}
+
+  - {id: PGP_P72, kind: script, script: scripts/perturbation_gain.py, gpu: none, priority: 4, args: [--config, configs/batch9/P72.yaml], depends_on: [P72_s1]}
+  - {id: PGP_P73, kind: script, script: scripts/perturbation_gain.py, gpu: none, priority: 4, args: [--config, configs/batch9/P73.yaml], depends_on: [P73_s1]}
+  - {id: PGP_P74, kind: script, script: scripts/perturbation_gain.py, gpu: none, priority: 4, args: [--config, configs/batch9/P74.yaml], depends_on: [P74_s1]}
+  - {id: PGP_P75, kind: script, script: scripts/perturbation_gain.py, gpu: none, priority: 4, args: [--config, configs/batch9/P75.yaml], depends_on: [P75_s1]}
+  - {id: GP_P76, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 4, args: [--config, configs/batch9/P76.yaml], depends_on: [P76_s2]}
+  - {id: GP_P77, kind: script, script: scripts/gain_probe.py, gpu: none, priority: 4, args: [--config, configs/batch9/P77.yaml], depends_on: [P77_s2]}
+
+  - {id: PF_P73, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 8,
+     args: [--config, configs/batch9/P73.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P73_s2]}
+  - {id: PF_P72, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 7,
+     args: [--config, configs/batch9/P72.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P72_s2]}
+
+  - {id: P73_fin, config: configs/batch9/P73.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P73_s3]}
+  - {id: P72_fin, config: configs/batch9/P72.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P72_s3]}
+  - {id: P74_fin, config: configs/batch9/P74.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P74_s3]}
+  - {id: P75_fin, config: configs/batch9/P75.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P75_s3]}
+  - {id: P76_fin, config: configs/batch9/P76.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P76_s3]}
+  - {id: P77_fin, config: configs/batch9/P77.yaml, stage: "3", gpu: none, args: [--finalize-only], depends_on: [P77_s3]}
+
+  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x13-server, --queue, queue/pilot-x13-server.yaml],
+     after_failed: true, depends_on: [P73_fin, P72_fin, P74_fin, P75_fin, P76_fin, P77_fin, PF_P73, PF_P72, TOY, PGP_P72, PGP_P73, PGP_P74, PGP_P75, GP_P76, GP_P77]}
+  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x13-server, --queue, queue/pilot-x13-server.yaml],
+     after_failed: true, depends_on: [bundle]}

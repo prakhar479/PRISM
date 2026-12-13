@@ -1,0 +1,22 @@
+\begin{table}[t]\caption{Gemma~2~2B layer~12, 16k dictionaries from one training suite (plus the Gemma Scope JumpReLU): realised $L_0$ and FVU on generic text; task-mean capture for a quarter, the natural and a double step; change in capture from \lin\ and from the scalar re-insertion (isot). Three tasks, rank-8 DAS subspaces shared by all dictionaries; one dictionary per cell.}\label{tab:arch}
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrcccrr}\toprule
+& $L_0$ & FVU & \multicolumn{3}{c}{capture at step} & \multicolumn{2}{c}{$\Delta$ capture} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Dictionary & & & $\tfrac14$ & 1 & 2 & \lin & isot \\\midrule
+ReLU + L1 & 54 & 0.33 & 0.26 & 0.39 & 0.92 & +0.57 & +0.67 \\
+ReLU + L1 & 105 & 0.28 & 0.35 & 0.53 & 0.96 & +0.46 & +0.55 \\
+TopK & 40 & 0.27 & 0.43 & 0.69 & 0.92 & +0.30 & +0.40 \\
+TopK & 80 & 0.23 & 0.51 & 0.77 & 0.96 & +0.24 & +0.33 \\
+BatchTopK & 40 & 0.27 & 0.43 & 0.70 & 0.98 & +0.30 & +0.40 \\
+BatchTopK & 80 & 0.23 & 0.55 & 0.79 & 0.98 & +0.22 & +0.32 \\
+JumpReLU & 41 & 0.28 & 0.48 & 0.70 & 0.98 & +0.30 & +0.40 \\
+JumpReLU & 82 & 0.23 & 0.56 & 0.79 & 0.98 & +0.23 & +0.32 \\
+JumpReLU (Gemma Scope) & 84 & 0.24 & 0.57 & 0.80 & 0.98 & +0.24 & +0.33 \\
+Gated & 52 & 0.27 & 0.56 & 0.73 & 0.98 & +0.29 & +0.38 \\
+Gated & 84 & 0.23 & 0.58 & 0.79 & 0.98 & +0.24 & +0.32 \\
+Matryoshka & 40 & 0.29 & 0.44 & 0.71 & 0.98 & +0.29 & +0.40 \\
+Matryoshka & 80 & 0.25 & 0.58 & 0.78 & 0.98 & +0.22 & +0.33 \\
+P-anneal & 53 & 0.29 & 0.40 & 0.69 & 0.97 & +0.33 & +0.42 \\
+P-anneal & 83 & 0.26 & 0.45 & 0.74 & 0.98 & +0.29 & +0.38 \\
+\bottomrule\end{tabular}\end{table}

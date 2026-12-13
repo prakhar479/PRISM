@@ -148,4 +148,9 @@ def test_threshold_stats_runs_are_collected_by_the_queue_scope(tmp_path):
     r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "HL_RUNS_ROOT": str(src)}, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert r.stdout.startswith("1 ") and "runs/TS/a6152dd0f013/threshold_stats.csv" in r.stdout
+    # newer manifests carry a config block (name threshold_stats): still collected (box x12 published TS_P70's 92 CPU-minutes as nothing)
+    m = json.loads((d / "manifest.json").read_text()); m["config"] = {"name": "threshold_stats"}; (d / "manifest.json").write_text(json.dumps(m))
+    r = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env={**os.environ, "HL_RUNS_ROOT": str(src)}, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert r.stdout.startswith("1 "), r.stdout
     assert b"TS" in open(ROOT / "scripts" / "bundle_results.py", "rb").read() and '"scripts/threshold_stats.py": ("TS", None)' in (ROOT / "scripts" / "bundle_results.py").read_text()

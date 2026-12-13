@@ -571,6 +571,25 @@ def test_threshold_stats_core():
     assert TS.stats_for(lo, Xh, torch.device("cpu"))["kurt_med"] > a["kurt_med"] + 1
 
 
+def test_perturbation_gain_core():
+    """gain_for: a lossless +/-I dictionary has gain 1 at every step; a dictionary that keeps half the directions has gain ~1/2 on isotropic steps; a threshold makes the gain depend on the step size."""
+    import torch
+    import perturbation_gain as PG
+    from harness import dicts as Dct
+    g = torch.Generator().manual_seed(0)
+    X = torch.randn(500, 16, generator=g)
+    eye = torch.eye(16)
+    full = Dct.Dictionary(torch.cat([eye, -eye]), torch.zeros(32), torch.zeros(32), torch.cat([eye, -eye]), torch.zeros(16), "16k", 0, kind="jumprelu")
+    st = PG.gain_for(full, X, rhos=(0.1, 1.0))
+    assert all(abs(st[f"gamma_{k}_{r}"] - 1) < 1e-4 for k in ("iso", "diff") for r in (0.1, 1.0)), st
+    half = Dct.Dictionary(torch.cat([eye[:8], -eye[:8]]), torch.zeros(16), torch.zeros(16), torch.cat([eye[:8], -eye[:8]]), torch.zeros(16), "16k", 0, kind="jumprelu")
+    sh = PG.gain_for(half, X, rhos=(0.1,))
+    assert 0.4 < sh["gamma_iso_0.1"] < 0.6, sh
+    thr = Dct.Dictionary(torch.cat([eye, -eye]), torch.zeros(32), torch.full((32,), 1.0), torch.cat([eye, -eye]), torch.zeros(16), "16k", 0, kind="jumprelu")
+    s2 = PG.gain_for(thr, X, rhos=(0.03, 1.0))
+    assert abs(s2["gamma_iso_0.03"] - 1) > 0.05 and abs(s2["gamma_iso_0.03"] - s2["gamma_iso_1.0"]) > 0.05          # a threshold makes the gain depend on the step (jump law: it can exceed 1 near a jump)
+
+
 def test_titration_end_to_end_on_the_tiny_model(tmp_path):
     """feat_A_tit_s<p> and full_along_U_s<p> run through stage 3 (the interpolated residual is decomposed by the cell's dictionary)."""
     from harness import run as R

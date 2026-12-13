@@ -273,6 +273,16 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 2 "$R configs/batch6/P61.yaml --only-sae task=add_chain,layer=18" &
       lane 3 "$R configs/batch6/P63.yaml --only-sae task=add_chain,layer=18,addon=lin --only-sae task=add_chain,layer=18,addon=rlin --only-sae task=add_chain,layer=18,addon=linr256" &
       wait ;;
+    pilot-x13-server)          # generality + calibration box: one cell per config path
+      lane 0 "$R configs/batch9/P73.yaml --only-sae task=people_cities,layer=18,l0=40 --only-sae task=add_chain,layer=6,l0=70" \
+             "CUDA_VISIBLE_DEVICES= $H scripts/perturbation_gain.py --config configs/batch9/P73.yaml --smoke --rows 200 --only-sae task=people_cities,layer=18,l0=40" \
+             "$R configs/batch9/P76.yaml --only-sae task=people_cities,layer=15" "CUDA_VISIBLE_DEVICES= $H scripts/gain_probe.py --config configs/batch9/P76.yaml --smoke --only-sae task=people_cities,layer=15" &
+      lane 1 "$R configs/batch9/P72.yaml --only-sae task=people_cities,dict=sb_topk_4k_L12_l040 --only-sae task=add_chain,dict=sb_gated_65k_L12_t2" &
+      lane 2 "$R configs/batch9/P74.yaml --only-sae task=people_cities,layer=15,addon=NONE --only-sae task=people_cities,layer=15,addon=isot --only-sae task=people_cities,layer=15,addon=lin" &
+      lane 3 "CUDA_VISIBLE_DEVICES= $H scripts/toy_sparse_shrinkage.py --smoke --out $SMK/toy --workers 1" \
+             "$R configs/batch9/P75.yaml --only-sae task=add_chain,layer=18,addon=NONE --only-sae task=add_chain,layer=18,addon=isot" \
+             "$PF --config configs/batch9/P72.yaml --only-sae task=people_cities,dict=sb_topk_4k_L12_l040 --eval-set generic/pile10k_100x128.json --diff-pairs 4" &
+      wait ;;
     pilot-x12-server)          # architecture box: one dictionary per architecture, plain + ladder + titration
       lane 0 "$R configs/batch8/P70.yaml --only-sae task=people_cities,dict=sb_standard_16k_L12_l054 --only-sae task=people_cities,dict=sb_topk_16k_L12_l040 --only-sae task=people_cities,dict=sb_jumprelu_16k_L12_l040" &
       lane 1 "$R configs/batch8/P70.yaml --only-sae task=add_chain,dict=sb_batchtopk_16k_L12_l080 --only-sae task=add_chain,dict=sb_gated_16k_L12_l083 --only-sae task=add_chain,dict=sb_matryoshka_16k_L12_l040" &

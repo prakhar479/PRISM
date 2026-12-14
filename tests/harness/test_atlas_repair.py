@@ -741,3 +741,29 @@ def test_stein_along_u_gains_on_a_linear_shrinking_map():
     U = torch.linalg.qr(torch.randn(12, 3, generator=g))[0]
     r = SU.along_u_gains(Half(), x, [U], 1.0, lam=1e-6)
     assert abs(r["beta_proj"] - 0.5) < 1e-3 and abs(r["stein_U"] - 0.5) < 1e-2 and abs(r["fd_1.0"] - 0.5) < 1e-3
+
+
+def test_oom_in_a_cell_skips_it_and_finalize_agrees(tmp_path, monkeypatch):
+    """An accelerator OOM that the budget backoff cannot absorb skips the cell (marker + checks record) instead of crashing the worker; --finalize-only then also skips it."""
+    from harness import device as dv
+    from harness import run as R
+    cfg = _tiny_cfg(tmp_path, "P79", name="P79_oom")
+    d = yaml.safe_load(cfg.read_text())
+    d["cells"] = [d["cells"][0], {**d["cells"][0], "layer": 2, "sae": {"width": "16k", "l0": 53, "rule": "explicit"}}]            # the second cell keeps the run (and the finalize) non-empty
+    cfg.write_text(yaml.safe_dump(d))
+    orig = R.Runner.materialize
+
+    def boom(self, sp, test, bun, cell, donors):
+        if cell.layer == 1:
+            raise dv.FakeOOM("CUDA out of memory (test)")
+        return orig(self, sp, test, bun, cell, donors)
+    monkeypatch.setattr(R.Runner, "materialize", boom)
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
+    import glob
+    marks = glob.glob(str(ROOT / "tests" / "_tiny_runs" / "**" / "*.oom"), recursive=True)
+    assert marks, "no .oom marker written"
+    monkeypatch.setattr(R.Runner, "materialize", orig)
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0      # the marker keeps the cell skipped
+    import os
+    for m in marks:
+        os.remove(m)

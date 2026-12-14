@@ -8,6 +8,9 @@ jobs:
   - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x14-server.yaml]}
   - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all, args: [--queue, queue/pilot-x14-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}
 
+  - {id: NAT_BUILD, kind: script, script: scripts/build_natural_sets.py, gpu: none, priority: 130, args: [--all], depends_on: [prefetch]}
+  - {id: T_klft_L12, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 118, args: [--mode, klft, --layer, "12", --width, 16k, --name, klft_L12_16k, --epochs, "1"], depends_on: [preflight]}
+  - {id: T_klft_L18, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 118, args: [--mode, klft, --layer, "18", --width, 16k, --name, klft_L18_16k, --epochs, "1"], depends_on: [preflight]}
   - {id: T_skip_L12, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 120, args: [--mode, skipft, --layer, "12", --width, 16k, --name, skipft_L12_16k, --epochs, "1"], depends_on: [preflight]}
   - {id: T_skip_L18, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 120, args: [--mode, skipft, --layer, "18", --width, 16k, --name, skipft_L18_16k, --epochs, "1"], depends_on: [preflight]}
   - {id: T_topk40, kind: script, script: scripts/train_topk_seeds.py, gpu: one, priority: 119, args: [--layer, "12", --width, 16k, --ks, "40", --seeds, "0,1,2", --prefix, topkscr], depends_on: [preflight]}
@@ -15,12 +18,12 @@ jobs:
 
   - {id: P79_s1, config: configs/batch10/P79.yaml, stage: "1", priority: 100, depends_on: [preflight]}
   - {id: P81_s1, config: configs/batch10/P81.yaml, stage: "1", priority: 99, depends_on: [preflight, P79_s1]}
-  - {id: P82_s1, config: configs/batch10/P82.yaml, stage: "1", priority: 98, depends_on: [preflight, P81_s1]}
+  - {id: P82_s1, config: configs/batch10/P82.yaml, stage: "1", priority: 98, depends_on: [preflight, NAT_BUILD, P81_s1]}
   - {id: P84_s1, config: configs/batch10/P84.yaml, stage: "1", priority: 97, depends_on: [preflight, T_topk40, T_topk80, P82_s1]}
-  - {id: P85_s1, config: configs/batch10/P85.yaml, stage: "1", priority: 96, depends_on: [preflight, T_skip_L12, T_skip_L18, P84_s1]}
+  - {id: P85_s1, config: configs/batch10/P85.yaml, stage: "1", priority: 96, depends_on: [preflight, T_skip_L12, T_skip_L18, T_klft_L12, T_klft_L18, P84_s1]}
   - {id: P78_s1, config: configs/batch10/P78.yaml, stage: "1", priority: 95, depends_on: [preflight]}
   - {id: P80_s1, config: configs/batch10/P80.yaml, stage: "1", priority: 94, depends_on: [preflight, P78_s1]}
-  - {id: P83_s1, config: configs/batch10/P83.yaml, stage: "1", priority: 93, depends_on: [preflight, P80_s1]}
+  - {id: P83_s1, config: configs/batch10/P83.yaml, stage: "1", priority: 93, depends_on: [preflight, NAT_BUILD, P80_s1]}
 
   - {id: P78_s2, config: configs/batch10/P78.yaml, stage: "2", slices: auto, priority: 50, depends_on: [P78_s1]}
   - {id: P79_s2, config: configs/batch10/P79.yaml, stage: "2", slices: auto, priority: 50, depends_on: [P79_s1]}

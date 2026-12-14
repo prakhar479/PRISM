@@ -26,6 +26,9 @@ from typing import Callable, Dict, List, Optional
 
 from harness.queue import Job, Queue
 
+OOM_MARKERS = ("out of memory", "OutOfMemoryError", "CUBLAS_STATUS_ALLOC_FAILED", "CUDA error: out of memory", "Killed", "std::bad_alloc", "Cannot allocate memory")
+MAX_ATTEMPTS = 2                      # a unit is retried once ...
+MAX_OOM_ATTEMPTS = 4                  # ... and up to three times when it died of memory (each retry runs with a smaller memory budget)
 MAX_CPU_UNITS = 2                     # concurrent gpu:none units (finalize, bundle, prefetch)
 
 
@@ -35,6 +38,7 @@ class Unit:
     k: int                            # index within the job
     n: int                            # units of the job
     attempts: int = 0
+    oom: int = 0                      # attempts that died of memory so far (the retry's HL_OOM_LEVEL)
     status: str = "pending"           # pending | running | done | failed | skipped
     slots: List[str] = field(default_factory=list)
     proc: Optional[subprocess.Popen] = None
@@ -109,7 +113,9 @@ class Scheduler:
     def env_for(self, u: Unit, slots: List[str]) -> dict:
         env = dict(self.env_base)
         if not self.q.parallel:
-            return env                                     # sequential queues: nothing changes for the child
+            if u.oom:                                      # sequential queues: nothing changes for the child, except after an out-of-memory attempt
+                env["HL_OOM_LEVEL"] = str(u.oom)
+            return env
         gpu = u.job.gpu
         env["CUDA_VISIBLE_DEVICES"] = ",".join(dict.fromkeys(slots)) if gpu != "none" else ""
         env["HL_CONCURRENT_WORKERS"] = str(max(1, self.n_slots))
@@ -117,8 +123,9 @@ class Scheduler:
         env["HL_CPU_THREADS"] = str(max(1, phys // max(1, self.n_slots if gpu != "all" else 1)))
         if u.job.workers:
             env["HL_WORKER_ID"] = f"{u.job.id}-{u.k}"
+        env["HL_OOM_LEVEL"] = str(u.oom)                    # scripts shrink their own batch by 2**level
         if u.job.kind == "experiment" and u.job.config in self.pinned:
-            env["HL_MAX_BATCH_TOKENS"] = str(self.pinned[u.job.config])
+            env["HL_MAX_BATCH_TOKENS"] = str(max(256, self.pinned[u.job.config] >> u.oom))
         return env
 
     def start(self, u: Unit) -> None:
@@ -148,12 +155,25 @@ class Scheduler:
         mins = round((time.time() - u.t0) / 60, 1)
         if rc == 0:
             u.status, u.note = "done", f"{mins} min"
-        elif u.attempts < 2:
+        elif self.died_of_memory(u, rc) and u.attempts < MAX_OOM_ATTEMPTS:
+            u.oom += 1
+            u.status, u.note = "pending", f"exit {rc} (out of memory), retrying with a memory budget of 1/{2 ** u.oom}"
+        elif u.attempts < MAX_ATTEMPTS:
             u.status, u.note = "pending", f"exit {rc}, retrying"
         else:
             u.status, u.note = "failed", f"exit {rc}"
         self.log(f"end {u.id}: {u.status} ({u.note})")
         u.proc = None
+
+    def died_of_memory(self, u: Unit, rc: int) -> bool:
+        """Did the attempt that just ended die of GPU or host memory? (exit -9 = the kernel's OOM killer; otherwise the tail of the unit's log.)"""
+        if rc == -9:
+            return True
+        try:
+            tail = (self.state / f"{u.id.replace('[', '_').replace(']', '')}.log").read_text(errors="replace")[-6000:]
+        except OSError:
+            return False
+        return any(m in tail for m in OOM_MARKERS)
 
     def pick(self) -> Optional[Unit]:
         if not self.q.parallel:

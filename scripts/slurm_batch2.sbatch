@@ -58,12 +58,32 @@ checks() {   # everything that would otherwise fail hours in; exits non-zero on 
   say "checks on $(hostname) at $(date -Is); repo $REPO"
   local ex; ex="$(git rev-parse --git-common-dir)/info/exclude"; mkdir -p "$(dirname "$ex")"
   grep -qx 'slurm-\*.out' "$ex" 2>/dev/null || echo 'slurm-*.out' >> "$ex"          # job logs never dirty the tree
+  grep -qx 'data/prompt_sets/natural_*' "$ex" 2>/dev/null || echo 'data/prompt_sets/natural_*' >> "$ex"   # batch-10 sets are built by the queue itself (gated tokenizers): they must not dirty the tree
   local tag; tag=$(git describe --tags --exact-match 2>/dev/null || true)
   if [ -n "$tag" ]; then say "checkout: $tag ($(git rev-parse --short HEAD))"; else echo "WARNING: HEAD is not a run-* tag ($(git describe --tags --always)); results will not ingest without --allow-untagged"; fi
   local dirty; dirty=$(git status --porcelain)
   if [ -n "$dirty" ]; then echo "ERROR: working tree is dirty (the harness refuses to run):"; echo "$dirty" | head -20; ok=0; fi
   if [ -z "${HF_TOKEN:-}" ] && [ -r "$HOME/.hf_token" ]; then HF_TOKEN=$(<"$HOME/.hf_token"); fi
   if [ -n "${HF_TOKEN:-}" ]; then export HF_TOKEN; say "HF token: found"; else echo "ERROR: HF_TOKEN not set and ~/.hf_token missing (Gemma-2 is gated)"; ok=0; fi
+  if [ -n "${HF_TOKEN:-}" ]; then       # gated model repos of the queues: a 401 / 403 now beats a failed prefetch after the node is allocated (network trouble only warns)
+    for repo in $(python3 - $QUEUES <<'PYREPO'
+import sys, yaml
+M = {"gemma-2-2b": "google/gemma-2-2b", "gemma-3-1b-pt": "google/gemma-3-1b-pt", "gemma-3-1b-it": "google/gemma-3-1b-it", "gemma-3-4b-pt": "google/gemma-3-4b-pt"}
+out = set()
+for qf in sys.argv[1:]:
+    try:
+        for j in yaml.safe_load(open(qf))["jobs"]:
+            if j.get("config"):
+                out.add(M.get(yaml.safe_load(open(j["config"])).get("model", "gemma-2-2b")))
+    except Exception:
+        pass
+print(" ".join(sorted(x for x in out if x)))
+PYREPO
+); do
+      code=$(curl -s -o /dev/null -w '%{http_code}' -L -H "Authorization: Bearer $HF_TOKEN" "https://huggingface.co/$repo/resolve/main/config.json" 2>/dev/null || echo 000)
+      case "$code" in 200) say "HF access: $repo ok";; 401|403) echo "ERROR: no access to $repo (HTTP $code): accept its licence on the token's account"; ok=0;; *) echo "WARNING: could not check access to $repo (HTTP $code)";; esac
+    done
+  fi
   for q in $QUEUES; do [ -f "$q" ] || { echo "ERROR: queue $q not in this checkout"; ok=0; }; done
   [ -n "$QUEUES" ] || { echo "ERROR: no queue/pilot-x*-server.yaml in this checkout (wrong branch? batch2-atlas / batch2-repair)"; ok=0; }
   for q in $QUEUES; do           # every config of the queue, its prompt sets and its generic corpus must be in the checkout
@@ -80,7 +100,7 @@ for j in q["jobs"]:
         continue
     cfg = yaml.safe_load(open(c))
     for rel in (cfg.get("prompt_sets") or {}).values():
-        if not os.path.exists("data/" + rel):
+        if not os.path.exists("data/" + rel) and "natural_" not in rel:        # natural_* sets are built by the queue's NAT_BUILD job
             miss.add("data/" + rel)
     g = (cfg.get("generic") or {}).get("set")
     if g and not os.path.exists("data/" + g):
@@ -277,6 +297,7 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 0 "$H scripts/train_dictionary.py --steps 3 --mode skipft --layer 12 --width 16k --name skipft_L12_16k" "$H scripts/train_dictionary.py --steps 3 --mode klft --layer 12 --width 16k --name klft_L12_16k" &
       lane 1 "$H scripts/train_topk_seeds.py --steps 3 --layer 12 --width 16k --ks 40 --seeds 0 --prefix topkscr" &
       wait
+      $H scripts/build_natural_sets.py --all || echo "SMOKE FAIL natural sets"
       lane 0 "$R configs/batch10/P79.yaml --only-sae task=people_cities,layer=12" "CUDA_VISIBLE_DEVICES= $H scripts/stein_along_u.py --config configs/batch10/P79.yaml --smoke --rows 200 --cov-rows 400 --only-sae task=people_cities,layer=12" &
       lane 1 "$R configs/batch10/P80.yaml --only-sae task=people_cities,layer=15,addon=NONE --only-sae task=people_cities,layer=15,addon=isot" &
       lane 2 "$R configs/batch10/P82.yaml --only-sae task=country_capital,layer=12,addon=NONE --only-sae task=number_agreement,layer=12,addon=isot" &

@@ -35,7 +35,7 @@ from harness import tasks as T
 from harness.batching import Budget
 from harness.cache import Cache, atomic_write_text
 from harness.config import ExpConfig, das_rank, das_spec, parse_das  # noqa: F401
-from harness.device import (cap_memory, device_memory, dtype_name, empty_cache, peak_bytes, probe_machine, reset_peak,
+from harness.device import (cap_memory, device_memory, dtype_name, empty_cache, is_oom, peak_bytes, probe_machine, reset_peak,
                             resolve_device, set_threads)
 from harness.model import ModelSpec, build_model
 from harness.model import stages as S
@@ -971,10 +971,20 @@ class Runner:
             sel = {f: T.select(rows, fl, "test", f, self.n_test, groups=groups, per_group=True) for f in self.cfg.filters}
             te = sorted(set().union(*sel.values()), key=lambda i: (rows[i].get("family", "pilot"), rows[i]["rank"]))
             cell_key = f"{cell.task}_{sid.key}{cell.tag()}"
+            oom_mark = parts / f"{cell_key}.oom"
             try:
+                if oom_mark.exists():                                  # an earlier attempt ran out of memory on this cell even at the smallest batches: skipped, not retried forever
+                    raise CellSkip(f"{cell_key}: out of memory on this GPU class ({oom_mark.read_text()[:120]}); delete {oom_mark.name} to retry")
                 if len(te) < 2:
                     raise CellSkip(f"{cell_key}: {len(te)} test pairs")
-                bun = self.bundle(cell.task, cell.layer, sid, cell.fit_families)
+                try:
+                    bun = self.bundle(cell.task, cell.layer, sid, cell.fit_families)
+                except Exception as e:  # noqa: BLE001 - only accelerator OOM is converted
+                    if not is_oom(e) or self.finalizing:
+                        raise
+                    atomic_write_text(oom_mark, f"bundle/DAS fit: {str(e).splitlines()[0]}")
+                    empty_cache()
+                    raise CellSkip(f"{cell_key}: out of memory while fitting the directions") from None
             except CellSkip as e:
                 log.warning("cell %s skipped: %s", cell_key, e)
                 ck = {"cell": cell_key, "role": cell.role, "skipped": str(e)}
@@ -1018,10 +1028,21 @@ class Runner:
                 if model is None:
                     model = self.load_model()
                 chunk = specs[u:u + UNIT_SIZE]
-                tens = {i: self.materialize(sp, test, bun, cell, donors) for i, sp in enumerate(chunk)}
                 t0 = time.time()
-                out = S.stage3(model, rows, te, cell.layer, test.row_ptr, {str(i): v for i, v in tens.items()},
-                               self.budget, self.device)
+                try:
+                    tens = {i: self.materialize(sp, test, bun, cell, donors) for i, sp in enumerate(chunk)}
+                    out = S.stage3(model, rows, te, cell.layer, test.row_ptr, {str(i): v for i, v in tens.items()},
+                                   self.budget, self.device)
+                except Exception as e:  # noqa: BLE001 - only accelerator OOM that the token-budget backoff could not absorb
+                    if not is_oom(e):
+                        raise
+                    tens = out = None
+                    empty_cache()
+                    if self.worker:
+                        Par.release(cl_path)
+                    atomic_write_text(oom_mark, f"stage 3 unit {u // UNIT_SIZE}: {str(e).splitlines()[0]}")
+                    log.error("cell %s: out of memory at the smallest budget (%s): the cell is skipped (partial results stay in parts/)", cell_key, str(e).splitlines()[0][:100])
+                    break
                 recs = []
                 for i, sp in enumerate(chunk):
                     o = out[str(i)]

@@ -287,3 +287,25 @@ def test_scheduler_hold_pauses_new_starts_and_resumes(tmp_path):
     s.run(lambda: None)
     assert all(u.status == "done" for u in units)
     assert any("paused: disk low" in m for m in logs) and any(m == "resumed" for m in logs)
+
+
+def test_scheduler_retries_out_of_memory_units_with_a_smaller_budget(tmp_path):
+    """A unit that dies with an out-of-memory message is retried up to three times, each time with HL_OOM_LEVEL +1 and a halved pinned token budget; other failures retry once."""
+    from harness.queue import Job, Queue
+    from harness.scheduler import Scheduler, expand
+    q = Queue("t", "dev", [Job(id="a", config="a.yaml"), Job(id="b", kind="script", script="x.py")], parallel=True)
+    units = expand(q, 1)
+    seen = []
+    prog = ("import os,sys; lvl=int(os.environ.get('HL_OOM_LEVEL', 0)); print('lvl', lvl, os.environ.get('HL_MAX_BATCH_TOKENS')); "
+            "sys.exit(0) if lvl >= 2 else (print('torch.OutOfMemoryError: CUDA out of memory'), sys.exit(1))")
+    plain = "import sys; print('boom'); sys.exit(1)"
+
+    def cmd(u):
+        seen.append(u.id)
+        return [sys.executable, "-c", prog if u.job.id == "a" else plain]
+    s = Scheduler(q, units, ["cpu"], tmp_path, cmd, dict(os.environ), {"a.yaml": 8192}, tmp_path, log=lambda m: None, poll_s=0.01)
+    s.run(lambda: None)
+    a, b = units
+    assert a.status == "done" and a.oom == 2 and seen.count("a") == 3
+    assert "lvl 2 2048" in (tmp_path / "a.log").read_text()          # 8192 >> 2
+    assert b.status == "failed" and seen.count("b") == 2             # not a memory failure: one retry only

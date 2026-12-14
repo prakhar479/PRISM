@@ -140,13 +140,24 @@ def main(argv=None) -> int:
                 log.info("%s already trained; skipped", name)
                 continue
             out.mkdir(parents=True, exist_ok=True)
-            sae, st = train_topk(X, n_lat, k, seed, steps, min(a.batch, len(X)), a.lr, device)
+            from harness.device import empty_cache, is_oom
+            batch = max(64, min(a.batch, len(X)) >> int(os.environ.get("HL_OOM_LEVEL", "0")))      # the queue's OOM retries start smaller
+            while True:
+                try:
+                    sae, st = train_topk(X, n_lat, k, seed, int(steps * min(a.batch, len(X)) / batch), batch, a.lr, device)   # same number of samples seen
+                    break
+                except Exception as e:  # noqa: BLE001 - accelerator OOM only: halve the batch and train this dictionary again
+                    if not is_oom(e) or batch <= 64:
+                        raise
+                    empty_cache()
+                    batch //= 2
+                    log.warning("%s: out of memory: batch -> %d", name, batch)
             sae.layer, sae.width = a.layer, a.width
             sae.to_device(device)
             after = eval_ce(model, runtime, sae, a.layer, ev_ids, skip, device)
             log.info("%s after: %s", name, after)
             Dct.save_npz_dict(out / "params.npz", sae)
-            info = {"name": name, "mode": "topk_scratch", "layer": a.layer, "width": a.width, "kind": "topk", "k": k, "seed": seed, "lr": a.lr, "batch": a.batch,
+            info = {"name": name, "mode": "topk_scratch", "layer": a.layer, "width": a.width, "kind": "topk", "k": k, "seed": seed, "lr": a.lr, "batch": batch,
                     "epochs": a.epochs, "fit_set": {"file": a.fit_set, "hash": fit_meta["hash"]}, "eval_set": {"file": a.eval_set, "hash": ev_meta["hash"]},
                     "eval_after": after, **st, "git": git, "model": spec.key(), "tiny": a.tiny, "created": provenance.now()}
             import hashlib

@@ -131,12 +131,15 @@ def queue_text(tag: str, cfgs: list, chains: list, extra_jobs: list, finals: lis
 def queues() -> dict:
     core = ["P78", "P79", "P80", "P81", "P82", "P83", "P84", "P85"]
     ex = [
+        "- {id: NAT_BUILD, kind: script, script: scripts/build_natural_sets.py, gpu: none, priority: 130, args: [--all], depends_on: [prefetch]}",
+        "- {id: T_klft_L12, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 118, args: [--mode, klft, --layer, \"12\", --width, 16k, --name, klft_L12_16k, --epochs, \"1\"], depends_on: [preflight]}",
+        "- {id: T_klft_L18, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 118, args: [--mode, klft, --layer, \"18\", --width, 16k, --name, klft_L18_16k, --epochs, \"1\"], depends_on: [preflight]}",
         "- {id: T_skip_L12, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 120, args: [--mode, skipft, --layer, \"12\", --width, 16k, --name, skipft_L12_16k, --epochs, \"1\"], depends_on: [preflight]}",
         "- {id: T_skip_L18, kind: script, script: scripts/train_dictionary.py, gpu: one, priority: 120, args: [--mode, skipft, --layer, \"18\", --width, 16k, --name, skipft_L18_16k, --epochs, \"1\"], depends_on: [preflight]}",
         "- {id: T_topk40, kind: script, script: scripts/train_topk_seeds.py, gpu: one, priority: 119, args: [--layer, \"12\", --width, 16k, --ks, \"40\", --seeds, \"0,1,2\", --prefix, topkscr], depends_on: [preflight]}",
         "- {id: T_topk80, kind: script, script: scripts/train_topk_seeds.py, gpu: one, priority: 119, args: [--layer, \"12\", --width, 16k, --ks, \"80\", --seeds, \"0,1,2\", --prefix, topkscr], depends_on: [preflight]}",
     ]
-    fin = [("P84", ["T_topk40", "T_topk80"]), ("P85", ["T_skip_L12", "T_skip_L18"])]
+    fin = [("P84", ["T_topk40", "T_topk80"]), ("P85", ["T_skip_L12", "T_skip_L18", "T_klft_L12", "T_klft_L18"]), ("P82", ["NAT_BUILD"]), ("P83", ["NAT_BUILD"])]
     text = queue_text("pilot-x14-server", core, [["P79", "P81", "P82", "P84", "P85"], ["P78", "P80", "P83"]], ex, fin)
     tail = ["", "  # label-free dilution test along the cached rotations (CPU), fidelity of the new dictionaries (GPU)"]
     for c in ("P78", "P79"):

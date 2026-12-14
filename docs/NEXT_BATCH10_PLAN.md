@@ -22,7 +22,17 @@ rise2 (the step-size effect) falls with depth: slope -0.55 (CI -0.81..-0.27, p<0
 - feat_steer uses B's own error term (as feat_A_errB does); steering vector is norm-matched to the mean pair difference.
 - 4B runs use bf16 emulation on 2080 Ti; DAS memory may force a smaller batch (cells skipped are reported).
 
-## Run order
-1. `bash scripts/prepare_batch10.sh` (builds + commits the natural sets; needs HF access to gemma-2-2b and gemma-3-1b-pt).
-2. `sbatch ... slurm_batch2.sbatch --smoke` then the real queue `pilot-x14-server` (all independent chains run in parallel on the 4 GPUs).
-3. After accepting access to google/gemma-3-4b-pt: queue `pilot-x14b-server`.
+## Run order (a fresh node needs nothing but the checkout, an HF token with the Gemma licences, and `golden/R2` or `golden_parts/` as for every queue)
+`scripts/slurm_batch2.sbatch` bootstraps the venv itself (`setup_server.sh`), checks HF access to every gated repo of the queue before the node work starts, and the queue builds what it needs:
+NAT_BUILD (natural-language sets with the real tokenizers; the files are git-excluded so the tree stays clean), T_klft_* / T_skip_* / T_topk* (the trained dictionaries).
+```
+QUEUES=queue/pilot-x14-server.yaml sbatch --time=04:00:00 scripts/slurm_batch2.sbatch --smoke
+QUEUES=queue/pilot-x14-server.yaml sbatch --time=72:00:00 scripts/slurm_batch2.sbatch
+QUEUES=queue/pilot-x14b-server.yaml sbatch --time=48:00:00 scripts/slurm_batch2.sbatch      # Gemma 3 4B; needs the gemma-3-4b-pt licence accepted
+```
+Always set QUEUES (the default is every queue/pilot-x*-server.yaml of the checkout).
+
+## Out-of-memory behaviour
+- Forward batches: token-budget backoff (existing). DAS fits: batch splitting down to 1 (existing). Trainers: micro-batch backoff (train_dictionary, train_topk_seeds).
+- A cell that still runs out of memory at the smallest budget is SKIPPED, not fatal: `parts/<cell>.oom` marker + a `skipped` record in the cell checks; the other cells go on and finalize agrees. Delete the marker to retry the cell (e.g. on a bigger card).
+- The scheduler retries a unit that died of memory (log markers, or exit -9) up to three times, each with HL_OOM_LEVEL + 1: the pinned token budget is halved per level and the scripts shrink their own batch by 2^level. Other failures retry once.

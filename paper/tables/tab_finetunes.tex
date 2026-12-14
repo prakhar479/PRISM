@@ -1,41 +1,41 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{llrrrrrr}
-\caption{The 24 fine-tuning runs (KL+MSE, MSE-only, difference-aware loss): CE before and after.}\label{tab:finetunes}\\
+\begin{longtable}{rlrrrrr}
+\caption{The 24 fine-tuning runs of the Gemma 2 dictionaries (KL+MSE, MSE only, difference-aware loss with weight $\lambda$): CE increase from splicing, before and after fine-tuning.}\label{tab:finetunes}\\
 \toprule
-name & mode & diff\_coef & seed & steps & ce\_before & ce\_after & wall\_min \\
+layer & method & seed & steps & ce\_before & ce\_after & wall\_min \\
 \midrule
 \endfirsthead
-\multicolumn{8}{l}{\small\textit{(continued)}}\\
+\multicolumn{7}{l}{\small\textit{(continued)}}\\
 \toprule
-name & mode & diff\_coef & seed & steps & ce\_before & ce\_after & wall\_min \\
+layer & method & seed & steps & ce\_before & ce\_after & wall\_min \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-klft\_L12\_16k & klft & 0.000 & 0 & 1500 & 0.116 & 0.085 & 29 \\
-klft\_L18\_16k & klft & 0.000 & 0 & 1500 & 0.171 & 0.126 & 25 \\
-klft\_L24\_16k & klft & 0.000 & 0 & 1500 & 0.340 & 0.233 & 22 \\
-klftd10\_L12\_16k & klft & 10.000 & 0 & 1500 & 0.116 & 0.165 & 33 \\
-klftd10\_L18\_16k & klft & 10.000 & 0 & 1500 & 0.171 & 0.271 & 30 \\
-klftd10\_L24\_16k & klft & 10.000 & 0 & 1500 & 0.340 & 0.476 & 31 \\
-klftd1\_L12\_16k & klft & 1.000 & 0 & 1500 & 0.116 & 0.105 & 33 \\
-klftd1\_L18\_16k & klft & 1.000 & 0 & 1500 & 0.171 & 0.160 & 33 \\
-klftd1\_L24\_16k & klft & 1.000 & 0 & 1500 & 0.340 & 0.308 & 30 \\
-klftd3\_L12\_16k & klft & 3.000 & 0 & 1500 & 0.116 & 0.130 & 31 \\
-klftd3\_L18\_16k & klft & 3.000 & 0 & 1500 & 0.171 & 0.204 & 31 \\
-klftd3\_L24\_16k & klft & 3.000 & 0 & 1500 & 0.340 & 0.380 & 33 \\
-klftd3r\_L12\_16k & klft & 3.000 & 1 & 1500 & 0.116 & 0.127 & 31 \\
-klftd3r\_L18\_16k & klft & 3.000 & 1 & 1500 & 0.171 & 0.204 & 33 \\
-klftd3r\_L24\_16k & klft & 3.000 & 1 & 1500 & 0.340 & 0.378 & 30 \\
-klftr\_L12\_16k & klft & 0.000 & 1 & 1500 & 0.116 & 0.083 & 27 \\
-klftr\_L18\_16k & klft & 0.000 & 1 & 1500 & 0.171 & 0.124 & 25 \\
-klftr\_L24\_16k & klft & 0.000 & 1 & 1500 & 0.340 & 0.233 & 23 \\
-mseft\_L12\_16k & mseft & 0.000 & 0 & 1500 & 0.116 & 0.107 & 6 \\
-mseft\_L18\_16k & mseft & 0.000 & 0 & 1500 & 0.171 & 0.164 & 8 \\
-mseft\_L24\_16k & mseft & 0.000 & 0 & 1500 & 0.340 & 0.330 & 10 \\
-mseftd1\_L12\_16k & mseft & 1.000 & 0 & 1500 & 0.116 & 0.171 & 12 \\
-mseftd1\_L18\_16k & mseft & 1.000 & 0 & 1500 & 0.171 & 0.249 & 16 \\
-mseftd1\_L24\_16k & mseft & 1.000 & 0 & 1500 & 0.340 & 0.498 & 21 \\
+12 & KL+MSE & 0 & 1500 & 0.116 & 0.085 & 29 \\
+12 & KL+MSE (2nd seed) & 1 & 1500 & 0.116 & 0.083 & 27 \\
+12 & MSE only & 0 & 1500 & 0.116 & 0.107 & 6 \\
+12 & diff.-aware $\lambda{=}1$ & 0 & 1500 & 0.116 & 0.105 & 33 \\
+12 & diff.-aware $\lambda{=}10$ & 0 & 1500 & 0.116 & 0.165 & 33 \\
+12 & diff.-aware $\lambda{=}3$ & 0 & 1500 & 0.116 & 0.130 & 31 \\
+12 & diff.-aware $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.116 & 0.127 & 31 \\
+12 & -- & 0 & 1500 & 0.116 & 0.171 & 12 \\
+18 & KL+MSE & 0 & 1500 & 0.171 & 0.126 & 25 \\
+18 & KL+MSE (2nd seed) & 1 & 1500 & 0.171 & 0.124 & 25 \\
+18 & MSE only & 0 & 1500 & 0.171 & 0.164 & 8 \\
+18 & diff.-aware $\lambda{=}1$ & 0 & 1500 & 0.171 & 0.160 & 33 \\
+18 & diff.-aware $\lambda{=}10$ & 0 & 1500 & 0.171 & 0.271 & 30 \\
+18 & diff.-aware $\lambda{=}3$ & 0 & 1500 & 0.171 & 0.204 & 31 \\
+18 & diff.-aware $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.171 & 0.204 & 33 \\
+18 & -- & 0 & 1500 & 0.171 & 0.249 & 16 \\
+24 & KL+MSE & 0 & 1500 & 0.340 & 0.233 & 22 \\
+24 & KL+MSE (2nd seed) & 1 & 1500 & 0.340 & 0.233 & 23 \\
+24 & MSE only & 0 & 1500 & 0.340 & 0.330 & 10 \\
+24 & diff.-aware $\lambda{=}1$ & 0 & 1500 & 0.340 & 0.308 & 30 \\
+24 & diff.-aware $\lambda{=}10$ & 0 & 1500 & 0.340 & 0.476 & 31 \\
+24 & diff.-aware $\lambda{=}3$ & 0 & 1500 & 0.340 & 0.380 & 33 \\
+24 & diff.-aware $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.340 & 0.378 & 30 \\
+24 & -- & 0 & 1500 & 0.340 & 0.498 & 21 \\
 \end{longtable}
 \normalsize

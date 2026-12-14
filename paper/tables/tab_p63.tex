@@ -1,23 +1,23 @@
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{lrrrrrrrrrrrr}
-\caption{Readout ladder, Gemma 2 (P63). rank50: smallest tested rank recovering half of lin's gain; plin: lin's map applied to another row's difference; linr$k$: rank-$k$ truncation.}\label{tab:p63}\\
+\caption{Readout ladder, Gemma 2 (final run). Rank for 50\%: smallest tested rank recovering half of the x-ridge's gain; shifted map: the x-ridge's map applied to another row's difference; x-ridge r$k$: rank-$k$ truncation.}\label{tab:p63}\\
 \toprule
-task & layer & rank50 & lin & rlin & plin & linr4 & linr16 & linr64 & linr256 & linxh & clin & slin \\
+task & layer & rank50 & x-ridge & random map & shifted map & x-ridge r4 & x-ridge r16 & x-ridge r64 & x-ridge r256 & $\hat x$-ridge & code ridge & sub-thr. ridge \\
 \midrule
 \endfirsthead
 \multicolumn{13}{l}{\small\textit{(continued)}}\\
 \toprule
-task & layer & rank50 & lin & rlin & plin & linr4 & linr16 & linr64 & linr256 & linxh & clin & slin \\
+task & layer & rank50 & x-ridge & random map & shifted map & x-ridge r4 & x-ridge r16 & x-ridge r64 & x-ridge r256 & $\hat x$-ridge & code ridge & sub-thr. ridge \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-add\_chain & 12 & -- & 0.123 & -0.007 & -0.008 & -0.001 & -0.001 & 0.003 & 0.016 & -- & -- & 0.087 \\
-add\_chain & 18 & -- & 0.282 & -0.011 & -0.009 & 0.000 & 0.002 & 0.017 & 0.065 & -- & -- & 0.174 \\
-entity\_track & 12 & -- & 0.317 & -0.010 & -0.000 & -0.000 & 0.002 & 0.008 & 0.034 & -- & -- & 0.173 \\
-entity\_track & 18 & -- & 0.444 & 0.003 & -0.001 & -0.000 & 0.003 & 0.015 & 0.066 & -- & -- & 0.154 \\
-people\_cities & 12 & -- & 0.296 & -0.001 & 0.001 & 0.001 & 0.003 & 0.010 & 0.029 & -- & -- & 0.180 \\
-people\_cities & 18 & -- & 0.319 & -0.001 & 0.001 & 0.001 & 0.003 & 0.013 & 0.050 & -- & -- & 0.191 \\
+running sum & 12 & -- & 0.123 & -0.007 & -0.008 & -0.001 & -0.001 & 0.003 & 0.016 & -- & -- & 0.087 \\
+running sum & 18 & -- & 0.282 & -0.011 & -0.009 & 0.000 & 0.002 & 0.017 & 0.065 & -- & -- & 0.174 \\
+object tracking & 12 & -- & 0.317 & -0.010 & -0.000 & -0.000 & 0.002 & 0.008 & 0.034 & -- & -- & 0.173 \\
+object tracking & 18 & -- & 0.444 & 0.003 & -0.001 & -0.000 & 0.003 & 0.015 & 0.066 & -- & -- & 0.154 \\
+people-cities & 12 & -- & 0.296 & -0.001 & 0.001 & 0.001 & 0.003 & 0.010 & 0.029 & -- & -- & 0.180 \\
+people-cities & 18 & -- & 0.319 & -0.001 & 0.001 & 0.001 & 0.003 & 0.013 & 0.050 & -- & -- & 0.191 \\
 \end{longtable}
 \normalsize

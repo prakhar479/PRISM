@@ -323,3 +323,71 @@ def test_toy_sparse_shrinkage_smoke(tmp_path):
     assert {"cap_0.0625", "cap_1.0", "cap_16.0", "cap_lin_1.0", "cap_isot_1.0", "stein_gain", "alpha_isot", "fvu", "l0"} <= set(d.columns)
     pca = d[d.arch == "pca"].iloc[0]
     assert abs(pca["cap_0.0625"] - pca["cap_16.0"]) < 1e-3          # a linear readout cannot depend on the step size
+
+
+class _FakeTok:
+    """Word-level tokenizer: ' word' and 'word' are one token each, punctuation and newline separate tokens (enough for the pair builders' length / single-token-answer checks)."""
+
+    def __init__(self):
+        self.vocab = {}
+
+    def encode(self, text):
+        import re
+        return [self.vocab.setdefault(t, len(self.vocab) + 10) for t in re.findall(r" ?\w+|\S|\n", text)]
+
+
+def test_natural_sets_schema_and_invariants(tmp_path):
+    """harness.natural builds both tasks in the pilot row schema; invariants hold; train and test prompts are disjoint; the filter-relevant fields exist; the set round-trips through save/load."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_natural_sets as BN
+    from harness import natural as N
+    from harness import tasks as T
+    tok = _FakeTok()
+    for task in N.NATURAL_TASKS:
+        p = BN.build(tok, task, "fake", "rev", tmp_path)
+        rows, meta = T.load_set(p)
+        assert meta["settings"]["filter_mode"] == "strict" and len(rows) >= (300 if task == "number_agreement" else 150)
+        assert not T.check_invariants(rows), T.check_invariants(rows)[:2]
+        tr = {r["clean_prompt"] for r in rows if r["split"] == "train"} | {r["corrupt_prompt"] for r in rows if r["split"] == "train"}
+        te = {r["clean_prompt"] for r in rows if r["split"] == "test"} | {r["corrupt_prompt"] for r in rows if r["split"] == "test"}
+        assert tr and te and not (tr & te)               # a prompt of a test pair never occurs in a training pair
+        r = rows[0]
+        assert r["ans_A"] != r["ans_B"] and r["ans_A"] in r["cand_ids"] and r["T"] == len(r["clean_ids"]) and r["first_diff"] < r["T"]
+        assert r["clean_prompt"].count("\n") == 6          # six few-shot lines, then the query
+    p = N.generate_pairs("number_agreement", 40, 1)
+    assert all((q.clean_target_str, q.corrupt_target_str) in ((" is", " are"), (" are", " is")) for q in p)
+
+
+def test_batch10_configs_and_queues(capsys):
+    """P78-P87: generated files are current; cell counts; the new condition families are present; two queues are well-formed; profiles allow the ids; smoke recipes exist."""
+    import yaml
+    from harness import run as R
+    from harness.config import ExpConfig
+    rc = subprocess.run([sys.executable, "scripts/make_batch10_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout + rc.stderr
+    ids = [f"P{i}" for i in range(78, 88)]
+    cs = {p: ExpConfig.load(ROOT / "configs" / "batch10" / f"{p}.yaml") for p in ids}
+    n = {p: len(c.cells) for p, c in cs.items()}
+    assert n == {"P78": 18, "P79": 12, "P80": 27, "P81": 18, "P82": 24, "P83": 24, "P84": 24, "P85": 18, "P86": 18, "P87": 18}, n
+    assert {"feat_B_zero", "feat_A_zero"} <= set(cs["P78"].conditions) and "feat_A_along_U_splice" in cs["P78"].directions.conditions
+    assert {"steer_x0.25", "feat_steer_x4"} <= set(cs["P80"].directions.conditions)
+    assert {c.task for c in cs["P82"].cells} == {"country_capital", "number_agreement"}
+    assert cs["P86"].model == "gemma-3-4b-pt" and cs["P87"].model_revision.startswith("cc012e0a")
+    for p in ids:
+        assert p in (ROOT / "profiles" / "server.yaml").read_text()
+    sb = (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
+    for tag in ("pilot-x14-server", "pilot-x14b-server"):
+        q = yaml.safe_load((ROOT / "queue" / f"{tag}.yaml").read_text())
+        jid = [j["id"] for j in q["jobs"]]
+        assert all(d in jid[:i] for i, j in enumerate(q["jobs"]) for d in j.get("depends_on", [])) and f"{tag})" in sb
+        assert {"bundle", "publish"} <= set(jid)
+    q = yaml.safe_load((ROOT / "queue" / "pilot-x14-server.yaml").read_text())
+    jid = {j["id"]: j for j in q["jobs"]}
+    assert {"T_skip_L12", "T_skip_L18", "T_topk40", "T_topk80", "SE_P78", "SE_P79", "PF_P84", "PF_P85"} <= set(jid)
+    assert {"T_topk40", "T_topk80"} <= set(jid["P84_s1"]["depends_on"]) and {"T_skip_L12", "T_skip_L18"} <= set(jid["P85_s1"]["depends_on"])
+    assert "scripts/stein_along_u.py" in (ROOT / "scripts" / "bundle_results.py").read_text()
+    for p in ids:
+        if p in ("P82", "P83"):               # their prompt sets are built on the server (gated tokenizers): scripts/build_natural_sets.py
+            continue
+        assert R.main(["--config", str(ROOT / "configs" / "batch10" / f"{p}.yaml"), "--profile", "server", "--dry-run"]) in (0, 2) and json.loads(capsys.readouterr().out)["jobs"]

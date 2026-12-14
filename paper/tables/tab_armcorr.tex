@@ -3,30 +3,30 @@
 \begin{longtable}{llrrrrrrrrrrr}
 \caption{Per-pair correlation of each readout's features-only write-back effect with the true write-back effect .}\label{tab:armcorr}\\
 \toprule
-model & task & layer & base & lin & slin & iso & isot & mslin & nrslin & fslin & hslin & h2slin \\
+model & task & layer & dictionary alone & x-ridge & sub-thr. ridge & scalar ridge & scalar skip & mirror ridge & near half & far half & random half & other half \\
 \midrule
 \endfirsthead
 \multicolumn{13}{l}{\small\textit{(continued)}}\\
 \toprule
-model & task & layer & base & lin & slin & iso & isot & mslin & nrslin & fslin & hslin & h2slin \\
+model & task & layer & dictionary alone & x-ridge & sub-thr. ridge & scalar ridge & scalar skip & mirror ridge & near half & far half & random half & other half \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-g3 & entity\_track & 13 & 0.912 & 0.982 & 0.987 & 0.958 & 0.988 & 0.981 & 0.961 & 0.977 & 0.979 & 0.976 \\
-g3 & entity\_track & 15 & 0.829 & 0.968 & 0.982 & 0.922 & 0.977 & 0.952 & 0.928 & 0.970 & 0.968 & 0.962 \\
-g3 & entity\_track & 17 & 0.985 & 0.992 & 0.996 & 0.992 & 0.992 & 0.992 & 0.991 & 0.993 & 0.993 & 0.993 \\
-g3 & ioi\_control & 13 & 0.756 & 0.946 & 0.974 & 0.829 & 0.938 & 0.921 & 0.929 & 0.904 & 0.938 & 0.948 \\
-g3 & ioi\_control & 15 & 0.913 & 0.947 & 0.968 & 0.940 & 0.943 & 0.949 & 0.944 & 0.949 & 0.957 & 0.955 \\
-g3 & ioi\_control & 17 & 0.823 & 0.953 & 0.936 & 0.900 & 0.934 & 0.928 & 0.879 & 0.908 & 0.916 & 0.908 \\
-g3 & people\_cities & 13 & 0.878 & 0.959 & 0.959 & 0.929 & 0.980 & 0.950 & 0.929 & 0.936 & 0.932 & 0.947 \\
-g3 & people\_cities & 15 & 0.811 & 0.971 & 0.987 & 0.926 & 0.979 & 0.959 & 0.938 & 0.967 & 0.970 & 0.965 \\
-g3 & people\_cities & 17 & 0.920 & 0.974 & 0.978 & 0.955 & 0.970 & 0.961 & 0.970 & 0.950 & 0.964 & 0.967 \\
-g2 & add\_chain & 12 & 0.975 & 0.996 & 0.998 & 0.995 & 0.979 & 0.996 & 0.993 & 0.995 & 0.994 & 0.995 \\
-g2 & add\_chain & 18 & 0.881 & 0.970 & 0.974 & 0.970 & 0.974 & 0.953 & 0.937 & 0.942 & 0.947 & 0.942 \\
-g2 & entity\_track & 12 & 0.964 & 0.994 & 0.991 & 0.995 & 0.987 & 0.989 & 0.982 & 0.984 & 0.984 & 0.985 \\
-g2 & entity\_track & 18 & 0.986 & 0.996 & 0.995 & 0.994 & 0.996 & 0.995 & 0.991 & 0.993 & 0.992 & 0.992 \\
-g2 & people\_cities & 12 & 0.969 & 0.991 & 0.990 & 0.992 & 0.982 & 0.986 & 0.985 & 0.984 & 0.985 & 0.984 \\
-g2 & people\_cities & 18 & 0.964 & 0.991 & 0.986 & 0.986 & 0.992 & 0.985 & 0.977 & 0.982 & 0.980 & 0.980 \\
+Gemma 3 & object tracking & 13 & 0.912 & 0.982 & 0.987 & 0.958 & 0.988 & 0.981 & 0.961 & 0.977 & 0.979 & 0.976 \\
+Gemma 3 & object tracking & 15 & 0.829 & 0.968 & 0.982 & 0.922 & 0.977 & 0.952 & 0.928 & 0.970 & 0.968 & 0.962 \\
+Gemma 3 & object tracking & 17 & 0.985 & 0.992 & 0.996 & 0.992 & 0.992 & 0.992 & 0.991 & 0.993 & 0.993 & 0.993 \\
+Gemma 3 & IOI & 13 & 0.756 & 0.946 & 0.974 & 0.829 & 0.938 & 0.921 & 0.929 & 0.904 & 0.938 & 0.948 \\
+Gemma 3 & IOI & 15 & 0.913 & 0.947 & 0.968 & 0.940 & 0.943 & 0.949 & 0.944 & 0.949 & 0.957 & 0.955 \\
+Gemma 3 & IOI & 17 & 0.823 & 0.953 & 0.936 & 0.900 & 0.934 & 0.928 & 0.879 & 0.908 & 0.916 & 0.908 \\
+Gemma 3 & people-cities & 13 & 0.878 & 0.959 & 0.959 & 0.929 & 0.980 & 0.950 & 0.929 & 0.936 & 0.932 & 0.947 \\
+Gemma 3 & people-cities & 15 & 0.811 & 0.971 & 0.987 & 0.926 & 0.979 & 0.959 & 0.938 & 0.967 & 0.970 & 0.965 \\
+Gemma 3 & people-cities & 17 & 0.920 & 0.974 & 0.978 & 0.955 & 0.970 & 0.961 & 0.970 & 0.950 & 0.964 & 0.967 \\
+Gemma 2 & running sum & 12 & 0.975 & 0.996 & 0.998 & 0.995 & 0.979 & 0.996 & 0.993 & 0.995 & 0.994 & 0.995 \\
+Gemma 2 & running sum & 18 & 0.881 & 0.970 & 0.974 & 0.970 & 0.974 & 0.953 & 0.937 & 0.942 & 0.947 & 0.942 \\
+Gemma 2 & object tracking & 12 & 0.964 & 0.994 & 0.991 & 0.995 & 0.987 & 0.989 & 0.982 & 0.984 & 0.984 & 0.985 \\
+Gemma 2 & object tracking & 18 & 0.986 & 0.996 & 0.995 & 0.994 & 0.996 & 0.995 & 0.991 & 0.993 & 0.992 & 0.992 \\
+Gemma 2 & people-cities & 12 & 0.969 & 0.991 & 0.990 & 0.992 & 0.982 & 0.986 & 0.985 & 0.984 & 0.985 & 0.984 \\
+Gemma 2 & people-cities & 18 & 0.964 & 0.991 & 0.986 & 0.986 & 0.992 & 0.985 & 0.977 & 0.982 & 0.980 & 0.980 \\
 \end{longtable}
 \normalsize

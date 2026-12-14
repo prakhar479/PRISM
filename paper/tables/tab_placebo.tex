@@ -3,28 +3,28 @@
 \begin{longtable}{rlrrrrrl}
 \caption{Placebo (answer-irrelevant) pairs against real pairs: whole-difference gain per layer (the deficit is not specific to answer-relevant differences at 8 of 13 layers).}\label{tab:placebo}\\
 \toprule
-layer & dict & g\_whole(real) & g\_rnd(real) & g\_whole(plac.) & g\_rnd(plac.) & diff & verdict \\
+layer & dict & $\gamma$ whole (real) & $\gamma$ random (real) & $\gamma$ whole (placebo) & $\gamma$ random (placebo) & diff & verdict \\
 \midrule
 \endfirsthead
 \multicolumn{8}{l}{\small\textit{(continued)}}\\
 \toprule
-layer & dict & g\_whole(real) & g\_rnd(real) & g\_whole(plac.) & g\_rnd(plac.) & diff & verdict \\
+layer & dict & $\gamma$ whole (real) & $\gamma$ random (real) & $\gamma$ whole (placebo) & $\gamma$ random (placebo) & diff & verdict \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-3 & L3\_gs2\_1b\_all\_L3\_16k\_small & 0.893 & 0.884 & 0.893 & 0.882 & -0.000 & generic \\
-7 & L7\_gs2\_1b\_all\_L7\_16k\_small & 0.803 & 0.810 & 0.929 & 0.921 & 0.126 & answer-specific \\
-9 & L9\_gs2\_1b\_all\_L9\_16k\_small & 0.643 & 0.654 & 0.694 & 0.697 & 0.051 & generic \\
-11 & L11\_gs2\_1b\_all\_L11\_16k\_small & 0.448 & 0.443 & 0.460 & 0.448 & 0.011 & generic \\
-12 & L12\_gs2\_1b\_all\_L12\_16k\_small & 0.507 & 0.504 & 0.544 & 0.527 & 0.037 & generic \\
-13 & L13\_gs2\_1b\_all\_L13\_16k\_small & 0.435 & 0.429 & 0.459 & 0.464 & 0.024 & generic \\
-14 & L14\_gs2\_1b\_all\_L14\_16k\_small & 0.461 & 0.472 & 0.562 & 0.570 & 0.101 & answer-specific \\
-15 & L15\_gs2\_1b\_all\_L15\_16k\_small & 0.378 & 0.386 & 0.428 & 0.426 & 0.050 & generic \\
-16 & L16\_gs2\_1b\_all\_L16\_16k\_small & 0.494 & 0.492 & 0.511 & 0.501 & 0.017 & generic \\
-17 & L17\_gs2\_1b\_all\_L17\_16k\_small & 0.552 & 0.555 & 0.515 & 0.507 & -0.037 & generic \\
-18 & L18\_gs2\_1b\_all\_L18\_16k\_small & 0.594 & 0.599 & 0.445 & 0.445 & -0.149 & generic \\
-20 & L20\_gs2\_1b\_all\_L20\_16k\_small & 0.522 & 0.539 & 0.385 & 0.390 & -0.137 & generic \\
-22 & L22\_gs2\_1b\_all\_L22\_16k\_small & 0.543 & 0.537 & 0.379 & 0.373 & -0.164 & generic \\
+3 & G3 L3 sparse & 0.893 & 0.884 & 0.893 & 0.882 & -0.000 & generic \\
+7 & G3 L7 sparse & 0.803 & 0.810 & 0.929 & 0.921 & 0.126 & answer-specific \\
+9 & G3 L9 sparse & 0.643 & 0.654 & 0.694 & 0.697 & 0.051 & generic \\
+11 & G3 L11 sparse & 0.448 & 0.443 & 0.460 & 0.448 & 0.011 & generic \\
+12 & G3 L12 sparse & 0.507 & 0.504 & 0.544 & 0.527 & 0.037 & generic \\
+13 & G3 L13 sparse & 0.435 & 0.429 & 0.459 & 0.464 & 0.024 & generic \\
+14 & G3 L14 sparse & 0.461 & 0.472 & 0.562 & 0.570 & 0.101 & answer-specific \\
+15 & G3 L15 sparse & 0.378 & 0.386 & 0.428 & 0.426 & 0.050 & generic \\
+16 & G3 L16 sparse & 0.494 & 0.492 & 0.511 & 0.501 & 0.017 & generic \\
+17 & G3 L17 sparse & 0.552 & 0.555 & 0.515 & 0.507 & -0.037 & generic \\
+18 & G3 L18 sparse & 0.594 & 0.599 & 0.445 & 0.445 & -0.149 & generic \\
+20 & G3 L20 sparse & 0.522 & 0.539 & 0.385 & 0.390 & -0.137 & generic \\
+22 & G3 L22 sparse & 0.543 & 0.537 & 0.379 & 0.373 & -0.164 & generic \\
 \end{longtable}
 \normalsize

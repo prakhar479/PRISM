@@ -5,6 +5,9 @@
     python scripts/train_dictionary.py --mode frozen_decoder --layer 12 --width 16k --k 82 --name frozendec_L12_16k   # control
     python scripts/train_dictionary.py --tiny --mode klft --layer 1 --name t_klft --steps 3                          # tests
 
+skipft          batch 10: klft with a trainable AFFINE SKIP x_hat = f(x) W_dec + b_dec + x W_skip (W_skip [d, d] zero-initialised, its own learning rate --skip-lr,
+                trained jointly with the dictionary under the same KL+MSE loss). The saved params.npz carries W_skip; configs load it as a harness.dicts.SkipDictionary.
+                It asks whether a dictionary TRAINED with a skip (the architecture the scalar-skip readout stands for) has the capture deficit.
 klft            starts from the Gemma Scope SAE of (layer, width, canonical L0 unless --l0) and fine-tunes W_enc, b_enc, W_dec,
                 b_dec (JumpReLU thresholds fixed) with the KL+MSE recipe of arXiv 2503.17272 (github.com/adamkarvonen/
                 sae_kl_finetune): loss = 0.5 (MSE + alpha KL), alpha = (MSE / KL).detach() per batch, MSE = mean squared error,
@@ -71,7 +74,7 @@ def eval_ce(model, runtime, sae, layer, ids, skip, device, batch=8):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", required=True, choices=["klft", "mseft", "frozen_decoder"],
+    ap.add_argument("--mode", required=True, choices=["klft", "mseft", "frozen_decoder", "skipft"],
                     help="klft: KL+MSE fine-tune of a Gemma Scope SAE; mseft: the MSE-only control with the same schedule; frozen_decoder: control")
     ap.add_argument("--layer", type=int, required=True)
     ap.add_argument("--width", default="16k")
@@ -90,6 +93,7 @@ def main(argv=None) -> int:
     ap.add_argument("--diff-coef", type=float, default=0.0,
                     help="klft / mseft (batch 4): weight of the DIFFERENCE loss, the relative error of x_hat(t) - x_hat(t') against x(t) - x(t') over minimal pairs of "
                          "generic text (one token of a window replaced by a random one; positions from the change on). 0 = the plain recipe.")
+    ap.add_argument("--skip-lr", type=float, default=5e-4, help="skipft: learning rate of the zero-initialised affine skip matrix W_skip [d, d]")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tiny", action="store_true")
     ap.add_argument("--allow-dirty", action="store_true")
@@ -127,7 +131,7 @@ def main(argv=None) -> int:
     d_model = model.cfg.d_model
 
     # ---- initial dictionary
-    if a.mode in ("klft", "mseft"):
+    if a.mode in ("klft", "mseft", "skipft"):
         if a.tiny:
             sae = Dct.random_dict(d_model, 128, "jumprelu", seed=a.layer, layer=a.layer, width=a.width)
         else:
@@ -148,11 +152,16 @@ def main(argv=None) -> int:
         sae = Dct.Dictionary(W_enc_T, torch.zeros(n), torch.zeros(n), W_dec, mean, a.width, a.layer, kind="topk", k=k)
         lr = a.lr or 1e-3
     sae.to_device(device)                    # FIRST: .to() returns new tensors, so the parameter list is taken after the move
-    FT = a.mode in ("klft", "mseft")
+    FT = a.mode in ("klft", "mseft", "skipft")
+    if a.mode == "skipft":
+        sae.W_skip = torch.zeros(d_model, d_model, device=device, requires_grad=True)
     params = [sae.W_enc_T, sae.b_enc, sae.W_dec, sae.b_dec] if FT else [sae.W_enc_T, sae.b_enc]
     for p in params:
         p.requires_grad_(True)
-    opt = torch.optim.AdamW(params, lr=lr) if FT else torch.optim.Adam(params, lr=lr)
+    if a.mode == "skipft":
+        opt = torch.optim.AdamW([{"params": params, "lr": lr}, {"params": [sae.W_skip], "lr": a.skip_lr}])
+    else:
+        opt = torch.optim.AdamW(params, lr=lr) if FT else torch.optim.Adam(params, lr=lr)
     before = eval_ce(model, runtime, sae, a.layer, ev_ids, skip, device)
     log.info("%s before: %s", a.name, before)
 
@@ -179,7 +188,7 @@ def main(argv=None) -> int:
             fvu = ((xs - xh) ** 2).sum(-1).mean() / ((xs - xs.mean(0)) ** 2).sum(-1).mean().clamp_min(1e-9)
             mse = torch.nn.functional.mse_loss(xh, xs) if FT else fvu
             reld = torch.zeros(())
-            if a.mode == "klft":
+            if a.mode in ("klft", "skipft"):
                 P = torch.as_tensor(np.sort(rng.choice(np.arange(skip, t.shape[1] - 1), size=min(a.kl_positions, t.shape[1] - 1 - skip),
                                                         replace=False)), device=device)
                 with torch.no_grad():
@@ -228,7 +237,9 @@ def main(argv=None) -> int:
             empty_cache()
     for p in params:
         p.requires_grad_(False)
-    after = eval_ce(model, runtime, sae, a.layer, ev_ids, skip, device)
+    if a.mode == "skipft":
+        sae.W_skip.requires_grad_(False)
+    after = eval_ce(model, runtime, Dct.SkipDictionary(sae, sae.W_skip.detach()) if a.mode == "skipft" else sae, a.layer, ev_ids, skip, device)
     log.info("%s after: %s", a.name, after)
     Dct.save_npz_dict(out / "params.npz", sae)
     info = {"name": a.name, "mode": a.mode, "layer": a.layer, "width": a.width, "kind": sae.kind, "k": sae.k, "lr": lr,
@@ -292,7 +303,8 @@ def _decode_train(sae, xs):
         f = torch.zeros_like(post).scatter(-1, i, v)
     else:
         f = z * (z > sae.threshold).to(z.dtype)
-    return f.float() @ sae.W_dec.float() + sae.b_dec.float()
+    out = f.float() @ sae.W_dec.float() + sae.b_dec.float()
+    return out + xs.float() @ sae.W_skip.float() if getattr(sae, "W_skip", None) is not None else out
 
 
 def _canonical_l0(layer, width):

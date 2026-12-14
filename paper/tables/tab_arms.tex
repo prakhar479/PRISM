@@ -1,32 +1,32 @@
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{llrrrrrrrrrrrr}
-\caption{Pre-registered controls, capture of the features-only write-back at the natural step for every readout. isot: $\alpha=\mathrm{tr}(W_{\texttt{lin}})/d$; iso: scalar ridge; mslin: mirror band; nrslin / fslin: near / far half of the sub-threshold band; hslin / h2slin: random half of the latents and its complement.}\label{tab:arms}\\
+\caption{Controls (fixed before the data): capture of the features-only write-back at the natural step for every readout. Scalar skip: $\alpha=\mathrm{tr}(W_{x\text{-ridge}})/d$; scalar ridge: one fitted scalar; mirror ridge: the negative band $-\theta\le z<0$; near / far half: the halves of the sub-threshold band above / below $\theta/2$; random half / other half: a random half of the latents and its complement.}\label{tab:arms}\\
 \toprule
-model & task & layer & n & base & lin & isot & iso & slin & mslin & near & far & half & half' \\
+model & task & layer & n & dictionary & x-ridge & scalar skip & scalar ridge & sub-thr. ridge & mirror ridge & near & far & half & half' \\
 \midrule
 \endfirsthead
 \multicolumn{14}{l}{\small\textit{(continued)}}\\
 \toprule
-model & task & layer & n & base & lin & isot & iso & slin & mslin & near & far & half & half' \\
+model & task & layer & n & dictionary & x-ridge & scalar skip & scalar ridge & sub-thr. ridge & mirror ridge & near & far & half & half' \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-g3 & entity\_track & 13 & 450 & 0.540 & 0.882 & 1.006 & 0.713 & 0.919 & 0.856 & 0.724 & 0.859 & 0.837 & 0.843 \\
-g3 & entity\_track & 15 & 450 & 0.388 & 0.824 & 0.903 & 0.637 & 0.892 & 0.740 & 0.626 & 0.850 & 0.781 & 0.809 \\
-g3 & entity\_track & 17 & 450 & 0.839 & 1.080 & 1.112 & 0.994 & 0.973 & 1.007 & 0.880 & 0.992 & 0.951 & 0.947 \\
-g3 & ioi\_control & 13 & 150 & 0.462 & 0.981 & 0.946 & 0.625 & 0.958 & 0.872 & 0.752 & 0.832 & 0.843 & 0.888 \\
-g3 & ioi\_control & 15 & 150 & 0.776 & 1.150 & 1.122 & 0.961 & 1.058 & 1.074 & 0.922 & 1.068 & 1.042 & 1.013 \\
-g3 & ioi\_control & 17 & 150 & 0.517 & 0.929 & 0.854 & 0.712 & 0.808 & 0.831 & 0.677 & 0.739 & 0.745 & 0.724 \\
-g3 & people\_cities & 13 & 150 & 0.469 & 0.810 & 0.938 & 0.623 & 0.830 & 0.769 & 0.671 & 0.745 & 0.735 & 0.759 \\
-g3 & people\_cities & 15 & 150 & 0.381 & 0.802 & 0.866 & 0.611 & 0.861 & 0.735 & 0.602 & 0.799 & 0.742 & 0.766 \\
-g3 & people\_cities & 17 & 150 & 0.574 & 0.962 & 0.921 & 0.760 & 0.828 & 0.842 & 0.737 & 0.765 & 0.778 & 0.766 \\
-g2 & add\_chain & 12 & 150 & 0.907 & 1.021 & 1.041 & 1.019 & 0.988 & 0.981 & 0.962 & 0.971 & 0.965 & 0.972 \\
-g2 & add\_chain & 18 & 150 & 0.759 & 1.036 & 1.029 & 0.945 & 0.928 & 0.911 & 0.860 & 0.882 & 0.874 & 0.870 \\
-g2 & entity\_track & 12 & 450 & 0.766 & 1.071 & 1.199 & 1.040 & 0.936 & 0.930 & 0.865 & 0.894 & 0.878 & 0.888 \\
-g2 & entity\_track & 18 & 450 & 0.797 & 1.224 & 1.189 & 1.027 & 0.950 & 1.010 & 0.871 & 0.913 & 0.897 & 0.885 \\
-g2 & people\_cities & 12 & 150 & 0.694 & 1.022 & 1.170 & 0.960 & 0.883 & 0.830 & 0.813 & 0.812 & 0.817 & 0.819 \\
-g2 & people\_cities & 18 & 150 & 0.677 & 0.994 & 1.017 & 0.877 & 0.863 & 0.859 & 0.773 & 0.813 & 0.800 & 0.787 \\
+Gemma 3 & object tracking & 13 & 450 & 0.540 & 0.882 & 1.006 & 0.713 & 0.919 & 0.856 & 0.724 & 0.859 & 0.837 & 0.843 \\
+Gemma 3 & object tracking & 15 & 450 & 0.388 & 0.824 & 0.903 & 0.637 & 0.892 & 0.740 & 0.626 & 0.850 & 0.781 & 0.809 \\
+Gemma 3 & object tracking & 17 & 450 & 0.839 & 1.080 & 1.112 & 0.994 & 0.973 & 1.007 & 0.880 & 0.992 & 0.951 & 0.947 \\
+Gemma 3 & IOI & 13 & 150 & 0.462 & 0.981 & 0.946 & 0.625 & 0.958 & 0.872 & 0.752 & 0.832 & 0.843 & 0.888 \\
+Gemma 3 & IOI & 15 & 150 & 0.776 & 1.150 & 1.122 & 0.961 & 1.058 & 1.074 & 0.922 & 1.068 & 1.042 & 1.013 \\
+Gemma 3 & IOI & 17 & 150 & 0.517 & 0.929 & 0.854 & 0.712 & 0.808 & 0.831 & 0.677 & 0.739 & 0.745 & 0.724 \\
+Gemma 3 & people-cities & 13 & 150 & 0.469 & 0.810 & 0.938 & 0.623 & 0.830 & 0.769 & 0.671 & 0.745 & 0.735 & 0.759 \\
+Gemma 3 & people-cities & 15 & 150 & 0.381 & 0.802 & 0.866 & 0.611 & 0.861 & 0.735 & 0.602 & 0.799 & 0.742 & 0.766 \\
+Gemma 3 & people-cities & 17 & 150 & 0.574 & 0.962 & 0.921 & 0.760 & 0.828 & 0.842 & 0.737 & 0.765 & 0.778 & 0.766 \\
+Gemma 2 & running sum & 12 & 150 & 0.907 & 1.021 & 1.041 & 1.019 & 0.988 & 0.981 & 0.962 & 0.971 & 0.965 & 0.972 \\
+Gemma 2 & running sum & 18 & 150 & 0.759 & 1.036 & 1.029 & 0.945 & 0.928 & 0.911 & 0.860 & 0.882 & 0.874 & 0.870 \\
+Gemma 2 & object tracking & 12 & 450 & 0.766 & 1.071 & 1.199 & 1.040 & 0.936 & 0.930 & 0.865 & 0.894 & 0.878 & 0.888 \\
+Gemma 2 & object tracking & 18 & 450 & 0.797 & 1.224 & 1.189 & 1.027 & 0.950 & 1.010 & 0.871 & 0.913 & 0.897 & 0.885 \\
+Gemma 2 & people-cities & 12 & 150 & 0.694 & 1.022 & 1.170 & 0.960 & 0.883 & 0.830 & 0.813 & 0.812 & 0.817 & 0.819 \\
+Gemma 2 & people-cities & 18 & 150 & 0.677 & 0.994 & 1.017 & 0.877 & 0.863 & 0.859 & 0.773 & 0.813 & 0.800 & 0.787 \\
 \end{longtable}
 \normalsize

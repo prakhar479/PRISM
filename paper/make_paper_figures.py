@@ -33,8 +33,8 @@ fig.tight_layout(); fig.savefig(OUT / "fig_stepsize.pdf"); plt.close(fig)
 
 # ---- Fig: repair arms
 c = pd.read_csv(A / "arms_cells.csv")
-arms = [("base", "dict.\nalone"), ("lin", "lin"), ("isot", "isot"), ("iso", "iso"), ("slin", "slin"),
-        ("mslin", "mirror"), ("nrslin", "near"), ("fslin", "far"), ("hslin", "rand.\nhalf")]
+arms = [("base", "dict.\nalone"), ("lin", "input\nridge"), ("isot", "scalar\nskip"), ("iso", "scalar\nridge"), ("slin", "sub-thr.\nridge"),
+        ("mslin", "mirror\nridge"), ("nrslin", "near\nhalf"), ("fslin", "far\nhalf"), ("hslin", "random\nhalf")]
 fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
 for ax, (m, name) in zip(axs, (("g3", "Gemma 3 (9 cells)"), ("g2", "Gemma 2 (6 cells)"))):
     s = c[c.model == m]
@@ -43,7 +43,7 @@ for ax, (m, name) in zip(axs, (("g3", "Gemma 3 (9 cells)"), ("g2", "Gemma 2 (6 c
     for i, (a, _) in enumerate(arms):
         ax.plot(np.full(len(s), i) + np.linspace(-0.2, 0.2, len(s)), s[a].values, ".", color="k", ms=2.5, alpha=0.6)
     ax.axhline(1, color="k", lw=0.5, ls=":")
-    ax.set_xticks(x); ax.set_xticklabels([l for _, l in arms], fontsize=6.5)
+    ax.set_xticks(x); ax.set_xticklabels([l for _, l in arms], fontsize=6)
     ax.set_title(name, fontsize=8)
 axs[0].set_ylabel("capture"); axs[0].set_ylim(0, 1.3)
 fig.tight_layout(); fig.savefig(OUT / "fig_arms.pdf"); plt.close(fig)

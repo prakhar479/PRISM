@@ -39,7 +39,7 @@ DAS3 = [f"das8v2_kl_s{s}" for s in (0, 1, 2)]
 
 
 def base(exp_id, name, description, prompt_sets, model="gemma-2-2b", **kw):
-    rev = {"gemma-2-2b": MP.REV, "gemma-3-1b-pt": MP.G3_REV, "gemma-3-1b-it": MP.IT_REV}[model]
+    rev = {"gemma-2-2b": MP.REV, "gemma-3-1b-pt": MP.G3_REV, "gemma-3-1b-it": MP.IT_REV, "gemma-3-4b-pt": "cc012e0a6d0787b4adcc0fa2c4da74402494554d"}[model]
     d = {"exp_id": exp_id, "name": name, "description": description, "model_revision": rev, "prompt_sets": prompt_sets,
          "n_train": 300, "n_test": 150, "filters": ["f_pilot"], "fit_filter": "f_pilot", "bootstrap": 1000, "seed": 0,
          "notes": [NOTE]}

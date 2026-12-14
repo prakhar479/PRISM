@@ -1,0 +1,13 @@
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Ground-truth toy: mean capture by step size (in standard deviations of the variable; 1 = natural), dense-variable worlds (rank 1 and rank 8; $d=64$, 128 or 256 features, two variable scales), sparse models with realised $L_0\le40$ (\emph{all} models of $L_0\le40$ are averaged, including the poorly fitting ones), 12 worlds $\times$ 2 seeds.}\label{tab:toygt}
+\begin{tabular}{lcccccc}\toprule
+ & 1/16 & 1/2 & 1 & 2 & 4 & 16 \\\midrule
+JumpReLU & 0.68 & 0.69 & 0.69 & 0.71 & 0.74 & 1.06 \\
+TopK & 0.62 & 0.63 & 0.63 & 0.65 & 0.68 & 0.77 \\
+BatchTopK & 0.62 & 0.62 & 0.63 & 0.64 & 0.67 & 0.98 \\
+Gated & 0.64 & 0.64 & 0.64 & 0.65 & 0.68 & 0.96 \\
+Matryoshka & 0.64 & 0.65 & 0.66 & 0.67 & 0.69 & 0.75 \\
+ReLU+L1 & 0.30 & 0.30 & 0.31 & 0.32 & 0.37 & 0.74 \\
+PCA (linear) & 0.77 & 0.77 & 0.77 & 0.77 & 0.77 & 0.77 \\
+dense bottleneck AE & 0.76 & 0.76 & 0.76 & 0.76 & 0.75 & 0.65 \\
+\bottomrule\end{tabular}\end{table}

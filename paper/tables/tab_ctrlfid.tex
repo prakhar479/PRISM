@@ -1,62 +1,62 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{llrlrrrr}
+\begin{longtable}{lrlrrrr}
 \caption{Fidelity of the control dictionaries : CE increase, FVU, generic-text gain, $L_0$.}\label{tab:ctrlfid}\\
 \toprule
-exp & dict & layer & addon & ce\_delta & fvu & g\_generic & l0 \\
+dict & layer & addon & $\Delta$CE & FVU & $\gamma$ generic & $L_0$ \\
 \midrule
 \endfirsthead
-\multicolumn{8}{l}{\small\textit{(continued)}}\\
+\multicolumn{7}{l}{\small\textit{(continued)}}\\
 \toprule
-exp & dict & layer & addon & ce\_delta & fvu & g\_generic & l0 \\
+dict & layer & addon & $\Delta$CE & FVU & $\gamma$ generic & $L_0$ \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-P62 & G3 16k small & 13 & base & 0.221 & 0.163 & 0.757 & 21.494 \\
-P62 & G3 16k\_small\_ lin & 13 & lin & 0.133 & 0.095 & 0.942 & 21.494 \\
-P62 & G3 16k\_small\_ rlin & 13 & rlin & 1.505 & 0.427 & 0.757 & 21.494 \\
-P62 & G3 16k\_small\_ plin & 13 & plin & 0.300 & 0.216 & 0.759 & 21.494 \\
-P62 & G3 16k\_small\_ linr4 & 13 & linr4 & 0.232 & 0.160 & 0.773 & 21.494 \\
-P62 & G3 16k\_small\_ linr16 & 13 & linr16 & 0.232 & 0.158 & 0.778 & 21.494 \\
-P62 & G3 16k\_small\_ linr64 & 13 & linr64 & 0.227 & 0.152 & 0.791 & 21.494 \\
-P62 & G3 16k\_small\_ linr256 & 13 & linr256 & 0.207 & 0.133 & 0.834 & 21.494 \\
-P62 & G3 16k\_small\_ slin & 13 & slin & 0.110 & 0.089 & 0.939 & 21.494 \\
-P62 & G3 16k small & 15 & base & 0.251 & 0.234 & 0.674 & 22.546 \\
-P62 & G3 16k\_small\_ lin & 15 & lin & 0.166 & 0.133 & 0.930 & 22.546 \\
-P62 & G3 16k\_small\_ rlin & 15 & rlin & 1.456 & 0.515 & 0.667 & 22.546 \\
-P62 & G3 16k\_small\_ plin & 15 & plin & 0.343 & 0.315 & 0.679 & 22.546 \\
-P62 & G3 16k\_small\_ linr4 & 15 & linr4 & 0.263 & 0.231 & 0.688 & 22.546 \\
-P62 & G3 16k\_small\_ linr16 & 15 & linr16 & 0.264 & 0.229 & 0.693 & 22.546 \\
-P62 & G3 16k\_small\_ linr64 & 15 & linr64 & 0.261 & 0.221 & 0.710 & 22.546 \\
-P62 & G3 16k\_small\_ linr256 & 15 & linr256 & 0.241 & 0.194 & 0.772 & 22.546 \\
-P62 & G3 16k\_small\_ slin & 15 & slin & 0.131 & 0.131 & 0.904 & 22.546 \\
-P62 & G3 16k small & 17 & base & 0.212 & 0.207 & 0.701 & 23.517 \\
-P62 & G3 16k\_small\_ lin & 17 & lin & 0.157 & 0.139 & 0.933 & 23.517 \\
-P62 & G3 16k\_small\_ rlin & 17 & rlin & 1.027 & 0.396 & 0.702 & 23.517 \\
-P62 & G3 16k\_small\_ plin & 17 & plin & 0.279 & 0.263 & 0.704 & 23.517 \\
-P62 & G3 16k\_small\_ linr4 & 17 & linr4 & 0.225 & 0.205 & 0.710 & 23.517 \\
-P62 & G3 16k\_small\_ linr16 & 17 & linr16 & 0.225 & 0.203 & 0.715 & 23.517 \\
-P62 & G3 16k\_small\_ linr64 & 17 & linr64 & 0.223 & 0.197 & 0.732 & 23.517 \\
-P62 & G3 16k\_small\_ linr256 & 17 & linr256 & 0.205 & 0.178 & 0.788 & 23.517 \\
-P62 & G3 16k\_small\_ slin & 17 & slin & 0.126 & 0.129 & 0.909 & 23.517 \\
-P63 & G2 16k l0=82 & 12 & base & 0.117 & 0.245 & 0.620 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & lin & 0.058 & 0.129 & 0.948 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & rlin & 0.208 & 0.523 & 0.621 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & plin & 0.148 & 0.351 & 0.621 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & linr4 & 0.115 & 0.244 & 0.621 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & linr16 & 0.115 & 0.243 & 0.623 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & linr64 & 0.112 & 0.239 & 0.631 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & linr256 & 0.105 & 0.224 & 0.665 & 84.455 \\
-P63 & G2 16k l0=82 & 12 & slin & 0.054 & 0.153 & 0.845 & 84.455 \\
-P63 & G2 16k l0=74 & 18 & base & 0.172 & 0.202 & 0.671 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & lin & 0.096 & 0.126 & 0.936 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & rlin & 0.275 & 0.370 & 0.670 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & plin & 0.210 & 0.274 & 0.673 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & linr4 & 0.171 & 0.201 & 0.672 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & linr16 & 0.170 & 0.200 & 0.675 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & linr64 & 0.165 & 0.196 & 0.686 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & linr256 & 0.148 & 0.184 & 0.722 & 75.721 \\
-P63 & G2 16k l0=74 & 18 & slin & 0.088 & 0.143 & 0.829 & 75.721 \\
+G3 L13 sparse & 13 & dictionary alone & 0.221 & 0.163 & 0.757 & 21.494 \\
+G3 L13 sparse & 13 & x-ridge & 0.133 & 0.095 & 0.942 & 21.494 \\
+G3 L13 sparse & 13 & random map & 1.505 & 0.427 & 0.757 & 21.494 \\
+G3 L13 sparse & 13 & shifted map & 0.300 & 0.216 & 0.759 & 21.494 \\
+G3 L13 sparse & 13 & x-ridge r4 & 0.232 & 0.160 & 0.773 & 21.494 \\
+G3 L13 sparse & 13 & x-ridge r16 & 0.232 & 0.158 & 0.778 & 21.494 \\
+G3 L13 sparse & 13 & x-ridge r64 & 0.227 & 0.152 & 0.791 & 21.494 \\
+G3 L13 sparse & 13 & x-ridge r256 & 0.207 & 0.133 & 0.834 & 21.494 \\
+G3 L13 sparse & 13 & sub-thr. ridge & 0.110 & 0.089 & 0.939 & 21.494 \\
+G3 L15 sparse & 15 & dictionary alone & 0.251 & 0.234 & 0.674 & 22.546 \\
+G3 L15 sparse & 15 & x-ridge & 0.166 & 0.133 & 0.930 & 22.546 \\
+G3 L15 sparse & 15 & random map & 1.456 & 0.515 & 0.667 & 22.546 \\
+G3 L15 sparse & 15 & shifted map & 0.343 & 0.315 & 0.679 & 22.546 \\
+G3 L15 sparse & 15 & x-ridge r4 & 0.263 & 0.231 & 0.688 & 22.546 \\
+G3 L15 sparse & 15 & x-ridge r16 & 0.264 & 0.229 & 0.693 & 22.546 \\
+G3 L15 sparse & 15 & x-ridge r64 & 0.261 & 0.221 & 0.710 & 22.546 \\
+G3 L15 sparse & 15 & x-ridge r256 & 0.241 & 0.194 & 0.772 & 22.546 \\
+G3 L15 sparse & 15 & sub-thr. ridge & 0.131 & 0.131 & 0.904 & 22.546 \\
+G3 L17 sparse & 17 & dictionary alone & 0.212 & 0.207 & 0.701 & 23.517 \\
+G3 L17 sparse & 17 & x-ridge & 0.157 & 0.139 & 0.933 & 23.517 \\
+G3 L17 sparse & 17 & random map & 1.027 & 0.396 & 0.702 & 23.517 \\
+G3 L17 sparse & 17 & shifted map & 0.279 & 0.263 & 0.704 & 23.517 \\
+G3 L17 sparse & 17 & x-ridge r4 & 0.225 & 0.205 & 0.710 & 23.517 \\
+G3 L17 sparse & 17 & x-ridge r16 & 0.225 & 0.203 & 0.715 & 23.517 \\
+G3 L17 sparse & 17 & x-ridge r64 & 0.223 & 0.197 & 0.732 & 23.517 \\
+G3 L17 sparse & 17 & x-ridge r256 & 0.205 & 0.178 & 0.788 & 23.517 \\
+G3 L17 sparse & 17 & sub-thr. ridge & 0.126 & 0.129 & 0.909 & 23.517 \\
+G2 L12 16k & 12 & dictionary alone & 0.117 & 0.245 & 0.620 & 84.455 \\
+G2 L12 16k & 12 & x-ridge & 0.058 & 0.129 & 0.948 & 84.455 \\
+G2 L12 16k & 12 & random map & 0.208 & 0.523 & 0.621 & 84.455 \\
+G2 L12 16k & 12 & shifted map & 0.148 & 0.351 & 0.621 & 84.455 \\
+G2 L12 16k & 12 & x-ridge r4 & 0.115 & 0.244 & 0.621 & 84.455 \\
+G2 L12 16k & 12 & x-ridge r16 & 0.115 & 0.243 & 0.623 & 84.455 \\
+G2 L12 16k & 12 & x-ridge r64 & 0.112 & 0.239 & 0.631 & 84.455 \\
+G2 L12 16k & 12 & x-ridge r256 & 0.105 & 0.224 & 0.665 & 84.455 \\
+G2 L12 16k & 12 & sub-thr. ridge & 0.054 & 0.153 & 0.845 & 84.455 \\
+G2 L18 16k & 18 & dictionary alone & 0.172 & 0.202 & 0.671 & 75.721 \\
+G2 L18 16k & 18 & x-ridge & 0.096 & 0.126 & 0.936 & 75.721 \\
+G2 L18 16k & 18 & random map & 0.275 & 0.370 & 0.670 & 75.721 \\
+G2 L18 16k & 18 & shifted map & 0.210 & 0.274 & 0.673 & 75.721 \\
+G2 L18 16k & 18 & x-ridge r4 & 0.171 & 0.201 & 0.672 & 75.721 \\
+G2 L18 16k & 18 & x-ridge r16 & 0.170 & 0.200 & 0.675 & 75.721 \\
+G2 L18 16k & 18 & x-ridge r64 & 0.165 & 0.196 & 0.686 & 75.721 \\
+G2 L18 16k & 18 & x-ridge r256 & 0.148 & 0.184 & 0.722 & 75.721 \\
+G2 L18 16k & 18 & sub-thr. ridge & 0.088 & 0.143 & 0.829 & 75.721 \\
 \end{longtable}
 \normalsize

@@ -1,22 +1,22 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{lrrrrr}
-\caption{Threshold statistics of the five dictionaries of the controls on generic text: mean active latents ($L_0$), mean latents with $0<z\le\theta$ (sub\_pos), their ratio, share of those with $z>\theta/2$ (near\_frac), and the energy ratio of the hidden to the kept decode (sub\_energy).}\label{tab:thrstats}\\
+\caption{Threshold statistics of the five dictionaries of the control experiments on generic text: mean active latents ($L_0$), mean latents with $0<z\le\theta$ (sub\_pos), their ratio, share of those with $z>\theta/2$ (near\_frac), and the energy ratio of the hidden to the kept decode (sub\_energy).}\label{tab:thrstats}\\
 \toprule
-dictionary & l0 & sub\_pos & sub\_ratio & near\_frac & sub\_energy \\
+dictionary & $L_0$ & sub-thr. count & sub-thr./$L_0$ & near share & hidden/kept energy \\
 \midrule
 \endfirsthead
 \multicolumn{6}{l}{\small\textit{(continued)}}\\
 \toprule
-dictionary & l0 & sub\_pos & sub\_ratio & near\_frac & sub\_energy \\
+dictionary & $L_0$ & sub-thr. count & sub-thr./$L_0$ & near share & hidden/kept energy \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-G2 16k l0=82 (L12) & 84.80 & 875.20 & 10.32 & 0.18 & 0.28 \\
-G3 16k small (L13) & 21.60 & 1410.80 & 65.27 & 0.12 & 10.00 \\
-G3 16k small (L15) & 22.50 & 1233.30 & 54.77 & 0.11 & 13.03 \\
-G3 16k small (L17) & 23.40 & 841.60 & 36.00 & 0.12 & 10.30 \\
-G2 16k l0=74 (L18) & 75.30 & 497.00 & 6.60 & 0.20 & 0.13 \\
+G2 L12 16k (L12) & 84.80 & 875.20 & 10.32 & 0.18 & 0.28 \\
+G3 L13 sparse (L13) & 21.60 & 1410.80 & 65.27 & 0.12 & 10.00 \\
+G3 L15 sparse (L15) & 22.50 & 1233.30 & 54.77 & 0.11 & 13.03 \\
+G3 L17 sparse (L17) & 23.40 & 841.60 & 36.00 & 0.12 & 10.30 \\
+G2 L18 16k (L18) & 75.30 & 497.00 & 6.60 & 0.20 & 0.13 \\
 \end{longtable}
 \normalsize

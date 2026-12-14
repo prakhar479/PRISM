@@ -640,3 +640,104 @@ def test_threshold_stats_runs_cpu_only():
     import threshold_stats as ts
     a = types.SimpleNamespace(tiny=False, smoke=False, config="c.yaml", allow_dirty=False)
     assert ts.runner_args(a).cpu_only is True
+
+
+def _tiny_cfg(tmp_path, exp, conds_u=None, name="tiny", addon=None):
+    d = yaml.safe_load((ROOT / "configs" / "batch10" / f"{exp}.yaml").read_text())
+    base = [c for c in d["cells"] if c["task"] == "people_cities" and not c["sae"].get("addon")][0]
+    sae = {"width": "16k", "l0": 40, "rule": "explicit"}
+    if addon:
+        sae["addon"] = addon
+    d["cells"] = [{**base, "layer": 1, "sae": sae}]
+    d["prompt_sets"] = {"people_cities": d["prompt_sets"]["people_cities"]}
+    d.update(bootstrap=20, smoke_pairs=5)
+    d["directions"].update(estimators=["das8v2_kl_s0"], random_seeds=0)
+    p = tmp_path / f"{name}.yaml"
+    p.write_text(yaml.safe_dump(d))
+    return p
+
+
+def _conds(exp):
+    import glob
+    conds = set()
+    for f in glob.glob(str(ROOT / "tests" / "_tiny_runs" / "**" / f"*{exp}*" / "**" / "*.parquet"), recursive=True):
+        conds |= set(pd.read_parquet(f, columns=["condition"]).condition)
+    return conds
+
+
+def test_spliced_conditions_end_to_end_on_the_tiny_model(tmp_path):
+    """Batch 10: feat_B_zero / feat_A_zero / feat_A_along_U_splice run through stage 3 and are written per pair."""
+    from harness import run as R
+    cfg = _tiny_cfg(tmp_path, "P79", name="P79_tiny")
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
+    assert {"feat_B_zero", "feat_A_zero", "feat_A_along_U_splice", "full_along_U", "clean_B", "full_A"} <= _conds("P79")
+
+
+def test_feat_steer_conditions_end_to_end_on_the_tiny_model(tmp_path):
+    """Batch 10: steer_x<c> and feat_steer_x<c> (the same steered residual through the dictionary, also an add-on one) run through stage 3."""
+    from harness import run as R
+    cfg = _tiny_cfg(tmp_path, "P81", name="P81_tiny", addon="isot")
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
+    assert {"steer_x1", "steer_x0.25", "feat_steer_x1", "feat_steer_x4"} <= _conds("P81")
+
+
+def test_feat_steer_and_splice_condition_algebra():
+    """feat_steer is a steered-residual write (U condition, needs xh_lam); the splice writes x_hat_A's component along U onto x_hat_B."""
+    import torch
+    from harness import conditions as C
+    from harness.config import is_u_condition
+    assert is_u_condition("feat_steer_x2") and is_u_condition("feat_A_along_U_splice") and not is_u_condition("feat_B_zero")
+    assert C.feat_steer_scale("feat_steer_x0.25") == 0.25 and not C.is_feat_steer("steer_x1")
+
+
+def test_skip_dictionary_adds_the_affine_skip(tmp_path):
+    """SkipDictionary: x_hat = x_hat_inner + x W_skip; W_skip round-trips through params.npz and load_npz_dict returns a SkipDictionary."""
+    import torch
+    from harness import dicts as Dct
+    from harness.sae import decompose
+    g = torch.Generator().manual_seed(0)
+    d, n = 8, 16
+    inner = Dct.Dictionary(torch.randn(n, d, generator=g), torch.zeros(n), torch.zeros(n), torch.randn(n, d, generator=g), torch.zeros(d), "16k", 1, kind="topk", k=3)
+    W = torch.randn(d, d, generator=g) * 0.1
+    sk = Dct.SkipDictionary(inner, W)
+    sk.layer, sk.width = 1, "16k"
+    x = torch.randn(5, d, generator=g)
+    xh0 = decompose(inner, x)[0]
+    xh = decompose(sk, x)[0]
+    assert torch.allclose(xh, xh0 + x @ W, atol=1e-5)
+    Dct.save_npz_dict(tmp_path / "p.npz", sk)
+    back = Dct.load_npz_dict(tmp_path / "p.npz", 1, "16k")
+    assert isinstance(back, Dct.SkipDictionary) and torch.allclose(decompose(back, x)[0], xh, atol=1e-5)
+
+
+def test_topk_trainer_reduces_loss_and_is_seed_dependent():
+    import sys
+    import torch
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import train_topk_seeds as TT
+    g = torch.Generator().manual_seed(0)
+    X = torch.randn(512, 16, generator=g) @ torch.randn(16, 16, generator=g)
+    a, sa = TT.train_topk(X, 64, 4, 0, 150, 128, 1e-3, torch.device("cpu"), log_every=1000)
+    b, sb = TT.train_topk(X, 64, 4, 1, 150, 128, 1e-3, torch.device("cpu"), log_every=1000)
+    assert sa["fvu_train_tail"] < 1.0 and not torch.allclose(a.W_dec, b.W_dec)
+    assert a.kind == "topk" and a.k == 4
+
+
+def test_stein_along_u_gains_on_a_linear_shrinking_map():
+    """A dictionary that returns 0.5 x has gain 0.5 along any subspace by every one of the three measures."""
+    import sys
+    import torch
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import stein_along_u as SU
+
+    class Half:
+        kind = "linear"
+
+        def decompose_rows(self, X, block_latents=None, device=None):
+            xh = 0.5 * X.reshape(-1, X.shape[-1]).float()
+            return xh, X.reshape(-1, X.shape[-1]).float() - xh, torch.zeros(len(xh))
+    g = torch.Generator().manual_seed(0)
+    x = torch.randn(2000, 12, generator=g)
+    U = torch.linalg.qr(torch.randn(12, 3, generator=g))[0]
+    r = SU.along_u_gains(Half(), x, [U], 1.0, lam=1e-6)
+    assert abs(r["beta_proj"] - 0.5) < 1e-3 and abs(r["stein_U"] - 0.5) < 1e-2 and abs(r["fd_1.0"] - 0.5) < 1e-3

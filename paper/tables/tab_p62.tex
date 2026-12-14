@@ -1,26 +1,26 @@
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{lrrrrrrrrrrrr}
-\caption{Readout ladder, Gemma 3 (P62): change in capture of every readout in one run. rank50: smallest tested rank recovering half of lin's gain; plin: lin's map applied to another row's difference; linr$k$: rank-$k$ truncation.}\label{tab:p62}\\
+\caption{Readout ladder, Gemma 3 (final run): change in capture of every readout, with rank truncations of the x-ridge. Rank for 50\%: smallest tested rank recovering half of the x-ridge's gain; shifted map: the x-ridge's map applied to another row's difference; x-ridge r$k$: rank-$k$ truncation.}\label{tab:p62}\\
 \toprule
-task & layer & rank50 & lin & rlin & plin & linr4 & linr16 & linr64 & linr256 & linxh & clin & slin \\
+task & layer & rank50 & x-ridge & random map & shifted map & x-ridge r4 & x-ridge r16 & x-ridge r64 & x-ridge r256 & $\hat x$-ridge & code ridge & sub-thr. ridge \\
 \midrule
 \endfirsthead
 \multicolumn{13}{l}{\small\textit{(continued)}}\\
 \toprule
-task & layer & rank50 & lin & rlin & plin & linr4 & linr16 & linr64 & linr256 & linxh & clin & slin \\
+task & layer & rank50 & x-ridge & random map & shifted map & x-ridge r4 & x-ridge r16 & x-ridge r64 & x-ridge r256 & $\hat x$-ridge & code ridge & sub-thr. ridge \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-entity\_track & 13 & -- & 0.345 & 0.003 & -0.002 & 0.004 & 0.009 & 0.036 & 0.102 & -- & -- & 0.378 \\
-entity\_track & 15 & -- & 0.448 & 0.006 & 0.000 & 0.012 & 0.019 & 0.044 & 0.139 & -- & -- & 0.519 \\
-entity\_track & 17 & -- & 0.246 & -0.008 & 0.001 & 0.002 & 0.005 & 0.014 & 0.050 & -- & -- & 0.138 \\
-ioi\_control & 13 & -- & 0.516 & -0.001 & 0.047 & 0.007 & 0.019 & 0.083 & 0.249 & -- & -- & 0.493 \\
-ioi\_control & 15 & -- & 0.377 & 0.023 & 0.024 & 0.012 & 0.021 & 0.067 & 0.188 & -- & -- & 0.284 \\
-ioi\_control & 17 & 256.000 & 0.410 & 0.001 & 0.011 & 0.016 & 0.051 & 0.126 & 0.241 & -- & -- & 0.291 \\
-people\_cities & 13 & -- & 0.334 & 0.009 & -0.000 & 0.007 & 0.016 & 0.037 & 0.088 & -- & -- & 0.350 \\
-people\_cities & 15 & -- & 0.432 & -0.005 & 0.001 & 0.007 & 0.022 & 0.038 & 0.145 & -- & -- & 0.488 \\
-people\_cities & 17 & -- & 0.395 & 0.010 & 0.007 & 0.001 & 0.005 & 0.030 & 0.121 & -- & -- & 0.265 \\
+object tracking & 13 & -- & 0.345 & 0.003 & -0.002 & 0.004 & 0.009 & 0.036 & 0.102 & -- & -- & 0.378 \\
+object tracking & 15 & -- & 0.448 & 0.006 & 0.000 & 0.012 & 0.019 & 0.044 & 0.139 & -- & -- & 0.519 \\
+object tracking & 17 & -- & 0.246 & -0.008 & 0.001 & 0.002 & 0.005 & 0.014 & 0.050 & -- & -- & 0.138 \\
+IOI & 13 & -- & 0.516 & -0.001 & 0.047 & 0.007 & 0.019 & 0.083 & 0.249 & -- & -- & 0.493 \\
+IOI & 15 & -- & 0.377 & 0.023 & 0.024 & 0.012 & 0.021 & 0.067 & 0.188 & -- & -- & 0.284 \\
+IOI & 17 & 256.000 & 0.410 & 0.001 & 0.011 & 0.016 & 0.051 & 0.126 & 0.241 & -- & -- & 0.291 \\
+people-cities & 13 & -- & 0.334 & 0.009 & -0.000 & 0.007 & 0.016 & 0.037 & 0.088 & -- & -- & 0.350 \\
+people-cities & 15 & -- & 0.432 & -0.005 & 0.001 & 0.007 & 0.022 & 0.038 & 0.145 & -- & -- & 0.488 \\
+people-cities & 17 & -- & 0.395 & 0.010 & 0.007 & 0.001 & 0.005 & 0.030 & 0.121 & -- & -- & 0.265 \\
 \end{longtable}
 \normalsize

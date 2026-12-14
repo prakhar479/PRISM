@@ -3,30 +3,30 @@
 \begin{longtable}{llrrrrrrrrrrrr}
 \caption{Flip capture of each readout at the natural step (share of pairs whose top-1 becomes the A answer, relative to the true write-back; true\_flip: share flipped by the true write-back).}\label{tab:armflips}\\
 \toprule
-model & task & layer & true\_flip & base & lin & iso & isot & slin & mslin & nrslin & fslin & hslin & h2slin \\
+model & task & layer & true\_flip & dictionary & x-ridge & scalar ridge & scalar skip & sub-thr. ridge & mirror ridge & near half & far half & random half & other half \\
 \midrule
 \endfirsthead
 \multicolumn{14}{l}{\small\textit{(continued)}}\\
 \toprule
-model & task & layer & true\_flip & base & lin & iso & isot & slin & mslin & nrslin & fslin & hslin & h2slin \\
+model & task & layer & true\_flip & dictionary & x-ridge & scalar ridge & scalar skip & sub-thr. ridge & mirror ridge & near half & far half & random half & other half \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-g3 & entity\_track & 13 & 0.46 & 0.42 & 0.85 & 0.62 & 1.01 & 0.91 & 0.82 & 0.65 & 0.84 & 0.81 & 0.80 \\
-g3 & entity\_track & 15 & 0.42 & 0.29 & 0.77 & 0.54 & 0.90 & 0.89 & 0.67 & 0.54 & 0.81 & 0.73 & 0.77 \\
-g3 & entity\_track & 17 & 0.38 & 0.76 & 1.11 & 0.97 & 1.13 & 0.94 & 1.00 & 0.82 & 0.95 & 0.92 & 0.90 \\
-g3 & ioi\_control & 13 & 1.00 & 0.37 & 1.00 & 0.74 & 1.00 & 1.00 & 0.99 & 0.95 & 0.98 & 0.98 & 0.99 \\
-g3 & ioi\_control & 15 & 1.00 & 0.89 & 0.98 & 0.96 & 0.98 & 0.98 & 0.98 & 0.96 & 0.98 & 0.97 & 0.97 \\
-g3 & ioi\_control & 17 & 1.00 & 0.42 & 0.97 & 0.72 & 0.91 & 0.87 & 0.88 & 0.70 & 0.79 & 0.81 & 0.74 \\
-g3 & people\_cities & 13 & 0.37 & 0.08 & 0.62 & 0.27 & 0.87 & 0.67 & 0.57 & 0.36 & 0.53 & 0.52 & 0.50 \\
-g3 & people\_cities & 15 & 0.38 & 0.02 & 0.59 & 0.21 & 0.71 & 0.69 & 0.45 & 0.23 & 0.56 & 0.50 & 0.53 \\
-g3 & people\_cities & 17 & 0.56 & 0.26 & 0.90 & 0.58 & 0.86 & 0.71 & 0.74 & 0.53 & 0.59 & 0.65 & 0.60 \\
-g2 & add\_chain & 12 & 0.98 & 0.95 & 1.01 & 1.00 & 0.98 & 1.00 & 1.00 & 0.99 & 0.99 & 0.99 & 0.99 \\
-g2 & add\_chain & 18 & 0.86 & 0.77 & 0.97 & 0.97 & 0.98 & 0.97 & 0.95 & 0.90 & 0.92 & 0.90 & 0.93 \\
-g2 & entity\_track & 12 & 0.44 & 0.69 & 1.06 & 1.02 & 1.18 & 0.92 & 0.91 & 0.84 & 0.85 & 0.84 & 0.86 \\
-g2 & entity\_track & 18 & 0.17 & 0.63 & 1.36 & 1.03 & 1.29 & 0.92 & 1.02 & 0.74 & 0.87 & 0.80 & 0.82 \\
-g2 & people\_cities & 12 & 0.38 & 0.29 & 0.99 & 0.87 & 1.29 & 0.69 & 0.59 & 0.56 & 0.56 & 0.58 & 0.57 \\
-g2 & people\_cities & 18 & 0.32 & 0.13 & 1.02 & 0.67 & 1.06 & 0.62 & 0.62 & 0.28 & 0.43 & 0.37 & 0.39 \\
+Gemma 3 & object tracking & 13 & 0.46 & 0.42 & 0.85 & 0.62 & 1.01 & 0.91 & 0.82 & 0.65 & 0.84 & 0.81 & 0.80 \\
+Gemma 3 & object tracking & 15 & 0.42 & 0.29 & 0.77 & 0.54 & 0.90 & 0.89 & 0.67 & 0.54 & 0.81 & 0.73 & 0.77 \\
+Gemma 3 & object tracking & 17 & 0.38 & 0.76 & 1.11 & 0.97 & 1.13 & 0.94 & 1.00 & 0.82 & 0.95 & 0.92 & 0.90 \\
+Gemma 3 & IOI & 13 & 1.00 & 0.37 & 1.00 & 0.74 & 1.00 & 1.00 & 0.99 & 0.95 & 0.98 & 0.98 & 0.99 \\
+Gemma 3 & IOI & 15 & 1.00 & 0.89 & 0.98 & 0.96 & 0.98 & 0.98 & 0.98 & 0.96 & 0.98 & 0.97 & 0.97 \\
+Gemma 3 & IOI & 17 & 1.00 & 0.42 & 0.97 & 0.72 & 0.91 & 0.87 & 0.88 & 0.70 & 0.79 & 0.81 & 0.74 \\
+Gemma 3 & people-cities & 13 & 0.37 & 0.08 & 0.62 & 0.27 & 0.87 & 0.67 & 0.57 & 0.36 & 0.53 & 0.52 & 0.50 \\
+Gemma 3 & people-cities & 15 & 0.38 & 0.02 & 0.59 & 0.21 & 0.71 & 0.69 & 0.45 & 0.23 & 0.56 & 0.50 & 0.53 \\
+Gemma 3 & people-cities & 17 & 0.56 & 0.26 & 0.90 & 0.58 & 0.86 & 0.71 & 0.74 & 0.53 & 0.59 & 0.65 & 0.60 \\
+Gemma 2 & running sum & 12 & 0.98 & 0.95 & 1.01 & 1.00 & 0.98 & 1.00 & 1.00 & 0.99 & 0.99 & 0.99 & 0.99 \\
+Gemma 2 & running sum & 18 & 0.86 & 0.77 & 0.97 & 0.97 & 0.98 & 0.97 & 0.95 & 0.90 & 0.92 & 0.90 & 0.93 \\
+Gemma 2 & object tracking & 12 & 0.44 & 0.69 & 1.06 & 1.02 & 1.18 & 0.92 & 0.91 & 0.84 & 0.85 & 0.84 & 0.86 \\
+Gemma 2 & object tracking & 18 & 0.17 & 0.63 & 1.36 & 1.03 & 1.29 & 0.92 & 1.02 & 0.74 & 0.87 & 0.80 & 0.82 \\
+Gemma 2 & people-cities & 12 & 0.38 & 0.29 & 0.99 & 0.87 & 1.29 & 0.69 & 0.59 & 0.56 & 0.56 & 0.58 & 0.57 \\
+Gemma 2 & people-cities & 18 & 0.32 & 0.13 & 1.02 & 0.67 & 1.06 & 0.62 & 0.62 & 0.28 & 0.43 & 0.37 & 0.39 \\
 \end{longtable}
 \normalsize

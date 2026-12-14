@@ -750,6 +750,36 @@ def _ridge_xe(x: torch.Tensor, e: torch.Tensor, lam: float, dev, step: int = 327
 
 
 # --------------------------------------------------------------------------- loading
+class SkipDictionary:
+    """A dictionary with a trained AFFINE SKIP: x_hat(x) = x_hat_inner(x) + x W_skip (batch 10; scripts/train_dictionary.py --mode skipft). It wraps a plain
+    Dictionary and exposes the same arithmetic, so `harness.sae.decompose` (stage 2, titration, steering) sees the skip like any other reconstruction.
+    The codes (`encode_active`) are the inner dictionary's: the skip carries part of the signal outside the sparse code, which is the point of the control."""
+
+    def __init__(self, inner: Dictionary, W_skip: torch.Tensor):
+        self.inner, self.W_skip = inner, W_skip.float()          # [d, d]: x_hat += x @ W_skip
+        self.kind = inner.kind
+
+    def __getattr__(self, name):                                  # weights, thresholds, widths ... of the inner dictionary
+        if name in ("inner", "W_skip"):
+            raise AttributeError(name)
+        return getattr(self.inner, name)
+
+    def to_device(self, device):
+        self.inner.to_device(device)
+        self.W_skip = self.W_skip.to(device)
+        return self
+
+    def decompose_rows(self, X: torch.Tensor, block_latents=None, device=None):
+        from harness.sae import decompose
+        xh, _, l0 = decompose(self.inner, X, block_latents=block_latents, device=device)
+        x32 = X.reshape(-1, X.shape[-1]).to(xh.device, torch.float32).reshape(xh.shape)
+        xh = xh + (x32.reshape(-1, x32.shape[-1]) @ self.W_skip.to(xh.device)).reshape(xh.shape)
+        return xh, x32 - xh, l0
+
+    def encode_active(self, X: torch.Tensor, block_latents=None, device=None):
+        return self.inner.encode_active(X, block_latents=block_latents, device=device)
+
+
 def load_npz_dict(path, layer: int, width: str, dtype=torch.float32, sae_id: Optional[str] = None) -> Dictionary:
     """Our own params.npz (trained dictionaries; random test dictionaries): Gemma Scope's arrays (W_enc [d, n], W_dec [n, d],
     b_enc, b_dec, threshold) plus optional kind (str), k, mag_scale, b_mag."""
@@ -758,10 +788,11 @@ def load_npz_dict(path, layer: int, width: str, dtype=torch.float32, sae_id: Opt
         t = lambda a: torch.from_numpy(np.ascontiguousarray(z[a])).to(dtype)
         n = z["W_dec"].shape[0]
         th = t("threshold") if "threshold" in z.files else torch.zeros(n, dtype=dtype)
-        return Dictionary(t("W_enc").T.contiguous(), t("b_enc"), th, t("W_dec"), t("b_dec").float(), width, layer, sae_id,
+        inner = Dictionary(t("W_enc").T.contiguous(), t("b_enc"), th, t("W_dec"), t("b_dec").float(), width, layer, sae_id,
                           kind=kind, k=int(z["k"]) if "k" in z.files else None,
                           mag_scale=t("mag_scale") if "mag_scale" in z.files else None,
                           b_mag=t("b_mag") if "b_mag" in z.files else None)
+        return SkipDictionary(inner, torch.from_numpy(np.ascontiguousarray(z["W_skip"]))) if "W_skip" in z.files else inner
 
 
 def save_npz_dict(path, d: Dictionary) -> Path:
@@ -773,6 +804,8 @@ def save_npz_dict(path, d: Dictionary) -> Path:
         arr["k"] = np.array(int(d.k))
     if d.mag_scale is not None:
         arr["mag_scale"], arr["b_mag"] = d.mag_scale.float().cpu().numpy(), d.b_mag.float().cpu().numpy()
+    if getattr(d, "W_skip", None) is not None:
+        arr["W_skip"] = d.W_skip.float().cpu().numpy()
     tmp = path.with_name(path.name + ".tmp.npz")
     np.savez(tmp, **arr)
     tmp.replace(path)

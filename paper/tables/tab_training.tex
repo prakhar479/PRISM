@@ -1,137 +1,137 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{llrllrr}
-\caption{Capture change for trained / fine-tuned dictionaries and for gains (scalar, per-axis `dgain', matrix `mgain'), dictionary fine-tuning runs (P40).}\label{tab:training}\\
+\begin{longtable}{lrllrr}
+\caption{Capture change for trained / fine-tuned dictionaries and for gains (scalar, per-axis `dgain', matrix `mgain'), dictionary fine-tuning runs (Gemma 2 layers 12, 18, 24).}\label{tab:training}\\
 \toprule
-exp & task & layer & addon & kind & dcapture & ce\_delta \\
+task & layer & addon & kind & $\Delta$capture & $\Delta$CE \\
 \midrule
 \endfirsthead
-\multicolumn{7}{l}{\small\textit{(continued)}}\\
+\multicolumn{6}{l}{\small\textit{(continued)}}\\
 \toprule
-exp & task & layer & addon & kind & dcapture & ce\_delta \\
+task & layer & addon & kind & $\Delta$capture & $\Delta$CE \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-P40 & add\_chain & 18 & -- & base & -- & 0.172 \\
-P40 & add\_chain & 18 & dgain & dgain & 0.001 & 0.171 \\
-P40 & add\_chain & 18 & gain & gain & 0.002 & 0.172 \\
-P40 & add\_chain & 18 & mgain & mgain & -0.004 & 0.172 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.126 \\
-P40 & add\_chain & 18 & gain & gain & -0.017 & 0.126 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.271 \\
-P40 & add\_chain & 18 & gain & gain & 0.155 & 0.268 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.161 \\
-P40 & add\_chain & 18 & gain & gain & 0.071 & 0.163 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.203 \\
-P40 & add\_chain & 18 & gain & gain & 0.124 & 0.208 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.204 \\
-P40 & add\_chain & 18 & gain & gain & 0.125 & 0.208 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.124 \\
-P40 & add\_chain & 18 & gain & gain & -0.016 & 0.124 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.164 \\
-P40 & add\_chain & 18 & gain & gain & 0.002 & 0.163 \\
-P40 & add\_chain & 18 & -- & base & -- & 0.249 \\
-P40 & add\_chain & 18 & gain & gain & 0.058 & 0.238 \\
-P40 & entity\_track & 12 & dgain & dgain & 0.001 & 0.116 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.117 \\
-P40 & entity\_track & 12 & gain & gain & 0.002 & 0.116 \\
-P40 & entity\_track & 12 & mgain & mgain & -0.024 & 0.112 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.085 \\
-P40 & entity\_track & 12 & gain & gain & -0.021 & 0.085 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.165 \\
-P40 & entity\_track & 12 & gain & gain & 0.206 & 0.172 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.105 \\
-P40 & entity\_track & 12 & gain & gain & 0.091 & 0.108 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.130 \\
-P40 & entity\_track & 12 & gain & gain & 0.160 & 0.136 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.126 \\
-P40 & entity\_track & 12 & gain & gain & 0.161 & 0.133 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.083 \\
-P40 & entity\_track & 12 & gain & gain & -0.020 & 0.083 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.107 \\
-P40 & entity\_track & 12 & gain & gain & 0.004 & 0.107 \\
-P40 & entity\_track & 12 & -- & base & -- & 0.171 \\
-P40 & entity\_track & 12 & gain & gain & 0.075 & 0.166 \\
-P40 & entity\_track & 18 & dgain & dgain & 0.002 & 0.171 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.172 \\
-P40 & entity\_track & 18 & gain & gain & 0.001 & 0.172 \\
-P40 & entity\_track & 18 & mgain & mgain & -0.009 & 0.172 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.126 \\
-P40 & entity\_track & 18 & gain & gain & -0.019 & 0.126 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.271 \\
-P40 & entity\_track & 18 & gain & gain & 0.171 & 0.268 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.161 \\
-P40 & entity\_track & 18 & gain & gain & 0.078 & 0.163 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.203 \\
-P40 & entity\_track & 18 & gain & gain & 0.136 & 0.208 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.204 \\
-P40 & entity\_track & 18 & gain & gain & 0.137 & 0.208 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.124 \\
-P40 & entity\_track & 18 & gain & gain & -0.018 & 0.124 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.164 \\
-P40 & entity\_track & 18 & gain & gain & 0.002 & 0.163 \\
-P40 & entity\_track & 18 & -- & base & -- & 0.249 \\
-P40 & entity\_track & 18 & gain & gain & 0.061 & 0.238 \\
-P40 & people\_cities & 12 & dgain & dgain & 0.001 & 0.116 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.117 \\
-P40 & people\_cities & 12 & gain & gain & 0.001 & 0.116 \\
-P40 & people\_cities & 12 & mgain & mgain & -0.015 & 0.112 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.085 \\
-P40 & people\_cities & 12 & gain & gain & -0.015 & 0.085 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.165 \\
-P40 & people\_cities & 12 & gain & gain & 0.132 & 0.172 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.105 \\
-P40 & people\_cities & 12 & gain & gain & 0.063 & 0.108 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.130 \\
-P40 & people\_cities & 12 & gain & gain & 0.108 & 0.136 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.126 \\
-P40 & people\_cities & 12 & gain & gain & 0.109 & 0.133 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.083 \\
-P40 & people\_cities & 12 & gain & gain & -0.015 & 0.083 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.107 \\
-P40 & people\_cities & 12 & gain & gain & 0.003 & 0.107 \\
-P40 & people\_cities & 12 & -- & base & -- & 0.171 \\
-P40 & people\_cities & 12 & gain & gain & 0.050 & 0.166 \\
-P40 & people\_cities & 18 & dgain & dgain & 0.000 & 0.171 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.172 \\
-P40 & people\_cities & 18 & gain & gain & 0.001 & 0.172 \\
-P40 & people\_cities & 18 & mgain & mgain & -0.009 & 0.172 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.126 \\
-P40 & people\_cities & 18 & gain & gain & -0.013 & 0.126 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.271 \\
-P40 & people\_cities & 18 & gain & gain & 0.110 & 0.268 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.161 \\
-P40 & people\_cities & 18 & gain & gain & 0.054 & 0.163 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.203 \\
-P40 & people\_cities & 18 & gain & gain & 0.090 & 0.208 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.204 \\
-P40 & people\_cities & 18 & gain & gain & 0.092 & 0.208 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.124 \\
-P40 & people\_cities & 18 & gain & gain & -0.013 & 0.124 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.164 \\
-P40 & people\_cities & 18 & gain & gain & 0.002 & 0.163 \\
-P40 & people\_cities & 18 & -- & base & -- & 0.249 \\
-P40 & people\_cities & 18 & gain & gain & 0.041 & 0.238 \\
-P40 & people\_cities & 24 & dgain & dgain & 0.004 & 0.340 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.340 \\
-P40 & people\_cities & 24 & gain & gain & 0.004 & 0.339 \\
-P40 & people\_cities & 24 & mgain & mgain & -0.012 & 0.343 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.233 \\
-P40 & people\_cities & 24 & gain & gain & -0.008 & 0.234 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.476 \\
-P40 & people\_cities & 24 & gain & gain & 0.075 & 0.471 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.308 \\
-P40 & people\_cities & 24 & gain & gain & 0.067 & 0.308 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.380 \\
-P40 & people\_cities & 24 & gain & gain & 0.080 & 0.379 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.378 \\
-P40 & people\_cities & 24 & gain & gain & 0.079 & 0.378 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.233 \\
-P40 & people\_cities & 24 & gain & gain & -0.009 & 0.233 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.330 \\
-P40 & people\_cities & 24 & gain & gain & 0.002 & 0.329 \\
-P40 & people\_cities & 24 & -- & base & -- & 0.498 \\
-P40 & people\_cities & 24 & gain & gain & 0.028 & 0.481 \\
+running sum & 18 & -- & dictionary alone & -- & 0.172 \\
+running sum & 18 & per-axis gain & per-axis gain & 0.001 & 0.171 \\
+running sum & 18 & scalar gain & scalar gain & 0.002 & 0.172 \\
+running sum & 18 & matrix gain & matrix gain & -0.004 & 0.172 \\
+running sum & 18 & -- & dictionary alone & -- & 0.126 \\
+running sum & 18 & scalar gain & scalar gain & -0.017 & 0.126 \\
+running sum & 18 & -- & dictionary alone & -- & 0.271 \\
+running sum & 18 & scalar gain & scalar gain & 0.155 & 0.268 \\
+running sum & 18 & -- & dictionary alone & -- & 0.161 \\
+running sum & 18 & scalar gain & scalar gain & 0.071 & 0.163 \\
+running sum & 18 & -- & dictionary alone & -- & 0.203 \\
+running sum & 18 & scalar gain & scalar gain & 0.124 & 0.208 \\
+running sum & 18 & -- & dictionary alone & -- & 0.204 \\
+running sum & 18 & scalar gain & scalar gain & 0.125 & 0.208 \\
+running sum & 18 & -- & dictionary alone & -- & 0.124 \\
+running sum & 18 & scalar gain & scalar gain & -0.016 & 0.124 \\
+running sum & 18 & -- & dictionary alone & -- & 0.164 \\
+running sum & 18 & scalar gain & scalar gain & 0.002 & 0.163 \\
+running sum & 18 & -- & dictionary alone & -- & 0.249 \\
+running sum & 18 & scalar gain & scalar gain & 0.058 & 0.238 \\
+object tracking & 12 & per-axis gain & per-axis gain & 0.001 & 0.116 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.117 \\
+object tracking & 12 & scalar gain & scalar gain & 0.002 & 0.116 \\
+object tracking & 12 & matrix gain & matrix gain & -0.024 & 0.112 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.085 \\
+object tracking & 12 & scalar gain & scalar gain & -0.021 & 0.085 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.165 \\
+object tracking & 12 & scalar gain & scalar gain & 0.206 & 0.172 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.105 \\
+object tracking & 12 & scalar gain & scalar gain & 0.091 & 0.108 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.130 \\
+object tracking & 12 & scalar gain & scalar gain & 0.160 & 0.136 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.126 \\
+object tracking & 12 & scalar gain & scalar gain & 0.161 & 0.133 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.083 \\
+object tracking & 12 & scalar gain & scalar gain & -0.020 & 0.083 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.107 \\
+object tracking & 12 & scalar gain & scalar gain & 0.004 & 0.107 \\
+object tracking & 12 & -- & dictionary alone & -- & 0.171 \\
+object tracking & 12 & scalar gain & scalar gain & 0.075 & 0.166 \\
+object tracking & 18 & per-axis gain & per-axis gain & 0.002 & 0.171 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.172 \\
+object tracking & 18 & scalar gain & scalar gain & 0.001 & 0.172 \\
+object tracking & 18 & matrix gain & matrix gain & -0.009 & 0.172 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.126 \\
+object tracking & 18 & scalar gain & scalar gain & -0.019 & 0.126 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.271 \\
+object tracking & 18 & scalar gain & scalar gain & 0.171 & 0.268 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.161 \\
+object tracking & 18 & scalar gain & scalar gain & 0.078 & 0.163 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.203 \\
+object tracking & 18 & scalar gain & scalar gain & 0.136 & 0.208 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.204 \\
+object tracking & 18 & scalar gain & scalar gain & 0.137 & 0.208 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.124 \\
+object tracking & 18 & scalar gain & scalar gain & -0.018 & 0.124 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.164 \\
+object tracking & 18 & scalar gain & scalar gain & 0.002 & 0.163 \\
+object tracking & 18 & -- & dictionary alone & -- & 0.249 \\
+object tracking & 18 & scalar gain & scalar gain & 0.061 & 0.238 \\
+people-cities & 12 & per-axis gain & per-axis gain & 0.001 & 0.116 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.117 \\
+people-cities & 12 & scalar gain & scalar gain & 0.001 & 0.116 \\
+people-cities & 12 & matrix gain & matrix gain & -0.015 & 0.112 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.085 \\
+people-cities & 12 & scalar gain & scalar gain & -0.015 & 0.085 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.165 \\
+people-cities & 12 & scalar gain & scalar gain & 0.132 & 0.172 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.105 \\
+people-cities & 12 & scalar gain & scalar gain & 0.063 & 0.108 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.130 \\
+people-cities & 12 & scalar gain & scalar gain & 0.108 & 0.136 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.126 \\
+people-cities & 12 & scalar gain & scalar gain & 0.109 & 0.133 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.083 \\
+people-cities & 12 & scalar gain & scalar gain & -0.015 & 0.083 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.107 \\
+people-cities & 12 & scalar gain & scalar gain & 0.003 & 0.107 \\
+people-cities & 12 & -- & dictionary alone & -- & 0.171 \\
+people-cities & 12 & scalar gain & scalar gain & 0.050 & 0.166 \\
+people-cities & 18 & per-axis gain & per-axis gain & 0.000 & 0.171 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.172 \\
+people-cities & 18 & scalar gain & scalar gain & 0.001 & 0.172 \\
+people-cities & 18 & matrix gain & matrix gain & -0.009 & 0.172 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.126 \\
+people-cities & 18 & scalar gain & scalar gain & -0.013 & 0.126 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.271 \\
+people-cities & 18 & scalar gain & scalar gain & 0.110 & 0.268 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.161 \\
+people-cities & 18 & scalar gain & scalar gain & 0.054 & 0.163 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.203 \\
+people-cities & 18 & scalar gain & scalar gain & 0.090 & 0.208 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.204 \\
+people-cities & 18 & scalar gain & scalar gain & 0.092 & 0.208 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.124 \\
+people-cities & 18 & scalar gain & scalar gain & -0.013 & 0.124 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.164 \\
+people-cities & 18 & scalar gain & scalar gain & 0.002 & 0.163 \\
+people-cities & 18 & -- & dictionary alone & -- & 0.249 \\
+people-cities & 18 & scalar gain & scalar gain & 0.041 & 0.238 \\
+people-cities & 24 & per-axis gain & per-axis gain & 0.004 & 0.340 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.340 \\
+people-cities & 24 & scalar gain & scalar gain & 0.004 & 0.339 \\
+people-cities & 24 & matrix gain & matrix gain & -0.012 & 0.343 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.233 \\
+people-cities & 24 & scalar gain & scalar gain & -0.008 & 0.234 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.476 \\
+people-cities & 24 & scalar gain & scalar gain & 0.075 & 0.471 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.308 \\
+people-cities & 24 & scalar gain & scalar gain & 0.067 & 0.308 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.380 \\
+people-cities & 24 & scalar gain & scalar gain & 0.080 & 0.379 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.378 \\
+people-cities & 24 & scalar gain & scalar gain & 0.079 & 0.378 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.233 \\
+people-cities & 24 & scalar gain & scalar gain & -0.009 & 0.233 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.330 \\
+people-cities & 24 & scalar gain & scalar gain & 0.002 & 0.329 \\
+people-cities & 24 & -- & dictionary alone & -- & 0.498 \\
+people-cities & 24 & scalar gain & scalar gain & 0.028 & 0.481 \\
 \end{longtable}
 \normalsize

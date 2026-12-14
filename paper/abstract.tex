@@ -1,0 +1,7 @@
+Circuit analyses and feature steering increasingly route interventions through a sparse autoencoder's (SAE) reconstruction of the residual stream.
+We show that such a reconstruction acts on small causal steps as a channel with \emph{gain} below one.
+For each task we find a rank-8 causal subspace and define \emph{capture} as the answer-logit effect of writing back only the reconstruction of that subspace, relative to the true write-back: the channel's gain along the task.
+On Gemma~2~2B and Gemma~3~1B the gain is far below one (0.37 at mid-depth) and grows with the size of the step (a quarter step is recovered 53--63\%, a double step 86--90\%), yet variance explained, loss recovered and dictionary statistics do not reveal where it is lost.
+Across seven SAE architectures trained with one recipe the gain is the same at matched sparsity and rises with $L_0$, so the loss belongs to sparse codes, not to the JumpReLU dead zone; a regression-dilution account matches the step-size shape.
+The gain can be turned up: scaling the patch by the inverse gain restores capture, and a ridge on the encoder input, or a single scalar re-insertion of it, does so without task labels, while fine-tuning the dictionary does not.
+We recommend step-size-resolved causal checks next to variance explained, and gain-calibrated patches.

@@ -153,6 +153,22 @@ def steer(sp: Spans, U: torch.Tensor, mean_diff_rows: torch.Tensor, scale: float
     return sp.x_B + scale * mn * unit
 
 
+_FEAT_STEER_RE = re.compile(r"^feat_steer_x(\d+(?:\.\d+)?)$")
+
+
+def is_feat_steer(name: str) -> bool:
+    """feat_steer_x<scale>: the steered residual steer_x<scale> goes THROUGH the dictionary and B's own error is added back
+    (x_hat(steer) + e_B): steering as it is done through an SAE, compared with the true steer_x<scale> (batch 10)."""
+    m = _FEAT_STEER_RE.match(name)
+    return bool(m) and float(m.group(1)) > 0
+
+
+def feat_steer_scale(name: str) -> float:
+    if not is_feat_steer(name):
+        raise ValueError(f"not a feature-steering condition: {name}")
+    return float(_FEAT_STEER_RE.match(name).group(1))
+
+
 @dataclass
 class CovNoise:
     """Zero-mean Gaussian with the (centered) covariance of train errors."""
@@ -303,6 +319,12 @@ def build(name: str, sp: Spans, U: Optional[torch.Tensor] = None, eps_mean_pos: 
         return xh_A + m + proj(U, e_A - m)                  # x̂_A + P ε_A + (I-P) ε̄_pos
     if name == "feat_A_along_U":
         return xh_B + proj(U, xh_A - xh_B) + e_B
+    if name == "feat_B_zero":                                           # batch 10: B's own reconstruction replaces its residual (the SAE-in-the-loop baseline)
+        return xh_B.clone()
+    if name == "feat_A_along_U_splice":                                 # batch 10: the same write-back on the SAE-in-the-loop baseline (no B error): x_hat_B + P_U (x_hat_A - x_hat_B)
+        return xh_B + proj(U, xh_A - xh_B)
+    if is_feat_steer(name):                                             # batch 10: xh_steer = SAE(steer_x<scale>), supplied by the runner
+        return _need(xh_lam, "xh_lam") + e_B
     if name in TIT_CONDITIONS:                                          # xh_lam = SAE(x_B + lam (x_A - x_B)), supplied by the runner
         return xh_B + proj(U, _need(xh_lam, "xh_lam") - xh_B) + e_B
     if name in FULL_SCALED_CONDITIONS:                                  # response curve of the model to the TRUE write-back at scale p / 100
@@ -431,7 +453,7 @@ def select_latents_along_U(codes_A, codes_B, dec, U: torch.Tensor, coverage: flo
 
 CONDITIONS = ["clean_B", "full_A", "full_B", "feat_A_errB", "feat_B_errA", "feat_B_noise", "feat_A_zero",
               "feat_A_meanTask", "feat_A_meanPos", "feat_A_resampC_sameAns", "feat_A_resampC_diffAns", "feat_A_noise",
-              "feat_A_covnoise", "repair", "repair_mean", "feat_A_along_U", "full_along_U", "subthresh",
+              "feat_A_covnoise", "repair", "repair_mean", "feat_A_along_U", "full_along_U", "subthresh", "feat_B_zero", "feat_A_along_U_splice",
               "feat_A_along_U_last", "feat_A_along_U_ctx", "full_along_U_last", "full_along_U_ctx", *SCALED_CONDITIONS, *FULL_SCALED_CONDITIONS, *TIT_CONDITIONS,
               "steer_x1", "steer_x2", "steer_x4", "resampU_sameAns", "resampU_diffAns", "feat_codes_along_U"]
 PILOT_NAMES = {"feat_A_errB": "sae_only", "feat_B_errA": "error_only", "feat_B_noise": "noise_control",

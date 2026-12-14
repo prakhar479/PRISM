@@ -273,6 +273,19 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 2 "$R configs/batch6/P61.yaml --only-sae task=add_chain,layer=18" &
       lane 3 "$R configs/batch6/P63.yaml --only-sae task=add_chain,layer=18,addon=lin --only-sae task=add_chain,layer=18,addon=rlin --only-sae task=add_chain,layer=18,addon=linr256" &
       wait ;;
+    pilot-x14-server)          # spliced / steering / natural / seeds / skip box (batch 10): train the small dictionaries first, then one subset of every config
+      lane 0 "$H scripts/train_dictionary.py --steps 3 --mode skipft --layer 12 --width 16k --name skipft_L12_16k" "$H scripts/train_dictionary.py --steps 3 --mode klft --layer 12 --width 16k --name klft_L12_16k" &
+      lane 1 "$H scripts/train_topk_seeds.py --steps 3 --layer 12 --width 16k --ks 40 --seeds 0 --prefix topkscr" &
+      wait
+      lane 0 "$R configs/batch10/P79.yaml --only-sae task=people_cities,layer=12" "CUDA_VISIBLE_DEVICES= $H scripts/stein_along_u.py --config configs/batch10/P79.yaml --smoke --rows 200 --cov-rows 400 --only-sae task=people_cities,layer=12" &
+      lane 1 "$R configs/batch10/P80.yaml --only-sae task=people_cities,layer=15,addon=NONE --only-sae task=people_cities,layer=15,addon=isot" &
+      lane 2 "$R configs/batch10/P82.yaml --only-sae task=country_capital,layer=12,addon=NONE --only-sae task=number_agreement,layer=12,addon=isot" &
+      lane 3 "$R configs/batch10/P84.yaml --only-sae task=people_cities,dict=trained:topkscr_s0_k40_L12_16k" "$R configs/batch10/P85.yaml --only-sae task=people_cities,dict=trained:skipft_L12_16k --only-sae task=people_cities,dict=trained:klft_L12_16k" &
+      wait ;;
+    pilot-x14b-server)         # Gemma 3 4B (needs HF access to google/gemma-3-4b-pt)
+      lane 0 "$R configs/batch10/P86.yaml --only-sae task=people_cities,dict=gs2_4b_all_L17_16k_small" &
+      lane 1 "$R configs/batch10/P87.yaml --only-sae task=people_cities,dict=gs2_4b_L17_262k_medium" &
+      wait ;;
     pilot-x13-server)          # generality + calibration box: one cell per config path
       lane 0 "$R configs/batch9/P73.yaml --only-sae task=people_cities,layer=18,l0=40 --only-sae task=add_chain,layer=6,l0=70" \
              "CUDA_VISIBLE_DEVICES= $H scripts/perturbation_gain.py --config configs/batch9/P73.yaml --smoke --rows 200 --only-sae task=people_cities,layer=18,l0=40" \

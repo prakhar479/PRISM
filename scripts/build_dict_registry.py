@@ -201,9 +201,40 @@ def x1_entries(api, jget, notes, existing=()) -> dict:
     return reg
 
 
+X4B_LAYERS = (9, 13, 17, 22, 29)
+X4B_SEED_LAYERS = (9, 17, 22, 29)             # layers at which the release has a 262k_l0_medium_seed_1 replicate
+
+
+def x4b_entries(api, jget, notes, existing=()) -> dict:
+    """Batch 10 (larger model): Gemma Scope 2 for Gemma 3 4B pt. gs2_4b_all_L<l>_16k_<small|big> from `resid_post_all` at X4B_LAYERS, and the 262k medium dictionary
+    with its released SEED REPLICATE (gs2_4b_L<l>_262k_medium[_seed1]) at X4B_SEED_LAYERS: two independently trained dictionaries of one recipe."""
+    reg = {}
+    repo = "google/gemma-scope-2-4b-pt"
+    rev = api.model_info(repo).sha
+    have = set(api.list_repo_files(repo, revision=rev))
+
+    def add(name, d, L, w, group, src):
+        if name in existing or name in reg:
+            return
+        if f"{d}/params.safetensors" not in have:
+            notes.append(f"{repo}/{d}: missing")
+            return
+        cfg = jget(repo, f"{d}/config.json", rev)
+        reg[name] = {"group": group, "layer": L, "width": w, "l0": int(cfg.get("l0") or 0), "l0_source": "config.l0", "arch": "gs2", "repo": repo, "revision": rev,
+                     "files": [f"{d}/params.safetensors", f"{d}/config.json"], "model": "gemma-3-4b-pt", "source": src, "hook": cfg.get("hf_hook_point_in")}
+    for L in X4B_LAYERS:
+        for l0 in ("small", "big"):
+            add(f"gs2_4b_all_L{L}_16k_{l0}", f"resid_post_all/layer_{L}_width_16k_l0_{l0}", L, "16k", "x4b", "Gemma Scope 2 (Dec 2025), resid_post_all")
+    for L in X4B_SEED_LAYERS:
+        add(f"gs2_4b_L{L}_262k_medium", f"resid_post/layer_{L}_width_262k_l0_medium", L, "262k", "x4b_seed", "Gemma Scope 2 (Dec 2025), resid_post")
+        add(f"gs2_4b_L{L}_262k_medium_seed1", f"resid_post/layer_{L}_width_262k_l0_medium_seed_1", L, "262k", "x4b_seed", "Gemma Scope 2 (Dec 2025), resid_post, seed replicate")
+    return reg
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(REPO_ROOT / "configs" / "dict_registry.yaml"))
+    ap.add_argument("--x4b-only", action="store_true", help="keep the existing registry and add only the Gemma 3 4B dictionaries (batch 10)")
     ap.add_argument("--g3-only", action="store_true",
                     help="keep the existing registry and (re)add only the Gemma Scope 2 groups: P12/P13 (pilot-g3) and the x1 atlas (batch 2)")
     a = ap.parse_args()
@@ -217,6 +248,18 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             notes.append(f"{repo}/{f}: {type(e).__name__}")
             return {}
+
+    if a.x4b_only:
+        out = Path(a.out)
+        text = out.read_text()
+        old = yaml.safe_load(text) or {}
+        reg, notes = old.get("dictionaries") or {}, old.get("notes") or []
+        reg = {k: v for k, v in reg.items() if not str(v.get("group", "")).startswith("x4b")}
+        reg.update(x4b_entries(api, jget, notes, set(reg)))
+        head = text.split("dictionaries:")[0]
+        out.write_text(head + yaml.safe_dump({"dictionaries": reg, "notes": notes}, sort_keys=False, width=140))
+        print(f"{sum(1 for v in reg.values() if str(v.get('group', '')).startswith('x4b'))} x4b dictionaries -> {out}; notes: {notes[-5:]}")
+        return 0
 
     if a.g3_only:
         old = yaml.safe_load(Path(a.out).read_text()) or {}

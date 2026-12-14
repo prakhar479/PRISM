@@ -342,7 +342,7 @@ class Runner:
             for n in d.conditions:
                 cols = {"ridge_value": 1, "fourier_T2": 1, "fourier_T5": 2, "fourier_T10": 2, "diffmean": 1}   # as cell_specs skips r > columns
                 keys += [(n, e, s, r) for e in d.estimators for s in range(n_src) for r in d.ranks
-                         if not (e.startswith("das") and r != das_rank(e)) and not (n.startswith("steer_") and r == 0)
+                         if not (e.startswith("das") and r != das_rank(e)) and not ((n.startswith("steer_") or C.is_feat_steer(n)) and r == 0)
                          and r <= cols.get(e, r)]
                 keys += [(n, "random", s, r) for s in range(d.random_seeds) for r in d.ranks if r > 0]
         st_ = self.cfg.subthresh
@@ -680,7 +680,7 @@ class Runner:
                 got = self.grad_directions(task, layer, sid, rows, tr, sp, fs, d.r_max)
                 for e in grads:
                     b.dirs[e] = got[e]
-            if any(c.startswith("steer_") for c in d.conditions):
+            if any(c.startswith("steer_") or C.is_feat_steer(c) for c in d.conditions):
                 b.mean_diff = C.MeanDiff.fit(fs, sp)
             self.save_dirs(task, layer, sid, b, "+".join(fit_families) if fit_families else "")
         st_ = self.cfg.subthresh
@@ -854,7 +854,7 @@ class Runner:
                             continue                    # a DAS rotation is fitted for its own rank only (columns are not ordered)
                         if D is not None and r > D.U.shape[1]:
                             continue                    # value / Fourier estimators have 1-2 columns
-                        if n.startswith("steer_") and r == 0:
+                        if (n.startswith("steer_") or C.is_feat_steer(n)) and r == 0:
                             continue                    # rank 0 adds nothing: it is clean_B
                         specs.append(dict(condition=n, estimator=e, source=src, r=r, seed=-1, kind="dir", D=D))
                 for s in range(d.random_seeds):
@@ -904,6 +904,13 @@ class Runner:
                                               "source": key[1], "r": key[2], "seed": key[3], **info})
                 tA, tBc = m["test"]
                 return C.build(n, test, eps_C=C.codes_writeback(tA, tBc, m["dec"], m["sets"][key]))
+            if C.is_feat_steer(n):                              # steering through the dictionary: steer_x<scale> goes through this cell's SAE, B's error is kept
+                from harness.sae import decompose
+                if getattr(self, "_tit_sae", (None,))[0] != self._cur_sid.key:
+                    self._tit_sae = (self._cur_sid.key, self.get_sae(self._cur_sid))
+                steered = C.steer(test, U, bun.mean_diff.per_row(test), C.feat_steer_scale(n))
+                xh = decompose(self._tit_sae[1], steered, device=self.device)[0].cpu()
+                return C.build(n, test, U=U, xh_lam=xh)
             if n in C.TIT_CONDITIONS:                           # magnitude titration: the interpolated residual goes through this cell's dictionary
                 from harness.sae import decompose
                 if getattr(self, "_tit_sae", (None,))[0] != self._cur_sid.key:       # one dictionary at a time (the cell's own)

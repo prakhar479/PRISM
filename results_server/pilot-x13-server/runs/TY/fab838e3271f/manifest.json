@@ -1,0 +1,103 @@
+{
+ "exp_id": "TY",
+ "run_hash": "fab838e3271f",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "toy_results.csv",
+ "config": {
+  "name": "toy_sparse_shrinkage",
+  "identity": {
+   "exp": "TY",
+   "config": "grid",
+   "grid": {
+    "regimes": [
+     "atom",
+     "dense",
+     "dense8"
+    ],
+    "sigma_v": [
+     0.15,
+     0.5
+    ],
+    "n_over": [
+     2,
+     4
+    ],
+    "seeds": [
+     0
+    ],
+    "steps": 2500,
+    "sparsity": {
+     "standard": [
+      1,
+      1.5,
+      2,
+      3
+     ],
+     "topk": [
+      4,
+      8,
+      16,
+      32
+     ],
+     "batchtopk": [
+      4,
+      8,
+      16,
+      32
+     ],
+     "jumprelu": [
+      0.15,
+      0.3,
+      0.6,
+      1.0
+     ],
+     "gated": [
+      1.5,
+      2,
+      3,
+      5
+     ],
+     "matryoshka": [
+      4,
+      8,
+      16,
+      32
+     ]
+    },
+    "ctrl": [
+     16,
+     24,
+     32,
+     48
+    ],
+    "n_test": 4000
+   },
+   "smoke": false,
+   "tiny": false
+  }
+ },
+ "git": {
+  "commit": "8357300e39540de0b680ae3f2c5a353f0062f457",
+  "branch": "HEAD",
+  "tags": [
+   "run-b9-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "created": "2026-12-14T03:42:00+0530",
+ "wall_time_s": 3124.6
+}

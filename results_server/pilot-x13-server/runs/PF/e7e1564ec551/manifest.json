@@ -1,0 +1,192 @@
+{
+ "exp_id": "PF",
+ "run_hash": "e7e1564ec551",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "fidelity.csv",
+ "config": {
+  "name": "dict_fidelity",
+  "identity": {
+   "exp": "PF",
+   "config": "P54",
+   "config_hash": "5e656ec319c3",
+   "dicts": [
+    "L12_65k_l072",
+    "L12_65k_l072__lin",
+    "L12_65k_l072__linxh",
+    "L12_65k_l072__rlin",
+    "L12_65k_l072__thr50",
+    "L18_65k_l064",
+    "L18_65k_l064__lin",
+    "L18_65k_l064__linxh",
+    "L18_65k_l064__rlin",
+    "L18_65k_l064__thr50"
+   ],
+   "eval": "755b5b80a4fbf7d1",
+   "n_windows": null,
+   "extras": false,
+   "protocol": false,
+   "diff_pairs": 256,
+   "tiny": false
+  },
+  "source_config": "configs/batch5/P54.yaml"
+ },
+ "git": {
+  "commit": "c0221980b7ae61d76fe9b2fbbb8e41aae023d6a0",
+  "branch": "HEAD",
+  "tags": [
+   "run-b5boxp-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "machine": {
+  "hostname": "gnode075",
+  "os": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "torch": "2.14.1+cu126",
+  "torch_cuda": "12.6",
+  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_total_gb": 10.57,
+  "gpu_free_gb": 5.43,
+  "capability": "7.5",
+  "cudnn": 91002,
+  "nvidia_driver": "570.211.01\n570.211.01\n570.211.01\n570.211.01"
+ },
+ "model": {
+  "name": "gemma-2-2b",
+  "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "dicts": {
+  "L12_65k_l072": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 72,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L12_65k_l072__lin": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 72,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "lin"
+  },
+  "L12_65k_l072__rlin": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 72,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "rlin"
+  },
+  "L12_65k_l072__linxh": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 72,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "linxh"
+  },
+  "L12_65k_l072__thr50": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 72,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "thr50"
+  },
+  "L18_65k_l064": {
+   "layer": 18,
+   "width": "65k",
+   "l0": 64,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L18_65k_l064__lin": {
+   "layer": 18,
+   "width": "65k",
+   "l0": 64,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "lin"
+  },
+  "L18_65k_l064__rlin": {
+   "layer": 18,
+   "width": "65k",
+   "l0": 64,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "rlin"
+  },
+  "L18_65k_l064__linxh": {
+   "layer": 18,
+   "width": "65k",
+   "l0": 64,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "linxh"
+  },
+  "L18_65k_l064__thr50": {
+   "layer": 18,
+   "width": "65k",
+   "l0": 64,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+   "source": "gemma_scope",
+   "name": "",
+   "arch": "jumprelu",
+   "files": [],
+   "addon": "thr50"
+  }
+ },
+ "created": "2026-12-07T11:18:07+0530",
+ "wall_time_s": 610.2
+}

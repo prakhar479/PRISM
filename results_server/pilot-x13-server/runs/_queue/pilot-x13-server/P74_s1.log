@@ -1,0 +1,107 @@
+
+=== attempt 1 2026-12-14 06:51:07 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch9/P74.yaml --profile server --stage 1
+2026-12-14 06:51:23,870 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-14 06:51:24,164 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-14 06:51:28,311 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:   7%|▋         | 25/340 [00:00<00:11, 28.09it/s]Loading weights:  13%|█▎        | 44/340 [00:01<00:07, 42.28it/s]Loading weights:  15%|█▍        | 50/340 [00:01<00:10, 26.65it/s]Loading weights:  16%|█▌        | 54/340 [00:01<00:11, 24.74it/s]Loading weights:  21%|██        | 71/340 [00:02<00:07, 37.58it/s]Loading weights:  24%|██▍       | 82/340 [00:02<00:05, 44.44it/s]Loading weights:  30%|███       | 102/340 [00:02<00:03, 67.25it/s]Loading weights:  34%|███▍      | 115/340 [00:02<00:02, 76.79it/s]Loading weights:  38%|███▊      | 129/340 [00:02<00:02, 88.90it/s]Loading weights:  41%|████▏     | 141/340 [00:03<00:03, 54.83it/s]Loading weights:  44%|████▍     | 150/340 [00:03<00:03, 55.42it/s]Loading weights:  46%|████▋     | 158/340 [00:03<00:03, 51.74it/s]Loading weights:  51%|█████     | 174/340 [00:03<00:02, 69.31it/s]Loading weights:  56%|█████▌    | 189/340 [00:03<00:02, 67.74it/s]Loading weights:  64%|██████▎   | 216/340 [00:03<00:01, 103.69it/s]Loading weights:  68%|██████▊   | 230/340 [00:03<00:01, 98.75it/s] Loading weights:  71%|███████▏  | 243/340 [00:04<00:01, 63.18it/s]Loading weights:  74%|███████▍  | 253/340 [00:04<00:01, 68.61it/s]Loading weights:  77%|███████▋  | 263/340 [00:04<00:01, 59.33it/s]Loading weights:  80%|███████▉  | 271/340 [00:04<00:01, 58.73it/s]Loading weights:  82%|████████▏ | 279/340 [00:05<00:01, 38.72it/s]Loading weights:  84%|████████▍ | 285/340 [00:05<00:01, 29.51it/s]Loading weights:  87%|████████▋ | 297/340 [00:05<00:01, 39.61it/s]Loading weights:  89%|████████▉ | 304/340 [00:06<00:00, 37.28it/s]Loading weights:  92%|█████████▏| 312/340 [00:06<00:00, 42.21it/s]Loading weights:  94%|█████████▎| 318/340 [00:06<00:00, 41.77it/s]Loading weights:  95%|█████████▌| 324/340 [00:06<00:00, 44.51it/s]Loading weights:  99%|█████████▉| 336/340 [00:06<00:00, 52.67it/s]Loading weights: 100%|██████████| 340/340 [00:06<00:00, 51.30it/s]
+2026-12-14 06:51:48,135 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-14 06:51:48,583 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-14 06:51:48,887 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-14 06:51:51,541 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-14 06:52:52,093 INFO stage1 shard 1/85 (96 pairs)
+2026-12-14 06:53:08,823 INFO stage1 shard 2/85 (96 pairs)
+2026-12-14 06:53:25,724 INFO stage1 shard 3/85 (96 pairs)
+2026-12-14 06:53:42,756 INFO stage1 shard 4/85 (96 pairs)
+2026-12-14 06:53:59,864 INFO stage1 shard 5/85 (96 pairs)
+2026-12-14 06:54:17,080 INFO stage1 shard 6/85 (96 pairs)
+2026-12-14 06:54:34,289 INFO stage1 shard 7/85 (96 pairs)
+2026-12-14 06:54:51,518 INFO stage1 shard 8/85 (96 pairs)
+2026-12-14 06:55:08,715 INFO stage1 shard 9/85 (96 pairs)
+2026-12-14 06:55:25,940 INFO stage1 shard 10/85 (96 pairs)
+2026-12-14 06:55:43,156 INFO stage1 shard 11/85 (96 pairs)
+2026-12-14 06:56:00,380 INFO stage1 shard 12/85 (96 pairs)
+2026-12-14 06:56:17,633 INFO stage1 shard 13/85 (96 pairs)
+2026-12-14 06:56:34,879 INFO stage1 shard 14/85 (96 pairs)
+2026-12-14 06:56:52,130 INFO stage1 shard 15/85 (96 pairs)
+2026-12-14 06:57:09,377 INFO stage1 shard 16/85 (96 pairs)
+2026-12-14 06:57:26,628 INFO stage1 shard 17/85 (96 pairs)
+2026-12-14 06:57:43,893 INFO stage1 shard 18/85 (96 pairs)
+2026-12-14 06:58:01,148 INFO stage1 shard 19/85 (96 pairs)
+2026-12-14 06:58:18,404 INFO stage1 shard 20/85 (96 pairs)
+2026-12-14 06:58:35,706 INFO stage1 shard 21/85 (96 pairs)
+2026-12-14 06:58:52,973 INFO stage1 shard 22/85 (96 pairs)
+2026-12-14 06:59:10,222 INFO stage1 shard 23/85 (96 pairs)
+2026-12-14 06:59:27,483 INFO stage1 shard 24/85 (96 pairs)
+2026-12-14 06:59:44,766 INFO stage1 shard 25/85 (96 pairs)
+2026-12-14 07:00:02,037 INFO stage1 shard 26/85 (96 pairs)
+2026-12-14 07:00:19,300 INFO stage1 shard 27/85 (96 pairs)
+2026-12-14 07:00:36,570 INFO stage1 shard 28/85 (96 pairs)
+2026-12-14 07:00:53,840 INFO stage1 shard 29/85 (96 pairs)
+2026-12-14 07:01:11,113 INFO stage1 shard 30/85 (96 pairs)
+2026-12-14 07:01:28,392 INFO stage1 shard 31/85 (96 pairs)
+2026-12-14 07:01:45,657 INFO stage1 shard 32/85 (96 pairs)
+2026-12-14 07:02:02,930 INFO stage1 shard 33/85 (96 pairs)
+2026-12-14 07:02:20,211 INFO stage1 shard 34/85 (96 pairs)
+2026-12-14 07:02:37,508 INFO stage1 shard 35/85 (96 pairs)
+2026-12-14 07:02:54,786 INFO stage1 shard 36/85 (96 pairs)
+2026-12-14 07:03:12,061 INFO stage1 shard 37/85 (96 pairs)
+2026-12-14 07:03:29,357 INFO stage1 shard 38/85 (96 pairs)
+2026-12-14 07:03:46,629 INFO stage1 shard 39/85 (96 pairs)
+2026-12-14 07:04:03,895 INFO stage1 shard 40/85 (96 pairs)
+2026-12-14 07:04:21,177 INFO stage1 shard 41/85 (96 pairs)
+2026-12-14 07:04:38,464 INFO stage1 shard 42/85 (96 pairs)
+2026-12-14 07:04:55,756 INFO stage1 shard 43/85 (96 pairs)
+2026-12-14 07:05:13,033 INFO stage1 shard 44/85 (96 pairs)
+2026-12-14 07:05:30,314 INFO stage1 shard 45/85 (96 pairs)
+2026-12-14 07:05:47,598 INFO stage1 shard 46/85 (96 pairs)
+2026-12-14 07:06:04,891 INFO stage1 shard 47/85 (96 pairs)
+2026-12-14 07:06:22,169 INFO stage1 shard 48/85 (96 pairs)
+2026-12-14 07:06:39,449 INFO stage1 shard 49/85 (96 pairs)
+2026-12-14 07:06:56,740 INFO stage1 shard 50/85 (96 pairs)
+2026-12-14 07:07:14,014 INFO stage1 shard 51/85 (96 pairs)
+2026-12-14 07:07:31,293 INFO stage1 shard 52/85 (96 pairs)
+2026-12-14 07:07:48,588 INFO stage1 shard 53/85 (96 pairs)
+2026-12-14 07:08:05,858 INFO stage1 shard 54/85 (96 pairs)
+2026-12-14 07:08:23,133 INFO stage1 shard 55/85 (96 pairs)
+2026-12-14 07:08:40,430 INFO stage1 shard 56/85 (96 pairs)
+2026-12-14 07:08:58,686 INFO stage1 shard 57/85 (96 pairs)
+2026-12-14 07:09:17,197 INFO stage1 shard 58/85 (96 pairs)
+2026-12-14 07:09:35,666 INFO stage1 shard 59/85 (96 pairs)
+2026-12-14 07:09:54,145 INFO stage1 shard 60/85 (96 pairs)
+2026-12-14 07:10:12,626 INFO stage1 shard 61/85 (96 pairs)
+2026-12-14 07:10:31,085 INFO stage1 shard 62/85 (96 pairs)
+2026-12-14 07:10:49,550 INFO stage1 shard 63/85 (96 pairs)
+2026-12-14 07:11:08,016 INFO stage1 shard 64/85 (96 pairs)
+2026-12-14 07:11:26,480 INFO stage1 shard 65/85 (96 pairs)
+2026-12-14 07:11:44,951 INFO stage1 shard 66/85 (96 pairs)
+2026-12-14 07:12:03,420 INFO stage1 shard 67/85 (96 pairs)
+2026-12-14 07:12:21,916 INFO stage1 shard 68/85 (96 pairs)
+2026-12-14 07:12:40,388 INFO stage1 shard 69/85 (96 pairs)
+2026-12-14 07:12:58,847 INFO stage1 shard 70/85 (96 pairs)
+2026-12-14 07:13:17,324 INFO stage1 shard 71/85 (96 pairs)
+2026-12-14 07:13:35,801 INFO stage1 shard 72/85 (96 pairs)
+2026-12-14 07:13:54,278 INFO stage1 shard 73/85 (96 pairs)
+2026-12-14 07:14:12,757 INFO stage1 shard 74/85 (96 pairs)
+2026-12-14 07:14:31,235 INFO stage1 shard 75/85 (96 pairs)
+2026-12-14 07:14:49,709 INFO stage1 shard 76/85 (96 pairs)
+2026-12-14 07:15:08,175 INFO stage1 shard 77/85 (96 pairs)
+2026-12-14 07:15:26,649 INFO stage1 shard 78/85 (96 pairs)
+2026-12-14 07:15:45,112 INFO stage1 shard 79/85 (96 pairs)
+2026-12-14 07:16:03,591 INFO stage1 shard 80/85 (96 pairs)
+2026-12-14 07:16:22,068 INFO stage1 shard 81/85 (96 pairs)
+2026-12-14 07:16:40,536 INFO stage1 shard 82/85 (96 pairs)
+2026-12-14 07:16:59,017 INFO stage1 shard 83/85 (96 pairs)
+2026-12-14 07:17:17,495 INFO stage1 shard 84/85 (96 pairs)
+2026-12-14 07:17:24,440 INFO stage1 shard 85/85 (36 pairs)
+2026-12-14 07:17:26,539 INFO stage1 shard 1/10 (96 pairs)
+2026-12-14 07:17:28,634 INFO stage1 shard 2/10 (96 pairs)
+2026-12-14 07:17:30,720 INFO stage1 shard 3/10 (96 pairs)
+2026-12-14 07:17:32,809 INFO stage1 shard 4/10 (96 pairs)
+2026-12-14 07:17:34,903 INFO stage1 shard 5/10 (96 pairs)
+2026-12-14 07:17:36,985 INFO stage1 shard 6/10 (96 pairs)
+2026-12-14 07:17:39,072 INFO stage1 shard 7/10 (96 pairs)
+2026-12-14 07:17:41,164 INFO stage1 shard 8/10 (96 pairs)
+2026-12-14 07:17:43,251 INFO stage1 shard 9/10 (96 pairs)
+2026-12-14 07:17:44,060 INFO stage1 shard 10/10 (36 pairs)
+2026-12-14 07:17:45,990 INFO P74 -> /home2/prakhar2218/PRISM/runs/P74/77875b37dc64 (stage1_complete)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

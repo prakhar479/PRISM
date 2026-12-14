@@ -1,0 +1,38 @@
+
+=== attempt 1 2026-12-14 16:31:09 slots=['1']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch9/P72.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-14 16:31:15,899 INFO PF: 28 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [01:00<4:47:58, 60.21s/it]Loading weights: 100%|██████████| 288/288 [01:00<00:00,  4.78it/s]
+2026-12-14 16:32:24,905 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-14 16:32:25,169 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-14 16:32:25,430 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-14 16:32:29,830 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-14 16:33:40,622 INFO L12_sb_standard_4k_L12_l045: CE delta 0.7755, recovered(mean) 0.9039, FVU 0.4071, L0 44.6 (51s)
+2026-12-14 16:34:33,443 INFO L12_sb_standard_4k_L12_l083: CE delta 0.4712, recovered(mean) 0.9416, FVU 0.3618, L0 82.9 (51s)
+2026-12-14 16:35:25,965 INFO L12_sb_topk_4k_L12_l040: CE delta 0.3532, recovered(mean) 0.9562, FVU 0.3403, L0 40.0 (52s)
+2026-12-14 16:36:18,449 INFO L12_sb_topk_4k_L12_l080: CE delta 0.1831, recovered(mean) 0.9773, FVU 0.2935, L0 80.0 (52s)
+2026-12-14 16:37:10,799 INFO L12_sb_batchtopk_4k_L12_l040: CE delta 0.3229, recovered(mean) 0.9600, FVU 0.3354, L0 40.0 (52s)
+2026-12-14 16:38:03,122 INFO L12_sb_batchtopk_4k_L12_l080: CE delta 0.1614, recovered(mean) 0.9800, FVU 0.2872, L0 80.4 (52s)
+2026-12-14 16:38:55,365 INFO L12_sb_jumprelu_4k_L12_l040: CE delta 0.2675, recovered(mean) 0.9668, FVU 0.3357, L0 41.3 (52s)
+2026-12-14 16:39:47,649 INFO L12_sb_jumprelu_4k_L12_l080: CE delta 0.1583, recovered(mean) 0.9804, FVU 0.2849, L0 82.7 (52s)
+2026-12-14 16:40:39,942 INFO L12_sb_gated_4k_L12_t2: CE delta 0.0393, recovered(mean) 0.9951, FVU 0.1674, L0 351.4 (52s)
+2026-12-14 16:41:32,272 INFO L12_sb_gated_4k_L12_t3: CE delta 0.1089, recovered(mean) 0.9865, FVU 0.2497, L0 143.8 (52s)
+2026-12-14 16:42:24,464 INFO L12_sb_matryoshka_4k_L12_l040: CE delta 0.3147, recovered(mean) 0.9610, FVU 0.3597, L0 40.6 (52s)
+2026-12-14 16:43:16,665 INFO L12_sb_matryoshka_4k_L12_l080: CE delta 0.1925, recovered(mean) 0.9761, FVU 0.3121, L0 80.6 (52s)
+2026-12-14 16:44:08,924 INFO L12_sb_p_anneal_4k_L12_l051: CE delta 0.4402, recovered(mean) 0.9454, FVU 0.3587, L0 50.9 (52s)
+2026-12-14 16:45:01,283 INFO L12_sb_p_anneal_4k_L12_l080: CE delta 0.3271, recovered(mean) 0.9595, FVU 0.3294, L0 79.9 (52s)
+2026-12-14 16:46:03,033 INFO L12_sb_standard_65k_L12_t2: CE delta 0.0614, recovered(mean) 0.9924, FVU 0.1562, L0 441.1 (61s)
+2026-12-14 16:47:05,106 INFO L12_sb_standard_65k_L12_t3: CE delta 0.1090, recovered(mean) 0.9865, FVU 0.1989, L0 196.1 (61s)
+2026-12-14 16:48:07,119 INFO L12_sb_topk_65k_L12_l040: CE delta 0.1296, recovered(mean) 0.9839, FVU 0.2355, L0 40.0 (61s)
+2026-12-14 16:49:09,041 INFO L12_sb_topk_65k_L12_l080: CE delta 0.0772, recovered(mean) 0.9904, FVU 0.1913, L0 80.0 (61s)
+2026-12-14 16:50:11,150 INFO L12_sb_batchtopk_65k_L12_l040: CE delta 0.1125, recovered(mean) 0.9861, FVU 0.2312, L0 39.6 (61s)
+2026-12-14 16:51:13,155 INFO L12_sb_batchtopk_65k_L12_l080: CE delta 0.0740, recovered(mean) 0.9908, FVU 0.1912, L0 79.1 (61s)
+2026-12-14 16:52:14,551 INFO L12_sb_jumprelu_65k_L12_l040: CE delta 0.1252, recovered(mean) 0.9845, FVU 0.2381, L0 39.8 (61s)
+2026-12-14 16:53:15,901 INFO L12_sb_jumprelu_65k_L12_l080: CE delta 0.0802, recovered(mean) 0.9901, FVU 0.1945, L0 80.3 (61s)
+2026-12-14 16:54:18,138 INFO L12_sb_gated_65k_L12_t2: CE delta 0.0287, recovered(mean) 0.9964, FVU 0.1117, L0 388.2 (62s)
+2026-12-14 16:55:20,401 INFO L12_sb_gated_65k_L12_t3: CE delta 0.0543, recovered(mean) 0.9933, FVU 0.1586, L0 164.0 (62s)
+2026-12-14 16:56:21,703 INFO L12_sb_matryoshka_65k_L12_l040: CE delta 0.1240, recovered(mean) 0.9846, FVU 0.2500, L0 40.0 (61s)
+2026-12-14 16:57:23,070 INFO L12_sb_matryoshka_65k_L12_l080: CE delta 0.0791, recovered(mean) 0.9902, FVU 0.2084, L0 79.9 (61s)
+2026-12-14 16:58:25,145 INFO L12_sb_p_anneal_65k_L12_t2: CE delta 0.0562, recovered(mean) 0.9930, FVU 0.1656, L0 291.5 (61s)
+2026-12-14 16:59:27,258 INFO L12_sb_p_anneal_65k_L12_t3: CE delta 0.0977, recovered(mean) 0.9879, FVU 0.2113, L0 114.1 (61s)
+2026-12-14 16:59:28,220 INFO PF b65717b1b7bc -> /home2/prakhar2218/PRISM/runs/PF/b65717b1b7bc (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

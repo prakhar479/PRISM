@@ -1,0 +1,232 @@
+{
+ "exp_id": "PF",
+ "run_hash": "e7ba22af59f0",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "fidelity.csv",
+ "config": {
+  "name": "dict_fidelity",
+  "identity": {
+   "exp": "PF",
+   "config": "P73",
+   "config_hash": "1b1a76f23ce0",
+   "dicts": [
+    "L12_16k_l0176",
+    "L12_16k_l022",
+    "L12_16k_l041",
+    "L12_16k_l0445",
+    "L12_16k_l082",
+    "L18_16k_l0138",
+    "L18_16k_l023",
+    "L18_16k_l0280",
+    "L18_16k_l040",
+    "L18_16k_l074",
+    "L24_16k_l0158",
+    "L24_16k_l020",
+    "L24_16k_l038",
+    "L24_16k_l0457",
+    "L24_16k_l073",
+    "L6_16k_l0144",
+    "L6_16k_l019",
+    "L6_16k_l0301",
+    "L6_16k_l036",
+    "L6_16k_l070"
+   ],
+   "eval": "755b5b80a4fbf7d1",
+   "n_windows": null,
+   "extras": false,
+   "protocol": false,
+   "diff_pairs": 256,
+   "tiny": false
+  },
+  "source_config": "configs/batch9/P73.yaml"
+ },
+ "git": {
+  "commit": "8357300e39540de0b680ae3f2c5a353f0062f457",
+  "branch": "HEAD",
+  "tags": [
+   "run-b9-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "machine": {
+  "hostname": "gnode078",
+  "os": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_total_gb": 10.57,
+  "gpu_free_gb": 5.42,
+  "capability": "7.5",
+  "cudnn": 92400,
+  "nvidia_driver": "580.178.04\n580.178.04\n580.178.04\n580.178.04"
+ },
+ "model": {
+  "name": "gemma-2-2b",
+  "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "dicts": {
+  "L6_16k_l019": {
+   "layer": 6,
+   "width": "16k",
+   "l0": 19,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L6_16k_l036": {
+   "layer": 6,
+   "width": "16k",
+   "l0": 36,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L6_16k_l070": {
+   "layer": 6,
+   "width": "16k",
+   "l0": 70,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L6_16k_l0144": {
+   "layer": 6,
+   "width": "16k",
+   "l0": 144,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L6_16k_l0301": {
+   "layer": 6,
+   "width": "16k",
+   "l0": 301,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L12_16k_l022": {
+   "layer": 12,
+   "width": "16k",
+   "l0": 22,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L12_16k_l041": {
+   "layer": 12,
+   "width": "16k",
+   "l0": 41,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L12_16k_l082": {
+   "layer": 12,
+   "width": "16k",
+   "l0": 82,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L12_16k_l0176": {
+   "layer": 12,
+   "width": "16k",
+   "l0": 176,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L12_16k_l0445": {
+   "layer": 12,
+   "width": "16k",
+   "l0": 445,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L18_16k_l023": {
+   "layer": 18,
+   "width": "16k",
+   "l0": 23,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L18_16k_l040": {
+   "layer": 18,
+   "width": "16k",
+   "l0": 40,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L18_16k_l074": {
+   "layer": 18,
+   "width": "16k",
+   "l0": 74,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L18_16k_l0138": {
+   "layer": 18,
+   "width": "16k",
+   "l0": 138,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L18_16k_l0280": {
+   "layer": 18,
+   "width": "16k",
+   "l0": 280,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L24_16k_l020": {
+   "layer": 24,
+   "width": "16k",
+   "l0": 20,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L24_16k_l038": {
+   "layer": 24,
+   "width": "16k",
+   "l0": 38,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L24_16k_l073": {
+   "layer": 24,
+   "width": "16k",
+   "l0": 73,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L24_16k_l0158": {
+   "layer": 24,
+   "width": "16k",
+   "l0": 158,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  },
+  "L24_16k_l0457": {
+   "layer": 24,
+   "width": "16k",
+   "l0": 457,
+   "repo": "google/gemma-scope-2b-pt-res",
+   "revision": "fd571b47c1c64851e9b1989792367b9babb4af63"
+  }
+ },
+ "created": "2026-12-14T07:10:13+0530",
+ "wall_time_s": 1363.9
+}

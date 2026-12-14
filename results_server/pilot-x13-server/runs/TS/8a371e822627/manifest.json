@@ -1,0 +1,49 @@
+{
+ "exp_id": "TS",
+ "run_hash": "8a371e822627",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "perturbation_gain.csv",
+ "config": {
+  "name": "perturbation_gain",
+  "identity": {
+   "exp": "TS",
+   "script": "perturbation_gain",
+   "config": "P74",
+   "config_hash": "ad4e5e9df1b3",
+   "rows": 4000,
+   "rhos": [
+    0.03,
+    0.1,
+    0.3,
+    1.0
+   ],
+   "tiny": false,
+   "smoke": false
+  },
+  "source_config": "configs/batch9/P74.yaml"
+ },
+ "git": {
+  "commit": "8357300e39540de0b680ae3f2c5a353f0062f457",
+  "branch": "HEAD",
+  "tags": [
+   "run-b9-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "created": "2026-12-14T07:18:48+0530",
+ "wall_time_s": 53.5
+}

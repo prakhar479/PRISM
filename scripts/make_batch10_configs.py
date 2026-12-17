@@ -158,7 +158,7 @@ def queues() -> dict:
           "  - {id: P87_fin, config: configs/batch10/P87.yaml, stage: \"3\", gpu: none, args: [--finalize-only], depends_on: [P87_s3]}",
           "  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x14b-server, --queue, queue/pilot-x14b-server.yaml], after_failed: true, depends_on: [P86_fin, P87_fin]}",
           "  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x14b-server, --queue, queue/pilot-x14b-server.yaml], after_failed: true, depends_on: [bundle]}", ""]
-    out["pilot-x14b-server"] = big.replace("prefetch:\n  model_revision: c5ebcd40d208330abc697524c919956e692655cf\n", "") + "\n".join(t2)
+    out["pilot-x14b-server"] = big + "\n".join(t2)
     return out
 
 

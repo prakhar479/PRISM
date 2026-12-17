@@ -2,6 +2,8 @@
 tag: pilot-x14b-server
 profile: server
 parallel: true
+prefetch:
+  model_revision: c5ebcd40d208330abc697524c919956e692655cf
 jobs:
   - {id: prefetch, kind: script, script: scripts/run_prefetch.py, args: [--queue, queue/pilot-x14b-server.yaml]}
   - {id: preflight, kind: script, script: scripts/run_preflight.py, gpu: all, args: [--queue, queue/pilot-x14b-server.yaml, --golden, golden/R2, --per-gpu], depends_on: [prefetch]}

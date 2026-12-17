@@ -1,0 +1,86 @@
+== G1: Gemma 2 16k, capture vs L0 per layer (task mean)
+L6: Spearman(L0, cap100)=1.00  cap100 by L0 {19: 0.8, 36: 0.83, 70: 0.87, 144: 0.9, 301: 0.93}  rise at median L0 0.33
+L12: Spearman(L0, cap100)=1.00  cap100 by L0 {22: 0.64, 41: 0.72, 82: 0.8, 176: 0.86, 445: 0.91}  rise at median L0 0.41
+L18: Spearman(L0, cap100)=1.00  cap100 by L0 {23: 0.61, 40: 0.66, 74: 0.74, 138: 0.8, 280: 0.85}  rise at median L0 0.30
+L24: Spearman(L0, cap100)=1.00  cap100 by L0 {20: 0.7, 38: 0.76, 73: 0.78, 158: 0.83, 457: 0.86}  rise at median L0 0.01
+G1 met at 3/4 layers (need >= 3)
+
+== G2: architectures per width (task mean)
+width       arch                            sae   l0  cap25  cap100  cap200  rise
+   4k  batchtopk   L12_sb_batchtopk_4k_L12_l040 40.0  0.420   0.619   0.916 0.497
+   4k  batchtopk   L12_sb_batchtopk_4k_L12_l080 80.0  0.561   0.729   0.944 0.383
+   4k      gated         L12_sb_gated_4k_L12_t2  NaN  0.725   0.858   0.978 0.253
+   4k      gated         L12_sb_gated_4k_L12_t3  NaN  0.634   0.781   0.960 0.327
+   4k   jumprelu    L12_sb_jumprelu_4k_L12_l040 40.0  0.420   0.620   0.925 0.505
+   4k   jumprelu    L12_sb_jumprelu_4k_L12_l080 80.0  0.567   0.738   0.951 0.384
+   4k matryoshka  L12_sb_matryoshka_4k_L12_l040 40.0  0.386   0.612   0.925 0.539
+   4k matryoshka  L12_sb_matryoshka_4k_L12_l080 80.0  0.521   0.692   0.940 0.419
+   4k   p_anneal    L12_sb_p_anneal_4k_L12_l051 51.0  0.343   0.586   0.904 0.561
+   4k   p_anneal    L12_sb_p_anneal_4k_L12_l080 80.0  0.399   0.655   0.926 0.526
+   4k   standard    L12_sb_standard_4k_L12_l045 45.0  0.190   0.307   0.756 0.567
+   4k   standard    L12_sb_standard_4k_L12_l083 83.0  0.273   0.410   0.833 0.560
+   4k       topk        L12_sb_topk_4k_L12_l040 40.0  0.378   0.591   0.823 0.446
+   4k       topk        L12_sb_topk_4k_L12_l080 80.0  0.499   0.692   0.894 0.395
+  65k  batchtopk  L12_sb_batchtopk_65k_L12_l040 40.0  0.517   0.784   0.949 0.432
+  65k  batchtopk  L12_sb_batchtopk_65k_L12_l080 80.0  0.527   0.825   0.962 0.434
+  65k      gated        L12_sb_gated_65k_L12_t2  NaN  0.685   0.903   0.951 0.266
+  65k      gated        L12_sb_gated_65k_L12_t3  NaN  0.646   0.870   0.940 0.294
+  65k   jumprelu   L12_sb_jumprelu_65k_L12_l040 40.0  0.477   0.755   0.960 0.483
+  65k   jumprelu   L12_sb_jumprelu_65k_L12_l080 80.0  0.529   0.819   0.963 0.434
+  65k matryoshka L12_sb_matryoshka_65k_L12_l040 40.0  0.472   0.756   0.977 0.506
+  65k matryoshka L12_sb_matryoshka_65k_L12_l080 80.0  0.604   0.830   0.981 0.377
+  65k   p_anneal     L12_sb_p_anneal_65k_L12_t2  NaN  0.600   0.842   0.988 0.388
+  65k   p_anneal     L12_sb_p_anneal_65k_L12_t3  NaN  0.510   0.790   0.968 0.458
+  65k   standard     L12_sb_standard_65k_L12_t2  NaN  0.539   0.760   0.944 0.405
+  65k   standard     L12_sb_standard_65k_L12_t3  NaN  0.460   0.685   0.937 0.477
+  65k       topk       L12_sb_topk_65k_L12_l040 40.0  0.486   0.764   0.952 0.466
+  65k       topk       L12_sb_topk_65k_L12_l080 80.0  0.527   0.830   0.971 0.444
+4k: archs 7  cap100<0.9 at lower L0: 7/7  rise>=0.10: 7/7  spread among topk/batchtopk/jumprelu/matryoshka 0.038
+65k: archs 7  cap100<0.9 at lower L0: 6/7  rise>=0.10: 7/7  spread among topk/batchtopk/jumprelu/matryoshka 0.018
+
+== C1: capture within [0.85, 1.15] at every p, and mean |cap-1| over p
+P74   none  cells  18  share in band at all p 0.00  mean|cap-1| 0.358  mean cap by p [0.529, 0.551, 0.628, 0.859]
+P74   lin   cells  18  share in band at all p 0.11  mean|cap-1| 0.159  mean cap by p [0.914, 0.963, 0.99, 0.999]
+P74   isot  cells  18  share in band at all p 0.17  mean|cap-1| 0.145  mean cap by p [1.027, 1.088, 1.041, 0.981]
+P75   none  cells  12  share in band at all p 0.00  mean|cap-1| 0.250  mean cap by p [0.632, 0.682, 0.798, 0.896]
+P75   lin   cells  12  share in band at all p 0.33  mean|cap-1| 0.103  mean cap by p [0.99, 1.117, 1.077, 1.049]
+P75   isot  cells  12  share in band at all p 0.25  mean|cap-1| 0.213  mean cap by p [1.187, 1.4, 1.138, 1.059]
+both  none  cells  30  share in band at all p 0.00  mean|cap-1| 0.315  mean cap by p [0.57, 0.603, 0.696, 0.874]
+both  lin   cells  30  share in band at all p 0.20  mean|cap-1| 0.137  mean cap by p [0.944, 1.024, 1.025, 1.019]
+both  isot  cells  30  share in band at all p 0.20  mean|cap-1| 0.173  mean cap by p [1.091, 1.213, 1.08, 1.012]
+
+== C2: flip agreement at p=1 (feature-only flips / true flips), cells with true flips >= 10%
+P74   none  cells  18  agreement median 0.50  share in [0.8,1.2] 0.22
+P74   lin   cells  18  agreement median 0.97  share in [0.8,1.2] 0.72
+P74   isot  cells  18  agreement median 1.00  share in [0.8,1.2] 0.94
+P75   none  cells  12  agreement median 0.72  share in [0.8,1.2] 0.33
+P75   lin   cells  12  agreement median 1.02  share in [0.8,1.2] 0.83
+P75   isot  cells  12  agreement median 1.17  share in [0.8,1.2] 0.58
+both  none  cells  30  agreement median 0.70  share in [0.8,1.2] 0.27
+both  lin   cells  30  agreement median 1.00  share in [0.8,1.2] 0.77
+both  isot  cells  30  agreement median 1.01  share in [0.8,1.2] 0.80
+
+flip rates by p (mean over cells)
+none {25: (np.float64(0.024), np.float64(0.03)), 50: (np.float64(0.091), np.float64(0.184)), 100: (np.float64(0.436), np.float64(0.705)), 200: (np.float64(0.852), np.float64(0.897))}
+lin {25: (np.float64(0.038), np.float64(0.03)), 50: (np.float64(0.233), np.float64(0.184)), 100: (np.float64(0.692), np.float64(0.705)), 200: (np.float64(0.901), np.float64(0.897))}
+isot {25: (np.float64(0.04), np.float64(0.03)), 50: (np.float64(0.287), np.float64(0.184)), 100: (np.float64(0.735), np.float64(0.705)), 200: (np.float64(0.898), np.float64(0.897))}
+
+== cell-bootstrap intervals (cells resampled; P74+P75 pooled, 30 cells)
+none  cap p=25: 0.570 [0.512, 0.627]
+none  cap p=50: 0.603 [0.535, 0.669]
+none  cap p=100: 0.696 [0.637, 0.751]
+none  cap p=200: 0.874 [0.834, 0.911]
+none  mean|cap-1| over p: 0.315 [0.271, 0.360]
+none  flip agreement median 0.70 [0.38, 0.76] (n=30)
+lin   cap p=25: 0.944 [0.875, 1.017]
+lin   cap p=50: 1.024 [0.950, 1.100]
+lin   cap p=100: 1.025 [0.978, 1.076]
+lin   cap p=200: 1.019 [0.983, 1.057]
+lin   mean|cap-1| over p: 0.137 [0.111, 0.163]
+lin   flip agreement median 1.00 [0.98, 1.01] (n=30)
+isot  cap p=25: 1.091 [1.012, 1.172]
+isot  cap p=50: 1.213 [1.103, 1.327]
+isot  cap p=100: 1.080 [1.038, 1.121]
+isot  cap p=200: 1.012 [0.971, 1.059]
+isot  mean|cap-1| over p: 0.173 [0.137, 0.210]
+isot  flip agreement median 1.01 [1.00, 1.15] (n=30)

@@ -1,0 +1,8 @@
+\begin{table}[t]\caption{Held-out gain matching: the features-only write-back scaled by $1/\gamma$ with $\gamma$ measured without labels on generic text (step 10\% of the residual norm) or on the real pair differences. Mean $|\text{capture}-1|$ before and after, and the share of cells within 0.15 of 1.}\label{tab:gainmatch}\centering\small\begin{tabular}{lccccc}\toprule
+Cells & Unscaled & \multicolumn{2}{c}{generic-text gain} & \multicolumn{2}{c}{pair-difference gain} \\
+ & $\overline{|\text{cap}-1|}$ & $\overline{|\text{cap}-1|}$ & within 0.15 & $\overline{|\text{cap}-1|}$ & within 0.15 \\
+\midrule
+Gemma 3 (18 cells) & 0.37 & 0.27 & 0.33 & 0.20 & 0.56 \\
+Gemma 2 (12 cells) & 0.20 & 0.10 & 0.75 & 0.12 & 0.67 \\
+Pooled (30 cells) & 0.30 & 0.20 & 0.50 & 0.17 & 0.60 \\
+\bottomrule\end{tabular}\end{table}

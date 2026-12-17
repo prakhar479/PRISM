@@ -1,0 +1,18 @@
+== G3/G4: capture at the unscaled step and at s = 1/gamma (30 cells; rho=0.1, family=diff)
+P76 base mean 0.628  mean|cap-1| 0.372
+   gamma_generic  matched mean 0.733  mean|cap-1| 0.270  share within 0.15 of 1: 0.33  scale outside the measured range: 0.00
+   gamma_pairs    matched mean 0.956  mean|cap-1| 0.199  share within 0.15 of 1: 0.56  scale outside the measured range: 0.00
+P77 base mean 0.798  mean|cap-1| 0.202
+   gamma_generic  matched mean 0.937  mean|cap-1| 0.100  share within 0.15 of 1: 0.75  scale outside the measured range: 0.00
+   gamma_pairs    matched mean 1.121  mean|cap-1| 0.121  share within 0.15 of 1: 0.67  scale outside the measured range: 0.00
+POOLED gamma_generic: mean|cap-1| matched 0.202 vs unscaled 0.304 (ratio 1.51); share within 0.15: 0.50
+POOLED gamma_pairs: mean|cap-1| matched 0.168 vs unscaled 0.304 (ratio 1.81); share within 0.15: 0.60
+
+== G5: capture (natural step, task-mean) vs generic gain across dictionaries
+P72: n=28 Spearman(gamma, capture) = 0.69; mean |gamma - capture| = 0.144
+P73: n=20 Spearman(gamma, capture) = 0.72; mean |gamma - capture| = 0.068
+      within layer (n=4 layers): median Spearman 1.00
+P74: n=6 Spearman(gamma, capture) = -0.26; mean |gamma - capture| = 0.243
+      within layer (n=0 layers): median Spearman nan
+P75: n=4 Spearman(gamma, capture) = 0.60; mean |gamma - capture| = 0.051
+      within layer (n=0 layers): median Spearman nan

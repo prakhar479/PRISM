@@ -27,10 +27,13 @@ def pgp():
             fr.append(pd.read_csv(f))
     return pd.concat(fr).drop_duplicates("dict") if fr else pd.DataFrame(columns=["dict"])
 
-def gp():
+def gp(exp):
+    """Pair gains of THIS experiment's own probe run only (the bundle also holds the probes of earlier batches, whose pair selections differ: mixing them duplicated cells)."""
     fr = []
-    for f in glob.glob(f"{a.runs}/PG/*/gain_probe.csv"):
-        t = pd.read_csv(f); fr.append(t[t.group == "all"] if "group" in t else t)
+    for m, j in manifests("PG"):
+        if not str((j.get("config") or {}).get("source_config", "")).endswith(f"/{exp}.yaml"):
+            continue
+        t = pd.read_csv(m.replace("manifest.json", "gain_probe.csv")); fr.append(t[t.group == "all"] if "group" in t else t)
     return pd.concat(fr) if fr else pd.DataFrame(columns=["task", "layer", "dict", "gamma_whole"])
 
 def per_pair(exp):
@@ -53,13 +56,14 @@ def cells(exp):
         rows.append(dict(exp=exp, task=task, layer=int(layer), sae=sae, **{f"cap_s{s}": c for s, c in zip(S, caps)}))
     return pd.DataFrame(rows)
 
-G, P = gp(), pgp()
+P = pgp()
 col = f"gamma_{a.family}_{a.rho}"
 res = []
 for exp in ("P76", "P77"):
     c = cells(exp)
     if c.empty: continue
     if len(P) and col in P: c = c.merge(P[["dict", col]].rename(columns={"dict": "sae", col: "gamma_generic"}), on="sae", how="left")
+    G = gp(exp)
     if len(G): c = c.merge(G[["task", "layer", "dict", "gamma_whole"]].rename(columns={"dict": "sae", "gamma_whole": "gamma_pairs"}), on=["task", "layer", "sae"], how="left")
     for src in ("gamma_generic", "gamma_pairs"):
         if src not in c: continue

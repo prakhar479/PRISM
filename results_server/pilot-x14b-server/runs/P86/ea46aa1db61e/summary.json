@@ -1,0 +1,403 @@
+{
+ "exp_id": "P86",
+ "run_hash": "ea46aa1db61e",
+ "n_rows": 18600,
+ "hook_checks": [
+  {
+   "cell": "ioi_control_22_L22_gs2_4b_all_L22_16k_big_pilot",
+   "check": "full_B vs clean_B",
+   "max_abs_dD": 0.0
+  },
+  {
+   "cell": "ioi_control_22_L22_gs2_4b_all_L22_16k_big_pilot",
+   "check": "full_A vs clean_A",
+   "max_abs_dD": 0.0
+  },
+  {
+   "cell": "ioi_control_22_L22_gs2_4b_all_L22_16k_small_pilot",
+   "check": "full_B vs clean_B",
+   "max_abs_dD": 0.0
+  },
+  {
+   "cell": "ioi_control_22_L22_gs2_4b_all_L22_16k_small_pilot",
+   "check": "full_A vs clean_A",
+   "max_abs_dD": 0.0
+  },
+  {
+   "cell": "people_cities_22_L22_gs2_4b_all_L22_16k_big_pc_en",
+   "check": "full_B vs clean_B",
+   "max_abs_dD": 0.0
+  },
+  {
+   "cell": "people_cities_22_L22_gs2_4b_all_L22_16k_big_pc_en",
+   "check": "full_A vs clean_A",
+   "max_abs_dD": 0.0
+  },
+  {
+   "cell": "people_cities_22_L22_gs2_4b_all_L22_16k_small_pc_en",
+   "check": "full_B vs clean_B",
+   "max_abs_dD": 0.0
+  },
+  {
+   "cell": "people_cities_22_L22_gs2_4b_all_L22_16k_small_pc_en",
+   "check": "full_A vs clean_A",
+   "max_abs_dD": 0.0
+  }
+ ],
+ "cells": [
+  {
+   "cell": "people_cities_L13_gs2_4b_all_L13_16k_small__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L13_gs2_4b_all_L13_16k_small__fit-pc_en__eval-pc_en: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 445.50); delete people_cities_L13_gs2_4b_all_L13_16k_small__fit-pc_en__eval-pc_en.oom to retry"
+  },
+  {
+   "cell": "entity_track_L13_gs2_4b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L13_gs2_4b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete entity_track_L13_gs2_4b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest.oom to retry"
+  },
+  {
+   "cell": "ioi_control_L13_gs2_4b_all_L13_16k_small",
+   "role": "exploratory",
+   "skipped": "ioi_control_L13_gs2_4b_all_L13_16k_small: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete ioi_control_L13_gs2_4b_all_L13_16k_small.oom to retry"
+  },
+  {
+   "cell": "people_cities_L13_gs2_4b_all_L13_16k_big__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L13_gs2_4b_all_L13_16k_big__fit-pc_en__eval-pc_en: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 425.50); delete people_cities_L13_gs2_4b_all_L13_16k_big__fit-pc_en__eval-pc_en.oom to retry"
+  },
+  {
+   "cell": "entity_track_L13_gs2_4b_all_L13_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L13_gs2_4b_all_L13_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete entity_track_L13_gs2_4b_all_L13_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest.oom to retry"
+  },
+  {
+   "cell": "ioi_control_L13_gs2_4b_all_L13_16k_big",
+   "role": "exploratory",
+   "skipped": "ioi_control_L13_gs2_4b_all_L13_16k_big: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete ioi_control_L13_gs2_4b_all_L13_16k_big.oom to retry"
+  },
+  {
+   "cell": "people_cities_L17_gs2_4b_all_L17_16k_small__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L17_gs2_4b_all_L17_16k_small__fit-pc_en__eval-pc_en: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 425.50); delete people_cities_L17_gs2_4b_all_L17_16k_small__fit-pc_en__eval-pc_en.oom to retry"
+  },
+  {
+   "cell": "entity_track_L17_gs2_4b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L17_gs2_4b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete entity_track_L17_gs2_4b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest.oom to retry"
+  },
+  {
+   "cell": "ioi_control_L17_gs2_4b_all_L17_16k_small",
+   "role": "exploratory",
+   "skipped": "ioi_control_L17_gs2_4b_all_L17_16k_small: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete ioi_control_L17_gs2_4b_all_L17_16k_small.oom to retry"
+  },
+  {
+   "cell": "people_cities_L17_gs2_4b_all_L17_16k_big__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L17_gs2_4b_all_L17_16k_big__fit-pc_en__eval-pc_en: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 425.50); delete people_cities_L17_gs2_4b_all_L17_16k_big__fit-pc_en__eval-pc_en.oom to retry"
+  },
+  {
+   "cell": "entity_track_L17_gs2_4b_all_L17_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L17_gs2_4b_all_L17_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete entity_track_L17_gs2_4b_all_L17_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest.oom to retry"
+  },
+  {
+   "cell": "ioi_control_L17_gs2_4b_all_L17_16k_big",
+   "role": "exploratory",
+   "skipped": "ioi_control_L17_gs2_4b_all_L17_16k_big: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 455.50); delete ioi_control_L17_gs2_4b_all_L17_16k_big.oom to retry"
+  },
+  {
+   "cell": "people_cities_L22_gs2_4b_all_L22_16k_small__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 20,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_small",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_small/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_small/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "9582d37796a6e401",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9781,
+     "f_both_correct": 0.9689,
+     "f_pilot": 0.9507
+    },
+    "train:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9422,
+     "f_both_correct": 0.9189,
+     "f_pilot": 0.9033
+    },
+    "train:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9967,
+     "f_both_correct": 0.9967,
+     "f_pilot": 0.9822
+    },
+    "train:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9956,
+     "f_both_correct": 0.9911,
+     "f_pilot": 0.9667
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9756,
+     "f_both_correct": 0.9622,
+     "f_pilot": 0.9341
+    },
+    "test:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9378,
+     "f_both_correct": 0.9022,
+     "f_pilot": 0.8756
+    },
+    "test:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 0.9778
+    },
+    "test:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9889,
+     "f_both_correct": 0.9844,
+     "f_pilot": 0.9489
+    }
+   },
+   "mean_l0_test": [
+    17.609155654907227,
+    17.74559783935547
+   ],
+   "rel_err_norm_test": 0.0924498438835144,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L22_gs2_4b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L22_gs2_4b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 445.50); delete entity_track_L22_gs2_4b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest.oom to retry"
+  },
+  {
+   "cell": "ioi_control_L22_gs2_4b_all_L22_16k_small",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 20,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_small",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_small/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_small/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "b47e894057415e49",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    }
+   },
+   "mean_l0_test": [
+    22.66266632080078,
+    22.43600082397461
+   ],
+   "rel_err_norm_test": 0.08264560252428055,
+   "mean_pos_coverage": {
+    "slot": 450,
+    "offset": 300,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L22_gs2_4b_all_L22_16k_big__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 120,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_big",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_big/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_big/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "9582d37796a6e401",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9781,
+     "f_both_correct": 0.9689,
+     "f_pilot": 0.9507
+    },
+    "train:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9422,
+     "f_both_correct": 0.9189,
+     "f_pilot": 0.9033
+    },
+    "train:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9967,
+     "f_both_correct": 0.9967,
+     "f_pilot": 0.9822
+    },
+    "train:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9956,
+     "f_both_correct": 0.9911,
+     "f_pilot": 0.9667
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9756,
+     "f_both_correct": 0.9622,
+     "f_pilot": 0.9341
+    },
+    "test:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9378,
+     "f_both_correct": 0.9022,
+     "f_pilot": 0.8756
+    },
+    "test:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 0.9778
+    },
+    "test:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9889,
+     "f_both_correct": 0.9844,
+     "f_pilot": 0.9489
+    }
+   },
+   "mean_l0_test": [
+    78.79753875732422,
+    79.38644409179688
+   ],
+   "rel_err_norm_test": 0.08173611015081406,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L22_gs2_4b_all_L22_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L22_gs2_4b_all_L22_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.58 GiB of which 445.50); delete entity_track_L22_gs2_4b_all_L22_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest.oom to retry"
+  },
+  {
+   "cell": "ioi_control_L22_gs2_4b_all_L22_16k_big",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 120,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_big",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_big/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_big/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "b47e894057415e49",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    }
+   },
+   "mean_l0_test": [
+    112.83599853515625,
+    114.26799774169922
+   ],
+   "rel_err_norm_test": 0.07076267153024673,
+   "mean_pos_coverage": {
+    "slot": 450,
+    "offset": 300,
+    "task": 0
+   }
+  }
+ ]
+}

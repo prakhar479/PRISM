@@ -1,0 +1,1008 @@
+{
+ "exp_id": "P86",
+ "run_hash": "ea46aa1db61e",
+ "status": "worker_done",
+ "stages": [
+  "3"
+ ],
+ "smoke": false,
+ "tiny": false,
+ "created": "2026-12-17T05:59:31+0000",
+ "wall_time_s": 4585.5,
+ "config": {
+  "exp_id": "P86",
+  "name": "larger_model_gemma3_4b",
+  "description": "Larger model: Gemma 3 4B (Gemma Scope 2, 16k small and big L0) at layers 13 / 17 / 22 x 3 tasks: natural step and titration. Best effort (11 GB cards).",
+  "kind": "patch_grid",
+  "model": "gemma-3-4b-pt",
+  "model_revision": "cc012e0a6d0787b4adcc0fa2c4da74402494554d",
+  "prompt_sets": {
+   "people_cities": "prompt_sets/people_cities_p1_g3.jsonl.gz",
+   "entity_track": "prompt_sets/entity_track_p11_g3.jsonl.gz",
+   "ioi_control": "prompt_sets/ioi_control_x1_g3.jsonl.gz"
+  },
+  "cells": [
+   {
+    "task": "people_cities",
+    "layer": 13,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L13_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 13,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L13_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "ioi_control",
+    "layer": 13,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L13_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "people_cities",
+    "layer": 13,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L13_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 13,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L13_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "ioi_control",
+    "layer": 13,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L13_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "people_cities",
+    "layer": 17,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L17_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 17,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L17_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "ioi_control",
+    "layer": 17,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L17_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "people_cities",
+    "layer": 17,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L17_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 17,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L17_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "ioi_control",
+    "layer": 17,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L17_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "people_cities",
+    "layer": 22,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L22_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 22,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L22_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "ioi_control",
+    "layer": 22,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L22_16k_small",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   },
+   {
+    "task": "people_cities",
+    "layer": 22,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L22_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "pc_en"
+    ],
+    "eval_families": [
+     "pc_en"
+    ]
+   },
+   {
+    "task": "entity_track",
+    "layer": 22,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L22_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ],
+    "eval_families": [
+     "ot_placed_dest",
+     "ot_bin_dest",
+     "ot_drawer_dest"
+    ]
+   },
+   {
+    "task": "ioi_control",
+    "layer": 22,
+    "sae": {
+     "width": "16k",
+     "l0": null,
+     "rule": "canonical",
+     "dict": "gs2_4b_all_L22_16k_big",
+     "addon": null
+    },
+    "role": "exploratory",
+    "fit_families": null,
+    "eval_families": null
+   }
+  ],
+  "n_train": 300,
+  "n_test": 150,
+  "filters": [
+   "f_pilot"
+  ],
+  "fit_filter": "f_pilot",
+  "conditions": [
+   "feat_A_errB",
+   "feat_A_meanPos",
+   "feat_B_errA"
+  ],
+  "noise_seeds": [
+   0
+  ],
+  "directions": {
+   "conditions": [
+    "feat_A_along_U",
+    "full_along_U",
+    "feat_A_tit_s25",
+    "feat_A_tit_s50",
+    "feat_A_tit_s200",
+    "full_along_U_s25",
+    "full_along_U_s50",
+    "full_along_U_s200"
+   ],
+   "ranks": [
+    8
+   ],
+   "estimators": [
+    "das8v2_kl_s0",
+    "das8v2_kl_s1",
+    "das8v2_kl_s2"
+   ],
+   "sources": [
+    "same_task"
+   ],
+   "random_seeds": 0,
+   "r_max": 8
+  },
+  "generic": {
+   "set": "generic/pile10k_6000x128_skip100_g3.json",
+   "skip_positions": 4
+  },
+  "generic_l0": false,
+  "subthresh": null,
+  "bootstrap": 1000,
+  "seed": 0,
+  "smoke_pairs": 10,
+  "pilot_reference": null,
+  "notes": [
+   "batch 2 (docs/NEXT_BATCH_PLAN.md): exploratory, post hoc; generated by scripts/make_batch2_configs.py"
+  ]
+ },
+ "config_file": "configs/batch10/P86.yaml",
+ "profile": {
+  "name": "server",
+  "device": "cuda",
+  "model_dtype": "bfloat16",
+  "sae_dtype": "float32",
+  "sae_bf16_min_width": "524k",
+  "sae_placement": "auto",
+  "cache_root": "<cache_root>",
+  "data_root": "data",
+  "runs_root": "runs",
+  "hf_home": "<hf_home>",
+  "cache_spill": [
+   "<cache_spill>"
+  ],
+  "cache_spill_min_gb": 8,
+  "offline": false,
+  "batch_size": 16,
+  "max_batch_size": 72,
+  "max_batch_tokens": 9216,
+  "gpu_mem_cap_gb": 9.98,
+  "cpu_workers": 2,
+  "offload_embed": true,
+  "cpu_threads": 4,
+  "min_free_gb": 10,
+  "vram_headroom_gb": 0.6,
+  "allowed_experiments": [
+   "E0",
+   "E1",
+   "E2",
+   "E2r",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9",
+   "E9b",
+   "E10",
+   "E10b",
+   "E11",
+   "E12",
+   "E13",
+   "E14",
+   "E16",
+   "E17",
+   "E18",
+   "E19",
+   "E20",
+   "E22",
+   "P0",
+   "P1",
+   "P2",
+   "P4",
+   "P5",
+   "P7",
+   "P8",
+   "P9",
+   "P11",
+   "P12",
+   "P13",
+   "P14",
+   "P20",
+   "P21",
+   "P22",
+   "P23",
+   "P24",
+   "P25",
+   "P26",
+   "P27",
+   "P28",
+   "P30",
+   "P31",
+   "P32",
+   "P33",
+   "P34",
+   "P35",
+   "P36",
+   "P40",
+   "P42",
+   "P43",
+   "P44",
+   "P50",
+   "P51",
+   "P52",
+   "P53",
+   "P54",
+   "P60",
+   "P61",
+   "P62",
+   "P63",
+   "P64",
+   "P65",
+   "P66",
+   "P67",
+   "P68",
+   "P69",
+   "P70",
+   "P71",
+   "P72",
+   "P73",
+   "P74",
+   "P75",
+   "P76",
+   "P77",
+   "P78",
+   "P79",
+   "P80",
+   "P81",
+   "P82",
+   "P83",
+   "P84",
+   "P85",
+   "P86",
+   "P87",
+   "PT"
+  ],
+  "allow_real_model": true,
+  "sources": [
+   "profiles/server.yaml",
+   "profiles/local.yaml",
+   "env:HF_HOME",
+   "env:HL_MAX_BATCH_TOKENS",
+   "env:HL_CPU_THREADS"
+  ]
+ },
+ "git": {
+  "commit": "87b308166a51b699d79a64b24db9aa3b80feb0a9",
+  "branch": "batch7-controls",
+  "tags": [],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "machine": {
+  "hostname": "gnode089",
+  "os": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_total_gb": 10.58,
+  "gpu_free_gb": 0.44,
+  "capability": "7.5",
+  "cudnn": 92400,
+  "nvidia_driver": "615.71.09\n615.71.09\n615.71.09\n615.71.09"
+ },
+ "model": {
+  "name": "gemma-3-4b-pt",
+  "revision": "cc012e0a6d0787b4adcc0fa2c4da74402494554d",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "sae_revision": "fd571b47c1c64851e9b1989792367b9babb4af63",
+ "prompt_sets": {
+  "people_cities": {
+   "hash": "b9e2cf13ada6d095",
+   "file": "prompt_sets/people_cities_p1_g3.jsonl.gz",
+   "n": 4050
+  },
+  "entity_track": {
+   "hash": "624dafa9924b5897",
+   "file": "prompt_sets/entity_track_p11_g3.jsonl.gz",
+   "n": 8100
+  },
+  "ioi_control": {
+   "hash": "df101c57818e810e",
+   "file": "prompt_sets/ioi_control_x1_g3.jsonl.gz",
+   "n": 900
+  }
+ },
+ "generic": {
+  "hash": "5d8ae150810e1816",
+  "file": "generic/pile10k_6000x128_skip100_g3.json",
+  "skip": 4
+ },
+ "seeds": {
+  "seed": 0,
+  "noise_seeds": [
+   0
+  ],
+  "random_seeds": 0
+ },
+ "timings": {
+  "model_load_s": 51.8,
+  "stage3_total_s": 4585.5
+ },
+ "budget": {
+  "max_tokens": 9216,
+  "backoffs": 0
+ },
+ "peak_gpu_gb": 9.98,
+ "cells": [
+  {
+   "cell": "people_cities_L13_gs2_4b_all_L13_16k_small__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L13_gs2_4b_all_L13_16k_small__fit-pc_en__eval-pc_en: out of memory while fitting the directions"
+  },
+  {
+   "cell": "entity_track_L13_gs2_4b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L13_gs2_4b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions"
+  },
+  {
+   "cell": "ioi_control_L13_gs2_4b_all_L13_16k_small",
+   "role": "exploratory",
+   "skipped": "ioi_control_L13_gs2_4b_all_L13_16k_small: out of memory while fitting the directions"
+  },
+  {
+   "cell": "people_cities_L13_gs2_4b_all_L13_16k_big__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L13_gs2_4b_all_L13_16k_big__fit-pc_en__eval-pc_en: out of memory while fitting the directions"
+  },
+  {
+   "cell": "entity_track_L13_gs2_4b_all_L13_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L13_gs2_4b_all_L13_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions"
+  },
+  {
+   "cell": "ioi_control_L13_gs2_4b_all_L13_16k_big",
+   "role": "exploratory",
+   "skipped": "ioi_control_L13_gs2_4b_all_L13_16k_big: out of memory while fitting the directions"
+  },
+  {
+   "cell": "people_cities_L17_gs2_4b_all_L17_16k_small__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L17_gs2_4b_all_L17_16k_small__fit-pc_en__eval-pc_en: out of memory while fitting the directions"
+  },
+  {
+   "cell": "entity_track_L17_gs2_4b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L17_gs2_4b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions"
+  },
+  {
+   "cell": "ioi_control_L17_gs2_4b_all_L17_16k_small",
+   "role": "exploratory",
+   "skipped": "ioi_control_L17_gs2_4b_all_L17_16k_small: out of memory while fitting the directions"
+  },
+  {
+   "cell": "people_cities_L17_gs2_4b_all_L17_16k_big__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "skipped": "people_cities_L17_gs2_4b_all_L17_16k_big__fit-pc_en__eval-pc_en: out of memory while fitting the directions"
+  },
+  {
+   "cell": "entity_track_L17_gs2_4b_all_L17_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L17_gs2_4b_all_L17_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions"
+  },
+  {
+   "cell": "ioi_control_L17_gs2_4b_all_L17_16k_big",
+   "role": "exploratory",
+   "skipped": "ioi_control_L17_gs2_4b_all_L17_16k_big: out of memory while fitting the directions"
+  },
+  {
+   "cell": "people_cities_L22_gs2_4b_all_L22_16k_small__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 20,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_small",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_small/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_small/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "9582d37796a6e401",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9781,
+     "f_both_correct": 0.9689,
+     "f_pilot": 0.9507
+    },
+    "train:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9422,
+     "f_both_correct": 0.9189,
+     "f_pilot": 0.9033
+    },
+    "train:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9967,
+     "f_both_correct": 0.9967,
+     "f_pilot": 0.9822
+    },
+    "train:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9956,
+     "f_both_correct": 0.9911,
+     "f_pilot": 0.9667
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9756,
+     "f_both_correct": 0.9622,
+     "f_pilot": 0.9341
+    },
+    "test:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9378,
+     "f_both_correct": 0.9022,
+     "f_pilot": 0.8756
+    },
+    "test:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 0.9778
+    },
+    "test:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9889,
+     "f_both_correct": 0.9844,
+     "f_pilot": 0.9489
+    }
+   },
+   "mean_l0_test": [
+    17.609155654907227,
+    17.74559783935547
+   ],
+   "rel_err_norm_test": 0.0924498438835144,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L22_gs2_4b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L22_gs2_4b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions"
+  },
+  {
+   "cell": "ioi_control_L22_gs2_4b_all_L22_16k_small",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 20,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_small",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_small/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_small/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "b47e894057415e49",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    }
+   },
+   "mean_l0_test": [
+    22.66266632080078,
+    22.43600082397461
+   ],
+   "rel_err_norm_test": 0.08264560252428055,
+   "mean_pos_coverage": {
+    "slot": 450,
+    "offset": 300,
+    "task": 0
+   }
+  },
+  {
+   "cell": "people_cities_L22_gs2_4b_all_L22_16k_big__fit-pc_en__eval-pc_en",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 120,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_big",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_big/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_big/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": [
+    "pc_en"
+   ],
+   "eval_families": [
+    "pc_en"
+   ],
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "9582d37796a6e401",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9781,
+     "f_both_correct": 0.9689,
+     "f_pilot": 0.9507
+    },
+    "train:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9422,
+     "f_both_correct": 0.9189,
+     "f_pilot": 0.9033
+    },
+    "train:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9967,
+     "f_both_correct": 0.9967,
+     "f_pilot": 0.9822
+    },
+    "train:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9956,
+     "f_both_correct": 0.9911,
+     "f_pilot": 0.9667
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9756,
+     "f_both_correct": 0.9622,
+     "f_pilot": 0.9341
+    },
+    "test:pc_en": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9378,
+     "f_both_correct": 0.9022,
+     "f_pilot": 0.8756
+    },
+    "test:pc_en_query": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 0.9778
+    },
+    "test:pc_en_swap": {
+     "f_none": 1.0,
+     "f_A_correct": 0.9889,
+     "f_both_correct": 0.9844,
+     "f_pilot": 0.9489
+    }
+   },
+   "mean_l0_test": [
+    78.79753875732422,
+    79.38644409179688
+   ],
+   "rel_err_norm_test": 0.08173611015081406,
+   "mean_pos_coverage": {
+    "slot": 718,
+    "offset": 1554,
+    "task": 0
+   }
+  },
+  {
+   "cell": "entity_track_L22_gs2_4b_all_L22_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest",
+   "role": "exploratory",
+   "skipped": "entity_track_L22_gs2_4b_all_L22_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions"
+  },
+  {
+   "cell": "ioi_control_L22_gs2_4b_all_L22_16k_big",
+   "role": "exploratory",
+   "sae": {
+    "layer": 22,
+    "width": "16k",
+    "l0": 120,
+    "repo": "google/gemma-scope-2-4b-pt",
+    "revision": "a0ffd6132a985bc84077a66d1a1033e10b604fa8",
+    "source": "registry",
+    "name": "gs2_4b_all_L22_16k_big",
+    "arch": "gs2",
+    "files": [
+     "resid_post_all/layer_22_width_16k_l0_big/params.safetensors",
+     "resid_post_all/layer_22_width_16k_l0_big/config.json"
+    ],
+    "addon": ""
+   },
+   "fit_families": null,
+   "eval_families": null,
+   "n_test_by_filter": {
+    "f_pilot": 150
+   },
+   "n_test_union": 150,
+   "n_train": 300,
+   "fitset_digest": "b47e894057415e49",
+   "keep_rates": {
+    "train": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    },
+    "test": {
+     "f_none": 1.0,
+     "f_A_correct": 1.0,
+     "f_both_correct": 1.0,
+     "f_pilot": 1.0
+    }
+   },
+   "mean_l0_test": [
+    112.83599853515625,
+    114.26799774169922
+   ],
+   "rel_err_norm_test": 0.07076267153024673,
+   "mean_pos_coverage": {
+    "slot": 450,
+    "offset": 300,
+    "task": 0
+   }
+  }
+ ],
+ "allow_dirty": false,
+ "worker": "P86_s3-2",
+ "resources": {
+  "device_memory": {
+   "free_bytes": 11194073088,
+   "total_bytes": 11361648640,
+   "name": "NVIDIA GeForce RTX 2080 Ti"
+  },
+  "resolved": {
+   "gpu_mem_cap_gb": 9.98,
+   "offload_embed": true,
+   "max_batch_size": 72
+  },
+  "rules": {
+   "gpu_mem_cap_gb": "total 10.58 GiB - headroom 0.6",
+   "offload_embed": "GPU under 16 GiB",
+   "batch": "auto_budget(cap 9.98 GiB): 40% of the memory after the model"
+  },
+  "cpu_threads": 4
+ },
+ "machine_probe": {
+  "source": "nvidia-smi + /proc",
+  "gpus": [
+   {
+    "index": 0,
+    "uuid": "GPU-82caa75a-f003-4f3a-6f2b-a8cc1dffd27d",
+    "name": "NVIDIA GeForce RTX 2080 Ti",
+    "total_bytes": 11811160064,
+    "free_bytes": 11361320960,
+    "compute_cap": "7.5",
+    "driver": "615.71.09"
+   }
+  ],
+  "ram_total_bytes": 135025553408,
+  "ram_available_bytes": 116996366336,
+  "cpu_logical": 40,
+  "cpu_affinity": 34,
+  "cpu_physical": 17,
+  "disk_free_bytes": 549040320512,
+  "cuda_visible_devices": "0"
+ },
+ "filters_overridden": null
+}

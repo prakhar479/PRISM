@@ -113,7 +113,7 @@ def _fam(task: str, family: str):
 
 
 def is_pilot(family: str) -> bool:
-    return family == "pilot" or family.startswith("pilot_")
+    return family == "pilot" or family.startswith("pilot_") or family == "natural"      # batch 10: the natural-language sets have one family and no per-family cell lists
 
 
 def group_of(family: str) -> str:

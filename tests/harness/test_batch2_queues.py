@@ -391,3 +391,22 @@ def test_batch10_configs_and_queues(capsys):
         if p in ("P82", "P83"):               # their prompt sets are built on the server (gated tokenizers): scripts/build_natural_sets.py
             continue
         assert R.main(["--config", str(ROOT / "configs" / "batch10" / f"{p}.yaml"), "--profile", "server", "--dry-run"]) in (0, 2) and json.loads(capsys.readouterr().out)["jobs"]
+
+
+def test_natural_configs_load_in_the_runner_without_family_lists(tmp_path):
+    """P82 / P83 prompt sets (family 'natural') need no fit_families / eval_families: the Runner constructor accepts them."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_natural_sets as BN
+    import types
+    from harness import natural as N
+    from harness import run as R
+    from harness.config import ExpConfig
+    from harness.profile import load_profile
+    import dataclasses
+    for task in N.NATURAL_TASKS:
+        BN.build(_FakeTok(), task, "fake", "rev", tmp_path / "prompt_sets")
+    cfg = ExpConfig.load(ROOT / "configs" / "batch10" / "P82.yaml")
+    cfg = dataclasses.replace(cfg, prompt_sets={t: f"natural_{t}.jsonl.gz" for t in N.NATURAL_TASKS}, generic=None)
+    prof = dataclasses.replace(load_profile("dev"), data_root=str(tmp_path / "prompt_sets"))
+    R.Runner(cfg, prof, types.SimpleNamespace(tiny=True, smoke=False, dry_run=True, config="x", allow_dirty=True, finalize_only=False, cpu_only=True, worker=None))

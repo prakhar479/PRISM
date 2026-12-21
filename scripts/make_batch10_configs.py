@@ -143,7 +143,7 @@ def queues() -> dict:
     text = queue_text("pilot-x14-server", core, [["P79", "P81", "P82", "P84", "P85"], ["P78", "P80", "P83"]], ex, fin)
     tail = ["", "  # label-free dilution test along the cached rotations (CPU), fidelity of the new dictionaries (GPU)"]
     for c in ("P78", "P79"):
-        tail.append(f"  - {{id: SE_{c}, kind: script, script: scripts/stein_along_u.py, gpu: none, priority: 30, args: [--config, configs/batch10/{c}.yaml], depends_on: [{c}_s3]}}")
+        tail.append(f"  - {{id: SE_{c}, kind: script, script: scripts/stein_along_u.py, gpu: one, priority: 30, args: [--config, configs/batch10/{c}.yaml], depends_on: [{c}_s3]}}")
     for c in ("P84", "P85"):
         tail.append(f"  - {{id: PF_{c}, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 45, args: [--config, configs/batch10/{c}.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, \"256\"], depends_on: [{c}_s2]}}")
     tail.append("")

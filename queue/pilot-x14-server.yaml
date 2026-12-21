@@ -45,8 +45,8 @@ jobs:
 
 
   # label-free dilution test along the cached rotations (CPU), fidelity of the new dictionaries (GPU)
-  - {id: SE_P78, kind: script, script: scripts/stein_along_u.py, gpu: none, priority: 30, args: [--config, configs/batch10/P78.yaml], depends_on: [P78_s3]}
-  - {id: SE_P79, kind: script, script: scripts/stein_along_u.py, gpu: none, priority: 30, args: [--config, configs/batch10/P79.yaml], depends_on: [P79_s3]}
+  - {id: SE_P78, kind: script, script: scripts/stein_along_u.py, gpu: one, priority: 30, args: [--config, configs/batch10/P78.yaml], depends_on: [P78_s3]}
+  - {id: SE_P79, kind: script, script: scripts/stein_along_u.py, gpu: one, priority: 30, args: [--config, configs/batch10/P79.yaml], depends_on: [P79_s3]}
   - {id: PF_P84, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 45, args: [--config, configs/batch10/P84.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P84_s2]}
   - {id: PF_P85, kind: script, script: scripts/run_dict_fidelity.py, gpu: one, priority: 45, args: [--config, configs/batch10/P85.yaml, --eval-set, generic/pile10k_100x128.json, --diff-pairs, "256"], depends_on: [P85_s2]}
 

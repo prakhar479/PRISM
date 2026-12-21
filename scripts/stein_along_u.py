@@ -65,6 +65,34 @@ def along_u_gains(base, x, Us, sigma_U: float, rhos=RHOS, lam: float = 1e-3, see
     return {k: float(np.mean(v)) if v else float("nan") for k, v in out.items()}
 
 
+GENERIC_DOCS = 160                      # generic documents (128 tokens each, ~20k rows) the script caches itself when the run has no generic residuals
+
+
+def generic_rows(R, layer: int, n_rows: int):
+    """First n_rows generic residual rows at `layer`: the run's own cache when stage 1 built one (configs with add-on cells), otherwise a small cache of this script
+    (first GENERIC_DOCS documents, one forward pass on the GPU) under its own corpus key, so P78 / P79 (no add-ons) need no extra stage."""
+    import torch
+    from harness.model import stages as S
+    g = R.generic
+    r = R.cache.entry("generic_resid", model=R.spec.key(), corpus=g["hash"], layer=int(layer), skip=g["skip"], site=R.spec.site)
+    try:
+        r.require_complete()
+    except FileNotFoundError:
+        key = g["hash"] + f"-stein{GENERIC_DOCS}"
+        S.stage1_generic(R.load_model(), R.spec, g["ids"][:GENERIC_DOCS], key, [layer], g["skip"], R.cache, R.budget, R.device)
+        r = R.cache.entry("generic_resid", model=R.spec.key(), corpus=key, layer=int(layer), skip=g["skip"], site=R.spec.site)
+        r.require_complete()
+    got, n = [], 0
+    for chunk in R._capped_shards(r, n_rows):
+        c = chunk.reshape(-1, chunk.shape[-1])
+        got.append(c[: n_rows - n])
+        n += len(got[-1])
+        if n >= n_rows:
+            break
+    R.free_model()                                         # the dictionary and the covariance need the card now
+    return torch.cat(got)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
@@ -89,7 +117,9 @@ def main(argv=None) -> int:
         cfg = dataclasses.replace(cfg, cells=select_cells(cfg.cells, a.only_sae))
     prof = load_profile("dev" if a.tiny else a.profile)
     prof.apply_env()
-    R = Runner(cfg, prof, runner_args(a))
+    ra = runner_args(a)
+    ra.cpu_only = False                                    # the model forward for the generic rows needs the GPU (queue job gpu: one)
+    R = Runner(cfg, prof, ra)
     git = provenance.git_state()
     if git["dirty"] and not (a.allow_dirty or a.tiny):
         raise SystemExit("working tree is dirty: commit, or pass --allow-dirty")
@@ -124,20 +154,11 @@ def main(argv=None) -> int:
             continue
         key = (sid.key,)
         if key not in generic:                                                     # the layer's generic rows, once per dictionary
-            r_, _ = R.generic_entries(sid.layer, sid.base() if hasattr(sid, "base") else sid)
-            r_.require_complete()
-            got, n = [], 0
-            for chunk in R._capped_shards(r_, max(a.rows, a.cov_rows)):
-                c = chunk.reshape(-1, chunk.shape[-1])
-                got.append(c[: max(a.rows, a.cov_rows) - n])
-                n += len(got[-1])
-                if n >= max(a.rows, a.cov_rows):
-                    break
-            generic[key] = (torch.cat(got), R.get_sae(sid))
+            generic[key] = (generic_rows(R, sid.layer, max(a.rows, a.cov_rows)), R.get_sae(sid))
         X, base = generic[key]
         dx = (sp.x_A - sp.x_B).double()
         sigma = float(np.mean([float(((dx @ U.double()) ** 2).sum(1).mean().sqrt()) for U in Us]))
-        st = along_u_gains(base, X[: max(a.rows, a.cov_rows)], Us, sigma, seed=cell.layer * 131 + 7)
+        st = along_u_gains(base, X[: max(a.rows, a.cov_rows)], Us, sigma, seed=cell.layer * 131 + 7, device=None if a.tiny else R.device)
         rows_out.append({"task": cell.task, "layer": cell.layer, "dict": sid.key, "n_U": len(Us), "n_rows": len(X), "sigma_U": sigma, **st})
         log.info("%s L%d %s: sigma_U %.2f beta %.3f stein %.3f fd %s", cell.task, cell.layer, sid.key, sigma, st["beta_proj"], st["stein_U"],
                  " ".join(f"{st[f'fd_{r}']:.3f}" for r in RHOS))

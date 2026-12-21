@@ -767,3 +767,17 @@ def test_oom_in_a_cell_skips_it_and_finalize_agrees(tmp_path, monkeypatch):
     import os
     for m in marks:
         os.remove(m)
+
+
+def test_stein_along_u_builds_its_own_generic_rows_end_to_end(tmp_path):
+    """P78/P79 have no add-on cells, so no generic-residual cache: the script computes its own small one (tiny model) and writes the table."""
+    import sys
+    from harness import run as R
+    cfg = _tiny_cfg(tmp_path, "P79", name="P79_stein")
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import stein_along_u as SU
+    assert SU.main(["--config", str(cfg), "--tiny", "--smoke", "--allow-dirty", "--rows", "50", "--cov-rows", "100"]) == 0
+    import glob
+    fs = glob.glob(str(ROOT / "tests" / "_tiny_runs" / "TS" / "*" / "stein_along_u.csv"))
+    assert fs and {"beta_proj", "stein_U", "fd_0.25", "fd_2.0"} <= set(pd.read_csv(fs[-1]).columns)

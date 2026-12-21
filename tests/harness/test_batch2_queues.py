@@ -411,3 +411,12 @@ def test_natural_configs_load_in_the_runner_without_family_lists(tmp_path):
     cfg = dataclasses.replace(cfg, prompt_sets={t: f"natural_{t}.jsonl.gz" for t in N.NATURAL_TASKS}, generic=None)
     prof = dataclasses.replace(load_profile("dev"), data_root=str(tmp_path / "prompt_sets"))
     R.Runner(cfg, prof, types.SimpleNamespace(tiny=True, smoke=False, dry_run=True, config="x", allow_dirty=True, finalize_only=False, cpu_only=True, worker=None))
+
+
+def test_setup_server_survives_a_flaky_package_server():
+    """setup_server.sh must not re-download when the venv already matches the lock, must retry the download, and must continue with a matching venv if the network stays down."""
+    rc = subprocess.run(["bash", "-n", "scripts/setup_server.sh"], cwd=ROOT, capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stderr
+    s = (ROOT / "scripts" / "setup_server.sh").read_text()
+    assert "skipping the package download" in s and "UV_HTTP_TIMEOUT" in s and "for try in 1 2 3 4" in s and "continuing with it" in s
+    assert s.index("env_ok()") < s.index("uv pip sync")

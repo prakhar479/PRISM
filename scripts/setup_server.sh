@@ -137,9 +137,33 @@ if [ -n "$WORK" ]; then
 else
   [ -x "$VENV/bin/python" ] || uv venv "$VENV" --python "$PYVER"
 fi
-uv pip sync --python "$VENV/bin/python" "$LOCK" \
-  --index-url https://pypi.org/simple --extra-index-url "$TORCH_INDEX" \
-  --index-strategy unsafe-best-match
+# The sync needs the network (pypi.org, pypi.nvidia.com, download.pytorch.org); a node with a flaky link must not stop a queue whose venv is already complete.
+env_ok() {   # the venv matches the lock (offline check; a package missing from the venv counts as a mismatch, not a warning)
+  local out; out=$("$VENV/bin/python" scripts/check_env.py --lock "$LOCK" 2>&1) || return 1
+  ! grep -q "not installed" <<<"$out"
+}
+if [ -x "$VENV/bin/python" ] && [ "${FORCE_SYNC:-0}" != 1 ] && env_ok; then
+  echo "the venv already satisfies $LOCK (checked offline): skipping the package download (FORCE_SYNC=1 re-syncs)"
+else
+  export UV_HTTP_TIMEOUT=${UV_HTTP_TIMEOUT:-600} UV_HTTP_RETRIES=${UV_HTTP_RETRIES:-8} UV_CONCURRENT_DOWNLOADS=${UV_CONCURRENT_DOWNLOADS:-4}
+  SYNCED=0
+  for try in 1 2 3 4; do
+    if uv pip sync --python "$VENV/bin/python" "$LOCK" \
+         --index-url https://pypi.org/simple --extra-index-url "$TORCH_INDEX" \
+         --index-strategy unsafe-best-match; then SYNCED=1; break; fi
+    echo "WARNING: the package download failed (attempt $try of 4)"
+    if [ "$try" -lt 4 ]; then echo "         finished wheels are cached; retrying in 30 s"; sleep 30; fi
+  done
+  if [ "$SYNCED" != 1 ]; then
+    if [ -x "$VENV/bin/python" ] && env_ok; then
+      echo "WARNING: could not reach the package servers, but the existing venv matches $LOCK: continuing with it"
+    else
+      echo "ERROR: package download failed 4 times and the venv does not match $LOCK. Check the node's network (pypi.org, pypi.nvidia.com, download.pytorch.org),"
+      echo "       or run the setup once from a node with working internet: the venv lives in the shared work disk ($WORK/venv)."
+      exit 1
+    fi
+  fi
+fi
 H="$VENV/bin/python"
 
 echo "== 3/5 environment vs lockfile"

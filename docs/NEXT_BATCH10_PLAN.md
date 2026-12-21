@@ -36,3 +36,9 @@ Always set QUEUES (the default is every queue/pilot-x*-server.yaml of the checko
 - Forward batches: token-budget backoff (existing). DAS fits: batch splitting down to 1 (existing). Trainers: micro-batch backoff (train_dictionary, train_topk_seeds).
 - A cell that still runs out of memory at the smallest budget is SKIPPED, not fatal: `parts/<cell>.oom` marker + a `skipped` record in the cell checks; the other cells go on and finalize agrees. Delete the marker to retry the cell (e.g. on a bigger card).
 - The scheduler retries a unit that died of memory (log markers, or exit -9) up to three times, each with HL_OOM_LEVEL + 1: the pinned token budget is halved per level and the scripts shrink their own batch by 2^level. Other failures retry once.
+
+## Results so far (results/b2-x14-server-run-b10-2; analysis/batch10/x14.py, outputs analysis/batch10/x14/)
+- **#3 Spliced (P78/P79, 30 cells): capture below one with the dictionary in the loop.** Splice 0.78 [0.70, 0.86] vs patch 0.70 [0.64, 0.75]; difference +0.08 [+0.01, +0.15]; whole splice 0.87. Reading (below 1) met; "rising with step size" not tested (no titration in the splice).
+- **#1 Steering (P80/P81, 15 cells): weak.** A norm-matched mean-difference direction moves answers only on IOI (9.7 logits at c=1; others ~0). Pooled ratio feature-routed/true at c=1: 0.38 base, 0.74 input ridge, 0.80 scalar skip (IOI: 0.38/0.73/0.79); overshoot at c=4. The pre-set "flip gap > 0.1, corrections close half" holds in the pooled flips (0.04 vs 0.16 true; 0.14, 0.15 corrected) but rests on IOI cells only: reported as a limited result.
+- #2, #4, #6, #7: P82-P85 and the along-U test not yet run (first attempt failed: server was on an old checkout; stein_along_u fixed in 56e89cb9). #8 (4B): 4 of 36 cells (OOM).
+- #5 depth model: done earlier (analysis/batch10/mixed_model.py).

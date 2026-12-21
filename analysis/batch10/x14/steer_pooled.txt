@@ -1,0 +1,33 @@
+pooled ratio = sum(feature-routed effect)/sum(true steering effect) over cells; cell-bootstrap 95% CI; n cells; mean true effect (logits); true flip rate
+-- none (n=15 cells)
+   c=0.25: 0.33 [-0.41,0.38] (true eff 0.50, flips 0.02->0.02)
+   c=0.5: 0.40 [-0.75,0.44] (true eff 1.07, flips 0.11->0.02)
+   c=1: 0.38 [-1.21,0.48] (true eff 1.95, flips 0.16->0.04)
+   c=2: 0.53 [-1.13,1.76] (true eff 2.47, flips 0.16->0.11)
+   c=4: 1.17 [0.67,2.35] (true eff 1.98, flips 0.17->0.17)
+-- lin (n=15 cells)
+   c=0.25: 0.70 [-0.24,0.76] (true eff 0.50, flips 0.02->0.02)
+   c=0.5: 0.78 [-0.47,0.84] (true eff 1.07, flips 0.11->0.05)
+   c=1: 0.74 [-0.80,1.23] (true eff 1.95, flips 0.16->0.14)
+   c=2: 0.87 [-0.55,2.11] (true eff 2.47, flips 0.16->0.16)
+   c=4: 1.25 [0.91,2.34] (true eff 1.98, flips 0.17->0.19)
+-- isot (n=15 cells)
+   c=0.25: 0.77 [-0.16,0.86] (true eff 0.50, flips 0.02->0.02)
+   c=0.5: 0.85 [-0.46,0.90] (true eff 1.07, flips 0.11->0.07)
+   c=1: 0.80 [-0.75,1.49] (true eff 1.95, flips 0.16->0.15)
+   c=2: 0.90 [-0.65,2.50] (true eff 2.47, flips 0.16->0.16)
+   c=4: 1.22 [0.92,2.42] (true eff 1.98, flips 0.17->0.19)
+
+per task, c=1 and c=4, ratio of means:
+add_chain isot {1.0: np.float64(0.82), 4.0: np.float64(1.08)} true eff 0.08
+add_chain lin {1.0: np.float64(0.72), 4.0: np.float64(0.94)} true eff 0.08
+add_chain none {1.0: np.float64(0.32), 4.0: np.float64(0.59)} true eff 0.08
+entity_track isot {1.0: np.float64(1.01), 4.0: np.float64(1.69)} true eff 0.02
+entity_track lin {1.0: np.float64(0.87), 4.0: np.float64(1.32)} true eff 0.02
+entity_track none {1.0: np.float64(0.62), 4.0: np.float64(1.07)} true eff 0.02
+ioi_control isot {1.0: np.float64(0.79), 4.0: np.float64(1.19)} true eff 9.7
+ioi_control lin {1.0: np.float64(0.73), 4.0: np.float64(1.27)} true eff 9.7
+ioi_control none {1.0: np.float64(0.38), 4.0: np.float64(1.22)} true eff 9.7
+people_cities isot {1.0: np.float64(-0.18), 4.0: np.float64(2.21)} true eff -0.04
+people_cities lin {1.0: np.float64(-0.16), 4.0: np.float64(1.56)} true eff -0.04
+people_cities none {1.0: np.float64(-0.57), 4.0: np.float64(1.7)} true eff -0.04

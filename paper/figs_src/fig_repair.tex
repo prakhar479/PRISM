@@ -1,0 +1,153 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  % Exact ACL textwidth canvas: 6.30in x 2.48in
+  \useasboundingbox (0,0) rectangle (6.30in, 2.48in);
+
+  % ====================================================================
+  % PANEL (a): Calibrated patching across step sizes (30 settings)
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    at={(0.46in, 0.50in)},
+    anchor=south west,
+    width=2.04in,
+    height=1.70in,
+    scale only axis,
+    xmin=-2.20, xmax=1.22,
+    ymin=0.42, ymax=1.44,
+    clip=false,
+    xtick={-2,-1,0,1},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$},
+    ytick={0.6,0.8,1.0,1.2},
+    xlabel={step size $p$ (1 = natural)},
+    ylabel={capture (mean, 30 settings)},
+    ylabel style={yshift=-2pt},
+    xlabel style={yshift=1pt},
+    title={(a) calibrated patching (95\% CI)},
+  ]
+    \draw[refline] (axis cs:-2.20,1.0) -- (axis cs:1.22,1.0);
+
+    % CI bands
+    \addplot[fill=cSlate, fill opacity=0.14, draw=none] table[x=lx, y=y]{data/repair_calib_none_band.dat} -- cycle;
+    \addplot[fill=cG3, fill opacity=0.16, draw=none] table[x=lx, y=y]{data/repair_calib_lin_band.dat} -- cycle;
+    \addplot[fill=cG2, fill opacity=0.15, draw=none] table[x=lx, y=y]{data/repair_calib_isot_band.dat} -- cycle;
+
+    % Curves
+    \addplot[color=cSlate, line width=1.3pt, mark=o, mark size=1.7pt]
+      table[x=lx, y=mean]{data/repair_calib_none.dat};
+    \addplot[color=cG2, line width=1.3pt, mark=diamond*, mark size=1.9pt,
+      mark options={fill=cG2, draw=white, line width=0.35pt}]
+      table[x=lx, y=mean]{data/repair_calib_isot.dat};
+    \addplot[color=cG3, line width=1.4pt, mark=square*, mark size=1.7pt,
+      mark options={fill=cG3, draw=white, line width=0.35pt}]
+      table[x=lx, y=mean]{data/repair_calib_lin.dat};
+
+    % Direct end-of-line labels (unclipped, zero overlap!)
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cG3, anchor=west, align=left]
+      at (axis cs:1.08,1.09) {input ridge\\[-1pt]{\tiny 0.94--1.03}};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cG2, anchor=west, align=left]
+      at (axis cs:1.08,0.95) {matched skip\\[-1pt]{\tiny 1.01--1.21}};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cSlate, anchor=west, align=left]
+      at (axis cs:1.08,0.81) {SAE alone\\[-1pt]{\tiny 0.57--0.87}};
+
+    % Overshoot callout at p = 1/2
+    \node[font=\fontsize{5.5}{6}\selectfont, text=cG2, anchor=south]
+      at (axis cs:-0.92,1.34) {overshoot: 1.21};
+
+    % Flip ratio callout pill in clean bottom-right empty space
+    \node[anchor=south east, fill=cTintGray, draw=cBorder, line width=0.4pt,
+          rounded corners=1.5pt, inner xsep=3pt, inner ysep=1.8pt,
+          font=\fontsize{5.4}{6.2}\selectfont, text=cInk, align=left]
+      at (axis cs:1.15,0.445) {\textbf{Flip ratio ($p{=}1$):}\\SAE 0.70 $\to$ ridge \textbf{1.00},\\[-1pt]matched skip \textbf{1.01}};
+  \end{axis}
+
+  % ====================================================================
+  % PANEL (b): Horizontal dot/strip plot of repair controls (p=1)
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    at={(3.94in, 0.50in)},
+    anchor=south west,
+    width=1.82in,
+    height=1.70in,
+    scale only axis,
+    xmin=0.33, xmax=1.28,
+    ymin=-0.35, ymax=9.65,
+    xtick={0.4,0.6,0.8,1.0,1.2},
+    ytick={9, 7.6, 6.6, 5.6, 4.2, 3.2, 2.2, 1.2, 0.2},
+    yticklabels={
+      {dictionary alone},
+      {input ridge \textsuperscript{\dag}},
+      {matched scalar skip},
+      {fitted scalar skip \textsuperscript{\dag}},
+      {sub-threshold ridge},
+      {negative-band ctrl.},
+      {upper half ($z{>}\theta/2$)},
+      {lower half ($z{\le}\theta/2$)},
+      {random half}
+    },
+    yticklabel style={font=\fontsize{6.4}{7.1}\selectfont, color=cInk, xshift=1pt},
+    xlabel={capture at natural step ($p{=}1$)},
+    xlabel style={yshift=1pt},
+    title={(b) readout controls (G3/G2 means right)},
+    ymajorgrids=false,
+    xmajorgrids=true,
+    grid style={line width=0.28pt, color=gray!20},
+    clip=false,
+  ]
+    % Group separator bands
+    \draw[cBorder, line width=0.5pt] (axis cs:0.33,8.32) -- (axis cs:1.28,8.32);
+    \draw[cBorder, line width=0.5pt] (axis cs:0.33,4.92) -- (axis cs:1.28,4.92);
+
+    % Subtle group header tags inside plot left edge
+    \node[font=\fontsize{5.2}{5.8}\selectfont\bfseries, text=cSlate, anchor=west]
+      at (axis cs:0.34,9.45) {BASELINE};
+    \node[font=\fontsize{5.2}{5.8}\selectfont\bfseries, text=cG2, anchor=west]
+      at (axis cs:0.34,8.07) {LINEAR / SCALAR};
+    \node[font=\fontsize{5.2}{5.8}\selectfont\bfseries, text=cOchre!85!black, anchor=west]
+      at (axis cs:0.34,4.67) {BAND CONTROLS};
+
+    % Reference line at capture = 1.0
+    \draw[refline] (axis cs:1.0,-0.35) -- (axis cs:1.0,9.65);
+
+    % Individual setting dots: G3 filled vermilion, G2 hollow blue
+    \addplot[only marks, mark=*, mark size=1.2pt, color=cG3, fill=cG3, opacity=0.55]
+      table[x=x, y=y]{data/repair_arms_dots_g3.dat};
+    \addplot[only marks, mark=o, mark size=1.3pt, color=cG2, line width=0.55pt, opacity=0.75]
+      table[x=x, y=y]{data/repair_arms_dots_g2.dat};
+
+    % Mean diamonds (larger, crisp border)
+    \addplot[only marks, mark=diamond*, mark size=2.6pt, color=cG3,
+      mark options={fill=cG3, draw=white, line width=0.45pt}]
+      table[x=m3, y=y]{data/repair_arms_means.dat};
+    \addplot[only marks, mark=diamond*, mark size=2.5pt, color=cG2,
+      mark options={fill=white, draw=cG2, line width=0.8pt}]
+      table[x=m2, y=y]{data/repair_arms_means.dat};
+
+    % Right-edge direct numeric mean column (G3 / G2)
+    \node[font=\fontsize{5.4}{6}\selectfont\bfseries, text=cInk, anchor=south]
+      at (axis cs:1.45,9.32) {G3 / G2};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,9.0) {\color{cG3}0.55\,\color{cSlate}/\,\color{cG2}0.77};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,7.6) {\color{cG3}0.94\,\color{cSlate}/\,\color{cG2}1.06};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,6.6) {\color{cG3}0.96\,\color{cSlate}/\,\color{cG2}1.11};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,5.6) {\color{cG3}0.74\,\color{cSlate}/\,\color{cG2}0.98};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,4.2) {\color{cG3}0.90\,\color{cSlate}/\,\color{cG2}0.93};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,3.2) {\color{cG3}0.86\,\color{cSlate}/\,\color{cG2}0.92};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,2.2) {\color{cG3}0.73\,\color{cSlate}/\,\color{cG2}0.86};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,1.2) {\color{cG3}0.85\,\color{cSlate}/\,\color{cG2}0.88};
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cInk, anchor=west] at (axis cs:1.31,0.2) {\color{cG3}0.83\,\color{cSlate}/\,\color{cG2}0.87};
+
+    % Compact legend below panel (b) with generous breathing room
+    \node[anchor=north, font=\fontsize{5.6}{6.2}\selectfont, text=cInk]
+      at (axis cs:0.84,-2.18) {%
+      \tikz[baseline=-1.8pt]\fill[cG3](0,0)circle(1.6pt);~G3 ($n{=}9$)\quad
+      \tikz[baseline=-1.8pt]\draw[cG2,line width=0.6pt](0,0)circle(1.6pt);~G2 ($n{=}6$)\quad
+      \tikz[baseline=-1.8pt]\node[diamond,fill=cG3,inner sep=1.2pt]{};~mean\quad
+      \textsuperscript{\dag}\,pre-declared%
+    };
+  \end{axis}
+\end{tikzpicture}
+\end{document}

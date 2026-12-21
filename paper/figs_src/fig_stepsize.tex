@@ -1,0 +1,66 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (6.00in, 2.20in);
+
+  % Shared top legend
+  \node[anchor=center, font=\fontsize{6.4}{7.2}\selectfont, text=cInk] at (3.10in, 2.08in) {%
+    \tikz[baseline=-2pt]\draw[cG3, line width=1.4pt](0,0)--(0.28,0);~mid / dip layers (mean)\hspace{12pt}%
+    \tikz[baseline=-2pt]\draw[cG2, line width=1.4pt](0,0)--(0.28,0);~other layers (mean)\hspace{12pt}%
+    \tikz[baseline=-2pt]\draw[cSlate!60, line width=0.8pt](0,0)--(0.28,0);~individual (layer, task) settings%
+  };
+
+  % (a) Gemma 3 1B
+  \begin{axis}[
+    aclaxis,
+    at={(0.46in, 0.38in)},
+    anchor=south west,
+    width=2.50in,
+    height=1.40in,
+    scale only axis,
+    xmin=-2.15, xmax=1.15,
+    ymin=0.10, ymax=1.12,
+    xtick={-2,-1,0,1},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$},
+    ytick={0.2,0.4,0.6,0.8,1.0},
+    xlabel={step size $p$ (1 = natural difference)},
+    ylabel={capture},
+    ylabel style={yshift=-2pt},
+    title={(a) Gemma 3 1B (small $L_0$, 6 layers)},
+  ]
+    \draw[refline] (axis cs:-2.15,1) -- (axis cs:1.15,1);
+    \addplot[color=cSlate!55, line width=0.55pt] table[x=lx, y=val]{data/stepsize_g3_cells.dat};
+    \addplot[color=cG2, line width=1.5pt, mark=*, mark size=1.7pt, mark options={fill=cG2, draw=white, line width=0.35pt}]
+      table[x=lx, y=other]{data/stepsize_g3_means.dat};
+    \addplot[color=cG3, line width=1.5pt, mark=square*, mark size=1.6pt, mark options={fill=cG3, draw=white, line width=0.35pt}]
+      table[x=lx, y=mid]{data/stepsize_g3_means.dat};
+  \end{axis}
+
+  % (b) Gemma 2 2B
+  \begin{axis}[
+    aclaxis,
+    at={(3.32in, 0.38in)},
+    anchor=south west,
+    width=2.50in,
+    height=1.40in,
+    scale only axis,
+    xmin=-2.15, xmax=1.15,
+    ymin=0.10, ymax=1.12,
+    xtick={-2,-1,0,1},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$},
+    ytick={0.2,0.4,0.6,0.8,1.0},
+    yticklabels={},
+    xlabel={step size $p$ (1 = natural difference)},
+    title={(b) Gemma 2 2B (16k, 4 layers)},
+  ]
+    \draw[refline] (axis cs:-2.15,1) -- (axis cs:1.15,1);
+    \addplot[color=cSlate!55, line width=0.55pt] table[x=lx, y=val]{data/stepsize_g2_cells.dat};
+    \addplot[color=cG2, line width=1.5pt, mark=*, mark size=1.7pt, mark options={fill=cG2, draw=white, line width=0.35pt}]
+      table[x=lx, y=other]{data/stepsize_g2_means.dat};
+    \addplot[color=cG3, line width=1.5pt, mark=square*, mark size=1.6pt, mark options={fill=cG3, draw=white, line width=0.35pt}]
+      table[x=lx, y=mid]{data/stepsize_g2_means.dat};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,14 +1,14 @@
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.2pt}
 \begin{longtable}{llrrrrrrrrrrr}
-\caption{Per-pair correlation of each readout's features-only write-back effect with the true write-back effect .}\label{tab:armcorr}\\
+\caption{Per-pair correlation of each readout's SAE patch effect with the direct patch effect.}\label{tab:armcorr}\\
 \toprule
-model & task & layer & dictionary alone & x-ridge & sub-thr. ridge & scalar ridge & scalar skip & mirror ridge & near half & far half & random half & other half \\
+model & task & layer & \shortstack{dict.\\alone} & x-ridge & \shortstack{sub-thr.\\ridge} & \shortstack{fitted\\skip} & \shortstack{matched\\skip} & \shortstack{neg.\\band} & upper & lower & \shortstack{half\\A} & \shortstack{half\\B} \\
 \midrule
 \endfirsthead
 \multicolumn{13}{l}{\small\textit{(continued)}}\\
 \toprule
-model & task & layer & dictionary alone & x-ridge & sub-thr. ridge & scalar ridge & scalar skip & mirror ridge & near half & far half & random half & other half \\
+model & task & layer & \shortstack{dict.\\alone} & x-ridge & \shortstack{sub-thr.\\ridge} & \shortstack{fitted\\skip} & \shortstack{matched\\skip} & \shortstack{neg.\\band} & upper & lower & \shortstack{half\\A} & \shortstack{half\\B} \\
 \midrule
 \endhead
 \bottomrule

@@ -1,14 +1,14 @@
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1.4pt}
 \begin{longtable}{llrrrrrrrrrrrr}
-\caption{Flip capture of each readout at the natural step (share of pairs whose top-1 becomes the A answer, relative to the true write-back; true\_flip: share flipped by the true write-back).}\label{tab:armflips}\\
+\caption{Flip capture of each readout at the natural step (share of pairs whose top-1 becomes the $A$ answer, relative to the direct patch; true flip: share flipped by the direct patch).}\label{tab:armflips}\\
 \toprule
-model & task & layer & true\_flip & dictionary & x-ridge & scalar ridge & scalar skip & sub-thr. ridge & mirror ridge & near half & far half & random half & other half \\
+model & task & layer & \shortstack{true\\flip} & dict. & x-ridge & \shortstack{fit.\\skip} & \shortstack{match.\\skip} & \shortstack{sub-\\thr.} & \shortstack{neg.\\band} & up. & low. & \shortstack{half\\A} & \shortstack{half\\B} \\
 \midrule
 \endfirsthead
 \multicolumn{14}{l}{\small\textit{(continued)}}\\
 \toprule
-model & task & layer & true\_flip & dictionary & x-ridge & scalar ridge & scalar skip & sub-thr. ridge & mirror ridge & near half & far half & random half & other half \\
+model & task & layer & \shortstack{true\\flip} & dict. & x-ridge & \shortstack{fit.\\skip} & \shortstack{match.\\skip} & \shortstack{sub-\\thr.} & \shortstack{neg.\\band} & up. & low. & \shortstack{half\\A} & \shortstack{half\\B} \\
 \midrule
 \endhead
 \bottomrule

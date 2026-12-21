@@ -1,0 +1,80 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (6.00in, 2.38in);
+
+  % Shared legend strip above both panels (zero curve overlap!)
+  \node[anchor=center, font=\fontsize{6.2}{7}\selectfont, text=cInk,
+        fill=cTintGray, draw=cBorder, line width=0.35pt, rounded corners=2pt,
+        inner xsep=6pt, inner ysep=2pt] at (3.10in, 2.24in) {%
+    \tikz[baseline=-2pt]\draw[cInk, line width=1.4pt](0,0)--(0.28,0);~true steering\hspace{10pt}%
+    \tikz[baseline=-2pt]\draw[cG2, line width=1.4pt](0,0)--(0.28,0);~matched scalar skip\hspace{10pt}%
+    \tikz[baseline=-2pt]\draw[cG3, line width=1.4pt](0,0)--(0.28,0);~input ridge\hspace{10pt}%
+    \tikz[baseline=-2pt]\draw[cSlate, line width=1.4pt](0,0)--(0.28,0);~dictionary alone%
+  };
+
+  % (a) Flips by steering dose (IOI only; 1 of 4 tasks responded!)
+  \begin{axis}[
+    aclaxis,
+    at={(0.46in, 0.40in)},
+    anchor=south west,
+    width=2.48in,
+    height=1.48in,
+    scale only axis,
+    xmin=-2.15, xmax=2.15,
+    ymin=-0.03, ymax=0.76,
+    xtick={-2,-1,0,1,2},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$,$4$},
+    ytick={0.0,0.2,0.4,0.6},
+    xlabel={steering dose $c$ (mean pair diff.)},
+    ylabel={answers flipped (IOI)},
+    ylabel style={yshift=-2pt},
+    title={(a) IOI flips by dose (1 of 4 tasks)},
+  ]
+    \addplot[color=cInk, line width=1.45pt, mark=*, mark size=1.6pt] table[x=lx, y=flip_true]{data/steer_ioi.dat};
+    \addplot[color=cG2, line width=1.3pt, mark=diamond*, mark size=1.9pt, mark options={fill=cG2, draw=white, line width=0.35pt}]
+      table[x=lx, y=flip_isot]{data/steer_ioi.dat};
+    \addplot[color=cG3, line width=1.3pt, mark=square*, mark size=1.6pt, mark options={fill=cG3, draw=white, line width=0.35pt}]
+      table[x=lx, y=flip_lin]{data/steer_ioi.dat};
+    \addplot[color=cSlate, line width=1.3pt, mark=o, mark size=1.6pt] table[x=lx, y=flip_none]{data/steer_ioi.dat};
+
+    % Highlight c=1 dramatic gap
+    \draw[cInk!55, densely dotted, line width=0.65pt] (axis cs:0,0.113) -- (axis cs:0,0.667);
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cSlate, anchor=north west,
+          fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt]
+      at (axis cs:0.06,0.145) {0.11 vs.\ 0.67};
+  \end{axis}
+
+  % (b) Ratio routed / true steering effect (L22 caveat noted!)
+  \begin{axis}[
+    aclaxis,
+    at={(3.34in, 0.40in)},
+    anchor=south west,
+    width=2.48in,
+    height=1.48in,
+    scale only axis,
+    xmin=-2.15, xmax=2.15,
+    ymin=0.25, ymax=1.36,
+    xtick={-2,-1,0,1,2},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$,$4$},
+    ytick={0.4,0.6,0.8,1.0,1.2},
+    xlabel={steering dose $c$ (mean pair diff.)},
+    ylabel={routed / true logit effect},
+    ylabel style={yshift=-2pt},
+    title={(b) pooled effect ratio (ratio of sums)},
+  ]
+    \draw[refline] (axis cs:-2.15,1.0) -- (axis cs:2.15,1.0);
+    \addplot[color=cG2, line width=1.3pt, mark=diamond*, mark size=1.9pt, mark options={fill=cG2, draw=white, line width=0.35pt}]
+      table[x=lx, y=rat_isot]{data/steer_ioi.dat};
+    \addplot[color=cG3, line width=1.3pt, mark=square*, mark size=1.6pt, mark options={fill=cG3, draw=white, line width=0.35pt}]
+      table[x=lx, y=rat_lin]{data/steer_ioi.dat};
+    \addplot[color=cSlate, line width=1.3pt, mark=o, mark size=1.6pt] table[x=lx, y=rat_none]{data/steer_ioi.dat};
+
+    \node[anchor=north west, fill=cTintGray, draw=cBorder, line width=0.35pt, rounded corners=1.5pt,
+          inner sep=2.2pt, font=\fontsize{5.4}{6.1}\selectfont, text=cInk, align=left]
+      at (axis cs:-2.08,1.31) {Caveat: only IOI responded\\[-0.5pt]to mean-diff.\ steering;\\[-0.5pt]L22 has 0\% true flips.};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

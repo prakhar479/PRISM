@@ -1,7 +1,9 @@
-Circuit analyses and feature steering increasingly route interventions through a sparse autoencoder's (SAE) reconstruction of the residual stream.
-We show that such a reconstruction acts on small causal steps as a channel with \emph{gain} below one.
-For each task we find a rank-8 causal subspace and define \emph{capture} as the answer-logit effect of writing back only the reconstruction of that subspace, relative to the true write-back: the channel's gain along the task.
-On Gemma~2~2B and Gemma~3~1B the gain is far below one (0.37 at mid-depth) and grows with the size of the step (a quarter step is recovered 53--63\%, a double step 86--90\%), yet variance explained, loss recovered and dictionary statistics did not locate where it is lost across layers.
-Across seven SAE architectures trained with one recipe, at two widths, the gain is the same at matched sparsity and rises with $L_0$ at four depths, so the loss belongs to sparse codes, not to the JumpReLU dead zone, although the step-size dependence vanishes at the last layer we tested; a regression-dilution account matches the step-size shape.
-The gain can be turned up: a ridge on the encoder input restores the effect at every step size we tried (0.94--1.03 of the true effect on 30 cells, against 0.57--0.87 uncorrected) and reproduces the answer flips, without task labels, though not cell by cell, while fine-tuning the dictionary does not; scaling the patch by a label-free measured gain helps but calibrates only half of held-out cells.
-The loss persists when the dictionary is spliced into the run. We recommend step-size-resolved causal checks next to variance explained, and calibrated patches.
+Mechanistic interpretability increasingly routes causal interventions through sparse autoencoder (SAE) reconstructions of a model's residual stream.
+On small activation differences, an SAE behaves like a low-gain channel that shrinks the signal passed back.
+We measure \emph{capture}: the answer-logit effect of an SAE-routed patch relative to a direct residual-stream patch along a rank-8 causal subspace.
+At mid-depth in Gemma~3~1B, capture drops to 0.37--0.39 (and 2\%--29\% of answer flips) despite ordinary reconstruction error (FVU\,=\,0.23).
+Attenuation strengthens for smaller steps: across sweep layers, SAEs recover 53\%--63\% of a quarter-sized step versus 86\%--90\% of a doubled step (steps up to $2\times$ natural, a post-hoc restriction).
+Standard fidelity metrics rank dictionaries within a single layer ($\rho=-0.83$ to $-0.86$) yet did not reliably locate depth drops.
+Across seven architectures and three widths, core architectures agree closely at matched sparsity ($L_0$), and capture rises with $L_0$ at four depths---implicating sparse coding itself, not JumpReLU thresholds.
+Label-free input readouts restore mean capture (0.94--1.03) and natural-step flips (1.00$\times$), unlike fine-tuning, though spread across settings remains.
+We recommend evaluating interventions at multiple step sizes alongside FVU.

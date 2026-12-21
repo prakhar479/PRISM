@@ -1,7 +1,7 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{rlrrrrrl}
-\caption{Placebo (answer-irrelevant) pairs against real pairs: whole-difference gain per layer (the deficit is not specific to answer-relevant differences at 8 of 13 layers).}\label{tab:placebo}\\
+\caption{Placebo (answer-irrelevant) pairs against real pairs: whole-difference gain per layer (Gemma~3 sparse dictionary). The stored \emph{verdict} column uses a one-sided rule flagging layers where $\gamma_{\text{placebo}} - \gamma_{\text{real}} > 0.07$ (so negative late-layer differences $-0.14$ to $-0.16$ appear as ``generic''); we therefore interpret the numeric \emph{diff} column directly (within $|\text{diff}|\le0.07$ at 8 of 13 layers).}\label{tab:placebo}\\
 \toprule
 layer & dict & $\gamma$ whole (real) & $\gamma$ random (real) & $\gamma$ whole (placebo) & $\gamma$ random (placebo) & diff & verdict \\
 \midrule

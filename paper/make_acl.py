@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 """Generate acl.tex (ACL 2027 / ARR review format) from main.tex (ICML format): preamble, title block, abstract (shared abstract.tex), Discussion / Conclusion / Limitations / Ethics, bibliography.
 The body sections are shared with main.tex.   usage: python make_acl.py   (then: latexmk -pdf acl.tex)"""
-import re
+import re, sys
+if "--force" not in sys.argv:
+    sys.exit("make_acl.py is retired: acl.tex is now edited directly (it holds the reworked intro, figures and steering text that main.tex does not). Pass --force to regenerate from the legacy main.tex and OVERWRITE acl.tex.")
 m = open("main.tex").read()
 TITLE = re.search(r"\\icmltitle\{(.*)\}", m).group(1)
 rest = m[m.index("\\end{abstract}") + len("\\end{abstract}"):]

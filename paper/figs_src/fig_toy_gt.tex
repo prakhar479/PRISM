@@ -1,0 +1,55 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (4.00in, 2.55in);
+
+  \begin{axis}[
+    aclaxis,
+    at={(0.46in, 0.42in)},
+    anchor=south west,
+    width=2.66in,
+    height=1.82in,
+    scale only axis,
+    xmin=-4.3, xmax=4.4,
+    ymin=0.25, ymax=1.10,
+    xtick={-4,-2,-1,0,1,2,4},
+    xticklabels={$\tfrac{1}{16}$,$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$,$4$,$16$},
+    ytick={0.3,0.5,0.7,0.9,1.1},
+    xlabel={step size (std.\ of variable; $1$ = natural)},
+    ylabel={capture},
+    ylabel style={yshift=-2pt},
+    title={ground-truth synthetic worlds ($L_0 \le 40$)},
+    clip=false,
+  ]
+    \draw[cSlate!60, line width=0.5pt] (axis cs:0,0.25) -- (axis cs:0,1.10);
+
+    % Baselines: PCA (flat) & dense bottleneck AE (falling)
+    \addplot[color=cInk, dashed, line width=1.25pt] table[x=lx, y=cap]{data/toy_gt_pca.dat};
+    \addplot[color=cInk, densely dotted, line width=1.35pt] table[x=lx, y=cap]{data/toy_gt_dense_ae.dat};
+
+    % Six sparse architectures (all rising beyond ~4 std)
+    \addplot[color=cG3, line width=1.15pt, mark=*, mark size=1.3pt] table[x=lx, y=cap]{data/toy_gt_jumprelu.dat};
+    \addplot[color=cGreen, line width=1.1pt, mark=square*, mark size=1.2pt] table[x=lx, y=cap]{data/toy_gt_topk.dat};
+    \addplot[color=cSky, line width=1.1pt, mark=triangle*, mark size=1.3pt] table[x=lx, y=cap]{data/toy_gt_batchtopk.dat};
+    \addplot[color=cViolet, line width=1.1pt, mark=diamond*, mark size=1.3pt] table[x=lx, y=cap]{data/toy_gt_gated.dat};
+    \addplot[color=cPurple, line width=1.1pt, mark=o, mark size=1.2pt] table[x=lx, y=cap]{data/toy_gt_matryoshka.dat};
+    \addplot[color=cSlate, line width=1.15pt, mark=x, mark size=1.5pt] table[x=lx, y=cap]{data/toy_gt_standard.dat};
+
+    % Direct right-edge labels (zero box overlap!)
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cG3, anchor=west] at (axis cs:4.12,1.055) {JumpReLU};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cSky!85!black, anchor=west] at (axis cs:4.12,0.985) {BatchTopK};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cViolet, anchor=west] at (axis cs:4.12,0.925) {Gated};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cGreen, anchor=west] at (axis cs:4.12,0.790) {TopK};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cPurple, anchor=west] at (axis cs:4.12,0.742) {Matryoshka};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cSlate, anchor=west] at (axis cs:4.12,0.695) {ReLU+L1};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cInk, anchor=west] at (axis cs:4.12,0.855) {PCA (flat)};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cInk, anchor=west] at (axis cs:4.12,0.640) {dense AE ($\downarrow$)};
+
+    % Subtle note
+    \node[anchor=south west, font=\fontsize{5.4}{6.2}\selectfont, text=cSlate, align=left]
+      at (axis cs:-4.1,0.39) {sparse SAEs rise past ${\sim}4\sigma$;\\[-0.5pt]PCA flat; dense AE falls};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

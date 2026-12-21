@@ -1,0 +1,71 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (6.00in, 2.22in);
+
+  % (a) generic-text gain
+  \begin{axis}[
+    aclaxis,
+    at={(0.46in, 0.42in)},
+    anchor=south west,
+    width=2.40in,
+    height=1.52in,
+    scale only axis,
+    xmin=0.30, xmax=1.12,
+    ymin=0.30, ymax=1.08,
+    xtick={0.4,0.6,0.8,1.0},
+    ytick={0.4,0.6,0.8,1.0},
+    xlabel={label-free gain $\gamma$ (generic text)},
+    ylabel={capture at natural step ($p{=}1$)},
+    ylabel style={yshift=-2pt},
+    title={(a) generic text ($\rho = -0.38$, $n{=}30$)},
+  ]
+    \draw[refline] (axis cs:0.30,0.30) -- (axis cs:1.08,1.08);
+    \node[font=\fontsize{5.4}{6}\selectfont, text=cSlate, rotate=32, anchor=south west]
+      at (axis cs:0.36,0.40) {perfect calibration};
+    \addplot[only marks, mark=*, mark size=1.8pt, color=cG3, fill=cG3, fill opacity=0.82,
+      mark options={draw=white, line width=0.3pt}]
+      table[x=g_gen, y=cap]{data/gainmatch_g3.dat};
+    \addplot[only marks, mark=square*, mark size=1.7pt, color=cG2, fill=cG2, fill opacity=0.82,
+      mark options={draw=white, line width=0.3pt}]
+      table[x=g_gen, y=cap]{data/gainmatch_g2.dat};
+
+    \node[anchor=north west, font=\fontsize{5.8}{6.6}\selectfont, text=cInk]
+      at (axis cs:0.32,1.04) {%
+      \tikz[baseline=-1.8pt]\node[circle,fill=cG3,minimum size=3.6pt,inner sep=0pt]{};~Gemma 3\quad
+      \tikz[baseline=-1.8pt]\node[fill=cG2,minimum size=3.4pt,inner sep=0pt]{};~Gemma 2};
+    \node[anchor=south east, font=\fontsize{5.4}{6.1}\selectfont, text=cSlate, align=right]
+      at (axis cs:1.10,0.32) {collapsed near 0.85\\[-0.5pt](too narrow)};
+  \end{axis}
+
+  % (b) pair-difference gain
+  \begin{axis}[
+    aclaxis,
+    at={(3.24in, 0.42in)},
+    anchor=south west,
+    width=2.40in,
+    height=1.52in,
+    scale only axis,
+    xmin=0.30, xmax=1.12,
+    ymin=0.30, ymax=1.08,
+    xtick={0.4,0.6,0.8,1.0},
+    ytick={0.4,0.6,0.8,1.0},
+    yticklabels={},
+    xlabel={label-free gain $\gamma$ (real pair diffs.)},
+    title={(b) pair diffs.\ ($\rho = 0.32$, $n{=}30$)},
+  ]
+    \draw[refline] (axis cs:0.30,0.30) -- (axis cs:1.08,1.08);
+    \addplot[only marks, mark=*, mark size=1.8pt, color=cG3, fill=cG3, fill opacity=0.82,
+      mark options={draw=white, line width=0.3pt}]
+      table[x=g_pair, y=cap]{data/gainmatch_g3.dat};
+    \addplot[only marks, mark=square*, mark size=1.7pt, color=cG2, fill=cG2, fill opacity=0.82,
+      mark options={draw=white, line width=0.3pt}]
+      table[x=g_pair, y=cap]{data/gainmatch_g2.dat};
+
+    \node[anchor=south west, font=\fontsize{5.4}{6.1}\selectfont, text=cSlate, align=left]
+      at (axis cs:0.32,0.84) {outliers at $\gamma{\approx}1.0$\\[-0.5pt]leave dip uncorrected};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,71 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (6.00in, 2.22in);
+
+  % (a) Scatter: patch vs spliced run (30 settings)
+  \begin{axis}[
+    aclaxis,
+    at={(0.46in, 0.44in)},
+    anchor=south west,
+    width=1.82in,
+    height=1.50in,
+    scale only axis,
+    xmin=0.22, xmax=1.28,
+    ymin=0.22, ymax=1.28,
+    xtick={0.4,0.6,0.8,1.0,1.2},
+    ytick={0.4,0.6,0.8,1.0,1.2},
+    xlabel={capture, patch (clean run)},
+    ylabel={capture, spliced run},
+    ylabel style={yshift=-2pt},
+    title={(a) 30 settings: loss persists},
+  ]
+    \draw[refline] (axis cs:0.22,0.22) -- (axis cs:1.28,1.28);
+    \addplot[only marks, mark=*, mark size=1.8pt, color=cG3, fill=cG3, fill opacity=0.82,
+      mark options={draw=white, line width=0.3pt}]
+      table[x=patch, y=splice]{data/splice_g3.dat};
+    \addplot[only marks, mark=square*, mark size=1.7pt, color=cG2, fill=cG2, fill opacity=0.82,
+      mark options={draw=white, line width=0.3pt}]
+      table[x=patch, y=splice]{data/splice_g2.dat};
+
+    \node[anchor=north west, font=\fontsize{5.8}{6.6}\selectfont, text=cInk]
+      at (axis cs:0.26,1.24) {%
+      \tikz[baseline=-1.8pt]\node[circle,fill=cG3,minimum size=3.6pt,inner sep=0pt]{};~Gemma 3\quad
+      \tikz[baseline=-1.8pt]\node[fill=cG2,minimum size=3.4pt,inner sep=0pt]{};~Gemma 2};
+    \node[anchor=south east, fill=cTintGray, draw=cBorder, line width=0.35pt, rounded corners=1.5pt,
+          inner sep=2pt, font=\fontsize{5.6}{6.4}\selectfont, text=cInk, align=right]
+      at (axis cs:1.25,0.26) {mean: 0.78 spliced\\vs.\ 0.70 patch ($+$0.08)};
+  \end{axis}
+
+  % (b) Grouped bars by layer
+  \begin{axis}[
+    aclaxis,
+    ybar,
+    bar width=4.2pt,
+    at={(2.78in, 0.44in)},
+    anchor=south west,
+    width=3.08in,
+    height=1.50in,
+    scale only axis,
+    xmin=-0.6, xmax=9.6,
+    ymin=0.0, ymax=1.50,
+    xtick={0,1,2,3,4,5,6,7,8,9},
+    xticklabels={G3 L9, G3 L11, G3 L13, G3 L15, G3 L17, G3 L22, G2 L6, G2 L12, G2 L18, G2 L24},
+    xticklabel style={rotate=40, anchor=east, font=\fontsize{5.9}{6.5}\selectfont},
+    ytick={0.0,0.4,0.8,1.2},
+    ylabel={capture},
+    ylabel style={yshift=-2pt},
+    title={(b) by layer (G3 = Gemma 3, G2 = Gemma 2)},
+    legend style={at={(0.02,0.97)}, anchor=north west, draw=none, fill=none,
+      legend columns=3, font=\fontsize{5.8}{6.4}\selectfont, column sep=4pt, /tikz/every even column/.append style={column sep=6pt}},
+  ]
+    \draw[refline] (axis cs:-0.6,1.0) -- (axis cs:9.6,1.0);
+    \addplot[fill=cSlate!75, draw=none, bar shift=-4.5pt] table[x=x, y=patch]{data/splice_layers.dat};
+    \addplot[fill=cG3, draw=none, bar shift=0pt] table[x=x, y=splice]{data/splice_layers.dat};
+    \addplot[fill=cG2!70, draw=none, bar shift=4.5pt] table[x=x, y=whole]{data/splice_layers.dat};
+    \legend{patch, splice, whole splice}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

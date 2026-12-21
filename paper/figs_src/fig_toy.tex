@@ -1,0 +1,35 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  \useasboundingbox (0,0) rectangle (3.10in, 2.08in);
+
+  \begin{axis}[
+    aclaxis,
+    at={(0.48in, 0.38in)},
+    anchor=south west,
+    width=2.44in,
+    height=1.40in,
+    scale only axis,
+    xmin=-2.15, xmax=2.15,
+    ymin=0.77, ymax=0.90,
+    xtick={-2,-1,0,1,2},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$,$4$},
+    ytick={0.78,0.82,0.86,0.90},
+    xlabel={step size $p$ (multiples of $\sigma_u$)},
+    ylabel={along-$u$ gain},
+    ylabel style={yshift=-2pt},
+    title={Gaussian thresholded-code toy},
+    legend style={at={(0.03,0.96)}, anchor=north west, draw=none, fill=white, fill opacity=0.9,
+      font=\fontsize{5.9}{6.8}\selectfont, inner sep=1.5pt},
+  ]
+    \draw[refline] (axis cs:-2.15,0.7936) -- (axis cs:2.15,0.7936);
+    \addplot[color=cG3, line width=1.4pt, mark=*, mark size=2.1pt, mark options={fill=cG3, draw=white, line width=0.4pt}]
+      table[x=lx, y=gain]{data/toy_simple.dat};
+    \addlegendentry{thresholded code (toy)}
+    \addlegendimage{refline}
+    \addlegendentry{constant shrinkage}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

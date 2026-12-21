@@ -1,0 +1,59 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  % Exact ACL single-column width: 3.03in x 1.62in
+  \useasboundingbox (0,0) rectangle (3.03in, 1.62in);
+
+  \begin{axis}[
+    aclaxis,
+    at={(0.40in, 0.34in)},
+    anchor=south west,
+    width=1.96in,
+    height=1.04in,
+    scale only axis,
+    xmin=-4.25, xmax=4.35,
+    ymin=0.25, ymax=1.11,
+    xtick={-4,-2,0,2,4},
+    xticklabels={$\tfrac{1}{16}$,$\tfrac{1}{4}$,$1$,$4$,$16$},
+    ytick={0.3,0.5,0.7,0.9,1.1},
+    xlabel={step size ($\sigma$ of variable; $1$ = natural)},
+    ylabel={capture},
+    label style={font=\fontsize{6.6}{7.4}\selectfont, color=cInk},
+    tick label style={font=\fontsize{6.0}{6.8}\selectfont, color=cInk},
+    ylabel style={yshift=-2pt},
+    xlabel style={yshift=1pt},
+    title={synthetic ground-truth ($L_0 \le 40$)},
+    title style={font=\fontsize{6.8}{7.6}\selectfont\bfseries, at={(0,1.02)}, anchor=south west},
+    clip=false,
+  ]
+    \draw[cSlate!55, line width=0.45pt] (axis cs:0,0.25) -- (axis cs:0,1.11);
+
+    % Baselines: PCA (flat) & dense bottleneck AE (falling)
+    \addplot[color=cInk, dashed, line width=1.1pt] table[x=lx, y=cap]{data/toy_gt_pca.dat};
+    \addplot[color=cInk, densely dotted, line width=1.2pt] table[x=lx, y=cap]{data/toy_gt_dense_ae.dat};
+
+    % Six sparse architectures (all rise past ~4 std)
+    \addplot[color=cG3, line width=1.0pt, mark=*, mark size=1.0pt] table[x=lx, y=cap]{data/toy_gt_jumprelu.dat};
+    \addplot[color=cGreen, line width=0.95pt, mark=square*, mark size=0.95pt] table[x=lx, y=cap]{data/toy_gt_topk.dat};
+    \addplot[color=cSky, line width=0.95pt, mark=triangle*, mark size=1.05pt] table[x=lx, y=cap]{data/toy_gt_batchtopk.dat};
+    \addplot[color=cViolet, line width=0.95pt, mark=diamond*, mark size=1.05pt] table[x=lx, y=cap]{data/toy_gt_gated.dat};
+    \addplot[color=cPurple, line width=0.95pt, mark=o, mark size=0.95pt] table[x=lx, y=cap]{data/toy_gt_matryoshka.dat};
+    \addplot[color=cSlate, line width=1.0pt, mark=x, mark size=1.2pt] table[x=lx, y=cap]{data/toy_gt_standard.dat};
+
+    % Direct right-edge labels (zero overlap, clean spacing!)
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cG3, anchor=west] at (axis cs:4.12,1.06) {JumpReLU};
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cSky!85!black, anchor=west] at (axis cs:4.12,0.985) {BatchTopK};
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cViolet, anchor=west] at (axis cs:4.12,0.915) {Gated};
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cInk, anchor=west] at (axis cs:4.12,0.842) {PCA (flat)};
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cGreen, anchor=west] at (axis cs:4.12,0.772) {TopK};
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cPurple, anchor=west] at (axis cs:4.12,0.710) {Matry.};
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cSlate, anchor=west] at (axis cs:4.12,0.648) {ReLU+L1};
+    \node[font=\fontsize{5.0}{5.5}\selectfont\bfseries, text=cInk, anchor=west] at (axis cs:4.12,0.585) {dense AE ($\downarrow$)};
+
+    \node[anchor=south west, font=\fontsize{4.9}{5.6}\selectfont, text=cSlate, align=left]
+      at (axis cs:-4.05,0.38) {all 6 sparse SAEs\\[-0.5pt]rise past ${\sim}4\sigma$};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

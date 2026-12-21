@@ -1,0 +1,95 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=cInk!75, rounded corners=2.8pt, line width=0.6pt,
+              fill=white, inner xsep=5pt, inner ysep=3.8pt, align=center,
+              font=\fontsize{7.1}{8.2}\selectfont, text=cInk},
+  arr/.style={-{Stealth[length=4.2pt,width=3.6pt]}, line width=0.75pt, color=cInk!85},
+]
+  % Exact ACL textwidth canvas: 6.30in x 1.82in
+  \useasboundingbox (0,0) rectangle (6.30in, 1.82in);
+
+  % Subtle track backgrounds
+  \fill[cTintBlue, rounded corners=4pt] (1.96in, 0.96in) rectangle (5.10in, 1.68in);
+  \draw[cG2!35, line width=0.45pt, rounded corners=4pt] (1.96in, 0.96in) rectangle (5.10in, 1.68in);
+  \node[anchor=north west, font=\fontsize{6.3}{7}\selectfont\bfseries, text=cG2]
+    at (2.04in, 1.65in) {DIRECT PATCH (reference)};
+
+  \fill[cDip!75, rounded corners=4pt] (1.96in, 0.14in) rectangle (5.10in, 0.86in);
+  \draw[cG3!35, line width=0.45pt, rounded corners=4pt] (1.96in, 0.14in) rectangle (5.10in, 0.86in);
+  \node[anchor=north west, font=\fontsize{6.3}{7}\selectfont\bfseries, text=cG3]
+    at (2.04in, 0.83in) {SAE PATCH (through reconstruction)};
+
+  % Col 1: Prompts A & B
+  \node[box, minimum width=0.78in] (xa) at (0.44in, 1.26in) {\textbf{Prompt $A$}\\residual $x_A$};
+  \node[box, minimum width=0.78in] (xb) at (0.44in, 0.50in) {\textbf{Prompt $B$}\\residual $x_B$};
+
+  % Col 2: Scaled difference + step size badge
+  \node[box, minimum width=0.76in, fill=cTintGray] (diff) at (1.42in, 0.88in)
+    {step diff.\\[-1pt]$d = p(x_A{-}x_B)$};
+  \node[font=\fontsize{5.9}{6.6}\selectfont, text=cSlate, align=center]
+    at (1.42in, 0.44in) {$p\!\in\!\{\tfrac14,\tfrac12,1,2\}$\\$1$ = natural};
+
+  \draw[arr] (xa.east) -- (diff.north west);
+  \draw[arr] (xb.east) -- (diff.south west);
+
+  % Direct x_B feed line along middle gap (generous breathing room from Prompt A!)
+  \draw[arr, color=cG2!75, line width=0.65pt]
+    (xb.north) ++(0.14in,0) -- ++(0,0.37in) -- (2.96in, 1.075in);
+  \node[font=\fontsize{5.8}{6.4}\selectfont, text=cG2, fill=cTintBlue, inner sep=1pt]
+    at (2.42in, 1.075in) {base $x_B$};
+
+  % Col 3 TOP: Direct patch
+  \draw[arr, color=cG2] (diff.east) |- (2.96in, 1.35in);
+  \node[box, draw=cG2, fill=white, minimum width=1.40in] (dir) at (3.66in, 1.25in)
+    {run $B$ with $x_B + P_U\,d$\\[-0.5pt]{\scriptsize\color{cSlate}true subspace step $P_U d$}};
+  \node[box, draw=cG2, fill=white, minimum width=0.58in] (edir) at (4.74in, 1.25in)
+    {$E_{\text{direct}}$};
+  \draw[arr, color=cG2] (dir.east) -- (edir.west);
+
+  % Col 3 BOTTOM: SAE encode/decode + optional ridge tap
+  \draw[arr, color=cG3] (diff.east) |- (2.12in, 0.48in);
+  \node[box, draw=cInk!80, fill=white, minimum width=0.62in] (sae) at (2.46in, 0.46in)
+    {\textbf{SAE}\\$x_B, x_B{+}d$};
+
+  % Faint dashed optional repair readout tap + clean "+" junction onto xhat line
+  \draw[-{Stealth[length=3.2pt,width=2.6pt]}, densely dashed, line width=0.65pt, color=cGreen]
+    (2.14in, 0.30in) to[out=-22, in=-120] (2.87in, 0.415in);
+  \node[circle, draw=cGreen, fill=white, line width=0.55pt, inner sep=0.5pt,
+        font=\fontsize{5.2}{5.2}\selectfont\bfseries, text=cGreen]
+    at (2.87in, 0.46in) {$+$};
+  \node[font=\fontsize{5.4}{6.0}\selectfont\bfseries, text=cGreen, fill=cDip!75, inner sep=0.8pt]
+    at (2.46in, 0.21in) {opt.\ input ridge};
+
+  \node[box, draw=cG3, fill=white, minimum width=1.34in] (fe) at (3.66in, 0.46in)
+    {run $B$ with $x_B + P_U\Delta\hat x$\\[-0.5pt]{\scriptsize\color{cG3}$\Delta\hat x = \hat x(x_B{+}d){-}\hat x_B$}};
+  \node[box, draw=cG3, fill=white, minimum width=0.58in] (efeat) at (4.74in, 0.46in)
+    {$E_{\text{SAE}}$};
+  \draw[arr, color=cG3] (sae.east) -- (fe.west);
+  \draw[arr, color=cG3] (fe.east) -- (efeat.west);
+
+  % Col 4: Capture ratio + visual arrow-gain comparison
+  \fill[cTintGray, rounded corners=3.5pt] (5.24in, 0.20in) rectangle (6.26in, 1.62in);
+  \draw[cInk!75, line width=0.65pt, rounded corners=3.5pt] (5.24in, 0.20in) rectangle (6.26in, 1.62in);
+
+  \draw[arr, color=cG2] (edir.east) -- (5.24in, 1.25in);
+  \draw[arr, color=cG3] (efeat.east) -- (5.24in, 0.46in);
+
+  \node[font=\fontsize{7.5}{8.5}\selectfont\bfseries, text=cInk, align=center] at (5.75in, 1.38in)
+    {capture};
+  \node[font=\fontsize{7.2}{8.2}\selectfont, text=cInk, align=center] at (5.75in, 1.14in)
+    {$\displaystyle\mathrm{cap}=\frac{E_{\text{SAE}}}{E_{\text{direct}}}$};
+
+  % Visual bar/arrow length comparison
+  \draw[-{Stealth[length=3.5pt,width=3pt]}, line width=1.4pt, cG2] (5.40in, 0.78in) -- (6.10in, 0.78in);
+  \node[font=\fontsize{5.4}{6}\selectfont, text=cG2, anchor=south] at (5.75in, 0.79in) {direct ($1.0$)};
+  \draw[-{Stealth[length=3.5pt,width=3pt]}, line width=1.4pt, cG3] (5.40in, 0.57in) -- (5.78in, 0.57in);
+  \draw[dashed, line width=0.45pt, cG3!50] (5.78in, 0.57in) -- (6.10in, 0.57in);
+  \node[font=\fontsize{5.4}{6}\selectfont, text=cG3, anchor=north] at (5.75in, 0.55in) {SAE ($\gamma{<}1$)};
+
+  \node[font=\fontsize{5.6}{6.5}\selectfont, text=cSlate, align=center] at (5.75in, 0.32in)
+    {effects: mean change\\in $\Delta{=}\ell_A{-}\ell_B$ vs.\ $B$};
+\end{tikzpicture}
+\end{document}

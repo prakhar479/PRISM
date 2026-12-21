@@ -1,0 +1,137 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  % Exact ACL textwidth canvas: 6.30in x 2.08in
+  \useasboundingbox (0,0) rectangle (6.30in, 2.08in);
+
+  % ====================================================================
+  % PANEL (a): Capture rises with L0 at every depth (G2 16k JumpReLU)
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    at={(0.48in, 0.40in)},
+    anchor=south west,
+    width=2.58in,
+    height=1.42in,
+    scale only axis,
+    xmode=log,
+    log basis x=10,
+    xmin=16, xmax=660,
+    ymin=0.56, ymax=0.98,
+    xtick={20,40,80,160,320,450},
+    xticklabels={20,40,80,160,320,450},
+    xticklabel style={/pgf/number format/fixed},
+    ytick={0.6,0.7,0.8,0.9},
+    xlabel={realized sparsity $L_0$ (active latents/token)},
+    ylabel={capture at natural step ($p{=}1$)},
+    ylabel style={yshift=-2pt},
+    xlabel style={yshift=1pt},
+    title={(a) capture rises with $L_0$ at all four depths},
+  ]
+    % Monotone sequential colorblind-safe ramp across depth
+    \addplot[color=cG2, line width=1.25pt, mark=*, mark size=1.6pt,
+      mark options={fill=cG2, draw=white, line width=0.35pt}]
+      table[x=l0, y=cap100]{data/sparsity_l0_L6.dat};
+    \addplot[color=cSky, line width=1.25pt, mark=square*, mark size=1.5pt,
+      mark options={fill=cSky, draw=white, line width=0.35pt}]
+      table[x=l0, y=cap100]{data/sparsity_l0_L12.dat};
+    \addplot[color=cGreen, line width=1.25pt, mark=triangle*, mark size=1.8pt,
+      mark options={fill=cGreen, draw=white, line width=0.35pt}]
+      table[x=l0, y=cap100]{data/sparsity_l0_L18.dat};
+    \addplot[color=cG3, line width=1.25pt, mark=diamond*, mark size=1.9pt,
+      mark options={fill=cG3, draw=white, line width=0.35pt}]
+      table[x=l0, y=cap100]{data/sparsity_l0_L24.dat};
+
+    % Direct end-of-line labels (no legend collision!)
+    \node[font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cG2, anchor=west]
+      at (axis cs:320,0.934) {L6};
+    \node[font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cSky!85!black, anchor=west]
+      at (axis cs:470,0.906) {L12};
+    \node[font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cGreen!90!black, anchor=west]
+      at (axis cs:298,0.822) {L18};
+    \node[font=\fontsize{6.2}{6.8}\selectfont\bfseries, text=cG3, anchor=west]
+      at (axis cs:480,0.857) {L24};
+
+    % Clean annotation pill
+    \node[anchor=south east, fill=cTintGray, draw=cBorder, line width=0.4pt,
+          rounded corners=1.8pt, inner xsep=3.5pt, inner ysep=2pt,
+          font=\fontsize{5.9}{6.7}\selectfont, text=cInk, align=left]
+      at (axis cs:620,0.585) {Spearman $\rho = 1.00$\\at every depth\\(Gemma 2, 16k)};
+  \end{axis}
+
+  % ====================================================================
+  % PANEL (b): Architecture convergence across widths 4k / 16k / 65k
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    at={(3.50in, 0.40in)},
+    anchor=south west,
+    width=2.66in,
+    height=1.42in,
+    scale only axis,
+    xmin=-0.35, xmax=2.88,
+    ymin=0.25, ymax=0.98,
+    xtick={0,1,2},
+    xticklabels={4k, 16k, 65k},
+    ytick={0.3,0.5,0.7,0.9},
+    xlabel={dictionary width (Gemma 2, layer 12)},
+    ylabel={capture at $p{=}1$ (lower $L_0{\approx}40$)},
+    ylabel style={yshift=-2pt},
+    xlabel style={yshift=1pt},
+    title={(b) convergence across widths ($L_0{\approx}40$)},
+  ]
+    % Subtle shaded vertical guides + tight-cluster highlights
+    \fill[cG2!9, rounded corners=1.5pt] (axis cs:-0.12,0.575) rectangle (axis cs:0.12,0.635);
+    \fill[cG2!9, rounded corners=1.5pt] (axis cs:0.88,0.678) rectangle (axis cs:1.12,0.725);
+    \fill[cG2!9, rounded corners=1.5pt] (axis cs:1.88,0.742) rectangle (axis cs:2.12,0.798);
+
+    % Spread callouts directly above/below each cluster (zero collision!)
+    \node[font=\fontsize{5.4}{6}\selectfont\bfseries, text=cG2, anchor=south] at (axis cs:0,0.639) {$\Delta{=}0.03$};
+    \node[font=\fontsize{5.4}{6}\selectfont\bfseries, text=cG2, anchor=north] at (axis cs:1,0.673) {$\Delta{=}0.02$};
+    \node[font=\fontsize{5.4}{6}\selectfont\bfseries, text=cG2, anchor=north east] at (axis cs:1.95,0.722) {$\Delta{=}0.03$};
+
+    % ReLU+L1 (clearly separated outlier at 4k & 16k)
+    \addplot[color=cSlate, dashed, line width=1.05pt, mark=x, mark size=2.1pt]
+      table[x=x, y=cap_lo]{data/sparsity_width_standard.dat};
+
+    % Gated (higher L0 at 4k/65k because penalty-set)
+    \addplot[color=cViolet, dotted, line width=0.95pt, mark=diamond*, mark size=1.6pt,
+      mark options={fill=cViolet, draw=white, line width=0.3pt}]
+      table[x=x, y=cap_lo]{data/sparsity_width_gated.dat};
+
+    % P-anneal
+    \addplot[color=cOchre, line width=0.9pt, mark=pentagon*, mark size=1.6pt,
+      mark options={fill=cOchre, draw=white, line width=0.3pt}]
+      table[x=x, y=cap_lo]{data/sparsity_width_p_anneal.dat};
+
+    % Four core matched-L0 architectures
+    \addplot[color=cGreen, line width=1.1pt, mark=*, mark size=1.65pt,
+      mark options={fill=cGreen, draw=white, line width=0.3pt}]
+      table[x=x, y=cap_lo]{data/sparsity_width_topk.dat};
+    \addplot[color=cSky, line width=1.1pt, mark=square*, mark size=1.5pt,
+      mark options={fill=cSky, draw=white, line width=0.3pt}]
+      table[x=x, y=cap_lo]{data/sparsity_width_batchtopk.dat};
+    \addplot[color=cG3, line width=1.1pt, mark=triangle*, mark size=1.7pt,
+      mark options={fill=cG3, draw=white, line width=0.3pt}]
+      table[x=x, y=cap_lo]{data/sparsity_width_jumprelu.dat};
+    \addplot[color=cPurple, line width=1.1pt, mark=o, mark size=1.6pt]
+      table[x=x, y=cap_lo]{data/sparsity_width_matryoshka.dat};
+
+    % Direct right-edge labels (generous breathing room, zero overlap!)
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cViolet, anchor=west]
+      at (axis cs:2.06,0.878) {Gated};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cOchre!85!black, anchor=west]
+      at (axis cs:2.06,0.818) {P-anneal};
+    \node[font=\fontsize{5.5}{6.1}\selectfont\bfseries, text=cG2, anchor=west, align=left]
+      at (axis cs:2.06,0.752) {4 core archs\\[-1pt]{\tiny TopK/BTK/JR/Mat.}};
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cSlate, anchor=west]
+      at (axis cs:2.06,0.648) {ReLU+L1};
+
+    % Compact note in clean bottom-right empty area
+    \node[anchor=south east, font=\fontsize{5.2}{5.9}\selectfont, text=cSlate, align=right]
+      at (axis cs:2.82,0.27) {Gated, P-anneal, 65k ReLU+L1:\\penalty-set $L_0$ (App.~M).};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

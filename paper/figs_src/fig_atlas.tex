@@ -1,0 +1,171 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  % Exact ACL textwidth canvas: 6.30in x 2.78in
+  \useasboundingbox (0,0) rectangle (6.30in, 2.78in);
+
+  % Shared top legend bar in its own clean band ABOVE panel titles
+  \node[anchor=center, font=\fontsize{6.5}{7.3}\selectfont, text=cInk,
+        fill=cTintGray, draw=cBorder, line width=0.35pt, rounded corners=2pt,
+        inner xsep=6pt, inner ysep=2.2pt] at (3.26in, 2.63in) {%
+    \tikz[baseline=-2.2pt]\draw[cG2, line width=1.4pt](0,0)--(0.30,0);~people--cities\hspace{10pt}%
+    \tikz[baseline=-2.2pt]\draw[cG3, line width=1.4pt](0,0)--(0.30,0);~object tracking\hspace{10pt}%
+    \tikz[baseline=-2.2pt]\draw[cGreen, line width=1.4pt](0,0)--(0.30,0);~IOI\hspace{10pt}%
+    \tikz[baseline=-2.2pt]\draw[cPurple, line width=1.4pt](0,0)--(0.30,0);~running sum\hspace{12pt}%
+    \tikz[baseline=-2.2pt]\draw[cInk, line width=1.1pt](0,0)--(0.28,0);~small $L_0$\hspace{8pt}%
+    \tikz[baseline=-2.2pt]\draw[cInk!60, densely dashed, line width=0.9pt](0,0)--(0.28,0);~big $L_0$ (G3 only)%
+  };
+
+  % ====================================================================
+  % TOP-LEFT (a): Gemma 3 1B Capture by Layer
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    name=g3cap,
+    at={(0.46in, 1.18in)},
+    anchor=south west,
+    width=2.66in,
+    height=1.12in,
+    scale only axis,
+    xmin=-0.4, xmax=25.4,
+    ymin=0.28, ymax=1.14,
+    xtick={0,5,10,15,20,25},
+    xticklabels={},
+    ytick={0.4,0.6,0.8,1.0},
+    ylabel={capture},
+    ylabel style={yshift=-2pt},
+    title={(a) Gemma 3 1B (Gemma Scope 2, 26 layers)},
+  ]
+    % Shaded mid-depth dip band (L13-L17)
+    \fill[cDip!85] (axis cs:13,0.28) rectangle (axis cs:17,1.14);
+    \node[font=\fontsize{5.5}{6}\selectfont, text=cG3!85, anchor=north]
+      at (axis cs:15,1.12) {dip};
+
+    \draw[refline] (axis cs:-0.4,1) -- (axis cs:25.4,1);
+
+    % Big L0 (subtle thin dashed lines in back)
+    \addplot[color=cG2!55, densely dashed, line width=0.8pt] table[x=layer, y=cap]{data/atlas_g3_people_cities_big.dat};
+    \addplot[color=cG3!55, densely dashed, line width=0.8pt] table[x=layer, y=cap]{data/atlas_g3_entity_track_big.dat};
+    \addplot[color=cGreen!55, densely dashed, line width=0.8pt] table[x=layer, y=cap]{data/atlas_g3_ioi_control_big.dat};
+
+    % Small L0 (bold solid foreground lines)
+    \addplot[color=cG2, line width=1.25pt] table[x=layer, y=cap]{data/atlas_g3_people_cities_small.dat};
+    \addplot[color=cG3, line width=1.25pt] table[x=layer, y=cap]{data/atlas_g3_entity_track_small.dat};
+    \addplot[color=cGreen, line width=1.25pt] table[x=layer, y=cap]{data/atlas_g3_ioi_control_small.dat};
+
+    % L15 hero callout
+    \draw[-{Stealth[length=2.8pt,width=2.4pt]}, cG3, line width=0.5pt]
+      (axis cs:10.3,0.345) -- (axis cs:14.7,0.372);
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cG3, anchor=east, align=right,
+          fill=white, fill opacity=0.88, text opacity=1, inner sep=0.8pt]
+      at (axis cs:10.1,0.365) {L15: 0.37--0.39\\flips: 2\% / 29\%};
+  \end{axis}
+
+  % ====================================================================
+  % TOP-RIGHT (b): Gemma 2 2B Capture by Layer (exact even layers 2-24)
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    name=g2cap,
+    at={(3.46in, 1.18in)},
+    anchor=south west,
+    width=2.66in,
+    height=1.12in,
+    scale only axis,
+    xmin=1.6, xmax=24.4,
+    ymin=0.28, ymax=1.14,
+    xtick={2,6,10,14,18,22,24},
+    xticklabels={},
+    ytick={0.4,0.6,0.8,1.0},
+    yticklabels={},
+    title={(b) Gemma 2 2B (Gemma Scope 16k, even layers)},
+  ]
+    \draw[refline] (axis cs:1.6,1) -- (axis cs:24.4,1);
+
+    \addplot[color=cG2, line width=1.25pt] table[x=layer, y=cap]{data/atlas_g2_people_cities_16k.dat};
+    \addplot[color=cG3, line width=1.25pt] table[x=layer, y=cap]{data/atlas_g2_entity_track_16k.dat};
+    \addplot[color=cGreen, line width=1.25pt] table[x=layer, y=cap]{data/atlas_g2_ioi_control_16k.dat};
+    \addplot[color=cPurple, line width=1.25pt] table[x=layer, y=cap]{data/atlas_g2_add_chain_16k.dat};
+
+    \node[font=\fontsize{5.8}{6.4}\selectfont, text=cSlate, anchor=south west]
+      at (axis cs:2.2,0.34) {gradual decline; minima 0.58--0.75 (no sharp dip)};
+  \end{axis}
+
+  % ====================================================================
+  % BOTTOM-LEFT (c): Gemma 3 FVU (monotonically rising vs dipping capture!)
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    at={(0.46in, 0.34in)},
+    anchor=south west,
+    width=2.66in,
+    height=0.68in,
+    scale only axis,
+    xmin=-0.4, xmax=25.4,
+    ymin=0.0, ymax=0.36,
+    xtick={0,5,10,15,20,25},
+    ytick={0.0,0.1,0.2,0.3},
+    xlabel={layer},
+    ylabel={FVU ($\downarrow$ better)},
+    ylabel style={yshift=-2pt},
+    xlabel style={yshift=1pt},
+  ]
+    \fill[cDip!85] (axis cs:13,0.0) rectangle (axis cs:17,0.36);
+
+    % P20 all-dict avg (26 layers, thin dotted slate)
+    \addplot[color=cSlate, densely dotted, line width=0.95pt]
+      table[x=layer, y=fvu]{data/atlas_g3_fvu_p20.dat};
+
+    % T10 exact small-L0 (13 measured layers, bold vermilion + markers)
+    \addplot[color=cG3, line width=1.1pt, mark=*, mark size=1.35pt,
+      mark options={fill=cG3, draw=white, line width=0.3pt}]
+      table[x=layer, y=fvu]{data/atlas_g3_fvu_small.dat};
+
+    % Inline tiny legend in empty upper-left
+    \node[anchor=north west, font=\fontsize{5.5}{6.2}\selectfont, text=cInk, inner sep=1pt]
+      at (axis cs:0.1,0.345) {%
+      \tikz[baseline=-1.8pt]\draw[cG3, line width=1.0pt](0,0)--(0.22,0);~small $L_0$ ($n{=}13$)\quad
+      \tikz[baseline=-1.8pt]\draw[cSlate, densely dotted, line width=0.95pt](0,0)--(0.22,0);~avg $L_0$ ($n{=}26$)%
+    };
+
+    % Callout L15 FVU = 0.23 + accurate trend phrasing
+    \node[font=\fontsize{5.4}{6.0}\selectfont\bfseries, text=cG3, anchor=south east]
+      at (axis cs:14.7,0.242) {L15: 0.23};
+    \node[font=\fontsize{5.2}{5.8}\selectfont, text=cSlate, anchor=north west, align=left]
+      at (axis cs:0.3,0.248) {trends upward\\[-0.5pt](L15: 0.23; L22: 0.25)};
+  \end{axis}
+
+  % ====================================================================
+  % BOTTOM-RIGHT (d): Gemma 2 FVU (ONLY the 4 exact measured layers in T04!)
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    at={(3.46in, 0.34in)},
+    anchor=south west,
+    width=2.66in,
+    height=0.68in,
+    scale only axis,
+    xmin=1.6, xmax=24.4,
+    ymin=0.0, ymax=0.36,
+    xtick={2,6,10,14,18,22,24},
+    ytick={0.0,0.1,0.2,0.3},
+    yticklabels={},
+    xlabel={layer},
+    xlabel style={yshift=1pt},
+  ]
+    % Connected open-circle markers (matching left panel grammar; NO stems, NO fake interpolation!)
+    \addplot[color=cG2, densely dashed, line width=0.95pt,
+      mark=o, mark size=2.1pt,
+      mark options={solid, fill=white, draw=cG2, line width=0.8pt},
+      nodes near coords,
+      nodes near coords style={font=\fontsize{5.5}{6}\selectfont, color=cG2, yshift=2.4pt,
+        /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}]
+      table[x=layer, y=fvu]{data/atlas_g2_fvu_t04.dat};
+
+    \node[anchor=north west, font=\fontsize{5.5}{6.2}\selectfont, text=cSlate]
+      at (axis cs:2.1,0.345) {4 measured layers (16k)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

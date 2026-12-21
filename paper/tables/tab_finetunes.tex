@@ -1,41 +1,41 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{rlrrrrr}
-\caption{The 24 fine-tuning runs of the Gemma 2 dictionaries (KL+MSE, MSE only, difference-aware loss with weight $\lambda$): CE increase from splicing, before and after fine-tuning.}\label{tab:finetunes}\\
+\begin{longtable}{rlrrrrrrr}
+\caption{The 24 fine-tuning runs of the Gemma~2 16k dictionaries (KL+MSE, MSE only, and difference-aware loss with weight $\lambda$): CE increase from splicing before and after fine-tuning, plus mean capture change ($\delta$cap) and realized $L_0$ relative to the un-fine-tuned base checkpoint (layer means: L12 $n{=}2$ tasks, L18 $n{=}3$, L24 $n{=}1$; per-setting MSE-only range $-0.006$ to $+0.010$). Difference-aware runs strongly collapse $L_0$, confounding their capture and CE losses.}\label{tab:finetunes}\\
 \toprule
-layer & method & seed & steps & ce\_before & ce\_after & wall\_min \\
+layer & method & seed & steps & ce\_before & ce\_after & $L_0$ (base$\to$ft) & $\delta$cap (vs base) & wall\_min \\
 \midrule
 \endfirsthead
-\multicolumn{7}{l}{\small\textit{(continued)}}\\
+\multicolumn{9}{l}{\small\textit{(continued)}}\\
 \toprule
-layer & method & seed & steps & ce\_before & ce\_after & wall\_min \\
+layer & method & seed & steps & ce\_before & ce\_after & $L_0$ (base$\to$ft) & $\delta$cap (vs base) & wall\_min \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-12 & KL+MSE & 0 & 1500 & 0.116 & 0.085 & 29 \\
-12 & KL+MSE (2nd seed) & 1 & 1500 & 0.116 & 0.083 & 27 \\
-12 & MSE only & 0 & 1500 & 0.116 & 0.107 & 6 \\
-12 & diff.-aware $\lambda{=}1$ & 0 & 1500 & 0.116 & 0.105 & 33 \\
-12 & diff.-aware $\lambda{=}10$ & 0 & 1500 & 0.116 & 0.165 & 33 \\
-12 & diff.-aware $\lambda{=}3$ & 0 & 1500 & 0.116 & 0.130 & 31 \\
-12 & diff.-aware $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.116 & 0.127 & 31 \\
-12 & -- & 0 & 1500 & 0.116 & 0.171 & 12 \\
-18 & KL+MSE & 0 & 1500 & 0.171 & 0.126 & 25 \\
-18 & KL+MSE (2nd seed) & 1 & 1500 & 0.171 & 0.124 & 25 \\
-18 & MSE only & 0 & 1500 & 0.171 & 0.164 & 8 \\
-18 & diff.-aware $\lambda{=}1$ & 0 & 1500 & 0.171 & 0.160 & 33 \\
-18 & diff.-aware $\lambda{=}10$ & 0 & 1500 & 0.171 & 0.271 & 30 \\
-18 & diff.-aware $\lambda{=}3$ & 0 & 1500 & 0.171 & 0.204 & 31 \\
-18 & diff.-aware $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.171 & 0.204 & 33 \\
-18 & -- & 0 & 1500 & 0.171 & 0.249 & 16 \\
-24 & KL+MSE & 0 & 1500 & 0.340 & 0.233 & 22 \\
-24 & KL+MSE (2nd seed) & 1 & 1500 & 0.340 & 0.233 & 23 \\
-24 & MSE only & 0 & 1500 & 0.340 & 0.330 & 10 \\
-24 & diff.-aware $\lambda{=}1$ & 0 & 1500 & 0.340 & 0.308 & 30 \\
-24 & diff.-aware $\lambda{=}10$ & 0 & 1500 & 0.340 & 0.476 & 31 \\
-24 & diff.-aware $\lambda{=}3$ & 0 & 1500 & 0.340 & 0.380 & 33 \\
-24 & diff.-aware $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.340 & 0.378 & 30 \\
-24 & -- & 0 & 1500 & 0.340 & 0.498 & 21 \\
+12 & KL+MSE & 0 & 1500 & 0.116 & 0.085 & 84.5$\to$94.4 & +0.027 & 29 \\
+12 & KL+MSE (2nd seed) & 1 & 1500 & 0.116 & 0.083 & 84.5$\to$94.6 & +0.026 & 27 \\
+12 & MSE only & 0 & 1500 & 0.116 & 0.107 & 84.5$\to$83.7 & -0.002 & 6 \\
+12 & KL+MSE+diff.\ $\lambda{=}1$ & 0 & 1500 & 0.116 & 0.105 & 84.5$\to$64.2 & -0.109 & 33 \\
+12 & KL+MSE+diff.\ $\lambda{=}10$ & 0 & 1500 & 0.116 & 0.165 & 84.5$\to$38.1 & -0.265 & 33 \\
+12 & KL+MSE+diff.\ $\lambda{=}3$ & 0 & 1500 & 0.116 & 0.130 & 84.5$\to$48.4 & -0.199 & 31 \\
+12 & KL+MSE+diff.\ $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.116 & 0.127 & 84.5$\to$48.1 & -0.199 & 31 \\
+12 & MSE+diff.\ $\lambda{=}1$ & 0 & 1500 & 0.116 & 0.171 & 84.5$\to$52.8 & -0.173 & 12 \\
+18 & KL+MSE & 0 & 1500 & 0.171 & 0.126 & 75.7$\to$83.8 & +0.041 & 25 \\
+18 & KL+MSE (2nd seed) & 1 & 1500 & 0.171 & 0.124 & 75.7$\to$83.6 & +0.039 & 25 \\
+18 & MSE only & 0 & 1500 & 0.171 & 0.164 & 75.7$\to$75.2 & +0.002 & 8 \\
+18 & KL+MSE+diff.\ $\lambda{=}1$ & 0 & 1500 & 0.171 & 0.160 & 75.7$\to$55.6 & -0.062 & 33 \\
+18 & KL+MSE+diff.\ $\lambda{=}10$ & 0 & 1500 & 0.171 & 0.271 & 75.7$\to$34.0 & -0.174 & 30 \\
+18 & KL+MSE+diff.\ $\lambda{=}3$ & 0 & 1500 & 0.171 & 0.204 & 75.7$\to$42.0 & -0.123 & 31 \\
+18 & KL+MSE+diff.\ $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.171 & 0.204 & 75.7$\to$41.7 & -0.129 & 33 \\
+18 & MSE+diff.\ $\lambda{=}1$ & 0 & 1500 & 0.171 & 0.249 & 75.7$\to$48.1 & -0.131 & 16 \\
+24 & KL+MSE & 0 & 1500 & 0.340 & 0.233 & 76.7$\to$88.9 & +0.216 & 22 \\
+24 & KL+MSE (2nd seed) & 1 & 1500 & 0.340 & 0.233 & 76.7$\to$88.7 & +0.227 & 23 \\
+24 & MSE only & 0 & 1500 & 0.340 & 0.330 & 76.7$\to$77.5 & +0.003 & 10 \\
+24 & KL+MSE+diff.\ $\lambda{=}1$ & 0 & 1500 & 0.340 & 0.308 & 76.7$\to$49.0 & +0.027 & 30 \\
+24 & KL+MSE+diff.\ $\lambda{=}10$ & 0 & 1500 & 0.340 & 0.476 & 76.7$\to$29.7 & -0.251 & 31 \\
+24 & KL+MSE+diff.\ $\lambda{=}3$ & 0 & 1500 & 0.340 & 0.380 & 76.7$\to$36.3 & -0.134 & 33 \\
+24 & KL+MSE+diff.\ $\lambda{=}3$ (2nd seed) & 1 & 1500 & 0.340 & 0.378 & 76.7$\to$36.1 & -0.147 & 30 \\
+24 & MSE+diff.\ $\lambda{=}1$ & 0 & 1500 & 0.340 & 0.498 & 76.7$\to$43.4 & -0.222 & 21 \\
 \end{longtable}
 \normalsize

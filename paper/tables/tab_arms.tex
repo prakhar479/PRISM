@@ -1,14 +1,14 @@
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1.8pt}
 \begin{longtable}{llrrrrrrrrrrrr}
-\caption{Controls (fixed before the data): capture of the features-only write-back at the natural step for every readout. Scalar skip: $\alpha=\mathrm{tr}(W_{x\text{-ridge}})/d$; scalar ridge: one fitted scalar; mirror ridge: the negative band $-\theta\le z<0$; near / far half: the halves of the sub-threshold band above / below $\theta/2$; random half / other half: a random half of the latents and its complement.}\label{tab:arms}\\
+\caption{Pre-declared controlled-arm experiment (15 settings): capture at the natural step for every readout. Matched skip: $\alpha=\mathrm{tr}(W_{x\text{-ridge}})/d$; fitted skip: one ridge-fitted scalar; neg.\ band: $-\theta\le z<0$; upper / lower: halves of the sub-threshold band above / below $\theta/2$; half / half': a random half of the latents and its complement.}\label{tab:arms}\\
 \toprule
-model & task & layer & n & dictionary & x-ridge & scalar skip & scalar ridge & sub-thr. ridge & mirror ridge & near & far & half & half' \\
+model & task & layer & n & dict. & x-ridge & \shortstack{matched\\skip} & \shortstack{fitted\\skip} & \shortstack{sub-thr.\\ridge} & \shortstack{neg.\\band} & upper & lower & half & half' \\
 \midrule
 \endfirsthead
 \multicolumn{14}{l}{\small\textit{(continued)}}\\
 \toprule
-model & task & layer & n & dictionary & x-ridge & scalar skip & scalar ridge & sub-thr. ridge & mirror ridge & near & far & half & half' \\
+model & task & layer & n & dict. & x-ridge & \shortstack{matched\\skip} & \shortstack{fitted\\skip} & \shortstack{sub-thr.\\ridge} & \shortstack{neg.\\band} & upper & lower & half & half' \\
 \midrule
 \endhead
 \bottomrule

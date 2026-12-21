@@ -1,7 +1,7 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{lrrrr}
-\caption{Spearman correlation of label-free fidelity statistics with capture across depth (95\% interval from a layer-block bootstrap; every interval spans 0 except splice/perturb, with 6--13 effective layers).}\label{tab:metrics}\\
+\caption{Spearman correlation of label-free fidelity statistics with capture across depth (95\% interval from a 3-layer-block bootstrap; 6 of 7 intervals span 0; only splice/perturb CE ratio, $n{=}13$ unique Gemma~3 layers, unadjusted, excludes 0, with 6--13 effective layers). Rows with $n{=}48$ concatenate $(\text{layer}, L_0\text{ variant}, \text{fidelity-row})$ observations across Gemma~3 (not 48 independent layers).}\label{tab:metrics}\\
 \toprule
 metric & n & rho & lo & hi \\
 \midrule
@@ -13,12 +13,12 @@ metric & n & rho & lo & hi \\
 \endhead
 \bottomrule
 \endfoot
-gamma\_generic & 48 & 0.07 & -0.75 & 0.79 \\
-reldiff\_generic & 48 & -0.02 & -0.75 & 0.82 \\
-fvu & 48 & -0.10 & -0.81 & 0.68 \\
-ce\_delta & 48 & -0.14 & -0.79 & 0.74 \\
-eps\_over\_x & 48 & 0.30 & -0.36 & 0.91 \\
-splice\_over\_perturb & 13 & -0.58 & -0.84 & -0.07 \\
-gamma\_generic\_rand & 48 & 0.08 & -0.73 & 0.81 \\
+label-free gain (generic text) & 48 & 0.07 & -0.75 & 0.79 \\
+relative diff.\ (generic text) & 48 & -0.02 & -0.75 & 0.82 \\
+FVU (lower is better) & 48 & -0.10 & -0.81 & 0.68 \\
+CE increase (nats) & 48 & -0.14 & -0.79 & 0.74 \\
+relative error $\|\varepsilon\|/\|x\|$ & 48 & 0.30 & -0.36 & 0.91 \\
+splice/perturb CE ratio & 13 & -0.58 & -0.84 & -0.07 \\
+generic gain (random dirs.) & 48 & 0.08 & -0.73 & 0.81 \\
 \end{longtable}
 \normalsize

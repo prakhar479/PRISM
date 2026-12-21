@@ -1,0 +1,212 @@
+\documentclass[border=1pt]{standalone}
+\input{style}
+
+\begin{document}
+\begin{tikzpicture}
+  % Exact ACL textwidth canvas: 6.30in x 2.16in
+  \useasboundingbox (0,0) rectangle (6.30in, 2.16in);
+
+  % ====================================================================
+  % PANEL (a): Restrained academic schematic (0.00 -> 1.98 in)
+  % ====================================================================
+  \node[anchor=south west, font=\fontsize{7.8}{8.8}\selectfont\bfseries, text=cInk]
+    at (0.02in, 1.90in) {(a) SAE reconstruction as a gain channel};
+
+  % Subtle neutral frame (classic ACL style)
+  \fill[cTintGray!65, rounded corners=2pt] (0.02in, 0.24in) rectangle (1.98in, 1.85in);
+  \draw[cBorder, line width=0.5pt, rounded corners=2pt] (0.02in, 0.24in) rectangle (1.98in, 1.85in);
+
+  % Column headers
+  \node[font=\fontsize{6.3}{7.1}\selectfont, text=cSlate] at (0.36in, 1.71in) {Input step};
+  \node[font=\fontsize{6.3}{7.1}\selectfont, text=cSlate] at (1.62in, 1.71in) {Output step};
+
+  % SAE bottleneck box
+  \fill[white, rounded corners=2pt] (0.76in, 0.84in) rectangle (1.22in, 1.52in);
+  \draw[cInk!85, line width=0.6pt, rounded corners=2pt] (0.76in, 0.84in) rectangle (1.22in, 1.52in);
+  \node[font=\fontsize{6.3}{7.2}\selectfont, align=center, text=cInk] at (0.99in, 1.18in)
+    {\textbf{SAE}\\sparse code\\[-1pt]{\scriptsize $x\!\to\!\hat{x}$}};
+
+  % Row 1: Small causal step -> attenuated
+  \draw[-{Stealth[length=3.8pt,width=3.3pt]}, line width=1.05pt, cG3]
+    (0.22in, 1.36in) -- (0.68in, 1.36in);
+  \node[font=\fontsize{6.4}{7}\selectfont, text=cG3, anchor=south] at (0.45in, 1.37in) {small $\delta$};
+
+  \draw[-{Stealth[length=3.4pt,width=3.0pt]}, line width=1.05pt, cG3]
+    (1.28in, 1.36in) -- (1.48in, 1.36in);
+  \draw[-{Stealth[length=3.4pt,width=3.0pt]}, line width=0.5pt, dashed, cG3!45]
+    (1.48in, 1.36in) -- (1.74in, 1.36in);
+  \node[font=\fontsize{6.2}{6.8}\selectfont, text=cG3, anchor=north] at (1.53in, 1.34in) {$\gamma\,\delta$ ($\gamma{\ll}1$)};
+
+  % Row 2: Larger step (2x) -> mostly preserved
+  \draw[-{Stealth[length=4.2pt,width=3.5pt]}, line width=1.25pt, cG2]
+    (0.11in, 0.99in) -- (0.68in, 0.99in);
+  \node[font=\fontsize{6.4}{7}\selectfont, text=cG2, anchor=south] at (0.40in, 1.00in) {large $2\delta$};
+
+  \draw[-{Stealth[length=4.2pt,width=3.5pt]}, line width=1.25pt, cG2]
+    (1.28in, 0.99in) -- (1.79in, 0.99in);
+  \node[font=\fontsize{6.2}{6.8}\selectfont, text=cG2, anchor=north] at (1.56in, 0.97in) {$\approx 0.9\cdot 2\delta$};
+
+  % Repair arc (input ridge bypass)
+  \draw[-{Stealth[length=3.4pt,width=2.8pt]}, line width=0.7pt, densely dashed, cGreen]
+    (0.56in, 1.52in) to[out=28, in=152] (1.44in, 1.52in);
+  \node[font=\fontsize{5.8}{6.4}\selectfont, text=cGreen!90!black, fill=cTintGray!65, inner xsep=1.5pt, inner ysep=0.8pt]
+    at (1.00in, 1.65in) {input ridge: $\gamma{\approx}1$};
+
+  % Restrained academic hairline note (no loud peach infographic box!)
+  \fill[white, rounded corners=1.5pt] (0.10in, 0.32in) rectangle (1.90in, 0.69in);
+  \draw[cInk!30, line width=0.45pt, rounded corners=1.5pt] (0.10in, 0.32in) rectangle (1.90in, 0.69in);
+  \node[font=\fontsize{6.0}{7.0}\selectfont, align=center, text=cInk] at (1.00in, 0.505in)
+    {\textbf{Why global metrics miss it:}\\
+     FVU averages all tokens and directions,\\
+     not small, task-specific causal steps.};
+
+  \node[font=\fontsize{6.0}{6.8}\selectfont, text=cSlate, anchor=north] at (1.00in, 0.21in)
+    {conceptual schematic (data in b, c)};
+
+  % ====================================================================
+  % PANEL (b): Language models, mid-depth (x = 2.42 -> 4.16 in)
+  % ====================================================================
+  \begin{axis}[
+    aclaxis,
+    at={(2.42in, 0.40in)},
+    anchor=south west,
+    width=1.74in,
+    height=1.28in,
+    scale only axis,
+    xmin=-2.18, xmax=1.18,
+    ymin=0.18, ymax=1.09,
+    xtick={-2,-1,0,1},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$},
+    ytick={0.2,0.4,0.6,0.8,1.0},
+    xlabel={step size $p$ (1 = natural)},
+    ylabel={capture (gain along $U$)},
+    ylabel style={yshift=-2pt},
+    xlabel style={yshift=1pt},
+    title={(b) mid-depth LM layers},
+    title style={at={(0,1.18)}, anchor=south west},
+  ]
+    \draw[refline] (axis cs:-2.18,1) -- (axis cs:1.18,1);
+    \node[font=\fontsize{5.7}{6.3}\selectfont, text=cInk!80, anchor=south west]
+      at (axis cs:-2.12,1.01) {no attenuation};
+
+    % Lighter ribbons + crisp thin dashed min/max boundaries (no muddy overlap!)
+    \addplot[fill=cG3, fill opacity=0.09, draw=none] table[x=lx, y=y]{data/hero_g3_mid_band.dat} -- cycle;
+    \addplot[color=cG3!50, densely dashed, line width=0.4pt] table[x=lx, y=lo]{data/hero_g3_mid.dat};
+    \addplot[color=cG3!50, densely dashed, line width=0.4pt] table[x=lx, y=hi]{data/hero_g3_mid.dat};
+
+    \addplot[fill=cG2, fill opacity=0.09, draw=none] table[x=lx, y=y]{data/hero_g2_mid_band.dat} -- cycle;
+    \addplot[color=cG2!50, densely dashed, line width=0.4pt] table[x=lx, y=lo]{data/hero_g2_mid.dat};
+    \addplot[color=cG2!50, densely dashed, line width=0.4pt] table[x=lx, y=hi]{data/hero_g2_mid.dat};
+
+    % Mean curves
+    \addplot[color=cG2, line width=1.35pt, mark=*, mark size=1.8pt,
+      mark options={fill=cG2, draw=white, line width=0.4pt}]
+      table[x=lx, y=mean]{data/hero_g2_mid.dat};
+    \addplot[color=cG3, line width=1.35pt, mark=square*, mark size=1.7pt,
+      mark options={fill=cG3, draw=white, line width=0.4pt}]
+      table[x=lx, y=mean]{data/hero_g3_mid.dat};
+
+    % Direct labels
+    \node[font=\fontsize{5.8}{6.4}\selectfont\bfseries, text=cG2, anchor=south]
+      at (axis cs:-0.26,0.845) {Gemma 2 (L12/18)};
+    \node[font=\fontsize{5.8}{6.4}\selectfont\bfseries, text=cG3, anchor=north west]
+      at (axis cs:-2.04,0.425) {Gemma 3};
+    \node[font=\fontsize{5.4}{6.0}\selectfont, text=cG3!90, anchor=north west]
+      at (axis cs:-2.04,0.34) {L13/15/17};
+
+    % Subtle angled pointer for L15 PC/OT min (not a vertical tick!)
+    \draw[-{Stealth[length=2.4pt,width=2.1pt]}, cG3!85, line width=0.42pt]
+      (axis cs:0.18,0.285) -- (axis cs:0.01,0.378);
+    \node[font=\fontsize{5.4}{6.0}\selectfont, text=cG3, anchor=north]
+      at (axis cs:0.20,0.28) {L15: 0.37--0.39};
+  \end{axis}
+
+  % Subtle compact legend above (b) explaining bands
+  \node[anchor=south west, font=\fontsize{5.5}{6.2}\selectfont, text=cSlate]
+    at (2.42in, 1.72in) {solid: mean;\; shaded/dashed: min--max range};
+
+  % ====================================================================
+  % PANEL (c): 15 dictionaries, 7 architectures, G2 L12 (x = 4.44 -> 6.22)
+  % Legend moved COMPLETELY ABOVE the plot box so ALL curves are 100% clear!
+  % ====================================================================
+  \node[anchor=south west, font=\fontsize{5.2}{6.5}\selectfont, text=cInk, inner sep=0pt, align=left]
+    at (4.44in, 1.71in) {%
+    \tikz[baseline=-1.6pt]\draw[cGreen,line width=1.0pt](0,0)--(0.15,0);~TopK\hspace{5pt}%
+    \tikz[baseline=-1.6pt]\draw[cSky,line width=1.0pt](0,0)--(0.15,0);~BTK\hspace{5pt}%
+    \tikz[baseline=-1.6pt]\draw[cG3,line width=1.0pt](0,0)--(0.15,0);~JumpReLU\\
+    \tikz[baseline=-1.6pt]\draw[cViolet,line width=1.0pt](0,0)--(0.15,0);~Gated\hspace{4pt}%
+    \tikz[baseline=-1.6pt]\draw[cPurple,line width=1.0pt](0,0)--(0.15,0);~Matry.\hspace{4pt}%
+    \tikz[baseline=-1.6pt]\draw[cOchre,line width=1.0pt](0,0)--(0.15,0);~P-anneal\\
+    \tikz[baseline=-1.6pt]\draw[cInk,densely dotted,line width=1.05pt](0,0)--(0.18,0);~Gemma Scope\hspace{8pt}%
+    \tikz[baseline=-1.6pt]\draw[cSlate,line width=1.0pt](0,0)--(0.18,0);~ReLU+L1%
+  };
+
+  \begin{axis}[
+    aclaxis,
+    at={(4.44in, 0.40in)},
+    anchor=south west,
+    width=1.78in,
+    height=1.28in,
+    scale only axis,
+    xmin=-2.18, xmax=1.18,
+    ymin=0.18, ymax=1.09,
+    xtick={-2,-1,0,1},
+    xticklabels={$\tfrac{1}{4}$,$\tfrac{1}{2}$,$1$,$2$},
+    ytick={0.2,0.4,0.6,0.8,1.0},
+    yticklabels={},
+    xlabel={step size $p$ (1 = natural)},
+    xlabel style={yshift=1pt},
+    title={(c) 15 dicts, 7 archs (G2 L12)},
+    title style={at={(0,1.18)}, anchor=south west},
+  ]
+    \draw[refline] (axis cs:-2.18,1) -- (axis cs:1.18,1);
+
+    % Subtle highlight for the matched-L0 cluster region at p=1
+    \fill[cG2!9, rounded corners=1.2pt] (axis cs:-0.12,0.665) rectangle (axis cs:0.12,0.815);
+
+    % ReLU+L1 (clearly separated bottom lines)
+    \addplot[color=cSlate, line width=1.0pt, dashed] table[x=lx, y=cap]{data/hero_arch_standard_0.dat};
+    \addplot[color=cSlate, line width=1.0pt] table[x=lx, y=cap]{data/hero_arch_standard_1.dat};
+
+    % P-anneal
+    \addplot[color=cOchre, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_p_anneal_0.dat};
+    \addplot[color=cOchre, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_p_anneal_1.dat};
+
+    % Gated
+    \addplot[color=cViolet, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_gated_0.dat};
+    \addplot[color=cViolet, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_gated_1.dat};
+
+    % Matryoshka
+    \addplot[color=cPurple, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_matryoshka_0.dat};
+    \addplot[color=cPurple, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_matryoshka_1.dat};
+
+    % BatchTopK
+    \addplot[color=cSky, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_batchtopk_0.dat};
+    \addplot[color=cSky, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_batchtopk_1.dat};
+
+    % TopK
+    \addplot[color=cGreen, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_topk_0.dat};
+    \addplot[color=cGreen, line width=0.95pt] table[x=lx, y=cap]{data/hero_arch_topk_1.dat};
+
+    % JumpReLU (suite)
+    \addplot[color=cG3, line width=1.0pt] table[x=lx, y=cap]{data/hero_arch_jumprelu_0.dat};
+    \addplot[color=cG3, line width=1.0pt] table[x=lx, y=cap]{data/hero_arch_jumprelu_1.dat};
+
+    % Gemma Scope JumpReLU anchor
+    \addplot[color=cInk, line width=1.1pt, densely dotted] table[x=lx, y=cap]{data/hero_arch_gemmascope_jumprelu_0.dat};
+
+    % Direct callout: ReLU+L1 outlier
+    \node[font=\fontsize{5.6}{6.2}\selectfont\bfseries, text=cSlate, anchor=north west]
+      at (axis cs:-0.72,0.305) {ReLU+L1};
+    \draw[-{Stealth[length=2.5pt,width=2.2pt]}, cSlate, line width=0.45pt]
+      (axis cs:-0.28,0.295) -- (axis cs:-0.05,0.382);
+
+    % Direct callout: matched-L0 cluster (pure white space below curves)
+    \node[font=\fontsize{5.3}{6.0}\selectfont\bfseries, text=cG2, anchor=north,
+          fill=white, fill opacity=0.9, text opacity=1, inner sep=0.6pt]
+      at (axis cs:0.62,0.475) {matched $L_0$};
+    \draw[-{Stealth[length=2.5pt,width=2.2pt]}, cG2, line width=0.45pt]
+      (axis cs:0.50,0.485) -- (axis cs:0.10,0.672);
+  \end{axis}
+\end{tikzpicture}
+\end{document}

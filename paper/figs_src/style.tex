@@ -1,0 +1,49 @@
+% Shared colorblind-safe Okabe-Ito design system & pgfplots styles for ACL 2027 figures
+\usepackage{amsmath,amssymb}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds,decorations.pathreplacing,patterns}
+\usepgfplotslibrary{fillbetween,groupplots}
+
+% Unified Okabe-Ito-inspired semantic palette
+\definecolor{cG3}{HTML}{D55E00}       % Vermilion: Gemma 3 1B / input ridge / highlight warm
+\definecolor{cG2}{HTML}{0072B2}       % Deep Blue: Gemma 2 2B / matched scalar skip / cool highlight
+\definecolor{cGreen}{HTML}{009E73}    % Bluish Green: IOI / TopK / positive accent
+\definecolor{cPurple}{HTML}{CC79A7}   % Reddish Purple: add-chain / Matryoshka
+\definecolor{cSky}{HTML}{56B4E9}      % Sky Blue: BatchTopK / secondary
+\definecolor{cOchre}{HTML}{E69F00}    % Amber/Ochre: P-anneal / warning / band highlight
+\definecolor{cViolet}{HTML}{7E57C2}   % Violet: Gated
+\definecolor{cSlate}{HTML}{5C6670}    % Slate Gray: dictionary alone / ReLU+L1 / baseline
+\definecolor{cInk}{HTML}{1F2937}      % Charcoal: text / Gemma Scope / ref lines
+\definecolor{cLight}{HTML}{E5E7EB}    % Soft gray grid / shading
+\definecolor{cDip}{HTML}{FDE6D2}      % Soft vermilion tint for mid-depth dip band
+\definecolor{cTintBlue}{HTML}{E0EEF7} % Soft blue tint
+\definecolor{cTintGrn}{HTML}{E0F2EC}  % Soft green tint
+\definecolor{cTintGray}{HTML}{F3F4F6} % Soft neutral card fill
+\definecolor{cBorder}{HTML}{CBD5E1}   % Subtle border gray
+
+\tikzset{
+  refline/.style={dashed, line width=0.6pt, color=cInk!80},
+}
+
+\pgfplotsset{
+  aclaxis/.style={
+    axis lines*=left,
+    tick align=outside,
+    tick style={line width=0.45pt, color=cInk},
+    axis line style={line width=0.55pt, color=cInk},
+    major tick length=2.2pt,
+    label style={font=\fontsize{7.5}{8.5}\selectfont, color=cInk},
+    tick label style={font=\fontsize{6.8}{7.8}\selectfont, color=cInk},
+    title style={font=\fontsize{7.8}{8.8}\selectfont\bfseries, color=cInk, anchor=south west, at={(0,1.02)}, inner xsep=0pt, inner ysep=1.5pt},
+    ymajorgrids=true,
+    grid style={line width=0.28pt, color=gray!22},
+    enlargelimits=false,
+    clip=true,
+    every axis plot/.append style={line cap=round, line join=round},
+  },
+}

@@ -17,13 +17,13 @@ plt.rcParams.update({"font.size": 7, "axes.spines.top": False, "axes.spines.righ
 # ---------- 1: calibration + L0 by depth
 c = pd.read_csv(R / "analysis/batch9/x13/calibration_cells.csv"); s = pd.read_csv(R / "analysis/batch9/x13/p73_summary.csv")
 p73 = pd.read_csv(R / "analysis/batch9/x13/p73_cells.csv")
-fig, ax = plt.subplots(1, 2, figsize=(6.4, 2.3))
+fig, ax = plt.subplots(1, 2, figsize=(5.2, 2.1))
 for ad, lab in (("none", "dictionary alone"), ("lin", "input ridge"), ("isot", "scalar skip")):
     d = c[c["add"] == ad]; m = np.array([d[f"cap{k}"].mean() for k in (25, 50, 100, 200)]); ci = np.array([boot(d[f"cap{k}"]) for k in (25, 50, 100, 200)])
     ax[0].plot(P, m, "-o", color=C[ad], ms=3.5, lw=1.5, label=lab); ax[0].fill_between(P, ci[:, 0], ci[:, 1], color=C[ad], alpha=0.15, lw=0)
 ax[0].axhline(1, color="k", lw=0.7, ls="--"); ax[0].set_xscale("log", base=2); ax[0].set_xticks(P); ax[0].set_xticklabels(["1/4", "1/2", "1", "2"])
-ax[0].set_xlabel("step size $p$"); ax[0].set_ylabel("capture (mean of 30 cells, 95% CI)"); ax[0].set_ylim(0.45, 1.3)
-ax[0].set_title("(a) calibrated patching", fontsize=7.5); ax[0].legend(frameon=False, fontsize=6.5, loc="upper right")
+ax[0].set_xlabel("step size $p$"); ax[0].set_ylabel("capture (mean, 30 cells)"); ax[0].set_ylim(0.4, 1.35)
+ax[0].set_title("(a) calibrated patching", fontsize=7.5); ax[0].legend(frameon=False, fontsize=6, loc="lower right", bbox_to_anchor=(1.0, 0.0), ncol=1)
 cm = plt.cm.viridis(np.linspace(0.05, 0.85, 4))
 for col, (L, g) in zip(cm, s.groupby("layer")):
     g = g.sort_values("l0"); ax[1].plot(g.l0, g.cap100, "-o", ms=3, lw=1.3, color=col, label=f"layer {L}")

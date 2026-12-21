@@ -8,7 +8,7 @@ R = Path(__file__).resolve().parent.parent
 P = [0.25, 0.5, 1, 2]
 t = pd.read_csv(R / "analysis/batch7/titration_le2_cells.csv")
 a = pd.read_csv(R / "analysis/batch8/x12/arch_summary.csv")
-fig, ax = plt.subplots(1, 2, figsize=(6.4, 2.25), sharey=True)
+fig, ax = plt.subplots(1, 2, figsize=(4.9, 2.1), sharey=True)
 c = ["cap_25", "cap_50", "cap_100", "cap_200"]
 for model, layers, col, lab in (("g3", [13, 15, 17], "#c2410c", "Gemma 3 1B, layers 13/15/17"), ("g2", [12, 18], "#1d4ed8", "Gemma 2 2B, layers 12/18")):
     d = t[(t.model == model) & t.layer.isin(layers)]

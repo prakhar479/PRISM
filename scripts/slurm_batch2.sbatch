@@ -307,6 +307,10 @@ if [ "$MODE" = "--smoke" ]; then   # every batch-2 code path on the REAL models,
       lane 0 "$R configs/batch10/P86.yaml --only-sae task=people_cities,dict=gs2_4b_all_L17_16k_small" &
       lane 1 "$R configs/batch10/P87.yaml --only-sae task=people_cities,dict=gs2_4b_L17_262k_medium" &
       wait ;;
+    pilot-x15-server)          # trained steering vector (batch 11): the direction in U is fitted on the train pairs, one cell per config
+      lane 0 "$R configs/batch10/P88.yaml --only-sae task=ioi_control,layer=15,addon=NONE --only-sae task=ioi_control,layer=15,addon=lin" &
+      lane 1 "$R configs/batch10/P89.yaml --only-sae task=people_cities,layer=12,addon=NONE" &
+      wait ;;
     pilot-x13-server)          # generality + calibration box: one cell per config path
       lane 0 "$R configs/batch9/P73.yaml --only-sae task=people_cities,layer=18,l0=40 --only-sae task=add_chain,layer=6,l0=70" \
              "CUDA_VISIBLE_DEVICES= $H scripts/perturbation_gain.py --config configs/batch9/P73.yaml --smoke --rows 200 --only-sae task=people_cities,layer=18,l0=40" \

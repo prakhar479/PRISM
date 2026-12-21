@@ -153,6 +153,45 @@ def steer(sp: Spans, U: torch.Tensor, mean_diff_rows: torch.Tensor, scale: float
     return sp.x_B + scale * mn * unit
 
 
+_OPT_STEER_RE = re.compile(r"^opt_steer_x(\d+(?:\.\d+)?)$")
+_FEAT_OPT_STEER_RE = re.compile(r"^feat_opt_steer_x(\d+(?:\.\d+)?)$")
+
+
+def is_opt_steer(name: str) -> bool:
+    """opt_steer_x<scale>: like steer_x<scale> (same per-row length, scale x |mean difference|) but the direction inside span(U) is TRAINED on the train pairs to move the answer
+    (harness/model/steer_fit.py), not the projected mean difference (batch 11)."""
+    m = _OPT_STEER_RE.match(name)
+    return bool(m) and float(m.group(1)) > 0
+
+
+def opt_steer_scale(name: str) -> float:
+    if not is_opt_steer(name):
+        raise ValueError(f"not a trained-steering condition: {name}")
+    return float(_OPT_STEER_RE.match(name).group(1))
+
+
+def is_feat_opt_steer(name: str) -> bool:
+    """feat_opt_steer_x<scale>: the trained steered residual goes THROUGH the dictionary and B's own error is added back."""
+    m = _FEAT_OPT_STEER_RE.match(name)
+    return bool(m) and float(m.group(1)) > 0
+
+
+def feat_opt_steer_scale(name: str) -> float:
+    if not is_feat_opt_steer(name):
+        raise ValueError(f"not a feature trained-steering condition: {name}")
+    return float(_FEAT_OPT_STEER_RE.match(name).group(1))
+
+
+def is_any_steer(name: str) -> bool:
+    return is_steer(name) or is_feat_steer(name) or is_opt_steer(name) or is_feat_opt_steer(name)
+
+
+def steer_along(sp: Spans, v: torch.Tensor, mean_diff_rows: torch.Tensor, scale: float) -> torch.Tensor:
+    """x_B + scale * |m| * v per row, v a UNIT vector in span(U) (the trained direction); |m| is the length of the train mean difference of that row (norm-matched to steer())."""
+    mn = mean_diff_rows.to(sp.x_B.dtype).norm(dim=-1, keepdim=True)
+    return sp.x_B + scale * mn * v.to(sp.x_B.dtype)[None, :]
+
+
 _FEAT_STEER_RE = re.compile(r"^feat_steer_x(\d+(?:\.\d+)?)$")
 
 
@@ -323,7 +362,7 @@ def build(name: str, sp: Spans, U: Optional[torch.Tensor] = None, eps_mean_pos: 
         return xh_B.clone()
     if name == "feat_A_along_U_splice":                                 # batch 10: the same write-back on the SAE-in-the-loop baseline (no B error): x_hat_B + P_U (x_hat_A - x_hat_B)
         return xh_B + proj(U, xh_A - xh_B)
-    if is_feat_steer(name):                                             # batch 10: xh_steer = SAE(steer_x<scale>), supplied by the runner
+    if is_feat_steer(name) or is_feat_opt_steer(name):                  # batch 10/11: xh_steer = SAE(steer_x<scale>), supplied by the runner
         return _need(xh_lam, "xh_lam") + e_B
     if name in TIT_CONDITIONS:                                          # xh_lam = SAE(x_B + lam (x_A - x_B)), supplied by the runner
         return xh_B + proj(U, _need(xh_lam, "xh_lam") - xh_B) + e_B

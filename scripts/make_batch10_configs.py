@@ -12,6 +12,8 @@ Batch 10 = eight additions that harden the paper's claims (readings fixed in doc
   P84      TRAINING-SEED VARIABILITY: TopK SAEs trained from scratch (3 seeds x k 40 / 80, scripts/train_topk_seeds.py) next to the suite's TopK at Gemma 2 layer 12.
   P85      SKIP BASELINE: a dictionary fine-tuned WITH an affine skip (train_dictionary.py --mode skipft) vs the plain KL fine-tune and Gemma Scope, Gemma 2 layers 12 / 18.
   P86/P87  LARGER MODEL: Gemma 3 4B (Gemma Scope 2) 16k small / big at layers 13 / 17 / 22; and the released seed replicate of the 262k medium dictionary at layers 9 / 17 / 22.
+  P88/P89  TRAINED STEERING (queue pilot-x15-server): the direction inside U that moves the answer is TRAINED on the train pairs (opt_steer_x<c>, harness/model/steer_fit.py) and compared with the mean-difference
+           vector of P80/P81 in the same run, directly and through the dictionary (feat_opt_steer_x<c>), base dictionary and with the label-free corrections. Gemma 3 1B / Gemma 2 2B, same cells as P80 / P81.
   (the along-U dilution test, scripts/stein_along_u.py, runs on the cached rotations of P78 / P79.)"""
 import argparse
 import sys
@@ -46,6 +48,7 @@ G4_REV = "cc012e0a6d0787b4adcc0fa2c4da74402494554d"
 SPLICE_NON_U = [*B5.BASE_CONDS, "feat_A_zero", "feat_B_zero", "full_A", "clean_B"]
 SPLICE_U = ["feat_A_along_U", "full_along_U", "feat_A_along_U_splice", *B8.TIT]
 STEER_U = [f"steer_x{c:g}" for c in SCALES] + [f"feat_steer_x{c:g}" for c in SCALES]
+OPT_U = [f"opt_steer_x{c:g}" for c in SCALES] + [f"feat_opt_steer_x{c:g}" for c in SCALES]
 
 
 def nat_ps(g3: bool):
@@ -72,6 +75,13 @@ def configs() -> dict:
                          generic=B2.G3_GENERIC, conditions=B5.BASE_CONDS, directions=stdirs)
     out["P81"] = B2.base("P81", "steering_demo_gemma2", "P80 on Gemma 2 2B (16k), layers 12 / 18.", B2.G2_PS,
                          cells=[c for L in STEER_G2 for t in B5.TASKS_G2 for c in B5.with_ladder(t, L, B2.g2(L), CORR)], generic=B2.G2_GENERIC, conditions=B5.BASE_CONDS, directions=stdirs)
+    od = B2.directions(B2.DAS3, conds=[*STEER_U, *OPT_U], seeds=0)
+    out["P88"] = B2.base("P88", "trained_steering_gemma3", "Trained steering vector, Gemma 3 1B: the direction in U that moves the answer is fitted on the train pairs (opt_steer_x<c>) and compared, in the same run, with the "
+                         "mean-difference vector (steer_x<c>), directly and through the dictionary (feat_*), base dictionary and with the label-free corrections.",
+                         dict(B3.G3_PS), model="gemma-3-1b-pt", cells=[c for L in STEER_G3 for t in B3.TASKS3 for c in B5.with_ladder(t, L, B3.d3(L), CORR)],
+                         generic=B2.G3_GENERIC, conditions=B5.BASE_CONDS, directions=od)
+    out["P89"] = B2.base("P89", "trained_steering_gemma2", "P88 on Gemma 2 2B (16k), layers 12 / 18.", B2.G2_PS,
+                         cells=[c for L in STEER_G2 for t in B5.TASKS_G2 for c in B5.with_ladder(t, L, B2.g2(L), CORR)], generic=B2.G2_GENERIC, conditions=B5.BASE_CONDS, directions=od)
     nd = B2.directions(B2.DAS3, conds=["feat_A_along_U", "full_along_U", *B8.TIT], seeds=0)
     out["P82"] = B2.base("P82", "natural_tasks_gemma2", "Natural-language tasks (factual recall, subject-verb agreement), Gemma 2 2B 16k, 4 layers: natural step, titration, corrections.",
                          nat_ps(False), cells=[c for L in NAT_G2 for t in NAT_TASKS for c in B5.with_ladder(t, L, B2.g2(L), CORR)], generic=B2.G2_GENERIC,
@@ -159,6 +169,12 @@ def queues() -> dict:
           "  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x14b-server, --queue, queue/pilot-x14b-server.yaml], after_failed: true, depends_on: [P86_fin, P87_fin]}",
           "  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x14b-server, --queue, queue/pilot-x14b-server.yaml], after_failed: true, depends_on: [bundle]}", ""]
     out["pilot-x14b-server"] = big + "\n".join(t2)
+    ts = queue_text("pilot-x15-server", ["P88", "P89"], [["P88"], ["P89"]], [], [])
+    t3 = ["", "  - {id: P88_fin, config: configs/batch10/P88.yaml, stage: \"3\", gpu: none, args: [--finalize-only], depends_on: [P88_s3]}",
+          "  - {id: P89_fin, config: configs/batch10/P89.yaml, stage: \"3\", gpu: none, args: [--finalize-only], depends_on: [P89_s3]}",
+          "  - {id: bundle, kind: script, script: scripts/bundle_results.py, args: [--tag, pilot-x15-server, --queue, queue/pilot-x15-server.yaml], after_failed: true, depends_on: [P88_fin, P89_fin]}",
+          "  - {id: publish, kind: script, script: scripts/publish_results.py, args: [--tag, pilot-x15-server, --queue, queue/pilot-x15-server.yaml], after_failed: true, depends_on: [bundle]}", ""]
+    out["pilot-x15-server"] = ts + "\n".join(t3)
     return out
 
 

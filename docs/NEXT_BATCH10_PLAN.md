@@ -42,3 +42,14 @@ Always set QUEUES (the default is every queue/pilot-x*-server.yaml of the checko
 - **#1 Steering (P80/P81, 15 cells): weak.** A norm-matched mean-difference direction moves answers only on IOI (9.7 logits at c=1; others ~0). Pooled ratio feature-routed/true at c=1: 0.38 base, 0.74 input ridge, 0.80 scalar skip (IOI: 0.38/0.73/0.79); overshoot at c=4. The pre-set "flip gap > 0.1, corrections close half" holds in the pooled flips (0.04 vs 0.16 true; 0.14, 0.15 corrected) but rests on IOI cells only: reported as a limited result.
 - #2, #4, #6, #7: P82-P85 and the along-U test not yet run (first attempt failed: server was on an old checkout; stein_along_u fixed in 56e89cb9). #8 (4B): 4 of 36 cells (OOM).
 - #5 depth model: done earlier (analysis/batch10/mixed_model.py).
+
+## Batch 11: trained steering vector (P88 Gemma 3 / P89 Gemma 2; queue `pilot-x15-server`)
+Why: the mean-difference steering vector of P80/P81 moves the answer on one task of four (IOI), so the steering result rests on three cells. P88/P89 train the direction inside the task subspace U on the train pairs
+(`harness/model/steer_fit.py`: 8 coefficients, cross-entropy toward A's answer, model frozen, initialised at the projected mean difference, norm-matched to the mean-difference vector at every row, cached with one writer per
+direction like DAS) and run it in the same cells next to `steer_x<c>`: directly (`opt_steer_x<c>`) and through the dictionary with B's own error kept (`feat_opt_steer_x<c>`), c = 1/4 .. 4, base dictionary and the two
+label-free corrections. Same cells as P80/P81 (Gemma 3 layers 11/15/22 x 3 tasks, Gemma 2 layers 12/18 x 3 tasks). 45 cells, no new dictionaries.
+Readings fixed before the data (a cell is *responsive* when opt_steer_x1 flips >= 30% of pairs; the clean-B flip rate is subtracted):
+1. The trained vector steers more tasks than the mean difference: responsive cells cover >= 3 of the 4 tasks (mean difference: 1 of 4). If not, steering through U is task-specific and the paper says so.
+2. On responsive cells, through the dictionary the dictionary alone flips <= half of the true steering's flips at c=1 (the step-size attenuation carries over to steering), in >= 2/3 of the responsive cells.
+3. The input ridge and the scalar skip restore >= 80% of the true flips at c=1 on responsive cells (pooled), and the pooled routed/true logit ratio of the dictionary alone is below 0.85 at c=1.
+Any reading that fails is reported as failed. The trained vector uses the train pairs only; no evaluation pair enters the fit. Analysis script to write once data arrives: `analysis/batch10/x15.py` (copy of x14.py steering block with the opt conditions).

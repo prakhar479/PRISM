@@ -10,7 +10,7 @@ from typing import Dict, List, Optional
 
 import yaml
 
-from harness.conditions import CONDITIONS, FULL_SCALED_CONDITIONS, TIT_CONDITIONS, is_feat_steer, is_steer
+from harness.conditions import CONDITIONS, FULL_SCALED_CONDITIONS, TIT_CONDITIONS, is_any_steer, is_feat_steer, is_steer
 from harness.tasks import FILTERS
 
 ESTIMATORS = ("pca_pooled", "answer_sep", "pca_pos_centered", "pca_slot_centered_pairdiff", "das1", "das2", "das4", "das8")
@@ -84,7 +84,7 @@ def is_estimator(name: str) -> bool:
 
 
 def is_u_condition(name: str) -> bool:
-    return name in U_CONDITIONS or is_steer(name) or is_feat_steer(name)
+    return name in U_CONDITIONS or is_any_steer(name)
 ROLES = ("confirmatory", "exploratory")
 
 

@@ -63,6 +63,7 @@ class Bundle:
     dirs: Dict[str, Dr.Direction] = field(default_factory=dict)
     greedy: Optional[C.GreedyLatents] = None            # E5: latents picked on train pairs
     mean_diff: Optional[C.MeanDiff] = None              # E10: train mean of x_A - x_B per row key (steering vector)
+    opt_steer: Dict[str, np.ndarray] = field(default_factory=dict)   # batch 11: trained steering coefficients in span(U), by direction id
 
 
 def subthresh_key(alpha: float, slot: str, k: int) -> dict:
@@ -342,7 +343,7 @@ class Runner:
             for n in d.conditions:
                 cols = {"ridge_value": 1, "fourier_T2": 1, "fourier_T5": 2, "fourier_T10": 2, "diffmean": 1}   # as cell_specs skips r > columns
                 keys += [(n, e, s, r) for e in d.estimators for s in range(n_src) for r in d.ranks
-                         if not (e.startswith("das") and r != das_rank(e)) and not ((n.startswith("steer_") or C.is_feat_steer(n)) and r == 0)
+                         if not (e.startswith("das") and r != das_rank(e)) and not (C.is_any_steer(n) and r == 0)
                          and r <= cols.get(e, r)]
                 keys += [(n, "random", s, r) for s in range(d.random_seeds) for r in d.ranks if r > 0]
         st_ = self.cfg.subthresh
@@ -680,7 +681,7 @@ class Runner:
                 got = self.grad_directions(task, layer, sid, rows, tr, sp, fs, d.r_max)
                 for e in grads:
                     b.dirs[e] = got[e]
-            if any(c.startswith("steer_") or C.is_feat_steer(c) for c in d.conditions):
+            if any(C.is_any_steer(c) for c in d.conditions):
                 b.mean_diff = C.MeanDiff.fit(fs, sp)
             self.save_dirs(task, layer, sid, b, "+".join(fit_families) if fit_families else "")
         st_ = self.cfg.subthresh
@@ -753,6 +754,37 @@ class Runner:
                 ent.write_json("info.json", info)
                 ent.mark_complete(info)
         return read()
+
+    STEER_OPT_VERSION = 1
+
+    def opt_steer_vec(self, cell, bun: Bundle, U) -> torch.Tensor:
+        """Unit steering direction in span(U) trained on the TRAIN pairs (batch 11), cached with one writer like DAS so every worker of a run uses the identical vector."""
+        import hashlib
+        from harness.model.steer_fit import fit_steer_dir
+        U = torch.as_tensor(U).float()
+        uid = hashlib.sha1(U.numpy().tobytes()).hexdigest()[:16]
+        if uid not in bun.opt_steer:
+            ent = self.cache.entry("steer_opt", spans=self.spans_entry(cell.task, cell.layer).key, fitset=bun.fitset.digest, model=self.spec.key(), u=uid,
+                                   version=self.STEER_OPT_VERSION, epochs=1 if (self.tiny or self.smoke) else 3)
+            if not ent.complete:
+                if self.finalizing:
+                    raise RuntimeError(f"finalize: trained steering direction for {cell.task} L{cell.layer} is not in the cache ({ent.dir})")
+                with ent.writer_lock():
+                    ent.open()
+                    if not ent.complete:
+                        log.info("trained steering direction: %s L%d on %d train pairs", cell.task, cell.layer, len(bun.train_idx))
+                        model = self.load_model()
+                        empty_cache()
+                        m_rows = bun.mean_diff.per_row(bun.spans)
+                        a, info = fit_steer_dir(model, cell.layer, self.rows[cell.task], bun.train_idx, bun.spans, U, m_rows.norm(dim=-1, keepdim=True), m_rows.mean(0),
+                                                epochs=1 if (self.tiny or self.smoke) else 3, seed=int(self.cfg.seed), device=self.device)
+                        if not np.isfinite(a).all():
+                            raise RuntimeError(f"trained steering direction for {cell.task} L{cell.layer} diverged; not cached")
+                        ent.write_shard(0, {"a": torch.from_numpy(a)})
+                        ent.write_json("info.json", info)
+                        ent.mark_complete(info)
+            bun.opt_steer[uid] = ent.read_shard(0)["a"].numpy()
+        return (U @ torch.from_numpy(bun.opt_steer[uid]).float())
 
     GRAD_VERSION = 1
 
@@ -854,7 +886,7 @@ class Runner:
                             continue                    # a DAS rotation is fitted for its own rank only (columns are not ordered)
                         if D is not None and r > D.U.shape[1]:
                             continue                    # value / Fourier estimators have 1-2 columns
-                        if (n.startswith("steer_") or C.is_feat_steer(n)) and r == 0:
+                        if C.is_any_steer(n) and r == 0:
                             continue                    # rank 0 adds nothing: it is clean_B
                         specs.append(dict(condition=n, estimator=e, source=src, r=r, seed=-1, kind="dir", D=D))
                 for s in range(d.random_seeds):
@@ -883,6 +915,9 @@ class Runner:
             return C.build("subthresh", test, codes_A=spec["codes"], sae=spec["dec"], alpha=spec["alpha"],
                            slot_error="B" if spec["slot"] == "B" else "meanPos", eps_mean_pos=mean_pos,
                            latents=spec["latents"])
+        if spec["kind"] == "dir" and C.is_opt_steer(n):
+            v = self.opt_steer_vec(cell, bun, spec["D"].r(spec["r"]))
+            return C.steer_along(test, v, bun.mean_diff.per_row(test), C.opt_steer_scale(n))
         if spec["kind"] == "dir" and n.startswith("steer_"):
             return C.steer(test, spec["D"].r(spec["r"]), bun.mean_diff.per_row(test), C.steer_scale(n))
         if spec["kind"] == "dir":
@@ -904,6 +939,13 @@ class Runner:
                                               "source": key[1], "r": key[2], "seed": key[3], **info})
                 tA, tBc = m["test"]
                 return C.build(n, test, eps_C=C.codes_writeback(tA, tBc, m["dec"], m["sets"][key]))
+            if C.is_feat_opt_steer(n):                          # the TRAINED steering vector through this cell's dictionary, B's error kept
+                from harness.sae import decompose
+                if getattr(self, "_tit_sae", (None,))[0] != self._cur_sid.key:
+                    self._tit_sae = (self._cur_sid.key, self.get_sae(self._cur_sid))
+                steered = C.steer_along(test, self.opt_steer_vec(cell, bun, U), bun.mean_diff.per_row(test), C.feat_opt_steer_scale(n))
+                xh = decompose(self._tit_sae[1], steered, device=self.device)[0].cpu()
+                return C.build(n, test, U=U, xh_lam=xh)
             if C.is_feat_steer(n):                              # steering through the dictionary: steer_x<scale> goes through this cell's SAE, B's error is kept
                 from harness.sae import decompose
                 if getattr(self, "_tit_sae", (None,))[0] != self._cur_sid.key:

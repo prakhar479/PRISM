@@ -366,18 +366,19 @@ def test_batch10_configs_and_queues(capsys):
     from harness.config import ExpConfig
     rc = subprocess.run([sys.executable, "scripts/make_batch10_configs.py", "--check"], cwd=ROOT, capture_output=True, text=True)
     assert rc.returncode == 0, rc.stdout + rc.stderr
-    ids = [f"P{i}" for i in range(78, 88)]
+    ids = [f"P{i}" for i in range(78, 90)]
     cs = {p: ExpConfig.load(ROOT / "configs" / "batch10" / f"{p}.yaml") for p in ids}
     n = {p: len(c.cells) for p, c in cs.items()}
-    assert n == {"P78": 18, "P79": 12, "P80": 27, "P81": 18, "P82": 24, "P83": 24, "P84": 24, "P85": 18, "P86": 18, "P87": 18}, n
+    assert n == {"P78": 18, "P79": 12, "P80": 27, "P81": 18, "P82": 24, "P83": 24, "P84": 24, "P85": 18, "P86": 18, "P87": 18, "P88": 27, "P89": 18}, n
     assert {"feat_B_zero", "feat_A_zero"} <= set(cs["P78"].conditions) and "feat_A_along_U_splice" in cs["P78"].directions.conditions
     assert {"steer_x0.25", "feat_steer_x4"} <= set(cs["P80"].directions.conditions)
+    assert {"opt_steer_x1", "feat_opt_steer_x4", "steer_x1"} <= set(cs["P88"].directions.conditions)
     assert {c.task for c in cs["P82"].cells} == {"country_capital", "number_agreement"}
     assert cs["P86"].model == "gemma-3-4b-pt" and cs["P87"].model_revision.startswith("cc012e0a")
     for p in ids:
         assert p in (ROOT / "profiles" / "server.yaml").read_text()
     sb = (ROOT / "scripts" / "slurm_batch2.sbatch").read_text()
-    for tag in ("pilot-x14-server", "pilot-x14b-server"):
+    for tag in ("pilot-x14-server", "pilot-x14b-server", "pilot-x15-server"):
         q = yaml.safe_load((ROOT / "queue" / f"{tag}.yaml").read_text())
         jid = [j["id"] for j in q["jobs"]]
         assert all(d in jid[:i] for i, j in enumerate(q["jobs"]) for d in j.get("depends_on", [])) and f"{tag})" in sb

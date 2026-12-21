@@ -781,3 +781,33 @@ def test_stein_along_u_builds_its_own_generic_rows_end_to_end(tmp_path):
     import glob
     fs = glob.glob(str(ROOT / "tests" / "_tiny_runs" / "TS" / "*" / "stein_along_u.csv"))
     assert fs and {"beta_proj", "stein_U", "fd_0.25", "fd_2.0"} <= set(pd.read_csv(fs[-1]).columns)
+
+
+def test_trained_steering_conditions_end_to_end_on_the_tiny_model(tmp_path):
+    """Batch 11: opt_steer_x<c> (direction inside U trained on the train pairs, cached) and feat_opt_steer_x<c> (through the dictionary) run through stage 3; the direction is a unit vector in span(U)."""
+    import glob
+    import json
+    from harness import run as R
+    cfg = _tiny_cfg(tmp_path, "P88", name="P88_tiny", addon="isot")
+    assert R.main(["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]) == 0
+    assert {"steer_x1", "opt_steer_x1", "opt_steer_x0.25", "feat_opt_steer_x1", "feat_opt_steer_x4"} <= _conds("P88")
+    infos = sorted(glob.glob(str(ROOT / "tests" / "_tiny_cache" / "steer_opt" / "*" / "info.json")))
+    assert infos, "the trained steering direction was not cached"
+    info = json.loads(open(infos[-1]).read())
+    assert info["k"] == 8 and info["n_train"] >= 2 and -1.0 <= info["cos_to_init"] <= 1.0 + 1e-6
+    assert info["train_margin_fit"] >= info["train_margin_init"] - 1e-3, info          # initialised at the mean-difference direction: training does not make the train margin worse
+
+
+def test_trained_steering_condition_names_and_fit_is_unit_in_the_subspace():
+    import torch
+    from harness import conditions as C
+    from harness.config import is_u_condition
+    assert is_u_condition("opt_steer_x2") and is_u_condition("feat_opt_steer_x0.25") and C.is_any_steer("opt_steer_x1")
+    assert C.opt_steer_scale("opt_steer_x0.5") == 0.5 and C.feat_opt_steer_scale("feat_opt_steer_x4") == 4.0
+    assert not C.is_steer("opt_steer_x1") and not C.is_feat_steer("feat_opt_steer_x1") and not C.is_opt_steer("steer_x1")
+    d = 6
+    sp = type("S", (), {"x_B": torch.randn(4, d)})()
+    v = torch.zeros(d); v[2] = 1.0
+    m = torch.randn(4, d)
+    out = C.steer_along(sp, v, m, 2.0)
+    assert torch.allclose(out - sp.x_B, 2.0 * m.norm(dim=-1, keepdim=True) * v[None, :], atol=1e-5)

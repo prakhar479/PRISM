@@ -1,0 +1,63 @@
+
+=== attempt 1 2026-12-20 23:48:21 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 40 --seeds 0,1,2 --prefix topkscr
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<02:31,  1.89it/s]Loading weights:  43%|████▎     | 124/288 [00:00<00:00, 261.61it/s]Loading weights:  68%|██████▊   | 195/288 [00:01<00:00, 222.35it/s]Loading weights:  84%|████████▍ | 243/288 [00:01<00:00, 221.96it/s]Loading weights:  98%|█████████▊| 281/288 [00:01<00:00, 219.52it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 201.37it/s]
+2026-12-20 23:48:32,161 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-20 23:48:32,422 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-20 23:48:32,667 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-20 23:48:34,208 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-20 23:53:08,930 INFO cached 744000 activations ((744000, 2304))
+/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tail.append(float(mse))
+2026-12-20 23:53:10,616 INFO topk k=40 seed=0 step 1/2725 fvu 0.8671 (0s)
+2026-12-20 23:53:47,578 INFO topk k=40 seed=0 step 201/2725 fvu 0.4348 (37s)
+2026-12-20 23:54:24,782 INFO topk k=40 seed=0 step 401/2725 fvu 0.3710 (74s)
+2026-12-20 23:55:02,128 INFO topk k=40 seed=0 step 601/2725 fvu 0.3342 (112s)
+2026-12-20 23:55:39,395 INFO topk k=40 seed=0 step 801/2725 fvu 0.3171 (149s)
+2026-12-20 23:56:16,755 INFO topk k=40 seed=0 step 1001/2725 fvu 0.3076 (186s)
+2026-12-20 23:56:53,264 INFO topk k=40 seed=0 step 1201/2725 fvu 0.2926 (223s)
+2026-12-20 23:57:30,060 INFO topk k=40 seed=0 step 1401/2725 fvu 0.2892 (260s)
+2026-12-20 23:58:07,280 INFO topk k=40 seed=0 step 1601/2725 fvu 0.2851 (297s)
+2026-12-20 23:58:44,336 INFO topk k=40 seed=0 step 1801/2725 fvu 0.2820 (334s)
+2026-12-20 23:59:21,394 INFO topk k=40 seed=0 step 2001/2725 fvu 0.2716 (371s)
+2026-12-20 23:59:58,383 INFO topk k=40 seed=0 step 2201/2725 fvu 0.2679 (408s)
+2026-12-21 00:00:35,143 INFO topk k=40 seed=0 step 2401/2725 fvu 0.2659 (445s)
+2026-12-21 00:01:12,379 INFO topk k=40 seed=0 step 2601/2725 fvu 0.2674 (482s)
+2026-12-21 00:01:35,339 INFO topk k=40 seed=0 step 2725/2725 fvu 0.2668 (505s)
+2026-12-21 00:01:57,238 INFO topkscr_s0_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.63766027683165, 'ce_delta': 0.2637875614321329}
+2026-12-21 00:01:58,794 INFO topkscr_s0_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s0_k40_L12_16k
+2026-12-21 00:02:00,400 INFO topk k=40 seed=1 step 1/2725 fvu 0.8635 (0s)
+2026-12-21 00:02:37,114 INFO topk k=40 seed=1 step 201/2725 fvu 0.4387 (37s)
+2026-12-21 00:03:13,895 INFO topk k=40 seed=1 step 401/2725 fvu 0.3700 (74s)
+2026-12-21 00:03:50,664 INFO topk k=40 seed=1 step 601/2725 fvu 0.3412 (110s)
+2026-12-21 00:04:27,155 INFO topk k=40 seed=1 step 801/2725 fvu 0.3172 (147s)
+2026-12-21 00:05:04,075 INFO topk k=40 seed=1 step 1001/2725 fvu 0.3054 (184s)
+2026-12-21 00:05:40,729 INFO topk k=40 seed=1 step 1201/2725 fvu 0.2955 (221s)
+2026-12-21 00:06:17,767 INFO topk k=40 seed=1 step 1401/2725 fvu 0.2886 (258s)
+2026-12-21 00:06:54,991 INFO topk k=40 seed=1 step 1601/2725 fvu 0.2833 (295s)
+2026-12-21 00:07:32,294 INFO topk k=40 seed=1 step 1801/2725 fvu 0.2813 (332s)
+2026-12-21 00:08:09,174 INFO topk k=40 seed=1 step 2001/2725 fvu 0.2696 (369s)
+2026-12-21 00:08:46,358 INFO topk k=40 seed=1 step 2201/2725 fvu 0.2679 (406s)
+2026-12-21 00:09:23,416 INFO topk k=40 seed=1 step 2401/2725 fvu 0.2672 (443s)
+2026-12-21 00:10:00,280 INFO topk k=40 seed=1 step 2601/2725 fvu 0.2690 (480s)
+2026-12-21 00:10:22,939 INFO topk k=40 seed=1 step 2725/2725 fvu 0.2654 (503s)
+2026-12-21 00:10:44,826 INFO topkscr_s1_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6380235526232214, 'ce_delta': 0.26415083722370425}
+2026-12-21 00:10:46,350 INFO topkscr_s1_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s1_k40_L12_16k
+2026-12-21 00:10:47,938 INFO topk k=40 seed=2 step 1/2725 fvu 0.8629 (0s)
+2026-12-21 00:11:24,726 INFO topk k=40 seed=2 step 201/2725 fvu 0.4358 (37s)
+2026-12-21 00:12:01,625 INFO topk k=40 seed=2 step 401/2725 fvu 0.3671 (74s)
+2026-12-21 00:12:38,446 INFO topk k=40 seed=2 step 601/2725 fvu 0.3345 (111s)
+2026-12-21 00:13:15,030 INFO topk k=40 seed=2 step 801/2725 fvu 0.3223 (147s)
+2026-12-21 00:13:51,755 INFO topk k=40 seed=2 step 1001/2725 fvu 0.3029 (184s)
+2026-12-21 00:14:28,538 INFO topk k=40 seed=2 step 1201/2725 fvu 0.2936 (221s)
+2026-12-21 00:15:05,555 INFO topk k=40 seed=2 step 1401/2725 fvu 0.2879 (258s)
+2026-12-21 00:15:42,483 INFO topk k=40 seed=2 step 1601/2725 fvu 0.2869 (295s)
+2026-12-21 00:16:19,552 INFO topk k=40 seed=2 step 1801/2725 fvu 0.2846 (332s)
+2026-12-21 00:16:56,542 INFO topk k=40 seed=2 step 2001/2725 fvu 0.2718 (369s)
+2026-12-21 00:17:33,346 INFO topk k=40 seed=2 step 2201/2725 fvu 0.2705 (406s)
+2026-12-21 00:18:10,420 INFO topk k=40 seed=2 step 2401/2725 fvu 0.2720 (443s)
+2026-12-21 00:18:47,249 INFO topk k=40 seed=2 step 2601/2725 fvu 0.2699 (480s)
+2026-12-21 00:19:10,226 INFO topk k=40 seed=2 step 2725/2725 fvu 0.2677 (502s)
+2026-12-21 00:19:32,111 INFO topkscr_s2_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6382302471874204, 'ce_delta': 0.26435753178790333}
+2026-12-21 00:19:33,619 INFO topkscr_s2_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s2_k40_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer

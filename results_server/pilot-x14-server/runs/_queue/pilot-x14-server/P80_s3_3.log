@@ -1,0 +1,63 @@
+
+=== attempt 1 2026-12-21 05:29:35 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P80.yaml --profile server --stage 3 --worker P80_s3-3
+2026-12-21 05:29:54,529 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 05:29:54,775 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 05:29:57,499 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  50%|████▉     | 169/340 [00:00<00:00, 1681.85it/s]Loading weights:  99%|█████████▉| 338/340 [00:00<00:00, 403.82it/s] Loading weights: 100%|██████████| 340/340 [00:00<00:00, 457.99it/s]
+2026-12-21 05:30:02,588 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-21 05:30:02,954 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 05:30:03,195 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 05:30:06,105 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-21 05:31:17,045 INFO people_cities_L11_gs2_1b_all_L11_16k_small__fit-pc_en__eval-pc_en unit 3/5 (8 conditions, 46.5s)
+2026-12-21 05:31:17,046 INFO cell people_cities_L11_gs2_1b_all_L11_16k_small__fit-pc_en__eval-pc_en done: process RSS 4.3 GiB, 1 bundles held
+2026-12-21 05:32:06,175 INFO people_cities_L11_gs2_1b_all_L11_16k_small__lin__fit-pc_en__eval-pc_en unit 3/5 (8 conditions, 46.0s)
+2026-12-21 05:32:06,177 INFO cell people_cities_L11_gs2_1b_all_L11_16k_small__lin__fit-pc_en__eval-pc_en done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:32:54,450 INFO people_cities_L11_gs2_1b_all_L11_16k_small__isot__fit-pc_en__eval-pc_en unit 2/5 (8 conditions, 45.9s)
+2026-12-21 05:32:54,452 INFO cell people_cities_L11_gs2_1b_all_L11_16k_small__isot__fit-pc_en__eval-pc_en done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:36:12,532 INFO entity_track_L11_gs2_1b_all_L11_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/5 (8 conditions, 195.8s)
+2026-12-21 05:38:00,769 INFO entity_track_L11_gs2_1b_all_L11_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/5 (4 conditions, 108.2s)
+2026-12-21 05:38:00,770 INFO cell entity_track_L11_gs2_1b_all_L11_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.4 GiB, 1 bundles held
+2026-12-21 05:41:19,825 INFO entity_track_L11_gs2_1b_all_L11_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/5 (8 conditions, 196.8s)
+2026-12-21 05:41:19,826 INFO cell entity_track_L11_gs2_1b_all_L11_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.3 GiB, 1 bundles held
+2026-12-21 05:44:38,593 INFO entity_track_L11_gs2_1b_all_L11_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/5 (8 conditions, 196.6s)
+2026-12-21 05:44:38,595 INFO cell entity_track_L11_gs2_1b_all_L11_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 05:44:39,659 INFO cell ioi_control_L11_gs2_1b_all_L11_16k_small done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 05:44:40,455 INFO cell ioi_control_L11_gs2_1b_all_L11_16k_small__lin done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 05:44:49,006 INFO ioi_control_L11_gs2_1b_all_L11_16k_small__isot unit 2/5 (8 conditions, 7.8s)
+2026-12-21 05:44:57,013 INFO ioi_control_L11_gs2_1b_all_L11_16k_small__isot unit 4/5 (8 conditions, 8.0s)
+2026-12-21 05:44:57,014 INFO cell ioi_control_L11_gs2_1b_all_L11_16k_small__isot done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 05:45:35,245 INFO people_cities_L15_gs2_1b_all_L15_16k_small__fit-pc_en__eval-pc_en unit 3/5 (8 conditions, 36.6s)
+2026-12-21 05:45:35,246 INFO cell people_cities_L15_gs2_1b_all_L15_16k_small__fit-pc_en__eval-pc_en done: process RSS 4.4 GiB, 1 bundles held
+2026-12-21 05:46:12,750 INFO people_cities_L15_gs2_1b_all_L15_16k_small__lin__fit-pc_en__eval-pc_en unit 2/5 (8 conditions, 35.7s)
+2026-12-21 05:46:12,753 INFO cell people_cities_L15_gs2_1b_all_L15_16k_small__lin__fit-pc_en__eval-pc_en done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:46:51,380 INFO people_cities_L15_gs2_1b_all_L15_16k_small__isot__fit-pc_en__eval-pc_en unit 1/5 (8 conditions, 35.6s)
+2026-12-21 05:47:12,382 INFO people_cities_L15_gs2_1b_all_L15_16k_small__isot__fit-pc_en__eval-pc_en unit 5/5 (4 conditions, 21.0s)
+2026-12-21 05:47:12,382 INFO cell people_cities_L15_gs2_1b_all_L15_16k_small__isot__fit-pc_en__eval-pc_en done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:49:47,405 INFO entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/5 (8 conditions, 152.7s)
+2026-12-21 05:49:47,406 INFO cell entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.3 GiB, 1 bundles held
+2026-12-21 05:52:22,246 INFO entity_track_L15_gs2_1b_all_L15_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/5 (8 conditions, 152.6s)
+2026-12-21 05:52:22,248 INFO cell entity_track_L15_gs2_1b_all_L15_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 05:54:59,101 INFO entity_track_L15_gs2_1b_all_L15_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/5 (8 conditions, 152.2s)
+2026-12-21 05:56:28,290 INFO entity_track_L15_gs2_1b_all_L15_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/5 (4 conditions, 89.2s)
+2026-12-21 05:56:28,291 INFO cell entity_track_L15_gs2_1b_all_L15_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.4 GiB, 1 bundles held
+2026-12-21 05:56:29,378 INFO cell ioi_control_L15_gs2_1b_all_L15_16k_small done: process RSS 4.3 GiB, 1 bundles held
+2026-12-21 05:56:30,177 INFO cell ioi_control_L15_gs2_1b_all_L15_16k_small__lin done: process RSS 4.3 GiB, 1 bundles held
+2026-12-21 05:56:30,969 INFO cell ioi_control_L15_gs2_1b_all_L15_16k_small__isot done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:56:50,614 INFO people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en unit 4/5 (8 conditions, 18.1s)
+2026-12-21 05:56:50,614 INFO cell people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:57:10,098 INFO people_cities_L22_gs2_1b_all_L22_16k_small__lin__fit-pc_en__eval-pc_en unit 3/5 (8 conditions, 17.9s)
+2026-12-21 05:57:10,099 INFO cell people_cities_L22_gs2_1b_all_L22_16k_small__lin__fit-pc_en__eval-pc_en done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:57:29,384 INFO people_cities_L22_gs2_1b_all_L22_16k_small__isot__fit-pc_en__eval-pc_en unit 2/5 (8 conditions, 17.7s)
+2026-12-21 05:57:29,386 INFO cell people_cities_L22_gs2_1b_all_L22_16k_small__isot__fit-pc_en__eval-pc_en done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 05:58:46,526 INFO entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/5 (8 conditions, 75.1s)
+2026-12-21 05:59:42,728 INFO entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/5 (4 conditions, 56.2s)
+2026-12-21 05:59:42,729 INFO cell entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.2 GiB, 1 bundles held
+2026-12-21 06:01:00,794 INFO entity_track_L22_gs2_1b_all_L22_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/5 (8 conditions, 75.9s)
+2026-12-21 06:01:00,795 INFO cell entity_track_L22_gs2_1b_all_L22_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.3 GiB, 1 bundles held
+2026-12-21 06:02:18,474 INFO entity_track_L22_gs2_1b_all_L22_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/5 (8 conditions, 75.7s)
+2026-12-21 06:02:18,475 INFO cell entity_track_L22_gs2_1b_all_L22_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 06:02:19,503 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 06:02:20,308 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small__lin done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 06:02:21,101 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small__isot done: process RSS 4.5 GiB, 1 bundles held
+2026-12-21 06:02:21,216 INFO P80 -> /home2/prakhar2218/PRISM/runs/P80/8bbb93cc7ea1 (worker_done)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

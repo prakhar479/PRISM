@@ -1,0 +1,45 @@
+{
+ "exp_id": "PD",
+ "run_hash": "topkscr_s0_k40_L12_16k",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "config": {
+  "name": "trained_dictionary",
+  "args": {
+   "layer": 12,
+   "width": "16k",
+   "ks": "40",
+   "seeds": "0,1,2",
+   "prefix": "topkscr",
+   "profile": "server",
+   "fit_set": "generic/pile10k_6000x128_skip100.json",
+   "eval_set": "generic/pile10k_100x128.json",
+   "epochs": 15.0,
+   "steps": null,
+   "batch": 4096,
+   "lr": 0.0004,
+   "tiny": false,
+   "allow_dirty": false
+  }
+ },
+ "git": {
+  "commit": "e4baf6c9efac15cad0b4e0e17d5d0295580c6c56",
+  "branch": "results/b2-x14b-server-run-b9-1-4-g87b3081",
+  "tags": [],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "created": "2026-12-21T00:01:58+0530",
+ "packages": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ }
+}

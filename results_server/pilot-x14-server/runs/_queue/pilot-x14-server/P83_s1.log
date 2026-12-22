@@ -26,3 +26,55 @@ Traceback (most recent call last):
   File "/home2/prakhar2218/PRISM/harness/run.py", line 154, in __init__
     raise ValueError(f"{rel} contains fresh-family rows: cell {task} L{c.layer} must set "
 ValueError: prompt_sets/natural_country_capital_g3.jsonl.gz contains fresh-family rows: cell country_capital L9 must set fit_families and eval_families
+
+=== attempt 1 2026-12-21 23:37:23 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P83.yaml --profile server --stage 1
+2026-12-21 23:37:32,756 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/config.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:32,999 INFO HTTP Request: GET https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/config.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:33,283 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:33,526 INFO HTTP Request: GET https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:33,907 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 23:37:34,157 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 23:37:34,399 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/tokenizer.json "HTTP/1.1 302 Found"
+2026-12-21 23:37:34,648 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/xet-read-token/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29 "HTTP/1.1 200 OK"
+2026-12-21 23:37:37,873 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/added_tokens.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:38,114 INFO HTTP Request: GET https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/added_tokens.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:38,357 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:38,598 INFO HTTP Request: GET https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-21 23:37:38,842 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-21 23:37:41,006 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-21 23:37:41,278 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/model.safetensors "HTTP/1.1 302 Found"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 4700.63it/s]
+2026-12-21 23:38:29,087 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/generation_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:38:29,326 INFO HTTP Request: GET https://huggingface.co/google/gemma-3-1b-pt/resolve/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/generation_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:38:29,880 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-21 23:38:30,275 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 23:38:30,556 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 23:38:32,768 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-21 23:38:42,587 INFO stage1 shard 1/11 (96 pairs)
+2026-12-21 23:38:44,651 INFO stage1 shard 2/11 (96 pairs)
+2026-12-21 23:38:46,724 INFO stage1 shard 3/11 (96 pairs)
+2026-12-21 23:38:48,803 INFO stage1 shard 4/11 (96 pairs)
+2026-12-21 23:38:50,887 INFO stage1 shard 5/11 (96 pairs)
+2026-12-21 23:38:52,977 INFO stage1 shard 6/11 (96 pairs)
+2026-12-21 23:38:55,072 INFO stage1 shard 7/11 (96 pairs)
+2026-12-21 23:38:57,173 INFO stage1 shard 8/11 (96 pairs)
+2026-12-21 23:38:59,277 INFO stage1 shard 9/11 (96 pairs)
+2026-12-21 23:39:01,387 INFO stage1 shard 10/11 (96 pairs)
+2026-12-21 23:39:02,719 INFO stage1 shard 11/11 (61 pairs)
+2026-12-21 23:39:04,870 INFO stage1 shard 1/15 (96 pairs)
+2026-12-21 23:39:07,028 INFO stage1 shard 2/15 (96 pairs)
+2026-12-21 23:39:09,189 INFO stage1 shard 3/15 (96 pairs)
+2026-12-21 23:39:11,353 INFO stage1 shard 4/15 (96 pairs)
+2026-12-21 23:39:13,520 INFO stage1 shard 5/15 (96 pairs)
+2026-12-21 23:39:15,687 INFO stage1 shard 6/15 (96 pairs)
+2026-12-21 23:39:17,856 INFO stage1 shard 7/15 (96 pairs)
+2026-12-21 23:39:20,023 INFO stage1 shard 8/15 (96 pairs)
+2026-12-21 23:39:22,189 INFO stage1 shard 9/15 (96 pairs)
+2026-12-21 23:39:24,355 INFO stage1 shard 10/15 (96 pairs)
+2026-12-21 23:39:26,525 INFO stage1 shard 11/15 (96 pairs)
+2026-12-21 23:39:28,764 INFO stage1 shard 12/15 (96 pairs)
+2026-12-21 23:39:30,999 INFO stage1 shard 13/15 (96 pairs)
+2026-12-21 23:39:33,389 INFO stage1 shard 14/15 (96 pairs)
+2026-12-21 23:39:33,630 INFO stage1 shard 15/15 (6 pairs)
+2026-12-21 23:42:40,854 INFO P83 -> /home2/prakhar2218/PRISM/runs/P83/709871b89535 (stage1_complete)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

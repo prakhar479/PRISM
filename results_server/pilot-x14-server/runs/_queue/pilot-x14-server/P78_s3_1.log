@@ -248,3 +248,39 @@
 2026-12-21 02:35:37,274 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small done: process RSS 6.9 GiB, 1 bundles held
 2026-12-21 02:35:37,365 INFO P78 -> /home2/prakhar2218/PRISM/runs/P78/8b622ba2c16d (worker_done)
 Loaded pretrained model gemma-3-1b-pt into HookedTransformer
+
+=== attempt 1 2026-12-21 23:45:07 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P78.yaml --profile server --stage 3 --worker P78_s3-1
+2026-12-21 23:45:14,077 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1268, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 969, in run_stage3
+    cl, fl = self.flags(cell.task)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 621, in flags
+    cl = S.load_clean(ent, len(rows))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 192, in load_clean
+    entry.require_complete()
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache clean_out/0de9035a8711f0450b86 is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/clean_out/0de9035a8711f0450b86)
+2026-12-21 23:45:14,167 INFO P78 -> /home2/prakhar2218/PRISM/runs/P78/93c10a7eaecb (failed)
+
+=== attempt 2 2026-12-21 23:45:15 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P78.yaml --profile server --stage 3 --worker P78_s3-1
+2026-12-21 23:45:22,048 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1268, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 969, in run_stage3
+    cl, fl = self.flags(cell.task)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 621, in flags
+    cl = S.load_clean(ent, len(rows))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/model/stages.py", line 192, in load_clean
+    entry.require_complete()
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache clean_out/0de9035a8711f0450b86 is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/clean_out/0de9035a8711f0450b86)
+2026-12-21 23:45:22,132 INFO P78 -> /home2/prakhar2218/PRISM/runs/P78/93c10a7eaecb (failed)

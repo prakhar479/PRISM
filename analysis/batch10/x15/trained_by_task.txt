@@ -1,0 +1,15 @@
+trained vector: routed/true logit-effect ratio (sum over cells) and flips true->routed, by task and dose; dictionary alone | input ridge | scalar skip
+add_chain      c=1: 0.27 (0.06->0.02) | 0.57 (0.06->0.03) | 0.86 (0.06->0.04)   true effect 0.45
+add_chain      c=2: 0.41 (0.22->0.08) | 0.76 (0.22->0.17) | 0.96 (0.22->0.23)   true effect 1.49
+add_chain      c=4: 0.63 (0.47->0.26) | 0.90 (0.47->0.43) | 0.88 (0.47->0.42)   true effect 2.73
+entity_track   c=1: 0.36 (0.06->0.06) | 0.72 (0.06->0.06) | 0.78 (0.06->0.06)   true effect 0.15
+entity_track   c=2: 0.50 (0.06->0.06) | 0.81 (0.06->0.06) | 0.90 (0.06->0.06)   true effect 0.32
+entity_track   c=4: 0.69 (0.07->0.06) | 0.98 (0.07->0.07) | 1.13 (0.07->0.08)   true effect 0.69
+ioi_control    c=1: 0.39 (0.67->0.08) | 0.72 (0.67->0.57) | 0.79 (0.67->0.66)   true effect 9.25
+ioi_control    c=2: 0.44 (0.67->0.40) | 0.80 (0.67->0.67) | 0.84 (0.67->0.67)   true effect 12.50
+ioi_control    c=4: 0.98 (0.64->0.67) | 1.20 (0.64->0.67) | 1.15 (0.64->0.67)   true effect 9.53
+people_cities  c=1: 0.25 (0.00->0.00) | 0.55 (0.00->0.00) | 0.66 (0.00->0.00)   true effect 0.28
+people_cities  c=2: 0.27 (0.01->0.00) | 0.57 (0.01->0.00) | 0.70 (0.01->0.00)   true effect 0.59
+people_cities  c=4: 0.33 (0.03->0.00) | 0.61 (0.03->0.01) | 0.75 (0.03->0.02)   true effect 1.22
+
+add_chain c=4 per layer (true flips / dict flips): [[12.0, 0.43, 0.39], [18.0, 0.51, 0.13]]

@@ -1,0 +1,21 @@
+== which tasks does each vector steer? (responsive cell: true flips - clean flips >= 0.30 at c=1, base dictionary rows)
+mean-diff: responsive cells 2/15; tasks ['ioi_control']; all tasks ['add_chain', 'entity_track', 'ioi_control', 'people_cities']
+trained: responsive cells 2/15; tasks ['ioi_control']; all tasks ['add_chain', 'entity_track', 'ioi_control', 'people_cities']
+
+== pooled over responsive cells of each variant, c=1 (flips true / dictionary alone / input ridge / scalar skip; logit ratio)
+mean-diff: n=2 cells; true flips 1.00; routed flips: dict 0.16, ridge 0.87, skip 0.98; ratio of effects: dict 0.38, ridge 0.73, skip 0.79
+   share of responsive cells where the dictionary alone flips <= half of true: 1.00 (2 cells)
+trained: n=2 cells; true flips 1.00; routed flips: dict 0.13, ridge 0.85, skip 0.98; ratio of effects: dict 0.39, ridge 0.72, skip 0.79
+   share of responsive cells where the dictionary alone flips <= half of true: 1.00 (2 cells)
+
+== dose response (responsive trained cells), mean flips by c: true / dict / ridge / skip
+mean-diff c=0.25: 0.03 / 0.00 / 0.00 / 0.01
+mean-diff c=0.5: 0.64 / 0.01 / 0.28 / 0.36
+mean-diff c=1: 1.00 / 0.16 / 0.87 / 0.98
+mean-diff c=2: 1.00 / 0.67 / 1.00 / 1.00
+mean-diff c=4: 0.88 / 1.00 / 0.98 / 0.97
+trained c=0.25: 0.01 / 0.00 / 0.00 / 0.00
+trained c=0.5: 0.31 / 0.00 / 0.12 / 0.17
+trained c=1: 1.00 / 0.13 / 0.85 / 0.98
+trained c=2: 1.00 / 0.61 / 1.00 / 1.00
+trained c=4: 0.91 / 1.00 / 0.99 / 0.98

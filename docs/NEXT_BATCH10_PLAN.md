@@ -53,3 +53,10 @@ Readings fixed before the data (a cell is *responsive* when opt_steer_x1 flips >
 2. On responsive cells, through the dictionary the dictionary alone flips <= half of the true steering's flips at c=1 (the step-size attenuation carries over to steering), in >= 2/3 of the responsive cells.
 3. The input ridge and the scalar skip restore >= 80% of the true flips at c=1 on responsive cells (pooled), and the pooled routed/true logit ratio of the dictionary alone is below 0.85 at c=1.
 Any reading that fails is reported as failed. The trained vector uses the train pairs only; no evaluation pair enters the fit. Analysis script to write once data arrives: `analysis/batch10/x15.py` (copy of x14.py steering block with the opt conditions).
+
+### Batch 11 outcome (results/b2-x15-server-run-b11-2; analysis/batch10/x15.py, outputs analysis/batch10/x15/)
+1. **Failed**: the trained vector flips >= 30% at c=1 in 2 of 15 settings, both IOI (layers 11, 15), exactly like the mean-difference vector. It does act on the other tasks (direct effect at c=1: running sum 0.12 -> 0.45 logits, object tracking 0.02 -> 0.15, people-cities -0.06 -> 0.28; c=4: 2.73 / 0.69 / 1.22; running-sum flips 26% -> 47% at c=4) but not enough to flip answers.
+2. Met on the 2 responsive settings (little data): dictionary alone flips 13% vs 100% direct at c=1 (61% at c=2).
+3. Met on the 2 responsive settings: input ridge 85%, scalar skip 98% of the true flips; pooled logit ratio of the dictionary alone 0.39 (< 0.85).
+Extra, not pre-declared: routed/direct logit-effect ratio at c=1 on ALL four tasks: dictionary alone 0.25-0.39, input ridge 0.55-0.72, scalar skip 0.66-0.86 (c=2: 0.27-0.50 / 0.57-0.81 / 0.70-0.96): the attenuation does not depend on the task responding.
+Paper: main text (steering sentence + open questions), appendix "Trained steering direction" + fig_steer_trained, ledger row 35.

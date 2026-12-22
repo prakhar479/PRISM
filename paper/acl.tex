@@ -212,7 +212,7 @@ At $p=1$, median flip capture rises from 0.70 [0.38, 0.76] (27\% of eligible set
 Still, only 20\% stay inside $[0.85, 1.15]$ at all four step sizes (pre-declared bar: 80\%): calibration removes the mean loss, not setting-level spread.
 
 Replacing the residual entirely with $\hat x_B$ before patching (30 settings; \cref{app:splice}, \cref{fig:splice}) yields capture 0.78 [0.70, 0.86] versus 0.70 for the patch ($+0.08$ [$+0.01$, $+0.15$]), confirming attenuation persists in the loop.
-In steering tests across 15 settings, only IOI responded to a mean-difference direction (\cref{app:splice}, \cref{fig:steer}): at Gemma~3 layers 11 and 15 ($c=1$), direct steering flips 100\% of pairs, the dictionary alone flips 1.3\% and 32.7\%, and \lin\ / matched skip restore 72\%--97\% (L11) and 100\% (L15); L22 has 0\% true flips.
+In steering tests across 15 settings, only IOI responded to a mean-difference direction (\cref{app:splice}, \cref{fig:steer}): at Gemma~3 layers 11 and 15 ($c=1$), direct steering flips 100\% of pairs, the dictionary alone flips 1.3\% and 32.7\%, and \lin\ / matched skip restore 72\%--97\% (L11) and 100\% (L15); L22 has 0\% true flips. A direction trained on the training pairs to move the answer, with the same length (\cref{app:splice}), lifts the direct effect on the other three tasks from near zero to $0.15$--$0.45$ logits at $c=1$ ($0.7$--$2.7$ at $c=4$) but still flips at most $47\%$ of running-sum pairs, so steering through a rank-8 subspace remains an IOI result. The attenuation is nonetheless the same on all four tasks: at $c=1$ the routed effect is $0.25$--$0.39$ of the direct one with the dictionary alone, $0.55$--$0.72$ with \lin\ and $0.66$--$0.86$ with the matched skip (\cref{fig:steertrained}).
 
 \subsection{Key controls}
 Across 54 readout settings, \lin\ adds $+0.29$ [0.25, 0.33], whereas a norm-matched random map gives $0.000$ [$-0.003$, 0.003] and a shifted map (37 tokens earlier) averages $+0.005$ ($\le4\%$ of mean \lin; two Gemma~3 IOI exceptions reach 6\%--9\%, \cref{app:ladder}).
@@ -259,7 +259,7 @@ Mean attenuation & Compare \lin\ vs.\ matched skip & Calibrate scale when needed
 \end{tabular}\end{table}
 
 Across two models, seven architectures, three widths, and four depths, attenuation behaves like a generic property of sparse reconstruction rather than a JumpReLU quirk.
-Open questions remain: why Gemma~3 drops specifically at layers 13--17, how strongly the curve persists on naturalistic multi-token tasks and optimized steering vectors, and whether a sparse correction can narrow setting-level spread without bypassing the dictionary.
+Open questions remain: why Gemma~3 drops specifically at layers 13--17, how strongly the curve persists on naturalistic multi-token tasks and on steering that flips answers beyond one task, and whether a sparse correction can narrow setting-level spread without bypassing the dictionary.
 
 \clearpage
 \section*{Limitations}

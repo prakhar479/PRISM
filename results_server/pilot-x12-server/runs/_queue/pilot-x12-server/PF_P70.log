@@ -1,0 +1,29 @@
+
+=== attempt 1 2026-12-16 21:10:09 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch8/P70.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-16 21:10:17,240 INFO PF: 15 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<02:03,  2.33it/s]Loading weights:  17%|█▋        | 48/288 [00:00<00:02, 85.29it/s]Loading weights:  27%|██▋       | 77/288 [00:02<00:05, 36.39it/s]Loading weights:  29%|██▉       | 84/288 [00:04<00:13, 14.84it/s]Loading weights:  32%|███▏      | 91/288 [00:06<00:21,  9.02it/s]Loading weights:  35%|███▌      | 102/288 [00:07<00:21,  8.82it/s]Loading weights:  36%|███▋      | 105/288 [00:09<00:28,  6.46it/s]Loading weights:  39%|███▉      | 113/288 [00:09<00:21,  8.07it/s]Loading weights:  74%|███████▎  | 212/288 [00:09<00:01, 44.16it/s]Loading weights:  85%|████████▌ | 245/288 [00:10<00:00, 58.28it/s]Loading weights:  95%|█████████▌| 275/288 [00:16<00:00, 13.39it/s]Loading weights: 100%|██████████| 288/288 [00:19<00:00, 14.56it/s]
+2026-12-16 21:10:51,781 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-16 21:10:52,022 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-16 21:10:52,252 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-16 21:10:54,293 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-16 21:12:09,386 INFO L12_sb_standard_16k_L12_l054: CE delta 0.3875, recovered(mean) 0.9520, FVU 0.3253, L0 54.3 (52s)
+2026-12-16 21:13:05,218 INFO L12_sb_standard_16k_L12_l0106: CE delta 0.2235, recovered(mean) 0.9723, FVU 0.2801, L0 104.7 (55s)
+2026-12-16 21:14:01,546 INFO L12_sb_topk_16k_L12_l040: CE delta 0.1828, recovered(mean) 0.9773, FVU 0.2741, L0 40.0 (56s)
+2026-12-16 21:14:58,014 INFO L12_sb_topk_16k_L12_l080: CE delta 0.1099, recovered(mean) 0.9864, FVU 0.2299, L0 80.0 (56s)
+2026-12-16 21:15:54,634 INFO L12_sb_batchtopk_16k_L12_l040: CE delta 0.1651, recovered(mean) 0.9795, FVU 0.2701, L0 39.9 (56s)
+2026-12-16 21:16:51,545 INFO L12_sb_batchtopk_16k_L12_l080: CE delta 0.1022, recovered(mean) 0.9873, FVU 0.2267, L0 79.7 (56s)
+2026-12-16 21:17:48,299 INFO L12_sb_jumprelu_16k_L12_l040: CE delta 0.1715, recovered(mean) 0.9787, FVU 0.2765, L0 41.0 (56s)
+2026-12-16 21:18:45,105 INFO L12_sb_jumprelu_16k_L12_l080: CE delta 0.1037, recovered(mean) 0.9871, FVU 0.2280, L0 81.7 (56s)
+2026-12-16 21:19:41,975 INFO L12_sb_gated_16k_L12_l051: CE delta 0.1620, recovered(mean) 0.9799, FVU 0.2665, L0 51.6 (56s)
+2026-12-16 21:20:38,683 INFO L12_sb_gated_16k_L12_l083: CE delta 0.1075, recovered(mean) 0.9867, FVU 0.2331, L0 83.6 (56s)
+2026-12-16 21:21:35,226 INFO L12_sb_matryoshka_16k_L12_l040: CE delta 0.1762, recovered(mean) 0.9782, FVU 0.2936, L0 40.2 (56s)
+2026-12-16 21:22:32,047 INFO L12_sb_matryoshka_16k_L12_l080: CE delta 0.1072, recovered(mean) 0.9867, FVU 0.2502, L0 80.3 (56s)
+2026-12-16 21:23:28,652 INFO L12_sb_p_anneal_16k_L12_l054: CE delta 0.2138, recovered(mean) 0.9735, FVU 0.2904, L0 53.5 (56s)
+2026-12-16 21:24:25,734 INFO L12_sb_p_anneal_16k_L12_l083: CE delta 0.1612, recovered(mean) 0.9800, FVU 0.2638, L0 82.6 (56s)
+2026-12-16 21:25:23,830 INFO L12_16k_l082: CE delta 0.1167, recovered(mean) 0.9855, FVU 0.2447, L0 84.5 (58s)
+2026-12-16 21:25:24,718 INFO PF 35ecc8758f59 -> /home2/raveeshvyas1410/prism-run/runs/PF/35ecc8758f59 (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-18 15:30:38 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch8/P70.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-18 15:30:44,182 INFO PF: 0 dictionaries to do, 15 done
+2026-12-18 15:30:44,638 INFO PF 35ecc8758f59 -> /home2/raveeshvyas1410/prism-run/runs/PF/35ecc8758f59 (complete)

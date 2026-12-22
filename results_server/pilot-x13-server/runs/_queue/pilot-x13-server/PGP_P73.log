@@ -1,0 +1,47 @@
+
+=== attempt 1 2026-12-17 02:05:21 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/perturbation_gain.py --config configs/batch9/P73.yaml
+2026-12-17 02:05:48,112 INFO L6_16k_l019: gamma iso 0.026 0.026 0.031 0.237 | diff 0.836 0.803 0.748 0.728
+2026-12-17 02:06:07,404 INFO L6_16k_l036: gamma iso 0.044 0.045 0.056 0.371 | diff 0.867 0.832 0.781 0.764
+2026-12-17 02:06:25,774 INFO L6_16k_l070: gamma iso 0.081 0.082 0.104 0.527 | diff 0.888 0.856 0.813 0.801
+2026-12-17 02:06:44,323 INFO L6_16k_l0144: gamma iso 0.147 0.150 0.191 0.701 | diff 0.902 0.875 0.848 0.841
+2026-12-17 02:07:04,745 INFO L6_16k_l0301: gamma iso 0.271 0.277 0.339 0.874 | diff 0.937 0.917 0.896 0.883
+2026-12-17 02:07:28,233 INFO L12_16k_l022: gamma iso 0.027 0.028 0.032 0.224 | diff 0.884 0.835 0.731 0.641
+2026-12-17 02:07:49,337 INFO L12_16k_l041: gamma iso 0.048 0.049 0.061 0.390 | diff 0.900 0.857 0.763 0.693
+2026-12-17 02:08:14,007 INFO L12_16k_l082: gamma iso 0.089 0.092 0.119 0.604 | diff 0.917 0.874 0.793 0.739
+2026-12-17 02:08:34,660 INFO L12_16k_l0176: gamma iso 0.187 0.192 0.245 0.823 | diff 0.949 0.910 0.847 0.798
+2026-12-17 02:08:54,942 INFO L12_16k_l0445: gamma iso 0.479 0.489 0.561 0.971 | diff 0.982 0.958 0.920 0.878
+2026-12-17 02:09:15,261 INFO L18_16k_l023: gamma iso 0.024 0.025 0.029 0.257 | diff 0.870 0.829 0.752 0.705
+2026-12-17 02:09:35,830 INFO L18_16k_l040: gamma iso 0.039 0.040 0.048 0.378 | diff 0.873 0.834 0.776 0.744
+2026-12-17 02:09:56,439 INFO L18_16k_l074: gamma iso 0.066 0.068 0.086 0.532 | diff 0.887 0.850 0.807 0.786
+2026-12-17 02:10:17,796 INFO L18_16k_l0138: gamma iso 0.113 0.117 0.152 0.688 | diff 0.887 0.861 0.834 0.821
+2026-12-17 02:10:38,474 INFO L18_16k_l0280: gamma iso 0.212 0.218 0.275 0.854 | diff 0.912 0.892 0.879 0.869
+2026-12-17 02:10:59,281 INFO L24_16k_l020: gamma iso 0.021 0.021 0.025 0.255 | diff 0.801 0.759 0.691 0.660
+2026-12-17 02:11:19,669 INFO L24_16k_l038: gamma iso 0.038 0.039 0.050 0.429 | diff 0.787 0.756 0.720 0.712
+2026-12-17 02:11:40,364 INFO L24_16k_l073: gamma iso 0.074 0.077 0.104 0.660 | diff 0.800 0.772 0.744 0.739
+2026-12-17 02:12:00,156 INFO L24_16k_l0158: gamma iso 0.164 0.171 0.232 0.921 | diff 0.877 0.848 0.815 0.793
+2026-12-17 02:12:20,612 INFO L24_16k_l0457: gamma iso 0.489 0.498 0.572 1.007 | diff 0.947 0.938 0.918 0.885
+2026-12-17 02:12:20,668 INFO perturbation_gain c321ce5251d2 -> /home2/raveeshvyas1410/prism-run/runs/TS/c321ce5251d2 (20 dictionaries)
+
+=== attempt 1 2026-12-18 15:31:34 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/perturbation_gain.py --config configs/batch9/P73.yaml
+2026-12-18 15:31:41,371 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_6/width_16k/average_l0_19/params.npz "HTTP/1.1 302 Found"
+2026-12-18 15:31:41,619 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/perturbation_gain.py", line 123, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/perturbation_gain.py", line 99, in main
+    r_.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/4a45f0f7b598871dc01e is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/generic_resid/4a45f0f7b598871dc01e)
+
+=== attempt 2 2026-12-18 15:31:56 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/perturbation_gain.py --config configs/batch9/P73.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/perturbation_gain.py", line 123, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/perturbation_gain.py", line 99, in main
+    r_.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/4a45f0f7b598871dc01e is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/generic_resid/4a45f0f7b598871dc01e)

@@ -1,0 +1,118 @@
+
+=== attempt 1 2026-12-17 16:07:00 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_prefetch.py --queue queue/pilot-x14b-server.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 866, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/httpx2/_models.py", line 828, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/google/gemma-2-2b/tree/cc012e0a6d0787b4adcc0fa2c4da74402494554d?recursive=true&expand=false'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/run_prefetch.py", line 137, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/run_prefetch.py", line 87, in main
+    names = [f for f in api.list_repo_files(repo_m, revision=rev)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3834, in list_repo_files
+    for f in self.list_repo_tree(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3969, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    hf_raise_for_status(r)
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 882, in hf_raise_for_status
+    raise _format(RevisionNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RevisionNotFoundError: 404 Client Error. (Request ID: Root=1-6b23bb4e-6bb45d05258b30ed28289f5c;d693f0a5-6780-4d14-bf22-23d91126fb39)
+
+Revision Not Found for url: https://huggingface.co/api/models/google/gemma-2-2b/tree/cc012e0a6d0787b4adcc0fa2c4da74402494554d?recursive=true&expand=false.
+Invalid rev id: cc012e0a6d0787b4adcc0fa2c4da74402494554d
+
+=== attempt 2 2026-12-17 16:07:04 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_prefetch.py --queue queue/pilot-x14b-server.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 866, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/httpx2/_models.py", line 828, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '404 Not Found' for url 'https://huggingface.co/api/models/google/gemma-2-2b/tree/cc012e0a6d0787b4adcc0fa2c4da74402494554d?recursive=true&expand=false'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/run_prefetch.py", line 137, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/run_prefetch.py", line 87, in main
+    names = [f for f in api.list_repo_files(repo_m, revision=rev)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3834, in list_repo_files
+    for f in self.list_repo_tree(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 3969, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    hf_raise_for_status(r)
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 882, in hf_raise_for_status
+    raise _format(RevisionNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RevisionNotFoundError: 404 Client Error. (Request ID: Root=1-6b23bb52-2b01a0ea62fae3cb3b5f4c85;d615a0fc-37c2-4e3c-a8c7-37b82e6f1252)
+
+Revision Not Found for url: https://huggingface.co/api/models/google/gemma-2-2b/tree/cc012e0a6d0787b4adcc0fa2c4da74402494554d?recursive=true&expand=false.
+Invalid rev id: cc012e0a6d0787b4adcc0fa2c4da74402494554d
+
+=== attempt 1 2026-12-18 16:20:07 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_prefetch.py --queue queue/pilot-x14b-server.yaml
+ok   google/gemma-2-2b/config.json 0 MB
+ok   google/gemma-2-2b/generation_config.json 0 MB
+ok   google/gemma-2-2b/model-00001-of-00003.safetensors 4,761 MB
+ok   google/gemma-2-2b/model-00002-of-00003.safetensors 4,753 MB
+ok   google/gemma-2-2b/model-00003-of-00003.safetensors 459 MB
+ok   google/gemma-2-2b/model.safetensors.index.json 0 MB
+ok   google/gemma-2-2b/special_tokens_map.json 0 MB
+ok   google/gemma-2-2b/tokenizer.json 17 MB
+ok   google/gemma-2-2b/tokenizer.model 4 MB
+ok   google/gemma-2-2b/tokenizer_config.json 0 MB
+ok   google/gemma-3-4b-pt/config.json 0 MB
+ok   google/gemma-3-4b-pt/generation_config.json 0 MB
+ok   google/gemma-3-4b-pt/model-00001-of-00002.safetensors 4,731 MB
+ok   google/gemma-3-4b-pt/model-00002-of-00002.safetensors 3,470 MB
+ok   google/gemma-3-4b-pt/model.safetensors.index.json 0 MB
+ok   google/gemma-3-4b-pt/special_tokens_map.json 0 MB
+ok   google/gemma-3-4b-pt/tokenizer.json 32 MB
+ok   google/gemma-3-4b-pt/tokenizer.model 4 MB
+ok   google/gemma-3-4b-pt/tokenizer_config.json 1 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_13_width_16k_l0_small/params.safetensors 320 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_13_width_16k_l0_small/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_13_width_16k_l0_big/params.safetensors 320 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_13_width_16k_l0_big/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_17_width_16k_l0_small/params.safetensors 320 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_17_width_16k_l0_small/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_17_width_16k_l0_big/params.safetensors 320 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_17_width_16k_l0_big/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_22_width_16k_l0_small/params.safetensors 320 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_22_width_16k_l0_small/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_22_width_16k_l0_big/params.safetensors 320 MB
+ok   google/gemma-scope-2-4b-pt/resid_post_all/layer_22_width_16k_l0_big/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_9_width_262k_l0_medium/params.safetensors 5,122 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_9_width_262k_l0_medium/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_9_width_262k_l0_medium_seed_1/params.safetensors 5,122 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_9_width_262k_l0_medium_seed_1/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_17_width_262k_l0_medium/params.safetensors 5,122 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_17_width_262k_l0_medium/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_17_width_262k_l0_medium_seed_1/params.safetensors 5,122 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_17_width_262k_l0_medium_seed_1/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_22_width_262k_l0_medium/params.safetensors 5,122 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_22_width_262k_l0_medium/config.json 0 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_22_width_262k_l0_medium_seed_1/params.safetensors 5,122 MB
+ok   google/gemma-scope-2-4b-pt/resid_post/layer_22_width_262k_l0_medium_seed_1/config.json 0 MB
+43 files, 49.69 GB, 0 errors -> /home2/raveeshvyas1410/prism-run/preflight/prefetch_pilot-x14b-server.json

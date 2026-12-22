@@ -1,0 +1,83 @@
+
+=== attempt 1 2026-12-21 23:33:17 slots=['0']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch10/P89.yaml --profile server --stage 3 --worker P89_s3-0
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:51,  2.57it/s]Loading weights:  40%|███▉      | 114/288 [00:02<00:03, 56.33it/s]Loading weights:  43%|████▎     | 124/288 [00:02<00:03, 52.92it/s]Loading weights:  44%|████▍     | 128/288 [00:02<00:03, 51.79it/s]Loading weights:  48%|████▊     | 137/288 [00:02<00:03, 42.19it/s]Loading weights:  51%|█████     | 146/288 [00:03<00:03, 44.47it/s]Loading weights:  74%|███████▍  | 214/288 [00:03<00:00, 116.97it/s]Loading weights: 100%|██████████| 288/288 [00:03<00:00, 87.35it/s] 
+2026-12-21 23:44:42,256 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-21 23:44:42,522 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 23:44:42,773 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 23:44:44,208 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-21 23:46:37,972 INFO add_chain_L12_16k_l082 unit 3/9 (8 conditions, 97.0s)
+2026-12-21 23:46:37,977 INFO trained steering direction: add_chain L12 on 300 train pairs
+2026-12-21 23:52:45,250 INFO add_chain_L12_16k_l082 unit 8/9 (8 conditions, 367.3s)
+2026-12-21 23:52:45,251 INFO cell add_chain_L12_16k_l082 done: process RSS 5.8 GiB, 1 bundles held
+2026-12-21 23:54:27,596 INFO add_chain_L12_16k_l082__lin unit 3/9 (8 conditions, 99.7s)
+2026-12-21 23:56:07,421 INFO add_chain_L12_16k_l082__lin unit 7/9 (8 conditions, 99.8s)
+2026-12-21 23:56:07,422 INFO cell add_chain_L12_16k_l082__lin done: process RSS 6.1 GiB, 1 bundles held
+2026-12-21 23:57:49,206 INFO add_chain_L12_16k_l082__isot unit 2/9 (8 conditions, 99.3s)
+2026-12-21 23:59:28,604 INFO add_chain_L12_16k_l082__isot unit 6/9 (8 conditions, 99.4s)
+2026-12-21 23:59:28,606 INFO cell add_chain_L12_16k_l082__isot done: process RSS 6.2 GiB, 1 bundles held
+2026-12-21 23:59:32,270 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L12 on 300 train pairs
+2026-12-22 00:02:28,300 INFO DAS v2 k=8 kl epoch 1/10: loss 2.1861
+2026-12-22 00:03:24,729 INFO DAS v2 k=8 kl epoch 2/10: loss 1.1440
+2026-12-22 00:04:21,185 INFO DAS v2 k=8 kl epoch 3/10: loss 1.2783
+2026-12-22 00:05:17,642 INFO DAS v2 k=8 kl epoch 4/10: loss 1.1921
+2026-12-22 00:06:14,086 INFO DAS v2 k=8 kl epoch 5/10: loss 1.3209
+2026-12-22 00:07:10,470 INFO DAS v2 k=8 kl epoch 6/10: loss 1.2337
+2026-12-22 00:08:06,854 INFO DAS v2 k=8 kl epoch 7/10: loss 1.3462
+2026-12-22 00:09:03,265 INFO DAS v2 k=8 kl epoch 8/10: loss 1.2332
+2026-12-22 00:09:59,711 INFO DAS v2 k=8 kl epoch 9/10: loss 1.1014
+2026-12-22 00:10:56,176 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0743
+2026-12-22 00:14:03,015 INFO people_cities_L12_16k_l082__fit-pc_en__eval-pc_en unit 4/9 (8 conditions, 123.3s)
+2026-12-22 00:14:03,020 INFO trained steering direction: people_cities L12 on 300 train pairs
+2026-12-22 00:21:34,111 INFO people_cities_L12_16k_l082__fit-pc_en__eval-pc_en unit 8/9 (8 conditions, 451.1s)
+2026-12-22 00:21:34,112 INFO cell people_cities_L12_16k_l082__fit-pc_en__eval-pc_en done: process RSS 6.5 GiB, 1 bundles held
+2026-12-22 00:23:40,925 INFO people_cities_L12_16k_l082__lin__fit-pc_en__eval-pc_en unit 3/9 (8 conditions, 123.6s)
+2026-12-22 00:25:44,448 INFO people_cities_L12_16k_l082__lin__fit-pc_en__eval-pc_en unit 7/9 (8 conditions, 123.5s)
+2026-12-22 00:25:44,450 INFO cell people_cities_L12_16k_l082__lin__fit-pc_en__eval-pc_en done: process RSS 6.7 GiB, 1 bundles held
+2026-12-22 00:27:51,741 INFO people_cities_L12_16k_l082__isot__fit-pc_en__eval-pc_en unit 1/9 (8 conditions, 123.1s)
+2026-12-22 00:29:55,927 INFO people_cities_L12_16k_l082__isot__fit-pc_en__eval-pc_en unit 5/9 (8 conditions, 124.2s)
+2026-12-22 00:30:37,384 INFO people_cities_L12_16k_l082__isot__fit-pc_en__eval-pc_en unit 9/9 (2 conditions, 41.5s)
+2026-12-22 00:30:37,384 INFO cell people_cities_L12_16k_l082__isot__fit-pc_en__eval-pc_en done: process RSS 6.7 GiB, 1 bundles held
+2026-12-22 00:56:01,220 INFO entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/9 (8 conditions, 525.8s)
+2026-12-22 01:12:28,785 INFO entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/9 (8 conditions, 987.6s)
+2026-12-22 01:12:28,786 INFO cell entity_track_L12_16k_l082__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.9 GiB, 1 bundles held
+2026-12-22 01:21:24,810 INFO entity_track_L12_16k_l082__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/9 (8 conditions, 528.9s)
+2026-12-22 01:30:13,884 INFO entity_track_L12_16k_l082__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/9 (8 conditions, 529.1s)
+2026-12-22 01:30:13,886 INFO cell entity_track_L12_16k_l082__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.0 GiB, 1 bundles held
+2026-12-22 01:39:10,568 INFO entity_track_L12_16k_l082__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/9 (8 conditions, 528.6s)
+2026-12-22 01:48:01,036 INFO entity_track_L12_16k_l082__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/9 (8 conditions, 530.5s)
+2026-12-22 01:50:57,655 INFO entity_track_L12_16k_l082__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 9/9 (2 conditions, 176.6s)
+2026-12-22 01:50:57,656 INFO cell entity_track_L12_16k_l082__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.7 GiB, 1 bundles held
+2026-12-22 01:57:48,739 INFO add_chain_L18_16k_l074 unit 1/9 (8 conditions, 61.4s)
+2026-12-22 01:57:48,744 INFO trained steering direction: add_chain L18 on 300 train pairs
+2026-12-22 02:01:55,078 INFO add_chain_L18_16k_l074 unit 6/9 (8 conditions, 246.3s)
+2026-12-22 02:01:55,080 INFO cell add_chain_L18_16k_l074 done: process RSS 6.6 GiB, 1 bundles held
+2026-12-22 02:03:01,481 INFO add_chain_L18_16k_l074__lin unit 2/9 (8 conditions, 63.8s)
+2026-12-22 02:04:05,347 INFO add_chain_L18_16k_l074__lin unit 6/9 (8 conditions, 63.9s)
+2026-12-22 02:04:33,838 INFO add_chain_L18_16k_l074__lin unit 9/9 (2 conditions, 28.5s)
+2026-12-22 02:04:33,838 INFO cell add_chain_L18_16k_l074__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-22 02:05:40,879 INFO add_chain_L18_16k_l074__isot unit 4/9 (8 conditions, 64.5s)
+2026-12-22 02:06:45,395 INFO add_chain_L18_16k_l074__isot unit 8/9 (8 conditions, 64.5s)
+2026-12-22 02:06:45,396 INFO cell add_chain_L18_16k_l074__isot done: process RSS 6.4 GiB, 1 bundles held
+2026-12-22 02:15:30,270 INFO people_cities_L18_16k_l074__fit-pc_en__eval-pc_en unit 3/9 (8 conditions, 77.3s)
+2026-12-22 02:15:30,274 INFO trained steering direction: people_cities L18 on 300 train pairs
+2026-12-22 02:20:31,685 INFO people_cities_L18_16k_l074__fit-pc_en__eval-pc_en unit 6/9 (8 conditions, 301.4s)
+2026-12-22 02:20:31,686 INFO cell people_cities_L18_16k_l074__fit-pc_en__eval-pc_en done: process RSS 6.6 GiB, 1 bundles held
+2026-12-22 02:21:54,182 INFO people_cities_L18_16k_l074__lin__fit-pc_en__eval-pc_en unit 2/9 (8 conditions, 79.2s)
+2026-12-22 02:23:13,448 INFO people_cities_L18_16k_l074__lin__fit-pc_en__eval-pc_en unit 6/9 (8 conditions, 79.3s)
+2026-12-22 02:23:13,450 INFO cell people_cities_L18_16k_l074__lin__fit-pc_en__eval-pc_en done: process RSS 6.6 GiB, 1 bundles held
+2026-12-22 02:24:36,966 INFO people_cities_L18_16k_l074__isot__fit-pc_en__eval-pc_en unit 1/9 (8 conditions, 79.0s)
+2026-12-22 02:25:57,216 INFO people_cities_L18_16k_l074__isot__fit-pc_en__eval-pc_en unit 5/9 (8 conditions, 80.2s)
+2026-12-22 02:26:32,419 INFO people_cities_L18_16k_l074__isot__fit-pc_en__eval-pc_en unit 9/9 (2 conditions, 35.2s)
+2026-12-22 02:26:32,419 INFO cell people_cities_L18_16k_l074__isot__fit-pc_en__eval-pc_en done: process RSS 6.5 GiB, 1 bundles held
+2026-12-22 02:42:27,147 INFO entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/9 (8 conditions, 339.1s)
+2026-12-22 02:53:08,728 INFO entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/9 (8 conditions, 641.6s)
+2026-12-22 02:53:08,729 INFO cell entity_track_L18_16k_l074__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.7 GiB, 1 bundles held
+2026-12-22 02:58:57,105 INFO entity_track_L18_16k_l074__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 2/9 (8 conditions, 340.6s)
+2026-12-22 03:04:38,074 INFO entity_track_L18_16k_l074__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/9 (8 conditions, 341.0s)
+2026-12-22 03:04:38,076 INFO cell entity_track_L18_16k_l074__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.7 GiB, 1 bundles held
+2026-12-22 03:10:26,930 INFO entity_track_L18_16k_l074__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 1/9 (8 conditions, 340.4s)
+2026-12-22 03:16:09,075 INFO entity_track_L18_16k_l074__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/9 (8 conditions, 342.1s)
+2026-12-22 03:18:38,968 INFO entity_track_L18_16k_l074__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 9/9 (2 conditions, 149.9s)
+2026-12-22 03:18:38,968 INFO cell entity_track_L18_16k_l074__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.4 GiB, 1 bundles held
+2026-12-22 03:18:39,087 INFO P89 -> /home2/raveeshvyas1410/prism-run/runs/P89/9d360f1e59bd (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer

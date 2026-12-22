@@ -1,0 +1,56 @@
+
+=== attempt 1 2026-12-17 14:33:06 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch9/P76.yaml
+2026-12-17 14:33:16,304 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-17 14:33:46,955 INFO people_cities L9 L9_gs2_1b_all_L9_16k_small: gamma whole 0.643 (random 8-d 0.654)
+2026-12-17 14:33:58,766 INFO entity_track L9 L9_gs2_1b_all_L9_16k_small: gamma whole 0.988 (random 8-d 0.989)
+2026-12-17 14:34:01,880 INFO ioi_control L9 L9_gs2_1b_all_L9_16k_small: gamma whole 0.666 (random 8-d 0.676)
+2026-12-17 14:34:28,706 INFO people_cities L11 L11_gs2_1b_all_L11_16k_small: gamma whole 0.448 (random 8-d 0.443)
+2026-12-17 14:34:41,051 INFO entity_track L11 L11_gs2_1b_all_L11_16k_small: gamma whole 0.994 (random 8-d 0.992)
+2026-12-17 14:34:44,057 INFO ioi_control L11 L11_gs2_1b_all_L11_16k_small: gamma whole 0.564 (random 8-d 0.531)
+2026-12-17 14:34:56,452 INFO people_cities L13 L13_gs2_1b_all_L13_16k_small: gamma whole 0.435 (random 8-d 0.429)
+2026-12-17 14:35:09,323 INFO entity_track L13 L13_gs2_1b_all_L13_16k_small: gamma whole 0.989 (random 8-d 0.987)
+2026-12-17 14:35:12,316 INFO ioi_control L13 L13_gs2_1b_all_L13_16k_small: gamma whole 0.405 (random 8-d 0.419)
+2026-12-17 14:35:20,122 INFO people_cities L15 L15_gs2_1b_all_L15_16k_small: gamma whole 0.378 (random 8-d 0.386)
+2026-12-17 14:35:29,723 INFO entity_track L15 L15_gs2_1b_all_L15_16k_small: gamma whole 0.999 (random 8-d 0.997)
+2026-12-17 14:35:32,151 INFO ioi_control L15 L15_gs2_1b_all_L15_16k_small: gamma whole 0.596 (random 8-d 0.592)
+2026-12-17 14:35:38,311 INFO people_cities L17 L17_gs2_1b_all_L17_16k_small: gamma whole 0.552 (random 8-d 0.555)
+2026-12-17 14:35:48,185 INFO entity_track L17 L17_gs2_1b_all_L17_16k_small: gamma whole 0.985 (random 8-d 0.980)
+2026-12-17 14:35:50,859 INFO ioi_control L17 L17_gs2_1b_all_L17_16k_small: gamma whole 0.595 (random 8-d 0.588)
+2026-12-17 14:35:58,223 INFO people_cities L22 L22_gs2_1b_all_L22_16k_small: gamma whole 0.543 (random 8-d 0.537)
+2026-12-17 14:36:06,649 INFO entity_track L22 L22_gs2_1b_all_L22_16k_small: gamma whole 0.935 (random 8-d 0.913)
+2026-12-17 14:36:09,378 INFO ioi_control L22 L22_gs2_1b_all_L22_16k_small: gamma whole 0.604 (random 8-d 0.595)
+2026-12-17 14:36:09,398 INFO PG 74fc8488a498 -> /home2/raveeshvyas1410/prism-run/runs/PG/74fc8488a498 (54 rows)
+
+=== attempt 1 2026-12-18 15:32:19 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch9/P76.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 271, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 210, in main
+    _, fl = R.flags(cell.task)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 621, in flags
+    cl = S.load_clean(ent, len(rows))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/model/stages.py", line 192, in load_clean
+    entry.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache clean_out/0de9035a8711f0450b86 is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/clean_out/0de9035a8711f0450b86)
+
+=== attempt 2 2026-12-18 15:32:27 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch9/P76.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 271, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 210, in main
+    _, fl = R.flags(cell.task)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 621, in flags
+    cl = S.load_clean(ent, len(rows))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/model/stages.py", line 192, in load_clean
+    entry.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache clean_out/0de9035a8711f0450b86 is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/clean_out/0de9035a8711f0450b86)

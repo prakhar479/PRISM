@@ -1,0 +1,47 @@
+{
+ "name": "topkscr_s0_k40_L12_16k",
+ "mode": "topk_scratch",
+ "layer": 12,
+ "width": "16k",
+ "kind": "topk",
+ "k": 40,
+ "seed": 0,
+ "lr": 0.0004,
+ "batch": 4096,
+ "epochs": 15.0,
+ "fit_set": {
+  "file": "generic/pile10k_6000x128_skip100.json",
+  "hash": "20d36fb4d910e102"
+ },
+ "eval_set": {
+  "file": "generic/pile10k_100x128.json",
+  "hash": "755b5b80a4fbf7d1"
+ },
+ "eval_after": {
+  "ce_clean": 2.3738727153995174,
+  "ce_splice": 2.63766027683165,
+  "ce_delta": 0.2637875614321329
+ },
+ "fvu_train_tail": 0.26787934497022176,
+ "steps": 2725,
+ "wall_s": 505.0,
+ "git": {
+  "commit": "1537fc6b3c22bfc0e0eac196cf5037e5afd1ae19",
+  "branch": "batch7-controls",
+  "tags": [],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "model": {
+  "name": "gemma-2-2b",
+  "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "tiny": false,
+ "created": "2026-12-19T01:10:47+0530",
+ "params_sha256": "3695b9da0f803e9b7d3f938723ba818bed7db10dc32acc5e95dc37db6995198b"
+}

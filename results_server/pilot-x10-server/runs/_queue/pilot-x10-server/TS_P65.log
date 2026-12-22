@@ -1,0 +1,30 @@
+
+=== attempt 1 2026-12-14 20:22:42 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P65.yaml
+2026-12-14 20:28:47,073 INFO L12_16k_l082: l0 84.8 sub_pos 875.2 sub_ratio 10.32 near_frac 0.18 sub_energy 0.28
+2026-12-14 20:34:44,175 INFO L18_16k_l074: l0 75.3 sub_pos 497.0 sub_ratio 6.60 near_frac 0.20 sub_energy 0.13
+2026-12-14 20:34:44,195 INFO TS 9ef160ad4953 -> /home2/raveeshvyas1410/prism-run/runs/TS/9ef160ad4953 (2 dictionaries)
+
+=== attempt 1 2026-12-18 15:27:17 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P65.yaml
+2026-12-18 15:27:24,534 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-18 15:27:24,886 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_12/width_16k/average_l0_82/params.npz "HTTP/1.1 302 Found"
+2026-12-18 15:27:25,150 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 134, in main
+    r_.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/1a14b5e1cd86ac32a2e0 is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/generic_resid/1a14b5e1cd86ac32a2e0)
+
+=== attempt 2 2026-12-18 15:27:43 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P65.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 134, in main
+    r_.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/1a14b5e1cd86ac32a2e0 is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/generic_resid/1a14b5e1cd86ac32a2e0)

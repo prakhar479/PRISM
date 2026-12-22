@@ -1,0 +1,28 @@
+
+=== attempt 1 2026-12-19 02:31:18 slots=['2']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch10/P83.yaml --profile server --stage 1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 1287, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 1229, in main
+    R = Runner(cfg, prof, a)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 154, in __init__
+    raise ValueError(f"{rel} contains fresh-family rows: cell {task} L{c.layer} must set "
+ValueError: prompt_sets/natural_country_capital_g3.jsonl.gz contains fresh-family rows: cell country_capital L9 must set fit_families and eval_families
+
+=== attempt 2 2026-12-19 02:31:22 slots=['2']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch10/P83.yaml --profile server --stage 1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 1287, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 1229, in main
+    R = Runner(cfg, prof, a)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 154, in __init__
+    raise ValueError(f"{rel} contains fresh-family rows: cell {task} L{c.layer} must set "
+ValueError: prompt_sets/natural_country_capital_g3.jsonl.gz contains fresh-family rows: cell country_capital L9 must set fit_families and eval_families

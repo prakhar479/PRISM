@@ -1,0 +1,49 @@
+
+=== attempt 1 2026-12-17 15:03:53 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch9/P77.yaml
+2026-12-17 15:04:06,237 INFO add_chain L6 L6_16k_l070: gamma whole 0.790 (random 8-d 0.785)
+2026-12-17 15:04:14,662 INFO people_cities L6 L6_16k_l070: gamma whole 0.771 (random 8-d 0.761)
+2026-12-17 15:04:32,243 INFO entity_track L6 L6_16k_l070: gamma whole 0.742 (random 8-d 0.744)
+2026-12-17 15:04:43,672 INFO add_chain L12 L12_16k_l082: gamma whole 0.625 (random 8-d 0.631)
+2026-12-17 15:05:00,767 INFO people_cities L12 L12_16k_l082: gamma whole 0.615 (random 8-d 0.599)
+2026-12-17 15:05:24,075 INFO entity_track L12 L12_16k_l082: gamma whole 0.599 (random 8-d 0.599)
+2026-12-17 15:05:33,781 INFO add_chain L18 L18_16k_l074: gamma whole 0.601 (random 8-d 0.604)
+2026-12-17 15:05:43,483 INFO people_cities L18 L18_16k_l074: gamma whole 0.667 (random 8-d 0.669)
+2026-12-17 15:06:04,124 INFO entity_track L18 L18_16k_l074: gamma whole 0.702 (random 8-d 0.713)
+2026-12-17 15:06:13,139 INFO add_chain L24 L24_16k_l073: gamma whole 0.662 (random 8-d 0.669)
+2026-12-17 15:06:23,317 INFO people_cities L24 L24_16k_l073: gamma whole 0.515 (random 8-d 0.507)
+2026-12-17 15:06:43,531 INFO entity_track L24 L24_16k_l073: gamma whole 0.655 (random 8-d 0.642)
+2026-12-17 15:06:43,550 INFO PG aeebd67ffb9c -> /home2/raveeshvyas1410/prism-run/runs/PG/aeebd67ffb9c (36 rows)
+
+=== attempt 1 2026-12-18 15:32:21 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch9/P77.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 271, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 210, in main
+    _, fl = R.flags(cell.task)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 621, in flags
+    cl = S.load_clean(ent, len(rows))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/model/stages.py", line 192, in load_clean
+    entry.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache clean_out/cd2eef7c615217f3e7d8 is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/clean_out/cd2eef7c615217f3e7d8)
+
+=== attempt 2 2026-12-18 15:32:29 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/gain_probe.py --config configs/batch9/P77.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 271, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/gain_probe.py", line 210, in main
+    _, fl = R.flags(cell.task)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 621, in flags
+    cl = S.load_clean(ent, len(rows))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/model/stages.py", line 192, in load_clean
+    entry.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache clean_out/cd2eef7c615217f3e7d8 is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/clean_out/cd2eef7c615217f3e7d8)

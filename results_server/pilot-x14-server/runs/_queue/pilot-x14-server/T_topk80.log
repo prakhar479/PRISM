@@ -1,0 +1,110 @@
+
+=== attempt 1 2026-12-17 16:24:25 slots=['3']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 80 --seeds 0,1,2 --prefix topkscr
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<02:04,  2.31it/s]Loading weights:  44%|████▍     | 126/288 [00:00<00:00, 298.69it/s]Loading weights:  66%|██████▌   | 189/288 [00:00<00:00, 281.20it/s]Loading weights:  82%|████████▏ | 235/288 [00:01<00:00, 252.06it/s]Loading weights:  95%|█████████▌| 275/288 [00:01<00:00, 279.93it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 247.45it/s]
+2026-12-17 16:24:35,585 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-17 16:24:35,847 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-17 16:24:36,104 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-17 16:24:37,675 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-17 16:29:20,783 INFO cached 744000 activations ((744000, 2304))
+/home2/raveeshvyas1410/prism-run/scripts/train_topk_seeds.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tail.append(float(mse))
+2026-12-17 16:29:22,568 INFO topk k=80 seed=0 step 1/2725 fvu 0.7989 (0s)
+2026-12-17 16:30:00,658 INFO topk k=80 seed=0 step 201/2725 fvu 0.3839 (38s)
+2026-12-17 16:30:38,505 INFO topk k=80 seed=0 step 401/2725 fvu 0.3274 (76s)
+2026-12-17 16:31:16,460 INFO topk k=80 seed=0 step 601/2725 fvu 0.2940 (114s)
+2026-12-17 16:31:54,442 INFO topk k=80 seed=0 step 801/2725 fvu 0.2786 (152s)
+2026-12-17 16:32:32,171 INFO topk k=80 seed=0 step 1001/2725 fvu 0.2705 (190s)
+2026-12-17 16:33:10,213 INFO topk k=80 seed=0 step 1201/2725 fvu 0.2577 (228s)
+2026-12-17 16:33:48,158 INFO topk k=80 seed=0 step 1401/2725 fvu 0.2547 (266s)
+2026-12-17 16:34:25,863 INFO topk k=80 seed=0 step 1601/2725 fvu 0.2513 (304s)
+2026-12-17 16:35:03,505 INFO topk k=80 seed=0 step 1801/2725 fvu 0.2481 (341s)
+2026-12-17 16:35:41,448 INFO topk k=80 seed=0 step 2001/2725 fvu 0.2386 (379s)
+2026-12-17 16:36:19,304 INFO topk k=80 seed=0 step 2201/2725 fvu 0.2358 (417s)
+2026-12-17 16:36:57,032 INFO topk k=80 seed=0 step 2401/2725 fvu 0.2337 (455s)
+2026-12-17 16:37:34,536 INFO topk k=80 seed=0 step 2601/2725 fvu 0.2349 (492s)
+2026-12-17 16:37:57,950 INFO topk k=80 seed=0 step 2725/2725 fvu 0.2336 (516s)
+2026-12-17 16:38:20,564 INFO topkscr_s0_k80_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.5490313286509942, 'ce_delta': 0.17515861325147675}
+2026-12-17 16:38:22,084 INFO topkscr_s0_k80_L12_16k -> /ssd_scratch/raveeshvyas1410/prism/cache/trained_dicts/topkscr_s0_k80_L12_16k
+2026-12-17 16:38:23,684 INFO topk k=80 seed=1 step 1/2725 fvu 0.7958 (0s)
+2026-12-17 16:39:01,239 INFO topk k=80 seed=1 step 201/2725 fvu 0.3876 (38s)
+2026-12-17 16:39:38,919 INFO topk k=80 seed=1 step 401/2725 fvu 0.3266 (75s)
+2026-12-17 16:40:16,345 INFO topk k=80 seed=1 step 601/2725 fvu 0.3002 (113s)
+2026-12-17 16:40:54,175 INFO topk k=80 seed=1 step 801/2725 fvu 0.2789 (151s)
+2026-12-17 16:41:31,825 INFO topk k=80 seed=1 step 1001/2725 fvu 0.2681 (188s)
+2026-12-17 16:42:09,337 INFO topk k=80 seed=1 step 1201/2725 fvu 0.2606 (226s)
+2026-12-17 16:42:47,084 INFO topk k=80 seed=1 step 1401/2725 fvu 0.2544 (264s)
+2026-12-17 16:43:24,764 INFO topk k=80 seed=1 step 1601/2725 fvu 0.2498 (301s)
+2026-12-17 16:44:02,255 INFO topk k=80 seed=1 step 1801/2725 fvu 0.2477 (339s)
+2026-12-17 16:44:40,073 INFO topk k=80 seed=1 step 2001/2725 fvu 0.2369 (377s)
+2026-12-17 16:45:17,786 INFO topk k=80 seed=1 step 2201/2725 fvu 0.2356 (414s)
+2026-12-17 16:45:55,674 INFO topk k=80 seed=1 step 2401/2725 fvu 0.2354 (452s)
+2026-12-17 16:46:33,402 INFO topk k=80 seed=1 step 2601/2725 fvu 0.2360 (490s)
+2026-12-17 16:46:56,704 INFO topk k=80 seed=1 step 2725/2725 fvu 0.2334 (513s)
+2026-12-17 16:47:19,313 INFO topkscr_s1_k80_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.5426767910592925, 'ce_delta': 0.16880407565977515}
+2026-12-17 16:47:20,836 INFO topkscr_s1_k80_L12_16k -> /ssd_scratch/raveeshvyas1410/prism/cache/trained_dicts/topkscr_s1_k80_L12_16k
+2026-12-17 16:47:22,524 INFO topk k=80 seed=2 step 1/2725 fvu 0.7951 (0s)
+2026-12-17 16:47:59,904 INFO topk k=80 seed=2 step 201/2725 fvu 0.3850 (38s)
+
+=== attempt 1 2026-12-19 00:55:10 slots=['3']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 80 --seeds 0,1,2 --prefix topkscr
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [01:48<8:36:40, 108.02s/it]Loading weights:  89%|████████▉ | 256/288 [01:51<00:09,  3.23it/s] Loading weights:  92%|█████████▏| 264/288 [01:51<00:07,  3.36it/s]Loading weights:  93%|█████████▎| 269/288 [01:55<00:05,  3.17it/s]Loading weights:  97%|█████████▋| 278/288 [01:56<00:02,  3.36it/s]Loading weights:  97%|█████████▋| 280/288 [01:57<00:02,  3.39it/s]Loading weights: 100%|██████████| 288/288 [01:57<00:00,  2.46it/s]
+2026-12-19 00:57:17,313 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-19 00:57:17,571 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-19 00:57:17,813 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-19 00:57:19,409 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-19 01:02:11,120 INFO cached 744000 activations ((744000, 2304))
+/home2/raveeshvyas1410/prism-run/scripts/train_topk_seeds.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tail.append(float(mse))
+2026-12-19 01:02:12,731 INFO topk k=80 seed=0 step 1/2725 fvu 0.7989 (0s)
+2026-12-19 01:02:51,152 INFO topk k=80 seed=0 step 201/2725 fvu 0.3839 (39s)
+2026-12-19 01:03:30,744 INFO topk k=80 seed=0 step 401/2725 fvu 0.3274 (78s)
+2026-12-19 01:04:10,375 INFO topk k=80 seed=0 step 601/2725 fvu 0.2940 (118s)
+2026-12-19 01:04:50,434 INFO topk k=80 seed=0 step 801/2725 fvu 0.2786 (158s)
+2026-12-19 01:05:30,433 INFO topk k=80 seed=0 step 1001/2725 fvu 0.2705 (198s)
+2026-12-19 01:06:10,136 INFO topk k=80 seed=0 step 1201/2725 fvu 0.2577 (238s)
+2026-12-19 01:06:50,091 INFO topk k=80 seed=0 step 1401/2725 fvu 0.2547 (278s)
+2026-12-19 01:07:29,992 INFO topk k=80 seed=0 step 1601/2725 fvu 0.2513 (318s)
+2026-12-19 01:08:09,811 INFO topk k=80 seed=0 step 1801/2725 fvu 0.2481 (357s)
+2026-12-19 01:08:49,804 INFO topk k=80 seed=0 step 2001/2725 fvu 0.2386 (397s)
+2026-12-19 01:09:29,815 INFO topk k=80 seed=0 step 2201/2725 fvu 0.2358 (437s)
+2026-12-19 01:10:09,789 INFO topk k=80 seed=0 step 2401/2725 fvu 0.2337 (477s)
+2026-12-19 01:10:49,824 INFO topk k=80 seed=0 step 2601/2725 fvu 0.2349 (517s)
+2026-12-19 01:11:14,550 INFO topk k=80 seed=0 step 2725/2725 fvu 0.2336 (542s)
+2026-12-19 01:11:40,397 INFO topkscr_s0_k80_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.5490313286509942, 'ce_delta': 0.17515861325147675}
+2026-12-19 01:11:41,853 INFO topkscr_s0_k80_L12_16k -> /ssd_scratch/raveeshvyas1410/prism/cache/trained_dicts/topkscr_s0_k80_L12_16k
+2026-12-19 01:11:43,438 INFO topk k=80 seed=1 step 1/2725 fvu 0.7958 (0s)
+2026-12-19 01:12:21,911 INFO topk k=80 seed=1 step 201/2725 fvu 0.3876 (39s)
+2026-12-19 01:13:01,513 INFO topk k=80 seed=1 step 401/2725 fvu 0.3266 (78s)
+2026-12-19 01:13:41,509 INFO topk k=80 seed=1 step 601/2725 fvu 0.3002 (118s)
+2026-12-19 01:14:21,297 INFO topk k=80 seed=1 step 801/2725 fvu 0.2789 (158s)
+2026-12-19 01:15:01,181 INFO topk k=80 seed=1 step 1001/2725 fvu 0.2681 (198s)
+2026-12-19 01:15:40,959 INFO topk k=80 seed=1 step 1201/2725 fvu 0.2606 (238s)
+2026-12-19 01:16:20,842 INFO topk k=80 seed=1 step 1401/2725 fvu 0.2544 (278s)
+2026-12-19 01:17:00,573 INFO topk k=80 seed=1 step 1601/2725 fvu 0.2498 (317s)
+2026-12-19 01:17:40,089 INFO topk k=80 seed=1 step 1801/2725 fvu 0.2477 (357s)
+2026-12-19 01:18:19,888 INFO topk k=80 seed=1 step 2001/2725 fvu 0.2369 (397s)
+2026-12-19 01:18:59,689 INFO topk k=80 seed=1 step 2201/2725 fvu 0.2356 (436s)
+2026-12-19 01:19:39,315 INFO topk k=80 seed=1 step 2401/2725 fvu 0.2354 (476s)
+2026-12-19 01:20:19,111 INFO topk k=80 seed=1 step 2601/2725 fvu 0.2360 (516s)
+2026-12-19 01:20:43,874 INFO topk k=80 seed=1 step 2725/2725 fvu 0.2334 (541s)
+2026-12-19 01:21:09,694 INFO topkscr_s1_k80_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.5426767910592925, 'ce_delta': 0.16880407565977515}
+2026-12-19 01:21:11,164 INFO topkscr_s1_k80_L12_16k -> /ssd_scratch/raveeshvyas1410/prism/cache/trained_dicts/topkscr_s1_k80_L12_16k
+2026-12-19 01:21:12,753 INFO topk k=80 seed=2 step 1/2725 fvu 0.7951 (0s)
+2026-12-19 01:21:51,566 INFO topk k=80 seed=2 step 201/2725 fvu 0.3850 (39s)
+2026-12-19 01:22:31,367 INFO topk k=80 seed=2 step 401/2725 fvu 0.3240 (79s)
+2026-12-19 01:23:11,091 INFO topk k=80 seed=2 step 601/2725 fvu 0.2940 (119s)
+2026-12-19 01:23:50,842 INFO topk k=80 seed=2 step 801/2725 fvu 0.2831 (158s)
+2026-12-19 01:24:30,706 INFO topk k=80 seed=2 step 1001/2725 fvu 0.2666 (198s)
+2026-12-19 01:25:10,791 INFO topk k=80 seed=2 step 1201/2725 fvu 0.2585 (238s)
+2026-12-19 01:25:50,733 INFO topk k=80 seed=2 step 1401/2725 fvu 0.2530 (278s)
+2026-12-19 01:26:30,741 INFO topk k=80 seed=2 step 1601/2725 fvu 0.2519 (318s)
+2026-12-19 01:27:10,648 INFO topk k=80 seed=2 step 1801/2725 fvu 0.2502 (358s)
+2026-12-19 01:27:50,444 INFO topk k=80 seed=2 step 2001/2725 fvu 0.2388 (398s)
+2026-12-19 01:28:30,034 INFO topk k=80 seed=2 step 2201/2725 fvu 0.2374 (437s)
+2026-12-19 01:29:10,427 INFO topk k=80 seed=2 step 2401/2725 fvu 0.2387 (478s)
+2026-12-19 01:29:50,887 INFO topk k=80 seed=2 step 2601/2725 fvu 0.2367 (518s)
+2026-12-19 01:30:15,925 INFO topk k=80 seed=2 step 2725/2725 fvu 0.2348 (543s)
+2026-12-19 01:30:41,682 INFO topkscr_s2_k80_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.54605575933689, 'ce_delta': 0.17218304393737296}
+2026-12-19 01:30:43,212 INFO topkscr_s2_k80_L12_16k -> /ssd_scratch/raveeshvyas1410/prism/cache/trained_dicts/topkscr_s2_k80_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer

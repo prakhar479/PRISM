@@ -1,0 +1,42 @@
+
+=== attempt 1 2026-12-17 11:19:04 slots=['3']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch9/P72.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-17 11:19:10,912 INFO PF: 28 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [01:21<6:28:24, 81.20s/it]Loading weights:  66%|██████▌   | 190/288 [01:23<00:30,  3.23it/s]Loading weights:  70%|██████▉   | 201/288 [01:25<00:26,  3.29it/s]Loading weights:  72%|███████▏  | 206/288 [01:27<00:25,  3.21it/s]Loading weights:  74%|███████▍  | 213/288 [01:28<00:21,  3.50it/s]Loading weights:  76%|███████▌  | 218/288 [01:28<00:18,  3.78it/s]Loading weights:  77%|███████▋  | 222/288 [01:30<00:19,  3.37it/s]Loading weights:  78%|███████▊  | 225/288 [01:32<00:20,  3.02it/s]Loading weights:  81%|████████▏ | 234/288 [01:36<00:18,  2.97it/s]Loading weights:  85%|████████▌ | 245/288 [01:38<00:13,  3.22it/s]Loading weights:  85%|████████▌ | 246/288 [01:39<00:13,  3.12it/s]Loading weights:  89%|████████▉ | 256/288 [01:42<00:09,  3.22it/s]Loading weights:  92%|█████████▏| 264/288 [01:42<00:05,  4.27it/s]Loading weights:  92%|█████████▏| 266/288 [01:42<00:04,  4.56it/s]Loading weights:  93%|█████████▎| 268/288 [01:46<00:07,  2.62it/s]Loading weights:  95%|█████████▌| 275/288 [01:47<00:04,  3.23it/s]Loading weights:  97%|█████████▋| 279/288 [01:49<00:03,  2.99it/s]Loading weights:  97%|█████████▋| 280/288 [01:49<00:02,  2.99it/s]Loading weights: 100%|██████████| 288/288 [01:49<00:00,  2.63it/s]
+2026-12-17 11:21:10,496 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-17 11:21:11,121 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-17 11:21:11,664 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-17 11:21:15,456 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-17 11:22:25,197 INFO L12_sb_standard_4k_L12_l045: CE delta 0.7755, recovered(mean) 0.9039, FVU 0.4071, L0 44.6 (52s)
+2026-12-17 11:23:19,215 INFO L12_sb_standard_4k_L12_l083: CE delta 0.4712, recovered(mean) 0.9416, FVU 0.3618, L0 82.9 (53s)
+2026-12-17 11:24:13,935 INFO L12_sb_topk_4k_L12_l040: CE delta 0.3532, recovered(mean) 0.9562, FVU 0.3403, L0 40.0 (54s)
+2026-12-17 11:25:08,792 INFO L12_sb_topk_4k_L12_l080: CE delta 0.1831, recovered(mean) 0.9773, FVU 0.2935, L0 80.0 (54s)
+2026-12-17 11:26:03,666 INFO L12_sb_batchtopk_4k_L12_l040: CE delta 0.3229, recovered(mean) 0.9600, FVU 0.3354, L0 40.0 (54s)
+2026-12-17 11:26:58,492 INFO L12_sb_batchtopk_4k_L12_l080: CE delta 0.1614, recovered(mean) 0.9800, FVU 0.2872, L0 80.4 (54s)
+2026-12-17 11:27:53,282 INFO L12_sb_jumprelu_4k_L12_l040: CE delta 0.2675, recovered(mean) 0.9668, FVU 0.3357, L0 41.3 (54s)
+2026-12-17 11:28:48,070 INFO L12_sb_jumprelu_4k_L12_l080: CE delta 0.1583, recovered(mean) 0.9804, FVU 0.2849, L0 82.7 (54s)
+2026-12-17 11:29:42,851 INFO L12_sb_gated_4k_L12_t2: CE delta 0.0393, recovered(mean) 0.9951, FVU 0.1674, L0 351.4 (54s)
+2026-12-17 11:30:37,522 INFO L12_sb_gated_4k_L12_t3: CE delta 0.1089, recovered(mean) 0.9865, FVU 0.2497, L0 143.8 (54s)
+2026-12-17 11:31:32,279 INFO L12_sb_matryoshka_4k_L12_l040: CE delta 0.3147, recovered(mean) 0.9610, FVU 0.3597, L0 40.6 (54s)
+2026-12-17 11:32:26,787 INFO L12_sb_matryoshka_4k_L12_l080: CE delta 0.1925, recovered(mean) 0.9761, FVU 0.3121, L0 80.6 (54s)
+2026-12-17 11:33:21,712 INFO L12_sb_p_anneal_4k_L12_l051: CE delta 0.4402, recovered(mean) 0.9454, FVU 0.3587, L0 50.9 (54s)
+2026-12-17 11:34:16,209 INFO L12_sb_p_anneal_4k_L12_l080: CE delta 0.3271, recovered(mean) 0.9595, FVU 0.3294, L0 79.9 (54s)
+2026-12-17 11:35:20,229 INFO L12_sb_standard_65k_L12_t2: CE delta 0.0614, recovered(mean) 0.9924, FVU 0.1562, L0 441.1 (63s)
+2026-12-17 11:36:23,973 INFO L12_sb_standard_65k_L12_t3: CE delta 0.1090, recovered(mean) 0.9865, FVU 0.1989, L0 196.1 (63s)
+2026-12-17 11:37:27,752 INFO L12_sb_topk_65k_L12_l040: CE delta 0.1296, recovered(mean) 0.9839, FVU 0.2355, L0 40.0 (63s)
+2026-12-17 11:38:31,286 INFO L12_sb_topk_65k_L12_l080: CE delta 0.0772, recovered(mean) 0.9904, FVU 0.1913, L0 80.0 (63s)
+2026-12-17 11:39:35,265 INFO L12_sb_batchtopk_65k_L12_l040: CE delta 0.1125, recovered(mean) 0.9861, FVU 0.2312, L0 39.6 (63s)
+2026-12-17 11:40:38,962 INFO L12_sb_batchtopk_65k_L12_l080: CE delta 0.0740, recovered(mean) 0.9908, FVU 0.1912, L0 79.1 (63s)
+2026-12-17 11:41:41,985 INFO L12_sb_jumprelu_65k_L12_l040: CE delta 0.1252, recovered(mean) 0.9845, FVU 0.2381, L0 39.8 (62s)
+2026-12-17 11:42:44,972 INFO L12_sb_jumprelu_65k_L12_l080: CE delta 0.0802, recovered(mean) 0.9901, FVU 0.1945, L0 80.3 (62s)
+2026-12-17 11:43:48,824 INFO L12_sb_gated_65k_L12_t2: CE delta 0.0287, recovered(mean) 0.9964, FVU 0.1117, L0 388.2 (63s)
+2026-12-17 11:44:53,147 INFO L12_sb_gated_65k_L12_t3: CE delta 0.0543, recovered(mean) 0.9933, FVU 0.1586, L0 164.0 (64s)
+2026-12-17 11:45:56,267 INFO L12_sb_matryoshka_65k_L12_l040: CE delta 0.1240, recovered(mean) 0.9846, FVU 0.2500, L0 40.0 (62s)
+2026-12-17 11:46:58,327 INFO L12_sb_matryoshka_65k_L12_l080: CE delta 0.0791, recovered(mean) 0.9902, FVU 0.2084, L0 79.9 (62s)
+2026-12-17 11:48:02,397 INFO L12_sb_p_anneal_65k_L12_t2: CE delta 0.0562, recovered(mean) 0.9930, FVU 0.1656, L0 291.5 (63s)
+2026-12-17 11:49:06,325 INFO L12_sb_p_anneal_65k_L12_t3: CE delta 0.0977, recovered(mean) 0.9879, FVU 0.2113, L0 114.1 (64s)
+2026-12-17 11:49:07,443 INFO PF b65717b1b7bc -> /home2/raveeshvyas1410/prism-run/runs/PF/b65717b1b7bc (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-18 15:31:54 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch9/P72.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-18 15:32:01,087 INFO PF: 0 dictionaries to do, 28 done
+2026-12-18 15:32:01,499 INFO PF b65717b1b7bc -> /home2/raveeshvyas1410/prism-run/runs/PF/b65717b1b7bc (complete)

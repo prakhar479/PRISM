@@ -1,0 +1,68 @@
+
+=== attempt 1 2026-12-18 19:57:59 slots=['3']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch10/P86.yaml --profile server --stage 3 --worker P86_s3-1
+2026-12-18 19:58:12,001 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for people_cities L13 on 300 train pairs
+2026-12-18 19:58:19,512 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-4b-pt/tree/cc012e0a6d0787b4adcc0fa2c4da74402494554d/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-18 19:58:19,764 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-4b-pt/tree/cc012e0a6d0787b4adcc0fa2c4da74402494554d?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-18 19:58:22,523 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-4b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 421/883 [00:00<00:00, 4208.23it/s]Loading weights:  95%|█████████▌| 842/883 [00:00<00:00, 3738.57it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 3836.95it/s]
+2026-12-18 19:58:23,884 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-4b-pt "HTTP/1.1 200 OK"
+2026-12-18 19:58:24,502 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-4b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-18 19:58:24,757 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-4b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-18 19:58:27,738 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-4b-pt "HTTP/1.1 200 OK"
+2026-12-18 20:02:19,855 WARNING cell people_cities_L13_gs2_4b_all_L13_16k_small__fit-pc_en__eval-pc_en skipped: people_cities_L13_gs2_4b_all_L13_16k_small__fit-pc_en__eval-pc_en: out of memory while fitting the directions
+2026-12-18 20:02:22,678 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for entity_track L13 on 300 train pairs
+2026-12-18 20:07:30,934 WARNING cell entity_track_L13_gs2_4b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest skipped: entity_track_L13_gs2_4b_all_L13_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions
+2026-12-18 20:07:32,525 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for ioi_control L13 on 300 train pairs
+2026-12-18 20:09:34,669 WARNING cell ioi_control_L13_gs2_4b_all_L13_16k_small skipped: ioi_control_L13_gs2_4b_all_L13_16k_small: out of memory while fitting the directions
+2026-12-18 20:09:37,352 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for people_cities L13 on 300 train pairs
+2026-12-18 20:13:19,812 WARNING cell people_cities_L13_gs2_4b_all_L13_16k_big__fit-pc_en__eval-pc_en skipped: people_cities_L13_gs2_4b_all_L13_16k_big__fit-pc_en__eval-pc_en: out of memory while fitting the directions
+2026-12-18 20:13:22,734 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for entity_track L13 on 300 train pairs
+2026-12-18 20:18:34,302 WARNING cell entity_track_L13_gs2_4b_all_L13_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest skipped: entity_track_L13_gs2_4b_all_L13_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions
+2026-12-18 20:18:34,314 WARNING cell ioi_control_L13_gs2_4b_all_L13_16k_big skipped: ioi_control_L13_gs2_4b_all_L13_16k_big: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.57 GiB of which 422.06); delete ioi_control_L13_gs2_4b_all_L13_16k_big.oom to retry
+2026-12-18 20:18:37,061 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for people_cities L17 on 300 train pairs
+2026-12-18 20:22:06,393 WARNING cell people_cities_L17_gs2_4b_all_L17_16k_small__fit-pc_en__eval-pc_en skipped: people_cities_L17_gs2_4b_all_L17_16k_small__fit-pc_en__eval-pc_en: out of memory while fitting the directions
+2026-12-18 20:22:09,223 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for entity_track L17 on 300 train pairs
+2026-12-18 20:26:59,394 WARNING cell entity_track_L17_gs2_4b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest skipped: entity_track_L17_gs2_4b_all_L17_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions
+2026-12-18 20:27:00,919 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for ioi_control L17 on 300 train pairs
+2026-12-18 20:28:55,985 WARNING cell ioi_control_L17_gs2_4b_all_L17_16k_small skipped: ioi_control_L17_gs2_4b_all_L17_16k_small: out of memory while fitting the directions
+2026-12-18 20:28:58,664 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for people_cities L17 on 300 train pairs
+2026-12-18 20:32:26,617 WARNING cell people_cities_L17_gs2_4b_all_L17_16k_big__fit-pc_en__eval-pc_en skipped: people_cities_L17_gs2_4b_all_L17_16k_big__fit-pc_en__eval-pc_en: out of memory while fitting the directions
+2026-12-18 20:32:29,269 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for entity_track L17 on 300 train pairs
+2026-12-18 20:37:19,513 WARNING cell entity_track_L17_gs2_4b_all_L17_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest skipped: entity_track_L17_gs2_4b_all_L17_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions
+2026-12-18 20:37:19,525 WARNING cell ioi_control_L17_gs2_4b_all_L17_16k_big skipped: ioi_control_L17_gs2_4b_all_L17_16k_big: out of memory on this GPU class (bundle/DAS fit: CUDA out of memory. Tried to allocate 50.00 MiB. GPU 0 has a total capacity of 10.57 GiB of which 422.06); delete ioi_control_L17_gs2_4b_all_L17_16k_big.oom to retry
+2026-12-18 20:37:22,090 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for people_cities L22 on 300 train pairs
+2026-12-18 20:43:27,253 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0364
+2026-12-18 20:44:41,667 INFO DAS v2 k=8 kl epoch 2/10: loss 1.5936
+2026-12-18 20:45:57,799 INFO DAS v2 k=8 kl epoch 3/10: loss 1.2434
+2026-12-18 20:47:14,443 INFO DAS v2 k=8 kl epoch 4/10: loss 1.1647
+2026-12-18 20:48:30,770 INFO DAS v2 k=8 kl epoch 5/10: loss 1.0193
+2026-12-18 20:49:46,879 INFO DAS v2 k=8 kl epoch 6/10: loss 0.9523
+2026-12-18 20:51:03,001 INFO DAS v2 k=8 kl epoch 7/10: loss 0.8987
+2026-12-18 20:52:19,263 INFO DAS v2 k=8 kl epoch 8/10: loss 0.8811
+2026-12-18 20:53:36,064 INFO DAS v2 k=8 kl epoch 9/10: loss 0.7927
+2026-12-18 20:54:53,011 INFO DAS v2 k=8 kl epoch 10/10: loss 0.7515
+2026-12-18 20:58:22,472 INFO people_cities_L22_gs2_4b_all_L22_16k_small__fit-pc_en__eval-pc_en unit 1/4 (8 conditions, 161.8s)
+2026-12-18 20:58:22,473 INFO cell people_cities_L22_gs2_4b_all_L22_16k_small__fit-pc_en__eval-pc_en done: process RSS 6.4 GiB, 1 bundles held
+2026-12-18 20:58:25,845 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for entity_track L22 on 300 train pairs
+2026-12-18 21:02:47,784 WARNING cell entity_track_L22_gs2_4b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest skipped: entity_track_L22_gs2_4b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions
+2026-12-18 21:02:49,292 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for ioi_control L22 on 300 train pairs
+2026-12-18 21:05:07,840 INFO DAS v2 k=8 kl epoch 1/10: loss 0.4258
+2026-12-18 21:05:42,473 INFO DAS v2 k=8 kl epoch 2/10: loss 0.2099
+2026-12-18 21:06:18,119 INFO DAS v2 k=8 kl epoch 3/10: loss 0.0180
+2026-12-18 21:06:53,896 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0634
+2026-12-18 21:07:29,612 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0265
+2026-12-18 21:08:05,272 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0071
+2026-12-18 21:08:41,045 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0064
+2026-12-18 21:09:16,883 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0039
+2026-12-18 21:09:52,779 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0025
+2026-12-18 21:10:28,583 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0019
+2026-12-18 21:11:19,848 INFO ioi_control_L22_gs2_4b_all_L22_16k_small unit 1/4 (8 conditions, 25.2s)
+2026-12-18 21:11:19,849 INFO cell ioi_control_L22_gs2_4b_all_L22_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-18 21:14:03,396 INFO people_cities_L22_gs2_4b_all_L22_16k_big__fit-pc_en__eval-pc_en unit 1/4 (8 conditions, 159.6s)
+2026-12-18 21:14:03,397 INFO cell people_cities_L22_gs2_4b_all_L22_16k_big__fit-pc_en__eval-pc_en done: process RSS 6.3 GiB, 1 bundles held
+2026-12-18 21:14:08,417 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for entity_track L22 on 300 train pairs
+2026-12-18 21:18:30,615 WARNING cell entity_track_L22_gs2_4b_all_L22_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest skipped: entity_track_L22_gs2_4b_all_L22_16k_big__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest: out of memory while fitting the directions
+2026-12-18 21:18:57,889 INFO ioi_control_L22_gs2_4b_all_L22_16k_big unit 3/4 (8 conditions, 25.7s)
+2026-12-18 21:18:57,890 INFO cell ioi_control_L22_gs2_4b_all_L22_16k_big done: process RSS 6.6 GiB, 1 bundles held
+2026-12-18 21:18:57,984 INFO P86 -> /home2/raveeshvyas1410/prism-run/runs/P86/0e4fa73dd528 (worker_done)
+Loaded pretrained model gemma-3-4b-pt into HookedTransformer

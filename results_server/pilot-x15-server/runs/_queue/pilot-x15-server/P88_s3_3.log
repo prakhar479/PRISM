@@ -1,0 +1,150 @@
+
+=== attempt 1 2026-12-21 22:28:12 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch10/P88.yaml --profile server --stage 3 --worker P88_s3-3
+2026-12-21 22:28:20,568 INFO cell people_cities_L11_gs2_1b_all_L11_16k_small__fit-pc_en__eval-pc_en done: process RSS 1.6 GiB, 1 bundles held
+2026-12-21 22:28:22,255 INFO cell people_cities_L11_gs2_1b_all_L11_16k_small__lin__fit-pc_en__eval-pc_en done: process RSS 1.6 GiB, 1 bundles held
+2026-12-21 22:28:23,976 INFO cell people_cities_L11_gs2_1b_all_L11_16k_small__isot__fit-pc_en__eval-pc_en done: process RSS 1.7 GiB, 1 bundles held
+2026-12-21 22:28:26,027 INFO cell entity_track_L11_gs2_1b_all_L11_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 1.7 GiB, 1 bundles held
+2026-12-21 22:28:28,126 INFO cell entity_track_L11_gs2_1b_all_L11_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 1.8 GiB, 1 bundles held
+2026-12-21 22:28:35,972 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 22:28:36,214 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 22:28:38,473 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 4720.41it/s]
+2026-12-21 22:28:39,233 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-21 22:28:39,596 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 22:28:39,820 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 22:28:42,032 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-21 22:32:09,400 INFO entity_track_L11_gs2_1b_all_L11_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 8/9 (8 conditions, 199.2s)
+2026-12-21 22:32:09,401 INFO cell entity_track_L11_gs2_1b_all_L11_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.1 GiB, 1 bundles held
+2026-12-21 22:33:12,225 INFO ioi_control_L11_gs2_1b_all_L11_16k_small unit 4/9 (8 conditions, 7.9s)
+2026-12-21 22:33:12,229 INFO trained steering direction: ioi_control L11 on 300 train pairs
+2026-12-21 22:34:22,748 INFO ioi_control_L11_gs2_1b_all_L11_16k_small unit 7/9 (8 conditions, 70.5s)
+2026-12-21 22:34:22,749 INFO cell ioi_control_L11_gs2_1b_all_L11_16k_small done: process RSS 7.1 GiB, 1 bundles held
+2026-12-21 22:34:32,618 INFO ioi_control_L11_gs2_1b_all_L11_16k_small__lin unit 3/9 (8 conditions, 8.0s)
+2026-12-21 22:34:40,589 INFO ioi_control_L11_gs2_1b_all_L11_16k_small__lin unit 7/9 (8 conditions, 8.0s)
+2026-12-21 22:34:40,590 INFO cell ioi_control_L11_gs2_1b_all_L11_16k_small__lin done: process RSS 7.1 GiB, 1 bundles held
+2026-12-21 22:34:49,443 INFO ioi_control_L11_gs2_1b_all_L11_16k_small__isot unit 2/9 (8 conditions, 7.8s)
+2026-12-21 22:34:57,278 INFO ioi_control_L11_gs2_1b_all_L11_16k_small__isot unit 6/9 (8 conditions, 7.8s)
+2026-12-21 22:34:57,280 INFO cell ioi_control_L11_gs2_1b_all_L11_16k_small__isot done: process RSS 7.1 GiB, 1 bundles held
+2026-12-21 22:34:59,782 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for people_cities L15 on 300 train pairs
+2026-12-21 22:36:02,996 INFO DAS v2 k=8 kl epoch 1/10: loss 2.0568
+2026-12-21 22:36:21,268 INFO DAS v2 k=8 kl epoch 2/10: loss 1.1692
+2026-12-21 22:36:39,547 INFO DAS v2 k=8 kl epoch 3/10: loss 1.1861
+2026-12-21 22:36:57,811 INFO DAS v2 k=8 kl epoch 4/10: loss 1.1592
+2026-12-21 22:37:16,097 INFO DAS v2 k=8 kl epoch 5/10: loss 1.0533
+2026-12-21 22:37:34,386 INFO DAS v2 k=8 kl epoch 6/10: loss 1.1628
+2026-12-21 22:37:52,656 INFO DAS v2 k=8 kl epoch 7/10: loss 1.1767
+2026-12-21 22:38:10,937 INFO DAS v2 k=8 kl epoch 8/10: loss 1.0736
+2026-12-21 22:38:29,212 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0897
+2026-12-21 22:38:47,493 INFO DAS v2 k=8 kl epoch 10/10: loss 1.1015
+2026-12-21 22:39:41,016 INFO people_cities_L15_gs2_1b_all_L15_16k_small__fit-pc_en__eval-pc_en unit 2/9 (8 conditions, 36.2s)
+2026-12-21 22:39:41,022 INFO trained steering direction: people_cities L15 on 300 train pairs
+2026-12-21 22:42:13,405 INFO people_cities_L15_gs2_1b_all_L15_16k_small__fit-pc_en__eval-pc_en unit 6/9 (8 conditions, 152.4s)
+2026-12-21 22:42:13,407 INFO cell people_cities_L15_gs2_1b_all_L15_16k_small__fit-pc_en__eval-pc_en done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 22:42:52,896 INFO people_cities_L15_gs2_1b_all_L15_16k_small__lin__fit-pc_en__eval-pc_en unit 2/9 (8 conditions, 36.2s)
+2026-12-21 22:43:29,408 INFO people_cities_L15_gs2_1b_all_L15_16k_small__lin__fit-pc_en__eval-pc_en unit 5/9 (8 conditions, 36.5s)
+2026-12-21 22:43:43,069 INFO people_cities_L15_gs2_1b_all_L15_16k_small__lin__fit-pc_en__eval-pc_en unit 9/9 (2 conditions, 13.7s)
+2026-12-21 22:43:43,070 INFO cell people_cities_L15_gs2_1b_all_L15_16k_small__lin__fit-pc_en__eval-pc_en done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 22:44:21,364 INFO people_cities_L15_gs2_1b_all_L15_16k_small__isot__fit-pc_en__eval-pc_en unit 4/9 (8 conditions, 36.6s)
+2026-12-21 22:44:57,962 INFO people_cities_L15_gs2_1b_all_L15_16k_small__isot__fit-pc_en__eval-pc_en unit 8/9 (8 conditions, 36.6s)
+2026-12-21 22:44:57,962 INFO cell people_cities_L15_gs2_1b_all_L15_16k_small__isot__fit-pc_en__eval-pc_en done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 22:44:59,597 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for entity_track L15 on 300 train pairs
+2026-12-21 22:46:20,795 INFO DAS v2 k=8 kl epoch 1/10: loss 1.1129
+2026-12-21 22:46:47,165 INFO DAS v2 k=8 kl epoch 2/10: loss 0.7144
+2026-12-21 22:47:13,551 INFO DAS v2 k=8 kl epoch 3/10: loss 0.7518
+2026-12-21 22:47:39,941 INFO DAS v2 k=8 kl epoch 4/10: loss 0.5925
+2026-12-21 22:48:06,311 INFO DAS v2 k=8 kl epoch 5/10: loss 0.5851
+2026-12-21 22:48:32,672 INFO DAS v2 k=8 kl epoch 6/10: loss 0.4528
+2026-12-21 22:48:59,019 INFO DAS v2 k=8 kl epoch 7/10: loss 0.4671
+2026-12-21 22:49:25,342 INFO DAS v2 k=8 kl epoch 8/10: loss 0.3478
+2026-12-21 22:49:51,684 INFO DAS v2 k=8 kl epoch 9/10: loss 0.4474
+2026-12-21 22:50:18,024 INFO DAS v2 k=8 kl epoch 10/10: loss 0.3549
+2026-12-21 22:53:14,255 INFO entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/9 (8 conditions, 154.4s)
+2026-12-21 22:53:14,676 INFO trained steering direction: entity_track L15 on 300 train pairs
+2026-12-21 22:58:28,835 INFO entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 5/9 (8 conditions, 314.6s)
+2026-12-21 22:59:27,027 INFO entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 9/9 (2 conditions, 58.2s)
+2026-12-21 22:59:27,028 INFO cell entity_track_L15_gs2_1b_all_L15_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:02:04,346 INFO entity_track_L15_gs2_1b_all_L15_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/9 (8 conditions, 155.4s)
+2026-12-21 23:04:39,578 INFO entity_track_L15_gs2_1b_all_L15_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 8/9 (8 conditions, 155.2s)
+2026-12-21 23:04:39,579 INFO cell entity_track_L15_gs2_1b_all_L15_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:07:16,479 INFO entity_track_L15_gs2_1b_all_L15_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/9 (8 conditions, 155.0s)
+2026-12-21 23:09:51,594 INFO entity_track_L15_gs2_1b_all_L15_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/9 (8 conditions, 155.1s)
+2026-12-21 23:09:51,596 INFO cell entity_track_L15_gs2_1b_all_L15_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:09:52,577 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for ioi_control L15 on 300 train pairs
+2026-12-21 23:10:32,661 INFO DAS v2 k=8 kl epoch 1/10: loss 0.7188
+2026-12-21 23:10:36,366 INFO DAS v2 k=8 kl epoch 2/10: loss 0.0566
+2026-12-21 23:10:40,099 INFO DAS v2 k=8 kl epoch 3/10: loss 0.0213
+2026-12-21 23:10:43,773 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0124
+2026-12-21 23:10:47,462 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0089
+2026-12-21 23:10:51,147 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0068
+2026-12-21 23:10:54,838 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0058
+2026-12-21 23:10:58,510 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0052
+2026-12-21 23:11:02,185 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0045
+2026-12-21 23:11:05,875 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0040
+2026-12-21 23:11:39,679 INFO ioi_control_L15_gs2_1b_all_L15_16k_small unit 1/9 (8 conditions, 6.0s)
+2026-12-21 23:11:39,920 INFO trained steering direction: ioi_control L15 on 300 train pairs
+2026-12-21 23:12:33,304 INFO ioi_control_L15_gs2_1b_all_L15_16k_small unit 5/9 (8 conditions, 53.6s)
+2026-12-21 23:12:35,709 INFO ioi_control_L15_gs2_1b_all_L15_16k_small unit 9/9 (2 conditions, 2.4s)
+2026-12-21 23:12:35,709 INFO cell ioi_control_L15_gs2_1b_all_L15_16k_small done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:12:43,244 INFO ioi_control_L15_gs2_1b_all_L15_16k_small__lin unit 4/9 (8 conditions, 6.4s)
+2026-12-21 23:12:49,641 INFO ioi_control_L15_gs2_1b_all_L15_16k_small__lin unit 8/9 (8 conditions, 6.4s)
+2026-12-21 23:12:49,642 INFO cell ioi_control_L15_gs2_1b_all_L15_16k_small__lin done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:12:56,951 INFO ioi_control_L15_gs2_1b_all_L15_16k_small__isot unit 4/9 (8 conditions, 6.4s)
+2026-12-21 23:13:03,302 INFO ioi_control_L15_gs2_1b_all_L15_16k_small__isot unit 8/9 (8 conditions, 6.3s)
+2026-12-21 23:13:03,302 INFO cell ioi_control_L15_gs2_1b_all_L15_16k_small__isot done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:15:24,207 INFO people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en unit 1/9 (8 conditions, 17.1s)
+2026-12-21 23:15:24,535 INFO trained steering direction: people_cities L22 on 300 train pairs
+2026-12-21 23:16:50,772 INFO people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en unit 5/9 (8 conditions, 86.6s)
+2026-12-21 23:17:01,850 INFO people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en unit 9/9 (2 conditions, 11.1s)
+2026-12-21 23:17:01,850 INFO cell people_cities_L22_gs2_1b_all_L22_16k_small__fit-pc_en__eval-pc_en done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:17:21,892 INFO people_cities_L22_gs2_1b_all_L22_16k_small__lin__fit-pc_en__eval-pc_en unit 4/9 (8 conditions, 18.3s)
+2026-12-21 23:17:40,171 INFO people_cities_L22_gs2_1b_all_L22_16k_small__lin__fit-pc_en__eval-pc_en unit 8/9 (8 conditions, 18.3s)
+2026-12-21 23:17:40,171 INFO cell people_cities_L22_gs2_1b_all_L22_16k_small__lin__fit-pc_en__eval-pc_en done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:17:59,813 INFO people_cities_L22_gs2_1b_all_L22_16k_small__isot__fit-pc_en__eval-pc_en unit 3/9 (8 conditions, 18.1s)
+2026-12-21 23:18:17,984 INFO people_cities_L22_gs2_1b_all_L22_16k_small__isot__fit-pc_en__eval-pc_en unit 7/9 (8 conditions, 18.2s)
+2026-12-21 23:18:17,985 INFO cell people_cities_L22_gs2_1b_all_L22_16k_small__isot__fit-pc_en__eval-pc_en done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:18:19,298 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for entity_track L22 on 300 train pairs
+2026-12-21 23:19:15,624 INFO DAS v2 k=8 kl epoch 1/10: loss 1.1004
+2026-12-21 23:19:27,264 INFO DAS v2 k=8 kl epoch 2/10: loss 0.4814
+2026-12-21 23:19:38,873 INFO DAS v2 k=8 kl epoch 3/10: loss 0.4764
+2026-12-21 23:19:50,478 INFO DAS v2 k=8 kl epoch 4/10: loss 0.4497
+2026-12-21 23:20:02,087 INFO DAS v2 k=8 kl epoch 5/10: loss 0.4667
+2026-12-21 23:20:13,673 INFO DAS v2 k=8 kl epoch 6/10: loss 0.4549
+2026-12-21 23:20:25,236 INFO DAS v2 k=8 kl epoch 7/10: loss 0.4587
+2026-12-21 23:20:36,844 INFO DAS v2 k=8 kl epoch 8/10: loss 0.4551
+2026-12-21 23:20:48,419 INFO DAS v2 k=8 kl epoch 9/10: loss 0.4375
+2026-12-21 23:21:00,028 INFO DAS v2 k=8 kl epoch 10/10: loss 0.6166
+2026-12-21 23:22:26,986 INFO entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/9 (8 conditions, 76.6s)
+2026-12-21 23:22:26,989 INFO trained steering direction: entity_track L22 on 300 train pairs
+2026-12-21 23:25:14,117 INFO entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 6/9 (8 conditions, 167.1s)
+2026-12-21 23:26:01,021 INFO entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 9/9 (2 conditions, 46.9s)
+2026-12-21 23:26:01,021 INFO cell entity_track_L22_gs2_1b_all_L22_16k_small__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:27:19,911 INFO entity_track_L22_gs2_1b_all_L22_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/9 (8 conditions, 77.1s)
+2026-12-21 23:28:36,867 INFO entity_track_L22_gs2_1b_all_L22_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 8/9 (8 conditions, 77.0s)
+2026-12-21 23:28:36,868 INFO cell entity_track_L22_gs2_1b_all_L22_16k_small__lin__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:29:55,489 INFO entity_track_L22_gs2_1b_all_L22_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/9 (8 conditions, 76.7s)
+2026-12-21 23:31:12,257 INFO entity_track_L22_gs2_1b_all_L22_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 7/9 (8 conditions, 76.8s)
+2026-12-21 23:31:12,258 INFO cell entity_track_L22_gs2_1b_all_L22_16k_small__isot__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:31:13,056 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for ioi_control L22 on 300 train pairs
+2026-12-21 23:31:44,948 INFO DAS v2 k=8 kl epoch 1/10: loss 1.3892
+2026-12-21 23:31:46,944 INFO DAS v2 k=8 kl epoch 2/10: loss 0.2411
+2026-12-21 23:31:48,938 INFO DAS v2 k=8 kl epoch 3/10: loss 0.1428
+2026-12-21 23:31:50,931 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0730
+2026-12-21 23:31:52,935 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0379
+2026-12-21 23:31:54,942 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0248
+2026-12-21 23:31:56,956 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0184
+2026-12-21 23:31:58,956 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0152
+2026-12-21 23:32:00,948 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0131
+2026-12-21 23:32:02,944 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0121
+2026-12-21 23:32:18,779 INFO ioi_control_L22_gs2_1b_all_L22_16k_small unit 3/9 (8 conditions, 3.4s)
+2026-12-21 23:32:18,783 INFO trained steering direction: ioi_control L22 on 300 train pairs
+2026-12-21 23:32:57,547 INFO ioi_control_L22_gs2_1b_all_L22_16k_small unit 7/9 (8 conditions, 38.8s)
+2026-12-21 23:32:57,548 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:33:01,667 INFO ioi_control_L22_gs2_1b_all_L22_16k_small__lin unit 2/9 (8 conditions, 3.2s)
+2026-12-21 23:33:04,845 INFO ioi_control_L22_gs2_1b_all_L22_16k_small__lin unit 6/9 (8 conditions, 3.2s)
+2026-12-21 23:33:06,890 INFO ioi_control_L22_gs2_1b_all_L22_16k_small__lin unit 9/9 (2 conditions, 2.0s)
+2026-12-21 23:33:06,890 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small__lin done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:33:11,055 INFO ioi_control_L22_gs2_1b_all_L22_16k_small__isot unit 3/9 (8 conditions, 3.4s)
+2026-12-21 23:33:14,374 INFO ioi_control_L22_gs2_1b_all_L22_16k_small__isot unit 7/9 (8 conditions, 3.3s)
+2026-12-21 23:33:14,375 INFO cell ioi_control_L22_gs2_1b_all_L22_16k_small__isot done: process RSS 7.2 GiB, 1 bundles held
+2026-12-21 23:33:14,478 INFO P88 -> /home2/raveeshvyas1410/prism-run/runs/P88/072e90d0419f (worker_done)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

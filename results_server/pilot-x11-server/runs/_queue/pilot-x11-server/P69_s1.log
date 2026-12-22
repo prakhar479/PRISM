@@ -1,0 +1,52 @@
+
+=== attempt 1 2026-12-16 15:22:36 slots=['1']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch7/P69.yaml --profile server --stage 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:56,  2.47it/s]Loading weights:  48%|████▊     | 137/288 [00:01<00:01, 90.02it/s]Loading weights:  51%|█████     | 146/288 [00:02<00:03, 44.94it/s]Loading weights:  52%|█████▏    | 150/288 [00:04<00:05, 25.38it/s]Loading weights:  54%|█████▍    | 155/288 [00:04<00:06, 21.79it/s]Loading weights:  55%|█████▍    | 157/288 [00:06<00:09, 14.03it/s]Loading weights:  58%|█████▊    | 168/288 [00:07<00:10, 11.48it/s]Loading weights:  59%|█████▉    | 170/288 [00:13<00:31,  3.80it/s]Loading weights:  66%|██████▌   | 190/288 [00:16<00:21,  4.66it/s]Loading weights:  72%|███████▏  | 208/288 [00:16<00:10,  7.28it/s]Loading weights:  95%|█████████▌| 275/288 [00:16<00:00, 21.58it/s]Loading weights: 100%|██████████| 288/288 [00:16<00:00, 17.19it/s]
+2026-12-16 15:23:04,162 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-16 15:23:04,416 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-16 15:23:04,712 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-16 15:23:06,448 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-16 15:24:02,997 INFO stage1 shard 1/15 (96 pairs)
+2026-12-16 15:24:36,065 INFO stage1 shard 2/15 (96 pairs)
+2026-12-16 15:25:09,428 INFO stage1 shard 3/15 (96 pairs)
+2026-12-16 15:25:42,994 INFO stage1 shard 4/15 (96 pairs)
+2026-12-16 15:26:16,551 INFO stage1 shard 5/15 (96 pairs)
+2026-12-16 15:26:50,130 INFO stage1 shard 6/15 (96 pairs)
+2026-12-16 15:27:23,745 INFO stage1 shard 7/15 (96 pairs)
+2026-12-16 15:27:57,373 INFO stage1 shard 8/15 (96 pairs)
+2026-12-16 15:28:31,026 INFO stage1 shard 9/15 (96 pairs)
+2026-12-16 15:29:04,725 INFO stage1 shard 10/15 (96 pairs)
+2026-12-16 15:29:38,400 INFO stage1 shard 11/15 (96 pairs)
+2026-12-16 15:30:12,159 INFO stage1 shard 12/15 (96 pairs)
+2026-12-16 15:30:45,888 INFO stage1 shard 13/15 (96 pairs)
+2026-12-16 15:31:19,564 INFO stage1 shard 14/15 (96 pairs)
+2026-12-16 15:31:21,833 INFO stage1 shard 15/15 (6 pairs)
+2026-12-16 15:39:47,172 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 1268, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/raveeshvyas1410/prism-run/harness/run.py", line 379, in run_stage1
+    S.stage1_generic(model, self.spec, self.generic["ids"], self.generic["hash"], layers, self.generic["skip"],
+  File "/home2/raveeshvyas1410/prism-run/harness/model/stages.py", line 492, in stage1_generic
+    return _stage1_generic_fill(model, spec, ids, corpus_hash, layers, skip, cache, budget, device, shard_docs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/harness/model/stages.py", line 527, in _stage1_generic_fill
+    ents[L].write_shard(si, {"x": torch.cat(got[L])})
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 143, in write_shard
+    save_file({k: v.contiguous().cpu() for k, v in tensors.items()}, str(tmp), metadata={"meta": json.dumps(meta or {})})
+  File "/home2/raveeshvyas1410/prism-run/.venv-harness/lib/python3.12/site-packages/safetensors/torch.py", line 323, in save_file
+    serialize_file(
+safetensors._safetensors_rust.SafetensorError: Error while serializing: I/O error: No space left on device (os error 28)
+2026-12-16 15:39:47,592 INFO P69 -> /home2/raveeshvyas1410/prism-run/runs/P69/b3ecc6f65b77 (failed)
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 2 2026-12-16 15:39:52 slots=['2']: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python -m harness.run --config configs/batch7/P69.yaml --profile server --stage 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:49,  2.63it/s]Loading weights:  23%|██▎       | 66/288 [00:01<00:03, 68.75it/s]Loading weights:  36%|███▌      | 104/288 [00:02<00:03, 48.93it/s]Loading weights:  86%|████████▌ | 247/288 [00:02<00:00, 142.21it/s]Loading weights:  96%|█████████▌| 276/288 [00:10<00:00, 17.92it/s] Loading weights: 100%|██████████| 288/288 [00:12<00:00, 23.75it/s]
+2026-12-16 15:40:15,463 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-16 15:40:15,726 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-16 15:40:16,003 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-16 15:40:17,788 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-16 15:48:55,073 INFO P69 -> /home2/raveeshvyas1410/prism-run/runs/P69/b3ecc6f65b77 (stage1_complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer

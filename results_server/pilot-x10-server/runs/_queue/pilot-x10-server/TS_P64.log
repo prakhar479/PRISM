@@ -1,0 +1,33 @@
+
+=== attempt 1 2026-12-14 18:43:06 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P64.yaml
+2026-12-14 18:47:11,213 INFO L13_gs2_1b_all_L13_16k_small: l0 21.6 sub_pos 1410.8 sub_ratio 65.27 near_frac 0.12 sub_energy 10.00
+2026-12-14 18:50:57,177 INFO L15_gs2_1b_all_L15_16k_small: l0 22.5 sub_pos 1233.3 sub_ratio 54.77 near_frac 0.11 sub_energy 13.03
+2026-12-14 18:54:36,515 INFO L17_gs2_1b_all_L17_16k_small: l0 23.4 sub_pos 841.6 sub_ratio 36.00 near_frac 0.12 sub_energy 10.30
+2026-12-14 18:54:36,534 INFO TS 0fb14ab41f4c -> /home2/raveeshvyas1410/prism-run/runs/TS/0fb14ab41f4c (3 dictionaries)
+
+=== attempt 1 2026-12-18 15:27:17 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P64.yaml
+2026-12-18 15:27:24,970 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2-1b-pt/resolve/b738dc06961818c011fb2e44a316352ca0f4e873/resid_post_all/layer_13_width_16k_l0_small/params.safetensors "HTTP/1.1 302 Found"
+2026-12-18 15:27:25,215 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2-1b-pt/xet-read-token/b738dc06961818c011fb2e44a316352ca0f4e873 "HTTP/1.1 200 OK"
+2026-12-18 15:27:50,812 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2-1b-pt/resolve/b738dc06961818c011fb2e44a316352ca0f4e873/resid_post_all/layer_13_width_16k_l0_small/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-12-18 15:27:51,052 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/gemma-scope-2-1b-pt/b738dc06961818c011fb2e44a316352ca0f4e873/resid_post_all%2Flayer_13_width_16k_l0_small%2Fconfig.json?%2Fgoogle%2Fgemma-scope-2-1b-pt%2Fresolve%2Fb738dc06961818c011fb2e44a316352ca0f4e873%2Fresid_post_all%2Flayer_13_width_16k_l0_small%2Fconfig.json=&etag=%223500422c93fab42e71b148374c8aaa3d3e0aa9bb%22 "HTTP/1.1 200 OK"
+2026-12-18 15:27:51,320 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/google/gemma-scope-2-1b-pt/b738dc06961818c011fb2e44a316352ca0f4e873/resid_post_all%2Flayer_13_width_16k_l0_small%2Fconfig.json?%2Fgoogle%2Fgemma-scope-2-1b-pt%2Fresolve%2Fb738dc06961818c011fb2e44a316352ca0f4e873%2Fresid_post_all%2Flayer_13_width_16k_l0_small%2Fconfig.json=&etag=%223500422c93fab42e71b148374c8aaa3d3e0aa9bb%22 "HTTP/1.1 200 OK"
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 134, in main
+    r_.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/b68b10a97854eb5f418a is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/generic_resid/b68b10a97854eb5f418a)
+
+=== attempt 2 2026-12-18 15:27:53 slots=[]: /home2/raveeshvyas1410/prism-run/.venv-harness/bin/python scripts/threshold_stats.py --config configs/batch7/P64.yaml
+Traceback (most recent call last):
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/raveeshvyas1410/prism-run/scripts/threshold_stats.py", line 134, in main
+    r_.require_complete()
+  File "/home2/raveeshvyas1410/prism-run/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/b68b10a97854eb5f418a is missing or incomplete (/ssd_scratch/raveeshvyas1410/prism/cache/generic_resid/b68b10a97854eb5f418a)

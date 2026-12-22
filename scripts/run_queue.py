@@ -133,8 +133,10 @@ def main() -> int:
             try:
                 r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, cwd=REPO_ROOT, env={**os.environ, "CUDA_VISIBLE_DEVICES": "", "HL_PROFILE": prof_name})
                 verified[u.job.id] = r.returncode == 0
-                if r.returncode != 0:
-                    print(f"{u.job.id}: stored done marker ignored, the cache is incomplete: {(r.stdout or r.stderr).strip().splitlines()[-1][:200] if (r.stdout or r.stderr).strip() else 'verify failed'}", flush=True)
+                if r.returncode != 0:                     # 3 = entries missing; anything else = the check itself crashed (rerun to be safe, the stages are idempotent)
+                    what = "the cache is incomplete" if r.returncode == 3 else f"the cache check crashed (exit {r.returncode}), the stage is rerun to be safe"
+                    tail = ((r.stdout if r.returncode == 3 else r.stderr or r.stdout).strip().splitlines() or ["no output"])[-1][:200]
+                    print(f"{u.job.id}: stored done marker ignored, {what}: {tail}", flush=True)
             except Exception as e:  # noqa: BLE001 - a failed check must not block the queue: rerun the (idempotent) stage
                 verified[u.job.id] = False
                 print(f"{u.job.id}: cache check failed ({e}); the stage is rerun", flush=True)

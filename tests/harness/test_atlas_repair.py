@@ -829,3 +829,12 @@ def test_verify_cache_flags_a_wiped_cache(tmp_path):
     finally:
         shutil.move(str(bak), str(clean))
     assert R.main([*base, "--stage", "1", "--verify-cache"]) == 0
+
+
+def test_verify_cache_needs_no_gpu_under_the_server_profile():
+    """The queue runs --verify-cache with CUDA_VISIBLE_DEVICES empty under the `server` (cuda) profile: it must pick the CPU, not raise (2026-12-22: every stored marker was ignored)."""
+    from types import SimpleNamespace
+    from harness import run as R
+    from harness.profile import load_profile
+    args = SimpleNamespace(tiny=False, dry_run=False, finalize_only=False, cpu_only=False, verify_cache=True)
+    assert R.pick_device(load_profile("server"), args).type == "cpu"

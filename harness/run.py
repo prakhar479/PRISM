@@ -84,9 +84,9 @@ def rss_gb() -> float:
 
 
 def pick_device(prof, args) -> torch.device:
-    """CPU for tiny runs, dry runs, --finalize-only and `cpu_only` (CPU-only queue jobs: no GPU slot, CUDA_VISIBLE_DEVICES is empty; batch 5: scripts/gain_probe.py);
+    """CPU for tiny runs, dry runs, --finalize-only, --verify-cache (the queue runs it with no GPU) and `cpu_only` (CPU-only queue jobs: no GPU slot, CUDA_VISIBLE_DEVICES is empty; batch 5: scripts/gain_probe.py);
     otherwise the profile's device (an unavailable accelerator is an error)."""
-    if getattr(args, "tiny", False) or getattr(args, "dry_run", False) or getattr(args, "finalize_only", False) or getattr(args, "cpu_only", False):
+    if getattr(args, "tiny", False) or getattr(args, "dry_run", False) or getattr(args, "finalize_only", False) or getattr(args, "cpu_only", False) or getattr(args, "verify_cache", False):
         return torch.device("cpu")
     return resolve_device(prof.device)
 

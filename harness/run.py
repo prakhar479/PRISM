@@ -380,6 +380,28 @@ class Runner:
                 S.stage1_generic(model, self.spec, self.generic["ids"], self.generic["hash"], layers, self.generic["skip"],
                                  self.cache, self.budget, self.device)
 
+    def missing_cache(self, stage: str) -> List[str]:
+        """Cache entries stage `stage` (1 or 2) of this config should have produced and that are absent or incomplete (no model, no GPU). The queue uses it to decide whether a carried-over
+        `done` marker of stage 1/2 can be trusted: those markers survive re-tags because the caches are content-addressed, which is only true while the caches exist (a fresh node, a wiped scratch disk)."""
+        miss: List[str] = []
+        if str(stage) == "1":
+            for task, layers in self.stage1_sites().items():
+                out_e, span_e = S.entries_stage1(self.cache, self.spec, self.set_meta[task]["hash"], layers)
+                miss += [f"{e.kind}/{e.key} ({task})" for e in (out_e, *span_e.values()) if not e.complete]
+            for l in (self.attn_layers() or []):
+                e = self.cache.entry("sublayer_params", model=self.spec.key(), layer=int(l))
+                if not e.complete:
+                    miss.append(f"sublayer_params/{e.key}")
+            if self.generic:
+                for L in self.generic_layers():
+                    e = self.cache.entry("generic_resid", model=self.spec.key(), corpus=self.generic["hash"], layer=int(L), skip=self.generic["skip"], site=self.spec.site)
+                    if not e.complete:
+                        miss.append(f"generic_resid/{e.key} (L{L})")
+        else:
+            skipped = self.skipped_saes()
+            miss += [f"stage-2 output of {j[0]} {j[1]} L{j[2]} {j[3].key}" for j in self.stage2_jobs() if j[3].key not in skipped and not self.stage2_done(j)]
+        return miss
+
     def generic_layers(self) -> List[int]:
         """Layers whose generic-text residuals stage 1 caches: generic stage-2 jobs, plus every add-on cell's layer (the
         add-on is fitted on those residuals; no generic stage-2 output is written for it)."""
@@ -1235,6 +1257,8 @@ def main(argv=None) -> int:
     ap.add_argument("--worker", default=None, help="stage-3 worker id: claim units so several workers share a run")
     ap.add_argument("--finalize-only", action="store_true",
                     help="no model: require every stage-3 unit done, merge parts and checks, write the run's manifest")
+    ap.add_argument("--verify-cache", action="store_true",
+                    help="no work: exit 0 iff the caches of --stage 1 or 2 are complete (3 otherwise, the missing entries are printed); the queue runs this before trusting a stored `done` marker")
     ap.add_argument("--stage2-slice", default=None, help="i/n: only the i-th of n disjoint SAE groups (stage 2)")
     ap.add_argument("--max-batch-tokens", type=int, default=None, help="pin the token budget (overrides auto)")
     ap.add_argument("--only-sae", action="append", default=None,
@@ -1258,7 +1282,7 @@ def main(argv=None) -> int:
     # measure the machine, then replace every `auto` profile value by a measured one (plan step 2-4)
     probe = probe_machine(prof.root("cache_root"))
     dev_mem = None
-    if not (a.tiny or a.dry_run or a.finalize_only):
+    if not (a.tiny or a.dry_run or a.finalize_only or a.verify_cache):
         dev_mem = device_memory(resolve_device(prof.device))
     prof, resources = memory.resolve_resources(prof, probe, dev_mem)
     if a.max_batch_tokens:
@@ -1270,6 +1294,14 @@ def main(argv=None) -> int:
         raise SystemExit(f"{a.config}: model_revision must be pinned")
     R = Runner(cfg, prof, a)
     R.resources = resources
+    if a.verify_cache:
+        if a.stage not in ("1", "2"):
+            raise SystemExit("--verify-cache needs --stage 1 or --stage 2")
+        miss = R.missing_cache(a.stage)
+        for m in miss[:25]:
+            print("missing:", m)
+        print(f"{cfg.exp_id} stage {a.stage}: cache " + ("complete" if not miss else f"INCOMPLETE ({len(miss)} entries missing)"))
+        return 0 if not miss else 3
     if a.dry_run:
         p = R.plan()
         print(json.dumps(p, indent=1))

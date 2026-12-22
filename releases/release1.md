@@ -50,7 +50,7 @@ export HF_TOKEN=hf_...
 # 3. separate, locked environment for the harness (the pilot env stays untouched)
 uv venv .venv-harness --python 3.12
 uv pip install --python .venv-harness/bin/python -r requirements/harness.lock \
-    --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu130 --index-strategy unsafe-best-match
+    --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.org/simple --index-strategy unsafe-best-match
 H=.venv-harness/bin/python
 export HL_PROFILE=run            # optionally HL_CACHE_ROOT=/path/with/40GB  HF_HOME=...
 $H scripts/check_env.py          # must print 0 errors

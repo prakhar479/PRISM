@@ -811,3 +811,21 @@ def test_trained_steering_condition_names_and_fit_is_unit_in_the_subspace():
     m = torch.randn(4, d)
     out = C.steer_along(sp, v, m, 2.0)
     assert torch.allclose(out - sp.x_B, 2.0 * m.norm(dim=-1, keepdim=True) * v[None, :], atol=1e-5)
+
+
+def test_verify_cache_flags_a_wiped_cache(tmp_path):
+    """--verify-cache: exit 0 while the stage-1/2 caches exist, 3 when they are gone (a fresh node / wiped scratch), so the queue does not trust a stored `done` marker (P78-P81 stage 3, 2026-12-21)."""
+    import shutil
+    from harness import run as R
+    cfg = _tiny_cfg(tmp_path, "P79", name="P79_verify")
+    base = ["--config", str(cfg), "--profile", "dev", "--tiny", "--smoke", "--allow-dirty"]
+    assert R.main(base) == 0
+    assert R.main([*base, "--stage", "1", "--verify-cache"]) == 0 and R.main([*base, "--stage", "2", "--verify-cache"]) == 0
+    clean = ROOT / "tests" / "_tiny_cache" / "clean_out"
+    bak = clean.with_name("clean_out.bak")
+    shutil.move(str(clean), str(bak))
+    try:
+        assert R.main([*base, "--stage", "1", "--verify-cache"]) == 3
+    finally:
+        shutil.move(str(bak), str(clean))
+    assert R.main([*base, "--stage", "1", "--verify-cache"]) == 0

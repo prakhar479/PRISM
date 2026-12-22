@@ -17,6 +17,7 @@ import fcntl
 import json
 import os
 import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -120,11 +121,30 @@ def main() -> int:
     from harness.queue import done_valid
     done_ok = lambda path, u: done_valid(path, u.job, u.n, head)
 
+    verified: dict = {}
+
+    def cache_present(u) -> bool:
+        """Stage 1/2 `done` markers survive a re-tag because the caches are content-addressed; that holds only while the caches exist (a fresh node, a wiped scratch disk made P78-P81 stage 3 fail
+        with `cache clean_out/... is missing`, 2026-12-21). Verify before trusting one (no GPU, no model); the verdict is per job."""
+        if a.dry_run or u.job.kind != "experiment" or str(u.job.stage) not in ("1", "2"):
+            return True
+        if u.job.id not in verified:
+            cmd = command(u.job, prof_name, a.allow_dirty) + ["--verify-cache"]
+            try:
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, cwd=REPO_ROOT, env={**os.environ, "CUDA_VISIBLE_DEVICES": "", "HL_PROFILE": prof_name})
+                verified[u.job.id] = r.returncode == 0
+                if r.returncode != 0:
+                    print(f"{u.job.id}: stored done marker ignored, the cache is incomplete: {(r.stdout or r.stderr).strip().splitlines()[-1][:200] if (r.stdout or r.stderr).strip() else 'verify failed'}", flush=True)
+            except Exception as e:  # noqa: BLE001 - a failed check must not block the queue: rerun the (idempotent) stage
+                verified[u.job.id] = False
+                print(f"{u.job.id}: cache check failed ({e}); the stage is rerun", flush=True)
+        return verified[u.job.id]
+
     for u in units:
         if only and u.job.id not in only:
             u.status, u.note = "done", "not selected (--only)"     # treated as satisfied for ordering
             continue
-        if done_ok(state / f"{u.id}.done", u) or (u.n == 1 and done_ok(state / f"{u.job.id}.done", u)):
+        if (done_ok(state / f"{u.id}.done", u) or (u.n == 1 and done_ok(state / f"{u.job.id}.done", u))) and cache_present(u):
             u.status = "done"
         elif status.get(u.id, {}).get("status") == "failed" and not (a.retry_failed or (only and u.job.id in only)):
             u.status, u.attempts, u.note = "failed", 2, status[u.id].get("note", "")

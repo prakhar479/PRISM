@@ -420,3 +420,4 @@ def test_setup_server_survives_a_flaky_package_server():
     s = (ROOT / "scripts" / "setup_server.sh").read_text()
     assert "skipping the package download" in s and "UV_HTTP_TIMEOUT" in s and "for try in 1 2 3 4" in s and "continuing with it" in s
     assert s.index("env_ok()") < s.index("uv pip sync")
+    assert '--index-url "$TORCH_INDEX" --extra-index-url https://pypi.org/simple' in s          # NVIDIA wheels from PyPI's CDN, not pypi.nvidia.com via the PyTorch index

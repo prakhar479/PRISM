@@ -137,7 +137,10 @@ if [ -n "$WORK" ]; then
 else
   [ -x "$VENV/bin/python" ] || uv venv "$VENV" --python "$PYVER"
 fi
-# The sync needs the network (pypi.org, pypi.nvidia.com, download.pytorch.org); a node with a flaky link must not stop a queue whose venv is already complete.
+# The sync needs the network; a node with a flaky link must not stop a queue whose venv is already complete.
+# Index ORDER matters: uv ranks --extra-index-url above --index-url, so with PyPI as the main index the PyTorch index won for 27-29 packages and its listing links every NVIDIA wheel to pypi.nvidia.com
+# (a slow, flaky host: 2026-12-21 nvidia-curand-cu12 timed out twice). With the PyTorch index as the main index and PyPI as the extra one, only torch itself comes from the PyTorch index and everything
+# else (the CUDA libraries, triton, ...) from PyPI's CDN, with identical pinned versions (checked with `uv pip compile --emit-index-annotation` for both locks).
 env_ok() {   # the venv matches the lock (offline check; a package missing from the venv counts as a mismatch, not a warning)
   local out; out=$("$VENV/bin/python" scripts/check_env.py --lock "$LOCK" 2>&1) || return 1
   ! grep -q "not installed" <<<"$out"
@@ -149,7 +152,7 @@ else
   SYNCED=0
   for try in 1 2 3 4; do
     if uv pip sync --python "$VENV/bin/python" "$LOCK" \
-         --index-url https://pypi.org/simple --extra-index-url "$TORCH_INDEX" \
+         --index-url "$TORCH_INDEX" --extra-index-url https://pypi.org/simple \
          --index-strategy unsafe-best-match; then SYNCED=1; break; fi
     echo "WARNING: the package download failed (attempt $try of 4)"
     if [ "$try" -lt 4 ]; then echo "         finished wheels are cached; retrying in 30 s"; sleep 30; fi

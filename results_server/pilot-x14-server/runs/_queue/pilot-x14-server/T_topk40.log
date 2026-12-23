@@ -1,0 +1,309 @@
+
+=== attempt 1 2026-12-20 23:48:21 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 40 --seeds 0,1,2 --prefix topkscr
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<02:31,  1.89it/s]Loading weights:  43%|████▎     | 124/288 [00:00<00:00, 261.61it/s]Loading weights:  68%|██████▊   | 195/288 [00:01<00:00, 222.35it/s]Loading weights:  84%|████████▍ | 243/288 [00:01<00:00, 221.96it/s]Loading weights:  98%|█████████▊| 281/288 [00:01<00:00, 219.52it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 201.37it/s]
+2026-12-20 23:48:32,161 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-20 23:48:32,422 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-20 23:48:32,667 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-20 23:48:34,208 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-20 23:53:08,930 INFO cached 744000 activations ((744000, 2304))
+/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tail.append(float(mse))
+2026-12-20 23:53:10,616 INFO topk k=40 seed=0 step 1/2725 fvu 0.8671 (0s)
+2026-12-20 23:53:47,578 INFO topk k=40 seed=0 step 201/2725 fvu 0.4348 (37s)
+2026-12-20 23:54:24,782 INFO topk k=40 seed=0 step 401/2725 fvu 0.3710 (74s)
+2026-12-20 23:55:02,128 INFO topk k=40 seed=0 step 601/2725 fvu 0.3342 (112s)
+2026-12-20 23:55:39,395 INFO topk k=40 seed=0 step 801/2725 fvu 0.3171 (149s)
+2026-12-20 23:56:16,755 INFO topk k=40 seed=0 step 1001/2725 fvu 0.3076 (186s)
+2026-12-20 23:56:53,264 INFO topk k=40 seed=0 step 1201/2725 fvu 0.2926 (223s)
+2026-12-20 23:57:30,060 INFO topk k=40 seed=0 step 1401/2725 fvu 0.2892 (260s)
+2026-12-20 23:58:07,280 INFO topk k=40 seed=0 step 1601/2725 fvu 0.2851 (297s)
+2026-12-20 23:58:44,336 INFO topk k=40 seed=0 step 1801/2725 fvu 0.2820 (334s)
+2026-12-20 23:59:21,394 INFO topk k=40 seed=0 step 2001/2725 fvu 0.2716 (371s)
+2026-12-20 23:59:58,383 INFO topk k=40 seed=0 step 2201/2725 fvu 0.2679 (408s)
+2026-12-21 00:00:35,143 INFO topk k=40 seed=0 step 2401/2725 fvu 0.2659 (445s)
+2026-12-21 00:01:12,379 INFO topk k=40 seed=0 step 2601/2725 fvu 0.2674 (482s)
+2026-12-21 00:01:35,339 INFO topk k=40 seed=0 step 2725/2725 fvu 0.2668 (505s)
+2026-12-21 00:01:57,238 INFO topkscr_s0_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.63766027683165, 'ce_delta': 0.2637875614321329}
+2026-12-21 00:01:58,794 INFO topkscr_s0_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s0_k40_L12_16k
+2026-12-21 00:02:00,400 INFO topk k=40 seed=1 step 1/2725 fvu 0.8635 (0s)
+2026-12-21 00:02:37,114 INFO topk k=40 seed=1 step 201/2725 fvu 0.4387 (37s)
+2026-12-21 00:03:13,895 INFO topk k=40 seed=1 step 401/2725 fvu 0.3700 (74s)
+2026-12-21 00:03:50,664 INFO topk k=40 seed=1 step 601/2725 fvu 0.3412 (110s)
+2026-12-21 00:04:27,155 INFO topk k=40 seed=1 step 801/2725 fvu 0.3172 (147s)
+2026-12-21 00:05:04,075 INFO topk k=40 seed=1 step 1001/2725 fvu 0.3054 (184s)
+2026-12-21 00:05:40,729 INFO topk k=40 seed=1 step 1201/2725 fvu 0.2955 (221s)
+2026-12-21 00:06:17,767 INFO topk k=40 seed=1 step 1401/2725 fvu 0.2886 (258s)
+2026-12-21 00:06:54,991 INFO topk k=40 seed=1 step 1601/2725 fvu 0.2833 (295s)
+2026-12-21 00:07:32,294 INFO topk k=40 seed=1 step 1801/2725 fvu 0.2813 (332s)
+2026-12-21 00:08:09,174 INFO topk k=40 seed=1 step 2001/2725 fvu 0.2696 (369s)
+2026-12-21 00:08:46,358 INFO topk k=40 seed=1 step 2201/2725 fvu 0.2679 (406s)
+2026-12-21 00:09:23,416 INFO topk k=40 seed=1 step 2401/2725 fvu 0.2672 (443s)
+2026-12-21 00:10:00,280 INFO topk k=40 seed=1 step 2601/2725 fvu 0.2690 (480s)
+2026-12-21 00:10:22,939 INFO topk k=40 seed=1 step 2725/2725 fvu 0.2654 (503s)
+2026-12-21 00:10:44,826 INFO topkscr_s1_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6380235526232214, 'ce_delta': 0.26415083722370425}
+2026-12-21 00:10:46,350 INFO topkscr_s1_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s1_k40_L12_16k
+2026-12-21 00:10:47,938 INFO topk k=40 seed=2 step 1/2725 fvu 0.8629 (0s)
+2026-12-21 00:11:24,726 INFO topk k=40 seed=2 step 201/2725 fvu 0.4358 (37s)
+2026-12-21 00:12:01,625 INFO topk k=40 seed=2 step 401/2725 fvu 0.3671 (74s)
+2026-12-21 00:12:38,446 INFO topk k=40 seed=2 step 601/2725 fvu 0.3345 (111s)
+2026-12-21 00:13:15,030 INFO topk k=40 seed=2 step 801/2725 fvu 0.3223 (147s)
+2026-12-21 00:13:51,755 INFO topk k=40 seed=2 step 1001/2725 fvu 0.3029 (184s)
+2026-12-21 00:14:28,538 INFO topk k=40 seed=2 step 1201/2725 fvu 0.2936 (221s)
+2026-12-21 00:15:05,555 INFO topk k=40 seed=2 step 1401/2725 fvu 0.2879 (258s)
+2026-12-21 00:15:42,483 INFO topk k=40 seed=2 step 1601/2725 fvu 0.2869 (295s)
+2026-12-21 00:16:19,552 INFO topk k=40 seed=2 step 1801/2725 fvu 0.2846 (332s)
+2026-12-21 00:16:56,542 INFO topk k=40 seed=2 step 2001/2725 fvu 0.2718 (369s)
+2026-12-21 00:17:33,346 INFO topk k=40 seed=2 step 2201/2725 fvu 0.2705 (406s)
+2026-12-21 00:18:10,420 INFO topk k=40 seed=2 step 2401/2725 fvu 0.2720 (443s)
+2026-12-21 00:18:47,249 INFO topk k=40 seed=2 step 2601/2725 fvu 0.2699 (480s)
+2026-12-21 00:19:10,226 INFO topk k=40 seed=2 step 2725/2725 fvu 0.2677 (502s)
+2026-12-21 00:19:32,111 INFO topkscr_s2_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6382302471874204, 'ce_delta': 0.26435753178790333}
+2026-12-21 00:19:33,619 INFO topkscr_s2_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s2_k40_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-21 23:01:30 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 40 --seeds 0,1,2 --prefix topkscr
+2026-12-21 23:01:43,796 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-21 23:01:44,070 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/config.json "HTTP/1.1 200 OK"
+2026-12-21 23:01:44,571 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors "HTTP/1.1 404 Not Found"
+2026-12-21 23:01:44,814 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-12-21 23:01:45,315 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/c5ebcd40d208330abc697524c919956e692655cf?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [03:09<06:18, 189.33s/it]Fetching 3 files:  67%|██████▋   | 2/3 [03:56<01:45, 105.50s/it]Fetching 3 files: 100%|██████████| 3/3 [04:01<00:00, 59.55s/it] Fetching 3 files: 100%|██████████| 3/3 [04:01<00:00, 80.34s/it]
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<03:06,  1.54it/s]Loading weights:  35%|███▌      | 102/288 [00:00<00:01, 183.03it/s]Loading weights:  56%|█████▋    | 162/288 [00:01<00:00, 190.66it/s]Loading weights:  71%|███████   | 204/288 [00:01<00:00, 167.47it/s]Loading weights:  82%|████████▏ | 235/288 [00:01<00:00, 169.81it/s]Loading weights:  91%|█████████ | 261/288 [00:01<00:00, 173.32it/s]Loading weights:  99%|█████████▉| 285/288 [00:01<00:00, 179.01it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 159.78it/s]
+2026-12-21 23:05:50,403 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-21 23:05:50,673 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 23:05:50,921 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 23:05:53,437 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-21 23:05:53,664 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-21 23:05:54,144 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-21 23:05:55,863 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-21 23:10:35,254 INFO cached 744000 activations ((744000, 2304))
+/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tail.append(float(mse))
+2026-12-21 23:10:37,002 INFO topk k=40 seed=0 step 1/2725 fvu 0.8671 (0s)
+2026-12-21 23:11:14,422 INFO topk k=40 seed=0 step 201/2725 fvu 0.4348 (38s)
+2026-12-21 23:11:51,605 INFO topk k=40 seed=0 step 401/2725 fvu 0.3710 (75s)
+2026-12-21 23:12:28,579 INFO topk k=40 seed=0 step 601/2725 fvu 0.3342 (112s)
+2026-12-21 23:13:05,359 INFO topk k=40 seed=0 step 801/2725 fvu 0.3171 (149s)
+2026-12-21 23:13:42,328 INFO topk k=40 seed=0 step 1001/2725 fvu 0.3076 (186s)
+2026-12-21 23:14:19,512 INFO topk k=40 seed=0 step 1201/2725 fvu 0.2926 (223s)
+2026-12-21 23:14:56,344 INFO topk k=40 seed=0 step 1401/2725 fvu 0.2892 (260s)
+2026-12-21 23:15:33,087 INFO topk k=40 seed=0 step 1601/2725 fvu 0.2851 (296s)
+2026-12-21 23:16:10,218 INFO topk k=40 seed=0 step 1801/2725 fvu 0.2820 (334s)
+2026-12-21 23:16:47,464 INFO topk k=40 seed=0 step 2001/2725 fvu 0.2716 (371s)
+2026-12-21 23:17:24,767 INFO topk k=40 seed=0 step 2201/2725 fvu 0.2679 (408s)
+2026-12-21 23:18:01,871 INFO topk k=40 seed=0 step 2401/2725 fvu 0.2659 (445s)
+2026-12-21 23:18:39,940 INFO topk k=40 seed=0 step 2601/2725 fvu 0.2674 (483s)
+2026-12-21 23:19:03,318 INFO topk k=40 seed=0 step 2725/2725 fvu 0.2668 (507s)
+2026-12-21 23:19:26,319 INFO topkscr_s0_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.63766027683165, 'ce_delta': 0.2637875614321329}
+2026-12-21 23:19:27,891 INFO topkscr_s0_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s0_k40_L12_16k
+2026-12-21 23:19:29,497 INFO topk k=40 seed=1 step 1/2725 fvu 0.8635 (0s)
+2026-12-21 23:20:07,037 INFO topk k=40 seed=1 step 201/2725 fvu 0.4387 (38s)
+2026-12-21 23:20:44,328 INFO topk k=40 seed=1 step 401/2725 fvu 0.3700 (75s)
+2026-12-21 23:21:21,869 INFO topk k=40 seed=1 step 601/2725 fvu 0.3412 (113s)
+2026-12-21 23:21:59,372 INFO topk k=40 seed=1 step 801/2725 fvu 0.3172 (150s)
+2026-12-21 23:22:36,792 INFO topk k=40 seed=1 step 1001/2725 fvu 0.3054 (187s)
+2026-12-21 23:23:14,247 INFO topk k=40 seed=1 step 1201/2725 fvu 0.2955 (225s)
+2026-12-21 23:23:51,879 INFO topk k=40 seed=1 step 1401/2725 fvu 0.2886 (263s)
+2026-12-21 23:24:29,418 INFO topk k=40 seed=1 step 1601/2725 fvu 0.2833 (300s)
+2026-12-21 23:25:06,849 INFO topk k=40 seed=1 step 1801/2725 fvu 0.2813 (338s)
+2026-12-21 23:25:44,246 INFO topk k=40 seed=1 step 2001/2725 fvu 0.2696 (375s)
+2026-12-21 23:26:21,543 INFO topk k=40 seed=1 step 2201/2725 fvu 0.2679 (412s)
+2026-12-21 23:26:59,173 INFO topk k=40 seed=1 step 2401/2725 fvu 0.2672 (450s)
+2026-12-21 23:27:36,512 INFO topk k=40 seed=1 step 2601/2725 fvu 0.2690 (487s)
+2026-12-21 23:27:59,682 INFO topk k=40 seed=1 step 2725/2725 fvu 0.2654 (510s)
+2026-12-21 23:28:22,609 INFO topkscr_s1_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6380235526232214, 'ce_delta': 0.26415083722370425}
+2026-12-21 23:28:24,109 INFO topkscr_s1_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s1_k40_L12_16k
+2026-12-21 23:28:25,720 INFO topk k=40 seed=2 step 1/2725 fvu 0.8629 (0s)
+2026-12-21 23:29:02,964 INFO topk k=40 seed=2 step 201/2725 fvu 0.4358 (37s)
+2026-12-21 23:29:40,416 INFO topk k=40 seed=2 step 401/2725 fvu 0.3671 (75s)
+2026-12-21 23:30:18,020 INFO topk k=40 seed=2 step 601/2725 fvu 0.3345 (112s)
+2026-12-21 23:30:55,367 INFO topk k=40 seed=2 step 801/2725 fvu 0.3223 (150s)
+2026-12-21 23:31:32,973 INFO topk k=40 seed=2 step 1001/2725 fvu 0.3029 (187s)
+2026-12-21 23:32:10,076 INFO topk k=40 seed=2 step 1201/2725 fvu 0.2936 (225s)
+2026-12-21 23:32:47,642 INFO topk k=40 seed=2 step 1401/2725 fvu 0.2879 (262s)
+2026-12-21 23:33:25,049 INFO topk k=40 seed=2 step 1601/2725 fvu 0.2869 (300s)
+2026-12-21 23:34:02,377 INFO topk k=40 seed=2 step 1801/2725 fvu 0.2846 (337s)
+2026-12-21 23:34:39,928 INFO topk k=40 seed=2 step 2001/2725 fvu 0.2718 (374s)
+2026-12-21 23:35:17,426 INFO topk k=40 seed=2 step 2201/2725 fvu 0.2705 (412s)
+2026-12-21 23:35:54,829 INFO topk k=40 seed=2 step 2401/2725 fvu 0.2720 (449s)
+2026-12-21 23:36:32,514 INFO topk k=40 seed=2 step 2601/2725 fvu 0.2699 (487s)
+2026-12-21 23:36:55,926 INFO topk k=40 seed=2 step 2725/2725 fvu 0.2677 (510s)
+2026-12-21 23:37:18,939 INFO topkscr_s2_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6382302471874204, 'ce_delta': 0.26435753178790333}
+2026-12-21 23:37:20,449 INFO topkscr_s2_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s2_k40_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-22 14:19:54 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 40 --seeds 0,1,2 --prefix topkscr
+2026-12-22 14:20:07,254 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-22 14:20:07,496 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/config.json "HTTP/1.1 200 OK"
+2026-12-22 14:20:07,760 INFO HTTP Request: GET https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/config.json "HTTP/1.1 200 OK"
+2026-12-22 14:20:08,012 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors "HTTP/1.1 404 Not Found"
+2026-12-22 14:20:08,256 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-12-22 14:20:08,503 INFO HTTP Request: GET https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-12-22 14:20:08,765 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/c5ebcd40d208330abc697524c919956e692655cf?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]2026-12-22 14:20:09,036 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/xet-read-token/c5ebcd40d208330abc697524c919956e692655cf "HTTP/1.1 200 OK"
+Fetching 3 files:  33%|███▎      | 1/3 [02:55<05:51, 175.61s/it]Fetching 3 files:  67%|██████▋   | 2/3 [03:54<01:46, 106.87s/it]Fetching 3 files: 100%|██████████| 3/3 [03:57<00:00, 59.37s/it] Fetching 3 files: 100%|██████████| 3/3 [03:57<00:00, 79.07s/it]
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<03:41,  1.30it/s]Loading weights:  39%|███▉      | 113/288 [00:00<00:01, 174.16it/s]Loading weights:  61%|██████    | 175/288 [00:01<00:00, 180.59it/s]Loading weights:  75%|███████▌  | 217/288 [00:01<00:00, 185.40it/s]Loading weights:  87%|████████▋ | 251/288 [00:01<00:00, 183.38it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 169.26it/s]
+2026-12-22 14:24:09,639 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 14:24:09,900 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-22 14:24:10,164 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-22 14:24:12,677 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-22 14:24:12,910 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-22 14:24:13,159 INFO HTTP Request: GET https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-22 14:24:13,403 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-22 14:24:14,916 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 14:25:36,433 INFO cached 744000 activations ((744000, 2304))
+/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tail.append(float(mse))
+2026-12-22 14:25:38,079 INFO topk k=40 seed=0 step 1/2725 fvu 0.8671 (0s)
+2026-12-22 14:26:02,961 INFO topk k=40 seed=0 step 201/2725 fvu 0.4344 (25s)
+2026-12-22 14:26:29,000 INFO topk k=40 seed=0 step 401/2725 fvu 0.3709 (51s)
+2026-12-22 14:26:54,738 INFO topk k=40 seed=0 step 601/2725 fvu 0.3343 (77s)
+2026-12-22 14:27:21,112 INFO topk k=40 seed=0 step 801/2725 fvu 0.3173 (103s)
+2026-12-22 14:27:47,763 INFO topk k=40 seed=0 step 1001/2725 fvu 0.3077 (130s)
+2026-12-22 14:28:14,818 INFO topk k=40 seed=0 step 1201/2725 fvu 0.2925 (157s)
+2026-12-22 14:28:41,575 INFO topk k=40 seed=0 step 1401/2725 fvu 0.2889 (184s)
+2026-12-22 14:29:08,424 INFO topk k=40 seed=0 step 1601/2725 fvu 0.2848 (211s)
+2026-12-22 14:29:35,125 INFO topk k=40 seed=0 step 1801/2725 fvu 0.2819 (237s)
+2026-12-22 14:30:01,833 INFO topk k=40 seed=0 step 2001/2725 fvu 0.2717 (264s)
+2026-12-22 14:30:28,167 INFO topk k=40 seed=0 step 2201/2725 fvu 0.2684 (290s)
+2026-12-22 14:30:54,534 INFO topk k=40 seed=0 step 2401/2725 fvu 0.2658 (317s)
+2026-12-22 14:31:20,727 INFO topk k=40 seed=0 step 2601/2725 fvu 0.2680 (343s)
+2026-12-22 14:31:36,916 INFO topk k=40 seed=0 step 2725/2725 fvu 0.2672 (359s)
+Loaded pretrained model gemma-2-2b into HookedTransformer
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py", line 179, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py", line 157, in main
+    after = eval_ce(model, runtime, sae, a.layer, ev_ids, skip, device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/train_dictionary.py", line 69, in eval_ce
+    tot_c += runtime.token_nll_sum(model, t, [], skip)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/src/models/runtime.py", line 189, in token_nll_sum
+    R = final_resid(model, tokens, fwd_hooks)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/src/models/runtime.py", line 166, in final_resid
+    return model.run_with_hooks(inp, fwd_hooks=list(fwd_hooks), stop_at_layer=model.cfg.n_layers, tokens=tokens, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/transformer_lens/HookedRootModule.py", line 324, in run_with_hooks
+    return hooked_model.forward(*model_args, **model_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/transformer_lens/HookedTransformer.py", line 663, in forward
+    residual = block(
+               ^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/transformer_lens/components/transformer_block.py", line 171, in forward
+    self.attn(
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/transformer_lens/components/abstract_attention.py", line 292, in forward
+    self.apply_rotary(k, 0, attention_mask)
+  File "/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/transformer_lens/components/abstract_attention.py", line 833, in apply_rotary
+    x_rotated = x_rot * rotary_cos + x_flip * rotary_sin
+                ~~~~~~^~~~~~~~~~~~
+RuntimeError: CUDA driver error: unknown error
+The CUDA driver logged these messages, which may provide useful details:
+Failed to create GPU mapping
+Returning 999 (CUDA_ERROR_UNKNOWN) from cuMemSetAccess
+
+
+=== attempt 2 2026-12-22 14:31:46 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 40 --seeds 0,1,2 --prefix topkscr
+/home2/prakhar2218/PRISM/.venv-harness/lib/python3.12/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py", line 179, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py", line 111, in main
+    device = torch.device("cpu") if a.tiny else resolve_device(prof.device)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/device.py", line 44, in resolve_device
+    raise RuntimeError(f"profile asks for {spec} but CUDA is not available")
+RuntimeError: profile asks for cuda but CUDA is not available
+
+=== attempt 1 2026-12-22 16:55:57 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_topk_seeds.py --layer 12 --width 16k --ks 40 --seeds 0,1,2 --prefix topkscr
+2026-12-22 16:56:11,484 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-22 16:56:11,734 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/config.json "HTTP/1.1 200 OK"
+2026-12-22 16:56:12,231 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors "HTTP/1.1 404 Not Found"
+2026-12-22 16:56:12,474 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-12-22 16:56:12,978 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/c5ebcd40d208330abc697524c919956e692655cf?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]2026-12-22 16:56:13,237 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/xet-read-token/c5ebcd40d208330abc697524c919956e692655cf "HTTP/1.1 200 OK"
+Fetching 3 files:  33%|███▎      | 1/3 [02:37<05:14, 157.01s/it]Fetching 3 files:  67%|██████▋   | 2/3 [02:47<01:10, 70.83s/it] Fetching 3 files: 100%|██████████| 3/3 [03:22<00:00, 54.29s/it]Fetching 3 files: 100%|██████████| 3/3 [03:22<00:00, 67.37s/it]
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<03:03,  1.57it/s]Loading weights:  36%|███▌      | 104/288 [00:00<00:00, 186.88it/s]Loading weights:  56%|█████▌    | 161/288 [00:00<00:00, 202.46it/s]Loading weights:  70%|███████   | 202/288 [00:01<00:00, 215.80it/s]Loading weights:  82%|████████▏ | 237/288 [00:01<00:00, 212.76it/s]Loading weights:  93%|█████████▎| 267/288 [00:01<00:00, 213.81it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 191.46it/s]
+2026-12-22 16:59:38,380 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 16:59:38,631 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-22 16:59:38,880 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-22 16:59:39,123 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-22 16:59:41,766 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-22 16:59:42,019 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-22 16:59:42,534 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-22 16:59:44,050 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 17:04:56,073 INFO cached 744000 activations ((744000, 2304))
+/home2/prakhar2218/PRISM/scripts/train_topk_seeds.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tail.append(float(mse))
+2026-12-22 17:04:57,777 INFO topk k=40 seed=0 step 1/2725 fvu 0.8671 (0s)
+2026-12-22 17:05:38,029 INFO topk k=40 seed=0 step 201/2725 fvu 0.4348 (41s)
+2026-12-22 17:06:18,696 INFO topk k=40 seed=0 step 401/2725 fvu 0.3710 (81s)
+2026-12-22 17:06:59,524 INFO topk k=40 seed=0 step 601/2725 fvu 0.3342 (122s)
+2026-12-22 17:07:40,267 INFO topk k=40 seed=0 step 801/2725 fvu 0.3171 (163s)
+2026-12-22 17:08:21,062 INFO topk k=40 seed=0 step 1001/2725 fvu 0.3076 (204s)
+2026-12-22 17:09:01,882 INFO topk k=40 seed=0 step 1201/2725 fvu 0.2926 (244s)
+2026-12-22 17:09:42,923 INFO topk k=40 seed=0 step 1401/2725 fvu 0.2892 (286s)
+2026-12-22 17:10:23,890 INFO topk k=40 seed=0 step 1601/2725 fvu 0.2851 (326s)
+2026-12-22 17:11:04,911 INFO topk k=40 seed=0 step 1801/2725 fvu 0.2820 (368s)
+2026-12-22 17:11:45,978 INFO topk k=40 seed=0 step 2001/2725 fvu 0.2716 (409s)
+2026-12-22 17:12:26,869 INFO topk k=40 seed=0 step 2201/2725 fvu 0.2679 (449s)
+2026-12-22 17:13:07,690 INFO topk k=40 seed=0 step 2401/2725 fvu 0.2659 (490s)
+2026-12-22 17:13:48,475 INFO topk k=40 seed=0 step 2601/2725 fvu 0.2674 (531s)
+2026-12-22 17:14:13,632 INFO topk k=40 seed=0 step 2725/2725 fvu 0.2668 (556s)
+2026-12-22 17:14:40,460 INFO topkscr_s0_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.63766027683165, 'ce_delta': 0.2637875614321329}
+2026-12-22 17:14:41,920 INFO topkscr_s0_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s0_k40_L12_16k
+2026-12-22 17:14:43,505 INFO topk k=40 seed=1 step 1/2725 fvu 0.8635 (0s)
+2026-12-22 17:15:23,065 INFO topk k=40 seed=1 step 201/2725 fvu 0.4387 (40s)
+2026-12-22 17:16:03,664 INFO topk k=40 seed=1 step 401/2725 fvu 0.3700 (80s)
+2026-12-22 17:16:44,392 INFO topk k=40 seed=1 step 601/2725 fvu 0.3412 (121s)
+2026-12-22 17:17:24,986 INFO topk k=40 seed=1 step 801/2725 fvu 0.3172 (162s)
+2026-12-22 17:18:05,556 INFO topk k=40 seed=1 step 1001/2725 fvu 0.3054 (202s)
+2026-12-22 17:18:46,155 INFO topk k=40 seed=1 step 1201/2725 fvu 0.2955 (243s)
+2026-12-22 17:19:27,005 INFO topk k=40 seed=1 step 1401/2725 fvu 0.2886 (284s)
+2026-12-22 17:20:07,531 INFO topk k=40 seed=1 step 1601/2725 fvu 0.2833 (324s)
+2026-12-22 17:20:48,447 INFO topk k=40 seed=1 step 1801/2725 fvu 0.2813 (365s)
+2026-12-22 17:21:29,227 INFO topk k=40 seed=1 step 2001/2725 fvu 0.2696 (406s)
+2026-12-22 17:22:10,216 INFO topk k=40 seed=1 step 2201/2725 fvu 0.2679 (447s)
+2026-12-22 17:22:50,881 INFO topk k=40 seed=1 step 2401/2725 fvu 0.2672 (488s)
+2026-12-22 17:23:31,601 INFO topk k=40 seed=1 step 2601/2725 fvu 0.2690 (528s)
+2026-12-22 17:23:56,978 INFO topk k=40 seed=1 step 2725/2725 fvu 0.2654 (554s)
+2026-12-22 17:24:24,035 INFO topkscr_s1_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6380235526232214, 'ce_delta': 0.26415083722370425}
+2026-12-22 17:24:25,499 INFO topkscr_s1_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s1_k40_L12_16k
+2026-12-22 17:24:27,165 INFO topk k=40 seed=2 step 1/2725 fvu 0.8629 (0s)
+2026-12-22 17:25:06,873 INFO topk k=40 seed=2 step 201/2725 fvu 0.4358 (40s)
+2026-12-22 17:25:47,434 INFO topk k=40 seed=2 step 401/2725 fvu 0.3671 (80s)
+2026-12-22 17:26:27,998 INFO topk k=40 seed=2 step 601/2725 fvu 0.3345 (121s)
+2026-12-22 17:27:08,422 INFO topk k=40 seed=2 step 801/2725 fvu 0.3223 (161s)
+2026-12-22 17:27:48,917 INFO topk k=40 seed=2 step 1001/2725 fvu 0.3029 (202s)
+2026-12-22 17:28:29,668 INFO topk k=40 seed=2 step 1201/2725 fvu 0.2936 (243s)
+2026-12-22 17:29:10,481 INFO topk k=40 seed=2 step 1401/2725 fvu 0.2879 (284s)
+2026-12-22 17:29:51,205 INFO topk k=40 seed=2 step 1601/2725 fvu 0.2869 (324s)
+2026-12-22 17:30:31,801 INFO topk k=40 seed=2 step 1801/2725 fvu 0.2846 (365s)
+2026-12-22 17:31:12,588 INFO topk k=40 seed=2 step 2001/2725 fvu 0.2718 (406s)
+2026-12-22 17:31:53,540 INFO topk k=40 seed=2 step 2201/2725 fvu 0.2705 (447s)
+2026-12-22 17:32:34,295 INFO topk k=40 seed=2 step 2401/2725 fvu 0.2720 (487s)
+2026-12-22 17:33:14,747 INFO topk k=40 seed=2 step 2601/2725 fvu 0.2699 (528s)
+2026-12-22 17:33:39,728 INFO topk k=40 seed=2 step 2725/2725 fvu 0.2677 (553s)
+2026-12-22 17:34:06,640 INFO topkscr_s2_k40_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.6382302471874204, 'ce_delta': 0.26435753178790333}
+2026-12-22 17:34:08,098 INFO topkscr_s2_k40_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/topkscr_s2_k40_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer

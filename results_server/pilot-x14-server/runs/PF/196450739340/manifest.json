@@ -1,0 +1,520 @@
+{
+ "exp_id": "PF",
+ "run_hash": "196450739340",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "fidelity.csv",
+ "config": {
+  "name": "dict_fidelity",
+  "identity": {
+   "exp": "PF",
+   "config": "P52",
+   "config_hash": "2fac4b32d4ff",
+   "dicts": [
+    "L11_gs2_1b_all_L11_16k_big",
+    "L11_gs2_1b_all_L11_16k_big__clin",
+    "L11_gs2_1b_all_L11_16k_big__lin",
+    "L11_gs2_1b_all_L11_16k_big__linxh",
+    "L11_gs2_1b_all_L11_16k_big__rlin",
+    "L11_gs2_1b_all_L11_16k_big__thr50",
+    "L11_gs2_1b_all_L11_16k_big__zlin",
+    "L13_gs2_1b_all_L13_16k_big",
+    "L13_gs2_1b_all_L13_16k_big__clin",
+    "L13_gs2_1b_all_L13_16k_big__lin",
+    "L13_gs2_1b_all_L13_16k_big__linxh",
+    "L13_gs2_1b_all_L13_16k_big__rlin",
+    "L13_gs2_1b_all_L13_16k_big__thr50",
+    "L13_gs2_1b_all_L13_16k_big__zlin",
+    "L15_gs2_1b_all_L15_16k_big",
+    "L15_gs2_1b_all_L15_16k_big__clin",
+    "L15_gs2_1b_all_L15_16k_big__lin",
+    "L15_gs2_1b_all_L15_16k_big__linxh",
+    "L15_gs2_1b_all_L15_16k_big__rlin",
+    "L15_gs2_1b_all_L15_16k_big__thr50",
+    "L15_gs2_1b_all_L15_16k_big__zlin",
+    "L17_gs2_1b_all_L17_16k_big",
+    "L17_gs2_1b_all_L17_16k_big__clin",
+    "L17_gs2_1b_all_L17_16k_big__lin",
+    "L17_gs2_1b_all_L17_16k_big__linxh",
+    "L17_gs2_1b_all_L17_16k_big__rlin",
+    "L17_gs2_1b_all_L17_16k_big__thr50",
+    "L17_gs2_1b_all_L17_16k_big__zlin"
+   ],
+   "eval": "082c070e5e6dc59d",
+   "n_windows": null,
+   "extras": false,
+   "protocol": false,
+   "diff_pairs": 256,
+   "tiny": false
+  },
+  "source_config": "configs/batch5/P52.yaml"
+ },
+ "git": {
+  "commit": "c0221980b7ae61d76fe9b2fbbb8e41aae023d6a0",
+  "branch": "HEAD",
+  "tags": [
+   "run-b5boxp-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "machine": {
+  "hostname": "gnode075",
+  "os": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "torch": "2.14.1+cu126",
+  "torch_cuda": "12.6",
+  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_total_gb": 10.57,
+  "gpu_free_gb": 8.45,
+  "capability": "7.5",
+  "cudnn": 91002,
+  "nvidia_driver": "570.211.01\n570.211.01\n570.211.01\n570.211.01"
+ },
+ "model": {
+  "name": "gemma-3-1b-pt",
+  "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "dicts": {
+  "L11_gs2_1b_all_L11_16k_big": {
+   "layer": 11,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L11_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_11_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_11_width_16k_l0_big/config.json"
+   ],
+   "addon": ""
+  },
+  "L11_gs2_1b_all_L11_16k_big__lin": {
+   "layer": 11,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L11_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_11_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_11_width_16k_l0_big/config.json"
+   ],
+   "addon": "lin"
+  },
+  "L11_gs2_1b_all_L11_16k_big__rlin": {
+   "layer": 11,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L11_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_11_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_11_width_16k_l0_big/config.json"
+   ],
+   "addon": "rlin"
+  },
+  "L11_gs2_1b_all_L11_16k_big__linxh": {
+   "layer": 11,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L11_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_11_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_11_width_16k_l0_big/config.json"
+   ],
+   "addon": "linxh"
+  },
+  "L11_gs2_1b_all_L11_16k_big__zlin": {
+   "layer": 11,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L11_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_11_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_11_width_16k_l0_big/config.json"
+   ],
+   "addon": "zlin"
+  },
+  "L11_gs2_1b_all_L11_16k_big__clin": {
+   "layer": 11,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L11_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_11_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_11_width_16k_l0_big/config.json"
+   ],
+   "addon": "clin"
+  },
+  "L11_gs2_1b_all_L11_16k_big__thr50": {
+   "layer": 11,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L11_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_11_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_11_width_16k_l0_big/config.json"
+   ],
+   "addon": "thr50"
+  },
+  "L13_gs2_1b_all_L13_16k_big": {
+   "layer": 13,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L13_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_13_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_13_width_16k_l0_big/config.json"
+   ],
+   "addon": ""
+  },
+  "L13_gs2_1b_all_L13_16k_big__lin": {
+   "layer": 13,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L13_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_13_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_13_width_16k_l0_big/config.json"
+   ],
+   "addon": "lin"
+  },
+  "L13_gs2_1b_all_L13_16k_big__rlin": {
+   "layer": 13,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L13_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_13_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_13_width_16k_l0_big/config.json"
+   ],
+   "addon": "rlin"
+  },
+  "L13_gs2_1b_all_L13_16k_big__linxh": {
+   "layer": 13,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L13_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_13_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_13_width_16k_l0_big/config.json"
+   ],
+   "addon": "linxh"
+  },
+  "L13_gs2_1b_all_L13_16k_big__zlin": {
+   "layer": 13,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L13_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_13_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_13_width_16k_l0_big/config.json"
+   ],
+   "addon": "zlin"
+  },
+  "L13_gs2_1b_all_L13_16k_big__clin": {
+   "layer": 13,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L13_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_13_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_13_width_16k_l0_big/config.json"
+   ],
+   "addon": "clin"
+  },
+  "L13_gs2_1b_all_L13_16k_big__thr50": {
+   "layer": 13,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L13_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_13_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_13_width_16k_l0_big/config.json"
+   ],
+   "addon": "thr50"
+  },
+  "L15_gs2_1b_all_L15_16k_big": {
+   "layer": 15,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L15_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_15_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_15_width_16k_l0_big/config.json"
+   ],
+   "addon": ""
+  },
+  "L15_gs2_1b_all_L15_16k_big__lin": {
+   "layer": 15,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L15_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_15_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_15_width_16k_l0_big/config.json"
+   ],
+   "addon": "lin"
+  },
+  "L15_gs2_1b_all_L15_16k_big__rlin": {
+   "layer": 15,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L15_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_15_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_15_width_16k_l0_big/config.json"
+   ],
+   "addon": "rlin"
+  },
+  "L15_gs2_1b_all_L15_16k_big__linxh": {
+   "layer": 15,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L15_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_15_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_15_width_16k_l0_big/config.json"
+   ],
+   "addon": "linxh"
+  },
+  "L15_gs2_1b_all_L15_16k_big__zlin": {
+   "layer": 15,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L15_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_15_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_15_width_16k_l0_big/config.json"
+   ],
+   "addon": "zlin"
+  },
+  "L15_gs2_1b_all_L15_16k_big__clin": {
+   "layer": 15,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L15_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_15_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_15_width_16k_l0_big/config.json"
+   ],
+   "addon": "clin"
+  },
+  "L15_gs2_1b_all_L15_16k_big__thr50": {
+   "layer": 15,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L15_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_15_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_15_width_16k_l0_big/config.json"
+   ],
+   "addon": "thr50"
+  },
+  "L17_gs2_1b_all_L17_16k_big": {
+   "layer": 17,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L17_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_17_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_17_width_16k_l0_big/config.json"
+   ],
+   "addon": ""
+  },
+  "L17_gs2_1b_all_L17_16k_big__lin": {
+   "layer": 17,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L17_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_17_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_17_width_16k_l0_big/config.json"
+   ],
+   "addon": "lin"
+  },
+  "L17_gs2_1b_all_L17_16k_big__rlin": {
+   "layer": 17,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L17_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_17_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_17_width_16k_l0_big/config.json"
+   ],
+   "addon": "rlin"
+  },
+  "L17_gs2_1b_all_L17_16k_big__linxh": {
+   "layer": 17,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L17_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_17_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_17_width_16k_l0_big/config.json"
+   ],
+   "addon": "linxh"
+  },
+  "L17_gs2_1b_all_L17_16k_big__zlin": {
+   "layer": 17,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L17_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_17_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_17_width_16k_l0_big/config.json"
+   ],
+   "addon": "zlin"
+  },
+  "L17_gs2_1b_all_L17_16k_big__clin": {
+   "layer": 17,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L17_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_17_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_17_width_16k_l0_big/config.json"
+   ],
+   "addon": "clin"
+  },
+  "L17_gs2_1b_all_L17_16k_big__thr50": {
+   "layer": 17,
+   "width": "16k",
+   "l0": 120,
+   "repo": "google/gemma-scope-2-1b-pt",
+   "revision": "b738dc06961818c011fb2e44a316352ca0f4e873",
+   "source": "registry",
+   "name": "gs2_1b_all_L17_16k_big",
+   "arch": "gs2",
+   "files": [
+    "resid_post_all/layer_17_width_16k_l0_big/params.safetensors",
+    "resid_post_all/layer_17_width_16k_l0_big/config.json"
+   ],
+   "addon": "thr50"
+  }
+ },
+ "created": "2026-12-07T10:04:50+0530",
+ "wall_time_s": 669.2
+}

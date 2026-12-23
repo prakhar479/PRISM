@@ -1,0 +1,37 @@
+
+=== attempt 1 2026-12-21 05:29:35 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/stein_along_u.py --config configs/batch10/P79.yaml
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/stein_along_u.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/stein_along_u.py", line 128, in main
+    r_.require_complete()
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/4a45f0f7b598871dc01e is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/generic_resid/4a45f0f7b598871dc01e)
+
+=== attempt 2 2026-12-21 05:29:45 slots=[]: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/stein_along_u.py --config configs/batch10/P79.yaml
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/scripts/stein_along_u.py", line 156, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home2/prakhar2218/PRISM/scripts/stein_along_u.py", line 128, in main
+    r_.require_complete()
+  File "/home2/prakhar2218/PRISM/harness/cache.py", line 128, in require_complete
+    raise FileNotFoundError(f"cache {self.kind}/{self.key} is missing or incomplete ({self.dir})")
+FileNotFoundError: cache generic_resid/4a45f0f7b598871dc01e is missing or incomplete (/ssd_scratch/prakhar2218/prism/cache/generic_resid/4a45f0f7b598871dc01e)
+
+=== attempt 1 2026-12-23 00:26:07 slots=['1']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/stein_along_u.py --config configs/batch10/P79.yaml
+2026-12-23 00:26:24,423 INFO add_chain L6 L6_16k_l070: sigma_U 12.41 beta 0.897 stein 0.659 fd 0.085 0.087 0.094 0.132
+2026-12-23 00:26:34,900 INFO people_cities L6 L6_16k_l070: sigma_U 14.10 beta 0.907 stein 0.752 fd 0.111 0.114 0.127 0.203
+2026-12-23 00:26:46,213 INFO entity_track L6 L6_16k_l070: sigma_U 8.23 beta 0.908 stein 0.739 fd 0.089 0.091 0.099 0.134
+2026-12-23 00:27:00,317 INFO add_chain L12 L12_16k_l082: sigma_U 15.97 beta 0.846 stein 0.574 fd 0.089 0.091 0.101 0.140
+2026-12-23 00:27:11,437 INFO people_cities L12 L12_16k_l082: sigma_U 15.88 beta 0.850 stein 0.653 fd 0.102 0.104 0.114 0.173
+2026-12-23 00:27:22,627 INFO entity_track L12 L12_16k_l082: sigma_U 11.67 beta 0.841 stein 0.648 fd 0.099 0.100 0.108 0.149
+2026-12-23 00:27:35,094 INFO add_chain L18 L18_16k_l074: sigma_U 16.41 beta 0.791 stein 0.612 fd 0.061 0.061 0.062 0.067
+2026-12-23 00:27:45,045 INFO people_cities L18 L18_16k_l074: sigma_U 20.23 beta 0.878 stein 0.644 fd 0.093 0.095 0.099 0.120
+2026-12-23 00:27:55,665 INFO entity_track L18 L18_16k_l074: sigma_U 14.74 beta 0.832 stein 0.603 fd 0.088 0.091 0.107 0.176
+2026-12-23 00:28:07,707 INFO add_chain L24 L24_16k_l073: sigma_U 65.11 beta 0.779 stein 0.582 fd 0.075 0.085 0.126 0.192
+2026-12-23 00:28:17,392 INFO people_cities L24 L24_16k_l073: sigma_U 27.18 beta 0.755 stein 0.480 fd 0.088 0.088 0.090 0.096
+2026-12-23 00:28:27,801 INFO entity_track L24 L24_16k_l073: sigma_U 29.09 beta 0.768 stein 0.480 fd 0.095 0.097 0.106 0.153
+2026-12-23 00:28:27,819 INFO stein_along_u 001aee24b6b7 -> /home2/prakhar2218/PRISM/runs/TS/001aee24b6b7 (12 cells)

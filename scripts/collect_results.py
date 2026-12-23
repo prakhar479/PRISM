@@ -10,7 +10,7 @@ results_all/tables.csv              where the script-job tables (fidelity, gain 
 
 One estimator for every cell table (the paper's): capture = mean over DAS seeds of (mean feature effect / mean true effect), effects on the answer logit difference
 against the clean corrupt prompt, pairs passing f_pilot. rise2 = capture(2) - capture(1/4)."""
-import io
+import hashlib
 import json
 import subprocess
 import sys
@@ -34,6 +34,11 @@ PAPER_RUNS = {("P65", "06e5d125cba5"), ("P66", "ffeba82c5050"), ("P67", "e4ca1da
 def git(*a, binary=False):
     r = subprocess.run(["git", "-C", str(ROOT), *a], check=True, capture_output=True)
     return r.stdout if binary else r.stdout.decode()
+
+
+def blob_sha(p: Path) -> str:
+    data = p.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
 def split(path: str):
@@ -80,7 +85,7 @@ def extract(runs, when):
         for rest, (sha, _) in src[best].items():
             if rest.endswith(KEEP):
                 p = d / rest
-                if not p.exists():
+                if not p.exists() or blob_sha(p) != sha:           # a newer copy of the same run replaces the old file
                     p.parent.mkdir(parents=True, exist_ok=True)
                     p.write_bytes(blob(sha))
         chosen[(exp, h)] = dict(branch=best, server_tag=next(iter(src[best].values()))[1], n_sources=len(src))
@@ -190,6 +195,13 @@ def main() -> int:
     ok = I[(I.role == "canonical") & (I.cellset != "")].sort_values(["pinned", "created"])
     I.loc[ok.index[ok.duplicated(["exp", "cellset"], keep="last")], "role"] = "replicate"
     I.drop(columns="cellset").to_csv(OUT / "runs.csv", index=False)
+    words = lambda x: " ".join(sorted(set(" ".join(x.dropna().astype(str)).split())))
+    rows = []
+    for exp, g in I[I.role != "smoke"].groupby("exp"):
+        rows.append(dict(exp=exp, name=g.name.dropna().iloc[0] if g.name.notna().any() else "", description=next((d for d in g.description if d), ""), runs=len(g),
+                         canonical=" ".join(g[g.role == "canonical"].run), tasks=words(g.tasks) if "tasks" in g else "", branches=words(g.branch)))
+    order = lambda s: s.str.extract(r"(\d+)")[0].fillna(0).astype(int)
+    pd.DataFrame(rows).sort_values("exp", key=order, kind="stable").to_csv(OUT / "experiments.csv", index=False)
     C = pd.DataFrame(allcells).merge(I[["exp", "run", "role", "server_tag"]], on=["exp", "run"])
     C.to_csv(OUT / "cells.csv", index=False, float_format="%.5g")
     # small script tables of canonical runs are copied next to the index (raw/ is git-ignored); larger ones stay in raw/ and on their branch
@@ -202,7 +214,7 @@ def main() -> int:
             dst = OUT / "tables" / f"{t['exp']}_{t['run']}_{src.name}"
             dst.parent.mkdir(exist_ok=True); dst.write_bytes(src.read_bytes()); t["copy"] = str(dst.relative_to(ROOT))
     # per-pair derived tables of the analyses (steering, splice, gain): copied so that one folder holds them
-    for f in ("batch10/x14/splice_cells.csv", "batch10/x14/steer_cells.csv", "batch10/x15/steer_opt_cells.csv", "batch10/x16/gain_vs_capture.csv", "batch10/x16/natural_cells.csv", "batch10/x16/seed_cells.csv"):
+    for f in ("batch10/x14/splice_cells.csv", "batch10/x14/steer_cells.csv", "batch10/x15/steer_opt_cells.csv", "batch10/x16/gain_vs_capture.csv", "batch10/x16/natural_cells.csv", "batch10/x16/seed_cells.csv", "batch10/x17/skip_cells.csv", "batch10/x17/l12_recipes.csv"):
         src = ROOT / "analysis" / f
         (OUT / "tables").mkdir(exist_ok=True); (OUT / "tables" / f.replace("/", "_")).write_bytes(src.read_bytes())
     pd.DataFrame(tables).to_csv(OUT / "tables.csv", index=False)

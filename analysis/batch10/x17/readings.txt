@@ -1,0 +1,65 @@
+== P85 skip baseline (same pairs, same subspaces; 95% pair bootstrap)
+task                    add_chain  add_chain  entity_track  entity_track  people_cities  people_cities
+layer                          12         18            12            18             12             18
+n                             150        150           450           450            150            150
+cap25_gemmascope            0.739      0.602         0.497         0.618          0.493          0.516
+cap100_gemmascope            0.89      0.765          0.76           0.8          0.696          0.677
+cap25_klft                  0.713      0.634         0.503         0.692          0.524          0.569
+cap100_klft                 0.891      0.789         0.777         0.847          0.729          0.724
+cap25_skipft                0.844      0.822         0.667         0.879          0.684          0.718
+cap100_skipft               0.967      0.932         0.925         1.033          0.876          0.866
+rise_klft                   0.255      0.383         0.493         0.154          0.474          0.281
+rise_klft_lo                0.206      0.324         0.468         0.128          0.438          0.253
+rise_klft_hi                0.305      0.442          0.52         0.182           0.51          0.309
+rise_skipft                 0.101      0.183         0.349         0.103          0.317          0.229
+rise_skipft_lo              0.048      0.137         0.322         0.077          0.278          0.201
+rise_skipft_hi              0.154      0.235         0.377         0.127          0.357          0.257
+skip_minus_klft_25           0.13      0.188         0.165         0.188           0.16          0.149
+skip_minus_klft_25_lo         0.1      0.153         0.149         0.175          0.151          0.139
+skip_minus_klft_25_hi       0.157      0.223         0.181           0.2           0.17          0.159
+skip_minus_klft_100         0.076      0.143         0.148         0.186          0.147          0.142
+skip_minus_klft_100_lo      0.066      0.127         0.142         0.181           0.14          0.137
+skip_minus_klft_100_hi      0.087      0.161         0.154         0.191          0.153          0.147
+skip_minus_klft_25   mean +0.163  cells > 0: 6/6  CI excludes 0: 6/6
+skip_minus_klft_100  mean +0.140  cells > 0: 6/6  CI excludes 0: 6/6
+rise_skipft          mean +0.214  cells > 0: 6/6  CI excludes 0: 6/6
+rise_klft            mean +0.340  cells > 0: 6/6  CI excludes 0: 6/6
+
+== CAPTURE vs label-free statistics, Gemma 2 layer 12, 27 dictionaries: {'public suite': 14, 'from scratch': 6, 'Gemma Scope': 5, 'KL fine-tune': 1, 'skip': 1}
+                    dictionary       recipe  cap_25  cap_100   fvu  ce_delta      l0  gamma_generic
+                  L12_16k_l022  Gemma Scope   0.373    0.641 0.337     0.278  23.076          0.500
+                  L12_16k_l041  Gemma Scope   0.478    0.719 0.291     0.179  43.328          0.558
+                  L12_16k_l082  Gemma Scope   0.577    0.789 0.245     0.117  84.455          0.620
+                 L12_16k_l0176  Gemma Scope   0.694    0.857 0.190     0.066 184.068          0.696
+                 L12_16k_l0445  Gemma Scope   0.790    0.905 0.115     0.028 481.625          0.809
+              L12_klft_L12_16k KL fine-tune   0.580    0.799 0.244     0.085  94.447          0.643
+    L12_topkscr_s2_k40_L12_16k from scratch   0.316    0.455 0.319     0.264  40.000          0.502
+    L12_topkscr_s1_k40_L12_16k from scratch   0.361    0.466 0.319     0.264  40.000          0.503
+    L12_topkscr_s0_k40_L12_16k from scratch   0.349    0.473 0.319     0.264  40.000          0.505
+    L12_topkscr_s2_k80_L12_16k from scratch   0.425    0.550 0.282     0.172  80.000          0.560
+    L12_topkscr_s1_k80_L12_16k from scratch   0.435    0.566 0.282     0.169  80.000          0.560
+    L12_topkscr_s0_k80_L12_16k from scratch   0.428    0.567 0.282     0.175  80.000          0.563
+  L12_sb_standard_16k_L12_l054 public suite   0.260    0.393 0.325     0.387  54.295          0.419
+ L12_sb_standard_16k_L12_l0106 public suite   0.350    0.532 0.280     0.223 104.710          0.479
+  L12_sb_p_anneal_16k_L12_l054 public suite   0.397    0.687 0.290     0.214  53.496          0.527
+      L12_sb_topk_16k_L12_l040 public suite   0.431    0.689 0.274     0.183  40.000          0.552
+  L12_sb_jumprelu_16k_L12_l040 public suite   0.476    0.698 0.276     0.171  40.962          0.548
+ L12_sb_batchtopk_16k_L12_l040 public suite   0.432    0.699 0.270     0.165  39.907          0.554
+L12_sb_matryoshka_16k_L12_l040 public suite   0.436    0.713 0.294     0.176  40.211          0.550
+     L12_sb_gated_16k_L12_l051 public suite   0.558    0.733 0.266     0.162  51.642          0.567
+  L12_sb_p_anneal_16k_L12_l083 public suite   0.454    0.736 0.264     0.161  82.619          0.563
+      L12_sb_topk_16k_L12_l080 public suite   0.512    0.765 0.230     0.110  80.000          0.618
+L12_sb_matryoshka_16k_L12_l080 public suite   0.577    0.785 0.250     0.107  80.298          0.609
+ L12_sb_batchtopk_16k_L12_l080 public suite   0.552    0.789 0.227     0.102  79.718          0.616
+  L12_sb_jumprelu_16k_L12_l080 public suite   0.559    0.791 0.228     0.104  81.668          0.619
+     L12_sb_gated_16k_L12_l083 public suite   0.581    0.792 0.233     0.107  83.591          0.615
+            L12_skipft_L12_16k         skip   0.732    0.923 0.329     0.092  90.097          0.757
+all              n=27 cap_25  Spearman: fvu -0.70  ce_delta -0.93  l0 +0.65  gamma_generic +0.92
+all              n=27 cap_100 Spearman: fvu -0.69  ce_delta -0.92  l0 +0.62  gamma_generic +0.90
+without ReLU+L1  n=25 cap_25  Spearman: fvu -0.69  ce_delta -0.92  l0 +0.81  gamma_generic +0.90
+without ReLU+L1  n=25 cap_100 Spearman: fvu -0.69  ce_delta -0.91  l0 +0.77  gamma_generic +0.88
+
+== fit on 12 public-suite dictionaries, error on the other recipes (capture at p=1)
+fvu            suite sd 0.018 | Gemma Scope: mean +0.006, worst 0.061 | KL fine-tune: mean +0.036, worst 0.036 | skip: mean +0.295, worst 0.295 | from scratch: mean -0.161, worst 0.189
+ce_delta       suite sd 0.013 | Gemma Scope: mean +0.029, worst 0.041 | KL fine-tune: mean -0.006, worst 0.006 | skip: mean +0.125, worst 0.125 | from scratch: mean -0.152, worst 0.163
+gamma_generic  suite sd 0.012 | Gemma Scope: mean -0.027, worst 0.110 | KL fine-tune: mean -0.019, worst 0.019 | skip: mean -0.030, worst 0.030 | from scratch: mean -0.172, worst 0.194

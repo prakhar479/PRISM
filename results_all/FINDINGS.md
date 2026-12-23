@@ -15,6 +15,6 @@ Experiments before P21 (early audit, protocol check, binding and magnitude probe
 | P88, P89 | a trained steering direction | still IOI only; routed/direct 0.25-0.39 on all four tasks | task-count reading failed | app:splice |
 | P82, P83 | natural-language tasks | country-capital rises; number agreement does not (+0.13, -0.29) | failed | app:more |
 | P84 | training seeds | seed SD about the size of architecture differences; ours 0.14-0.19 below the suite's FVU line | seed-spread reading failed | app:more |
-| P85 | skip-connection baseline | not run yet | pending | - |
+| P85 | does a trained skip raise small-step capture? | +0.13 to +0.19 at a quarter step over the plain fine-tune (6/6); rise remains; FVU worse | supported | app:more |
 | P86, P87 | Gemma 3 4B | 4 of 36 settings ran (memory); rise +0.32 | preliminary only | Limitations |
 | SE_P78, SE_P79 (TS tables) | gain along U on generic text ranks capture | rank correlation -0.05 to +0.18 | failed | app:more |

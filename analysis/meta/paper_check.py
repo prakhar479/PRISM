@@ -17,5 +17,8 @@ for what, v, got in (("quarter-step min", .26, S.cap_25.min()), ("quarter-step m
                      ("rise min", .40, S.rise2.min()), ("rise max", .66, S.rise2.max()), ("natural-step max (bound 'below 0.81')", .80, S.cap_100.max())):
     add("sec:arch", "suite " + what, v, got)
 add("fig calibration", "input ridge, lowest mean over p", .94, min(L[f"cap_{p}"].mean() for p in (25, 50, 100, 200))); add("fig calibration", "input ridge, highest mean over p", 1.03, max(L[f"cap_{p}"].mean() for p in (25, 50, 100, 200)))
+K = pd.read_csv("analysis/batch10/x17/skip_cells.csv")
+add("app:more", "skip minus fine-tune, quarter step, min", .13, K.skip_minus_klft_25.min()); add("app:more", "skip minus fine-tune, quarter step, max", .19, K.skip_minus_klft_25.max())
+add("app:more", "rise, skip (mean of 6)", .21, K.rise_skipft.mean()); add("app:more", "rise, fine-tune (mean of 6)", .34, K.rise_klft.mean())
 T = pd.DataFrame(rows); T.to_csv("results_all/paper_check.csv", index=False)
 print(T.to_string(index=False)); print(f"{T.match.sum()}/{len(T)} match")

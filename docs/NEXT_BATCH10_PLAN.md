@@ -67,3 +67,8 @@ Paper: main text (steering sentence + open questions), appendix "Trained steerin
 - **Reading 6 (seed spread below architecture spread): failed at the quarter step for k = 40.** Seed SD across 3 from-scratch TopK seeds: cap_25 0.024 (k40), 0.006 (k80), cap_100 0.009-0.010; four architectures at matched L0: cap_25 SD 0.022 / 0.028, cap_100 0.010 / 0.012. Scratch TopK (0.74M tokens) sits 0.08-0.20 below the suite's TopK at the same k.
 - #7 (skip baseline, P85): pending. P85_s2 failed: the T_skip done markers came from the first node, the dictionaries did not.
 - Replication: P78-P81 ran twice (two commits, two nodes); per cell x condition median |diff| <= 0.004 logits, max 1.08, correlation >= 0.999.
+
+### P85 (results/b2-x14-server-run-b11-3-p85; analysis/batch10/x17.py)
+- **Reading 7: met.** skipft minus klft +0.13..+0.19 at p=1/4 and +0.08..+0.19 at p=1 in 6/6 settings (pair-bootstrap CIs exclude 0); rise remains in 6/6 (mean +0.21 vs +0.34). FVU is worse with the skip (0.33 vs 0.24 L12, 0.28 vs 0.20 L18; the FVU includes the skip path), L0 no higher.
+- Post hoc, 27 L12 dictionaries: Spearman with capture(1): FVU -0.69, CE increase -0.92, generic gain +0.90. None gives a level that transfers to the from-scratch TopK (all overpredict by 0.15-0.17).
+All pre-set readings of batches 10-11 are now in (4B: mostly OOM).

@@ -29,6 +29,7 @@ Dictionary statistics & do label-free statistics locate the deficit? & G3/G2 & n
 Architecture comparison & 15 dictionaries of 7 architectures at one site & G2 & sparsity, not architecture (\cref{app:arch})\\
 Generality and calibration & sparsity at four depths; architectures at two widths; readouts across step sizes; held-out gain matching & G2, G3 & see \cref{app:gen}\\
 Dictionary in the loop; steering & spliced reconstruction with the difference written on top; routed steering vectors & G3/G2 & see \cref{app:splice}\\
+Further tests & natural-language tasks; training seeds; gain along $U$ on generic text; reruns & G2, G3 & see \cref{app:more}\\
 Ground-truth toy & trained SAEs, PCA and a dense autoencoder in a known world & synth. & sign reproduced, size not (\cref{app:toygt})\\
 \bottomrule
 \end{tabular}\end{table}
@@ -182,6 +183,22 @@ Gemma 2 & 1.16 & 0.54 & 0.52 & 0.39 & 0.35--0.36 & 0.31\\\bottomrule
 \input{tables/tab_calibration}
 \begin{figure}[htbp]\centering\includegraphics[width=0.95\textwidth]{figs/fig_gainmatch.pdf}\caption{Held-out gain matching: the label-free gain (left: generic text; right: real pair differences) against capture at the natural step, 30 settings. The gain ranks dictionaries but not these settings, so scaling by its inverse cannot calibrate setting by setting.}\label{fig:gainmatch}\end{figure}
 \clearpage
+\section{Natural-language tasks, training seeds and reruns}\label{app:more}
+These runs came after the main analysis; their readings were written down before the data. Three of them failed, and we report them as failed.
+
+\paragraph{Natural-language tasks.} Two tasks outside the four templated ones, factual recall (country to capital) and subject--verb number agreement, at four layers of each model, with the same subspace fit, titration and readouts. Reading fixed beforehand: on both tasks, capture at twice the natural step exceeds capture at a quarter step (interval excluding zero). \emph{It failed.} Country--capital shows the rise on both models ($+0.47$ [0.41, 0.54] on Gemma~2, $+0.58$ [0.32, 0.92] on Gemma~3), but it is a weak test: the rank-8 subspace carries only $0.12$ and $0.25$ of the unpatched effect, and no answer flips through it. Number agreement, where the subspace carries the whole effect, does not show the rise: $+0.13$ [$-0.18$, $+0.32$] on Gemma~2 and $-0.29$ [$-0.51$, $-0.07$] on Gemma~3, where small steps are transmitted \emph{better} than the natural step. The loss at the natural step itself persists (mean capture $0.75$--$0.87$; below one in 15 of 16 settings). The readouts, not pre-declared here, often overshoot (\cref{tab:natural}). The attenuation at the natural step therefore carries to these tasks; its growth at smaller steps does not do so in general (\cref{fig:natseeds}).
+\input{tables/tab_natural}
+
+\paragraph{Training seeds.} We trained TopK dictionaries from scratch with three seeds at $k=40$ and $80$. Reading fixed beforehand: the spread across seeds is smaller than the spread across core architectures at matched sparsity. \emph{It failed at the quarter step for $k=40$}: seed standard deviation $0.024$ against $0.022$ across four architectures (at $k=80$: $0.006$ against $0.028$; at the natural step $0.009$--$0.010$ against $0.010$--$0.012$). Differences between core architectures are thus about the size of seed noise. Two facts survive every seed: the denser dictionary captures more (by about $0.09$--$0.10$ at the natural step), and capture rises with the step. But our dictionaries, trained on under a million tokens, capture about $0.2$ less at the natural step than the public suite's TopK at the same $k$: sparsity is not the only thing that sets capture, and training matters at least as much (\cref{tab:seeds}).
+\input{tables/tab_seeds}
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\textwidth]{figs/fig_natural_seeds.pdf}\caption{Capture by step size. (a,~b)~Natural-language tasks, means over four layers, dictionary alone (solid) and with the input ridge (dashed). (c)~TopK dictionaries trained from scratch (dotted, three seeds) and the public suite's (solid).}\label{fig:natseeds}\end{figure}
+
+\paragraph{Gain measured along $U$ on generic text.} Reading fixed beforehand: the dictionary's finite-difference gain along $U$, measured on generic text, ranks settings by capture (rank correlation above $0.5$). \emph{It failed}: over the 30 spliced-run settings the correlation with capture at the matching step size is $-0.05$, $-0.02$, $+0.18$ and $+0.14$ for $p=\tfrac14,\tfrac12,1,2$.
+
+\paragraph{Reruns.} Several experiments were run twice on different machines, with the subspaces refit. Over 694 setting pairs the absolute difference in capture has median $0.008$ and maximum $0.031$ at the natural step (median $0.005$, maximum $0.039$ at a quarter step; median $0.011$, maximum $0.068$ for the rise).
+
+\paragraph{How often the pattern holds.} Pooled over every distinct setting in which we ran a titration (242 combinations of task, layer and dictionary; 76 dictionaries; post hoc, and far from independent), natural-step capture is below one in all but one, and the rise is positive in $95.5\%$. On the four templated tasks it is positive in $97.3\%$ of 226; on number agreement in only 3 of 8.
+
 \section{Do dictionary statistics locate the deficit?}\label{app:locator}
 Statistics computed from generic text only (pre-activations on 10k generic sequences; no task data) for every layer of the Gemma~3 small-$L_0$ dictionary (26 layers) and every second layer of Gemma~2 (12 layers) were compared with the task-averaged deficit $1-\mathrm{capture}$ of the depth sweep: the repair scalar $\alpha=\mathrm{tr}(W_{x\text{-ridge}})/d$ of the scalar skip and its ridge version, $L_0$, the density of sub-threshold positive entries and their ratio to $L_0$, the share near threshold, the hidden-to-kept energy ratio, the mirror-band density, and the mean threshold over the standard deviation of the pre-activations ($\theta/\sigma$). \Cref{tab:locator} gives Spearman correlations raw and after removing a quadratic depth trend, with circular-shift permutation $p$-values (which keep the autocorrelation of both series; with 26 layers the smallest attainable $p$ is 0.038).
 
@@ -294,7 +311,10 @@ Scalar, per-axis and matrix gains fitted on generic text lower capture ($-0.025$
 32 & a label-free gain predicts the scale that restores capture (held-out) & partly: generic gain 50\%, pair gain 60\% of cells within 0.15; overshoots late layers\\
 33 & the loss persists with the dictionary spliced into the run & supported (splice capture 0.78 vs patch 0.70; 30 cells)\\
 34 & calibrated readouts also repair routed steering & IOI only: 0.38 $\to$ 0.73--0.79 at $c=1$; other tasks do not respond to the mean-difference direction\\
-35 & a trained direction in $U$ steers at least three of four tasks & not supported: IOI only (2 of 15 settings flip $\ge30\%$); routed/direct ratio $0.25$--$0.39$ / $0.55$--$0.72$ / $0.66$--$0.86$ on all four tasks\\\bottomrule
+35 & a trained direction in $U$ steers at least three of four tasks & not supported: IOI only (2 of 15 settings flip $\ge30\%$); routed/direct ratio $0.25$--$0.39$ / $0.55$--$0.72$ / $0.66$--$0.86$ on all four tasks\\
+36 & the step-size rise holds on natural-language tasks & not supported: country--capital yes (weak test), number agreement no\\
+37 & spread across training seeds is below the spread across architectures & not supported at a quarter step ($k=40$); about equal at the natural step\\
+38 & the gain along $U$ on generic text ranks settings by capture & refuted (rank correlation $-0.05$ to $+0.18$)\\\bottomrule
 \end{tabular}\end{table}
 
 \section{Protocol details and reproducibility}\label{app:protocol}

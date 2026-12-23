@@ -52,7 +52,7 @@ Following that observation through controlled experiments yields five main findi
 \item \textbf{Step-size dependence} (\cref{sec:step}): smaller steps suffer more attenuation, while the deepest layers tested flatten out.
 \item \textbf{Sparsity over architecture} (\cref{sec:arch}): across three widths, core architectures agree closely at matched $L_0$, and capture rises monotonically with $L_0$ at four depths.
 \item \textbf{A simple sparse-code mechanism} (\cref{sec:theory}): regression dilution and thresholding match the sign of the curve and why code ridges hurt.
-\item \textbf{Label-free mean calibration} (\cref{sec:ladder}): linear readouts from the encoder input restore mean capture across step sizes and natural-step flips, unlike fine-tuning.
+\item \textbf{Label-free mean calibration} (\cref{sec:ladder}): on the templated tasks, linear readouts from the encoder input restore mean capture across step sizes and natural-step flips, unlike fine-tuning.
 \end{enumerate}
 
 A fair objection is circularity: adding back $x$ should obviously help recover $x$.
@@ -120,6 +120,9 @@ On Gemma~3, mean capture rises from $0.53$ [0.46, 0.62] at $p=\tfrac14$ to $0.63
 On Gemma~2, it rises from $0.63$ [0.58, 0.69] to $0.80$ [0.76, 0.85] and $0.90$ [0.80, 0.995] ($+0.27$ [0.10, 0.39]).
 Natural-step flip capture averages 0.51 (Gemma~3) and 0.65 (Gemma~2), rising to 1.02 and 1.03 at $p=2$.
 
+\paragraph{Natural-language tasks.}
+On country--capital and number agreement, natural-step capture stays below one (0.75--0.87), but the rise appears only on country--capital, where $U$ carries little of the effect; on agreement it is absent or reversed (\cref{app:more}).
+
 \paragraph{Depth flattens the slope.}
 Regressing step-size outcomes on normalized depth across 30 held-out settings (6 model--task clusters; \cref{app:stepsize}) shows the rise (double minus quarter step) drops with depth ($-0.55$ [$-0.81$, $-0.27$], permutation $p<0.001$).
 Double-step capture also falls ($-0.36$ [$-0.56$, $-0.14$], $p=0.0005$), while quarter-step capture shows no clear trend ($+0.19$ [$-0.02$, $+0.45$], $p=0.068$).
@@ -133,7 +136,7 @@ Under the original rule, the dip-layer check passed (9/9 settings; bar $\ge5$ of
 Binning pairs by unpatched effect is confounded by shared-term selection ($+0.03$ [$-0.01$, $+0.08$] Gemma~3; $+0.02$ [$-0.01$, $+0.04$] Gemma~2; \cref{app:extra}).
 A rising curve rules out constant shrinkage, consistent with thresholding or other compressive maps.
 
-\section{Sparsity, not architecture, governs the gain}\label{sec:arch}
+\section{Sparsity, more than architecture, sets the gain}\label{sec:arch}
 \input{tables/tab_arch}
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{figs/fig_sparsity.pdf}
@@ -167,7 +170,7 @@ The sign reverses with depth: placebo pairs sit slightly higher at layers 3--16 
 We therefore claim non-specificity rather than equality: small residual differences broadly encounter a low-gain channel.
 
 \paragraph{Caveats.}
-Each suite dictionary has one training seed (intervals cover pair sampling only, not training variability), the architecture comparison covers layer~12 only ($L_0\ge19$), and even the best dictionary still loses 10\%--20\% of the effect at $p=1$.
+Three further TopK seeds differ by about as much as the core architectures do, but our briefly trained TopK captures $0.2$ less than the suite's at the same $k$, so training matters as well as sparsity (\cref{app:more}). The comparison covers layer~12 only, and the best dictionary still loses 10\%--20\% at $p=1$.
 
 \section{A concise heuristic mechanism}\label{sec:theory}
 \begin{figure}[t]\centering
@@ -258,12 +261,12 @@ Cross-layer blind spot & Measure causal capture at target layers & Use FVU withi
 Mean attenuation & Compare \lin\ vs.\ matched skip & Calibrate scale when needed; raise $L_0$ for sparse attribution.\\\bottomrule
 \end{tabular}\end{table}
 
-Across two models, seven architectures, three widths, and four depths, attenuation behaves like a generic property of sparse reconstruction rather than a JumpReLU quirk.
-Open questions remain: why Gemma~3 drops specifically at layers 13--17, how strongly the curve persists on naturalistic multi-token tasks and on steering that flips answers beyond one task, and whether a sparse correction can narrow setting-level spread without bypassing the dictionary.
+Across two models, seven architectures, three widths, and four depths, attenuation at the natural step behaves like a property of sparse reconstruction rather than a JumpReLU quirk.
+Open questions remain: why Gemma~3 drops specifically at layers 13--17, why number agreement shows the loss but not its growth at small steps (\cref{app:more}), how the curve behaves on multi-token tasks and on steering that flips answers beyond one task, and whether a sparse correction can narrow setting-level spread without bypassing the dictionary.
 
 \clearpage
 \section*{Limitations}
-(i)~Across models, model, training setup, and $L_0$ are confounded; the architecture suite covers one layer, two extra widths, one training seed per dictionary, and no transcoders or skip architectures.
+(i)~Across models, model, training setup, and $L_0$ are confounded; the architecture suite covers one layer, two extra widths, extra training seeds for TopK only, and no transcoders or skip architectures; the step-size rise failed on one of two natural-language tasks (number agreement).
 (ii)~DAS subspaces mediate 0.50--0.74 of the unpatched effect on people--cities and object tracking (and 0.65--1.00 on IOI; not logged separately for Gemma~2 running sum).
 (iii)~Cross-depth fidelity tests rest on 6--13 effective layers and are underpowered.
 (iv)~About 380 exploratory readout fits were analyzed post hoc; primary contrasts were pre-declared (Bonferroni over four), the $p\le2$ restriction is post hoc, and several pre-declared checks failed (band tests, high-capture step-size rule, cell-level calibration bar, toy magnitudes), as detailed in \cref{app:b7,app:gen,app:toygt}.

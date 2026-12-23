@@ -1,0 +1,22 @@
+== RERUN NOISE: 694 cell pairs from 15 experiments (P21, P65, P66, P67, P70, P71, P72, P73, P74, P75, P76, P77, P78, P79, P86)
+cap_25   n= 463 median |diff| 0.0052  90th 0.0178  max 0.039
+cap_50   n= 463 median |diff| 0.0062  90th 0.0161  max 0.031
+cap_100  n= 694 median |diff| 0.0076  90th 0.0195  max 0.031
+cap_200  n= 463 median |diff| 0.0082  90th 0.0324  max 0.051
+rise2    n= 463 median |diff| 0.0112  90th 0.0365  max 0.068
+
+== GENERALITY: 242 distinct (task, layer, dictionary) cells, 76 dictionaries
+                  cells  share_U  cap_25  cap_100  cap_200  rise2  frac_rise_pos  frac_cap100_below1
+task                                                                                                
+add_chain            68    0.922   0.650    0.851    1.000  0.350          1.000               1.000
+country_capital       8    0.184   0.657    0.768    1.182  0.525          1.000               1.000
+entity_track         74    0.498   0.494    0.680    0.900  0.406          0.919               1.000
+ioi_control           8    0.897   0.628    0.577    0.791  0.163          1.000               1.000
+number_agreement      8    1.002   0.897    0.810    0.819 -0.078          0.375               0.875
+people_cities        76    0.537   0.418    0.599    0.868  0.450          1.000               1.000
+all: rise2 > 0 in 0.955 of 242; cap_100 < 1 in 0.996; cap_25 < 1 in 0.983
+four original tasks: rise2 > 0 in 0.973 of 226; cap_100 < 1 in 1.000; cap_25 < 1 in 1.000
+           cells  frac_rise_pos  rise2
+model                                 
+gemma2-2b    212          0.972  0.433
+gemma3-1b     30          0.833  0.319

@@ -1,5 +1,7 @@
 # Consolidated findings (2026-12-09): everything we know, audited from eight independent angles
 
+> Raw numbers for every experiment are collected in [`results_all/`](../results_all/README.md); this file is a narrative and may lag behind it.
+
 Built after batch 5 and a review by eight independent analysis agents (statistics, cross-batch consistency, mechanism, ladder, depth / models, negative results, literature, reviewer) plus our own checks. Row-level detail: docs/FINDINGS_CATALOGUE.md (A..A7); claim grades: docs/CLAIMS_LEDGER.md; paper: docs/PAPER_PLAN.md; last experiment box: docs/NEXT_BATCH6_PLAN.md. Where an audit overturned a number or a wording, the corrected version is the only one used here.
 
 ## 1. What the paper can say, in order of strength

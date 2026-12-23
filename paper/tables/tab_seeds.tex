@@ -1,0 +1,13 @@
+\begin{table}[htbp]\centering\small
+\caption{Training seeds: TopK dictionaries trained from scratch (under a million tokens) next to the public suite's TopK, Gemma~2 layer~12, mean over three tasks.}\label{tab:seeds}
+\begin{tabular}{llccccr}\toprule
+$k$ & Dictionary & $p{=}\tfrac14$ & $\tfrac12$ & $1$ & $2$ & Rise\\\midrule
+40 & ours, seed 0 & 0.349 & 0.339 & 0.473 & 0.758 & $+0.409$\\
+40 & ours, seed 1 & 0.361 & 0.334 & 0.466 & 0.756 & $+0.394$\\
+40 & ours, seed 2 & 0.316 & 0.326 & 0.455 & 0.744 & $+0.428$\\
+40 & public suite & 0.436 & 0.488 & 0.675 & 0.919 & $+0.483$\\
+80 & ours, seed 0 & 0.428 & 0.416 & 0.567 & 0.824 & $+0.396$\\
+80 & ours, seed 1 & 0.435 & 0.421 & 0.566 & 0.824 & $+0.388$\\
+80 & ours, seed 2 & 0.425 & 0.403 & 0.550 & 0.820 & $+0.396$\\
+80 & public suite & 0.515 & 0.575 & 0.748 & 0.963 & $+0.448$\\
+\bottomrule\end{tabular}\end{table}

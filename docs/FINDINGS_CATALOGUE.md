@@ -1,5 +1,7 @@
 # Findings catalogue (living document; last update 2026-11-26)
 
+> Raw numbers for every experiment are collected in [`results_all/`](../results_all/README.md); this file is a narrative and may lag behind it.
+
 One row per finding, with the evidence behind it, how far it can be trusted and what it is good for. **Add to this file after every
 run; never delete a row, change its status.** Status: **S** = solid (preregistered, replicated, or large effect with its controls),
 **Q** = qualified (real but confounded or single-run), **R** = rejected / closed, **O** = open (not run, or run without a decision).

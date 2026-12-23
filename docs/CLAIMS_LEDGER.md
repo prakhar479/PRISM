@@ -1,5 +1,7 @@
 # Claims ledger (final regrade 2026-12-10 after the final box; regraded 2026-12-09 after the audit, see docs/CONSOLIDATED_FINDINGS.md section 4; updated 2026-12-08; first written 2026-12-04): every claim we might make, re-examined against all data so far
 
+> Raw numbers for every experiment are collected in [`results_all/`](../results_all/README.md); this file is a narrative and may lag behind it.
+
 Status: **SUPPORTED** (replicated, protocol-clean, survives the strongest objection), **QUALIFIED** (true in a narrower form), **PENDING** (a run in the queue decides it), **WEAKENED / REFUTED** (do not write it, or only as a negative result).
 Evidence ids are rows of docs/FINDINGS_CATALOGUE.md. "Settles" = the experiment / analysis whose outcome would change the status.
 

@@ -8,15 +8,36 @@ rise2    n= 463 median |diff| 0.0112  90th 0.0365  max 0.068
 == GENERALITY: 242 distinct (task, layer, dictionary) cells, 76 dictionaries
                   cells  share_U  cap_25  cap_100  cap_200  rise2  frac_rise_pos  frac_cap100_below1
 task                                                                                                
-add_chain            68    0.922   0.650    0.851    1.000  0.350          1.000               1.000
+add_chain            68    0.934   0.650    0.854    0.986  0.335          1.000               1.000
 country_capital       8    0.184   0.657    0.768    1.182  0.525          1.000               1.000
-entity_track         74    0.498   0.494    0.680    0.900  0.406          0.919               1.000
-ioi_control           8    0.897   0.628    0.577    0.791  0.163          1.000               1.000
+entity_track         74    0.507   0.493    0.685    0.899  0.406          0.919               1.000
+ioi_control           8    0.912   0.622    0.578    0.798  0.176          1.000               1.000
 number_agreement      8    1.002   0.897    0.810    0.819 -0.078          0.375               0.875
-people_cities        76    0.537   0.418    0.599    0.868  0.450          1.000               1.000
+people_cities        76    0.563   0.419    0.610    0.867  0.449          1.000               1.000
 all: rise2 > 0 in 0.955 of 242; cap_100 < 1 in 0.996; cap_25 < 1 in 0.983
 four original tasks: rise2 > 0 in 0.973 of 226; cap_100 < 1 in 1.000; cap_25 < 1 in 1.000
            cells  frac_rise_pos  rise2
 model                                 
-gemma2-2b    212          0.972  0.433
-gemma3-1b     30          0.833  0.319
+gemma2-2b    212          0.972  0.430
+gemma3-1b     26          0.808  0.319
+gemma3-4b      4          1.000  0.325
+
+== capture(1) = 1.166 -1.637 * fvu: 13 suite dictionaries, residual sd 0.020, max 0.031; suite fvu range 0.227-0.294
+   L12_sb_topk_16k_L12_l040             fvu 0.274  capture 0.675  residual -0.042
+   L12_sb_topk_16k_L12_l080             fvu 0.230  capture 0.748  residual -0.042
+   L12_topkscr_s0_k40_L12_16k           fvu 0.319  capture 0.473  residual -0.172
+   L12_topkscr_s0_k80_L12_16k           fvu 0.282  capture 0.567  residual -0.138
+   L12_topkscr_s1_k40_L12_16k           fvu 0.319  capture 0.466  residual -0.179
+   L12_topkscr_s1_k80_L12_16k           fvu 0.282  capture 0.566  residual -0.140
+   L12_topkscr_s2_k40_L12_16k           fvu 0.319  capture 0.455  residual -0.189
+   L12_topkscr_s2_k80_L12_16k           fvu 0.282  capture 0.550  residual -0.155
+
+== capture(1) = 0.902 -1.090 * ce_delta: 13 suite dictionaries, residual sd 0.014, max 0.022; suite ce_delta range 0.102-0.214
+   L12_sb_topk_16k_L12_l040             ce_delta 0.183  capture 0.675  residual -0.028
+   L12_sb_topk_16k_L12_l080             ce_delta 0.110  capture 0.748  residual -0.034
+   L12_topkscr_s0_k40_L12_16k           ce_delta 0.264  capture 0.473  residual -0.142
+   L12_topkscr_s0_k80_L12_16k           ce_delta 0.175  capture 0.567  residual -0.144
+   L12_topkscr_s1_k40_L12_16k           ce_delta 0.264  capture 0.466  residual -0.148
+   L12_topkscr_s1_k80_L12_16k           ce_delta 0.169  capture 0.566  residual -0.152
+   L12_topkscr_s2_k40_L12_16k           ce_delta 0.264  capture 0.455  residual -0.159
+   L12_topkscr_s2_k80_L12_16k           ce_delta 0.172  capture 0.550  residual -0.164

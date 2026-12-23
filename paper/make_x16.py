@@ -27,7 +27,7 @@ S["seed"] = S.dictionary.str.extract(r"_s(\d)_")[0].fillna("--")
 M = S.groupby(["k", "kind", "seed"])[[f"cap_{p}" for p in PS] + ["rise2"]].mean().reset_index()
 body = "\n".join(f"{r.k} & {'public suite' if r.kind == 'suite' else 'ours, seed ' + r.seed} & " + " & ".join(f"{getattr(r, f'cap_{p}'):.3f}" for p in PS) + f" & ${r.rise2:+.3f}$\\\\" for r in M.itertuples())
 (H / "tables/tab_seeds.tex").write_text(r"""\begin{table}[htbp]\centering\small
-\caption{Training seeds: TopK dictionaries trained from scratch (under a million tokens) next to the public suite's TopK, Gemma~2 layer~12, mean over three tasks.}\label{tab:seeds}
+\caption{Training seeds: TopK dictionaries trained from scratch (0.74M tokens, 15 epochs) next to the public suite's TopK, Gemma~2 layer~12, mean over three tasks.}\label{tab:seeds}
 \begin{tabular}{llccccr}\toprule
 $k$ & Dictionary & $p{=}\tfrac14$ & $\tfrac12$ & $1$ & $2$ & Rise\\\midrule
 """ + body + "\n\\bottomrule\\end{tabular}\\end{table}\n")

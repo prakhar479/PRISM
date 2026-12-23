@@ -25,9 +25,11 @@ OUT = ROOT / "results_all"
 RAW = OUT / "raw"
 KEEP = (".json", ".csv", ".parquet", ".txt", ".md", ".log")
 PS = (25, 50, 100, 200, 400)
-# runs the paper's numbers were computed from, where a newer copy of the same cells exists (they stay canonical; the newer one is the replicate)
-PAPER_RUNS = {("P70", "65b7f8d332e8"), ("P78", "8b622ba2c16d"), ("P79", "0484a404d26c"), ("P80", "8bbb93cc7ea1"), ("P81", "7f31e5cea2ee")}
-
+# the run each committed analysis was computed from, where a newer copy of the same cells exists: the earliest complete run (checked by matching cap values against
+# analysis/batch7, batch8 and batch9 CSVs: max |diff| 0-0.004, newer copies 0.02-0.05), except P78/P79, whose analysis used the second of three runs
+PAPER_RUNS = {("P65", "06e5d125cba5"), ("P66", "ffeba82c5050"), ("P67", "e4ca1da3e932"), ("P70", "65b7f8d332e8"), ("P71", "363da8f4affb"), ("P72", "b2a470232c9e"),
+              ("P73", "c5aab8881bef"), ("P74", "77875b37dc64"), ("P75", "ec47ca3fcf55"), ("P76", "d5617a602e1e"), ("P77", "27c780e98049"), ("P78", "8b622ba2c16d"),
+              ("P79", "0484a404d26c"), ("P80", "8bbb93cc7ea1"), ("P81", "7f31e5cea2ee"), ("P86", "ea46aa1db61e")}
 
 def git(*a, binary=False):
     r = subprocess.run(["git", "-C", str(ROOT), *a], check=True, capture_output=True)
@@ -190,6 +192,19 @@ def main() -> int:
     I.drop(columns="cellset").to_csv(OUT / "runs.csv", index=False)
     C = pd.DataFrame(allcells).merge(I[["exp", "run", "role", "server_tag"]], on=["exp", "run"])
     C.to_csv(OUT / "cells.csv", index=False, float_format="%.5g")
+    # small script tables of canonical runs are copied next to the index (raw/ is git-ignored); larger ones stay in raw/ and on their branch
+    role = {(r.exp, r.run): r.role for r in I.itertuples()}
+    for t in tables:
+        src = ROOT / t["file"]
+        t["role"] = role[(t["exp"], t["run"])]
+        t["copy"] = ""
+        if t["exists"] and t["role"] == "canonical" and src.stat().st_size < 300_000:
+            dst = OUT / "tables" / f"{t['exp']}_{t['run']}_{src.name}"
+            dst.parent.mkdir(exist_ok=True); dst.write_bytes(src.read_bytes()); t["copy"] = str(dst.relative_to(ROOT))
+    # per-pair derived tables of the analyses (steering, splice, gain): copied so that one folder holds them
+    for f in ("batch10/x14/splice_cells.csv", "batch10/x14/steer_cells.csv", "batch10/x15/steer_opt_cells.csv", "batch10/x16/gain_vs_capture.csv", "batch10/x16/natural_cells.csv", "batch10/x16/seed_cells.csv"):
+        src = ROOT / "analysis" / f
+        (OUT / "tables").mkdir(exist_ok=True); (OUT / "tables" / f.replace("/", "_")).write_bytes(src.read_bytes())
     pd.DataFrame(tables).to_csv(OUT / "tables.csv", index=False)
     print(f"runs {len(I)} ({I.role.value_counts().to_dict()}), cell rows {len(C)}, tables {len(tables)}")
     return 0

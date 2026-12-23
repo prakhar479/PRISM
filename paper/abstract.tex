@@ -2,8 +2,8 @@ Mechanistic interpretability increasingly routes causal interventions through sp
 On small activation differences, an SAE behaves like a low-gain channel that shrinks the signal passed back.
 We measure \emph{capture}: the answer-logit effect of an SAE-routed patch relative to a direct residual-stream patch along a rank-8 causal subspace.
 At mid-depth in Gemma~3~1B, capture drops to 0.37--0.39 (and 2\%--29\% of answer flips) despite ordinary reconstruction error (FVU\,=\,0.23).
-Attenuation strengthens for smaller steps: across sweep layers, SAEs recover 53\%--63\% of a quarter-sized step versus 86\%--90\% of a doubled step (steps up to $2\times$ natural, a post-hoc restriction); on natural-language agreement the loss persists but this growth does not.
-Standard fidelity metrics rank dictionaries within a single layer ($\rho=-0.83$ to $-0.86$) yet did not reliably locate depth drops.
+Attenuation strengthens for smaller steps: across sweep layers, SAEs recover 53\%--63\% of a quarter-sized step versus 86\%--90\% of a doubled step (steps up to $2\times$ natural, a post-hoc restriction); on natural-language agreement the natural-step loss persists but this growth does not.
+Standard fidelity metrics rank one suite's dictionaries within a single layer ($\rho=-0.83$ to $-0.86$) yet did not reliably locate depth drops.
 Across seven architectures and three widths, core architectures agree closely at matched sparsity ($L_0$), and capture rises with $L_0$ at four depths, so JumpReLU thresholds are not the cause.
 Label-free input readouts restore mean capture on the templated tasks (0.94--1.03) and natural-step flips (1.00$\times$), unlike fine-tuning, though spread across settings remains.
 We recommend evaluating interventions at multiple step sizes alongside FVU.

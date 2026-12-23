@@ -1,0 +1,90 @@
+== NATURAL TASKS: per cell, dictionary alone
+ model             task  layer  share_U  eff_25  eff_100  eff_200  cap_25  cap_50  cap_100  cap_200  rise2  rise2_lo  rise2_hi
+gemma2  country_capital      6     0.10    0.26     2.83     8.31    0.70    0.78     0.81     1.14   0.44      0.39      0.51
+gemma2  country_capital     12     0.14    0.38     3.99    10.31    0.64    0.73     0.71     1.15   0.50      0.43      0.58
+gemma2  country_capital     18     0.12    0.63     3.52     8.63    0.65    0.78     0.84     1.03   0.38      0.32      0.45
+gemma2  country_capital     24     0.10    0.71     2.95     6.00    0.60    0.63     0.69     1.17   0.57      0.51      0.63
+gemma2 number_agreement      6     1.00    0.48     3.92     4.34    0.65    0.73     0.93     1.00   0.35      0.30      0.39
+gemma2 number_agreement     12     1.00    0.61     3.93     4.79    0.65    0.66     0.82     0.93   0.27      0.24      0.31
+gemma2 number_agreement     18     0.99    0.94     3.90     5.53    0.48    0.56     0.63     0.72   0.24      0.18      0.31
+gemma2 number_agreement     24     1.01    0.97     3.97     9.10    1.17    1.16     1.10     0.84  -0.33     -0.38     -0.29
+gemma3  country_capital      9     0.24    0.85     7.93    17.09    0.74    0.75     0.75     1.29   0.56      0.47      0.65
+gemma3  country_capital     13     0.29    1.01     9.32    18.82    0.65    0.64     0.65     1.01   0.36      0.28      0.43
+gemma3  country_capital     17     0.29    1.36     9.45    16.15    0.83    0.96     0.95     1.12   0.29      0.21      0.36
+gemma3  country_capital     22     0.18    1.32     5.95    11.50    0.45    0.60     0.75     1.55   1.11      1.01      1.21
+gemma3 number_agreement      9     1.00    0.75     4.36     5.35    1.05    0.80     0.71     0.66  -0.40     -0.53     -0.28
+gemma3 number_agreement     13     1.00    0.95     4.36     6.16    0.78    0.57     0.51     0.71  -0.08     -0.19      0.02
+gemma3 number_agreement     17     1.01    1.05     4.38     8.00    1.38    1.16     0.88     0.76  -0.62     -0.80     -0.44
+gemma3 number_agreement     22     1.00    1.08     4.37    10.80    1.01    1.17     0.91     0.95  -0.06     -0.18      0.04
+
+-- task means (layer-cluster 95% CI), reading 2: rise2 > 0 with CI excluding 0 on BOTH tasks
+gemma2 country_capital   isot cap_25 1.16 [1.06,1.26]  cap_100 1.43 [1.24,1.63]  cap_200 1.46 [1.38,1.56]  rise2 0.29 [0.17,0.44]  cells rise2>0: 4/4  share_U 0.12
+gemma2 country_capital   lin  cap_25 1.02 [0.96,1.12]  cap_100 1.25 [1.13,1.37]  cap_200 1.38 [1.31,1.48]  rise2 0.36 [0.26,0.48]  cells rise2>0: 4/4  share_U 0.12
+gemma2 country_capital   none cap_25 0.65 [0.61,0.68]  cap_100 0.76 [0.70,0.83]  cap_200 1.12 [1.06,1.16]  rise2 0.47 [0.41,0.54]  cells rise2>0: 4/4  share_U 0.12
+gemma2 number_agreement  isot cap_25 1.26 [0.97,1.54]  cap_100 1.18 [0.97,1.50]  cap_200 1.11 [0.95,1.38]  rise2 -0.15 [-0.28,-0.01]  cells rise2>0: 1/4  share_U 1.00
+gemma2 number_agreement  lin  cap_25 0.94 [0.74,1.25]  cap_100 1.03 [0.86,1.25]  cap_200 1.00 [0.91,1.10]  rise2 0.06 [-0.15,0.19]  cells rise2>0: 3/4  share_U 1.00
+gemma2 number_agreement  none cap_25 0.74 [0.52,1.04]  cap_100 0.87 [0.70,1.03]  cap_200 0.87 [0.77,0.96]  rise2 0.13 [-0.18,0.32]  cells rise2>0: 3/4  share_U 1.00
+gemma3 country_capital   isot cap_25 1.18 [0.97,1.32]  cap_100 1.28 [1.18,1.40]  cap_200 1.40 [1.19,1.71]  rise2 0.22 [-0.05,0.72]  cells rise2>0: 2/4  share_U 0.25
+gemma3 country_capital   lin  cap_25 1.08 [0.92,1.22]  cap_100 1.19 [1.14,1.24]  cap_200 1.39 [1.18,1.69]  rise2 0.31 [0.03,0.75]  cells rise2>0: 4/4  share_U 0.25
+gemma3 country_capital   none cap_25 0.67 [0.52,0.79]  cap_100 0.77 [0.67,0.90]  cap_200 1.24 [1.06,1.44]  rise2 0.58 [0.32,0.92]  cells rise2>0: 4/4  share_U 0.25
+gemma3 number_agreement  isot cap_25 1.55 [1.34,1.77]  cap_100 1.12 [0.94,1.30]  cap_200 1.03 [0.83,1.26]  rise2 -0.53 [-0.87,-0.18]  cells rise2>0: 0/4  share_U 1.00
+gemma3 number_agreement  lin  cap_25 1.34 [1.17,1.53]  cap_100 0.99 [0.85,1.13]  cap_200 0.95 [0.80,1.11]  rise2 -0.39 [-0.66,-0.12]  cells rise2>0: 0/4  share_U 1.00
+gemma3 number_agreement  none cap_25 1.06 [0.85,1.29]  cap_100 0.75 [0.60,0.90]  cap_200 0.77 [0.68,0.89]  rise2 -0.29 [-0.51,-0.07]  cells rise2>0: 0/4  share_U 1.00
+
+-- flips (share answering A), dictionary alone vs true write-back, means over layers
+model                  gemma2                           gemma3                 
+task          country_capital number_agreement country_capital number_agreement
+flip_true_25              0.0             0.24            0.00             0.17
+flip_feat_25              0.0             0.17            0.00             0.28
+flip_true_50              0.0             0.86            0.00             0.94
+flip_feat_50              0.0             0.61            0.00             0.64
+flip_true_100             0.0             1.00            0.01             1.00
+flip_feat_100             0.0             1.00            0.00             0.96
+flip_true_200             0.0             1.00            0.03             1.00
+flip_feat_200             0.0             1.00            0.04             0.96
+
+== TOPK SEEDS: task-mean per dictionary
+   kind  k seed                        sae  cap_25  cap_100  cap_200  rise2
+scratch 40    0 L12_topkscr_s0_k40_L12_16k   0.349    0.473    0.758  0.409
+scratch 40    1 L12_topkscr_s1_k40_L12_16k   0.361    0.466    0.756  0.394
+scratch 40    2 L12_topkscr_s2_k40_L12_16k   0.316    0.455    0.744  0.428
+scratch 80    0 L12_topkscr_s0_k80_L12_16k   0.428    0.567    0.824  0.396
+scratch 80    1 L12_topkscr_s1_k80_L12_16k   0.435    0.566    0.824  0.388
+scratch 80    2 L12_topkscr_s2_k80_L12_16k   0.425    0.550    0.820  0.396
+  suite 40  NaN   L12_sb_topk_16k_L12_l040   0.436    0.675    0.919  0.483
+  suite 80  NaN   L12_sb_topk_16k_L12_l080   0.515    0.748    0.963  0.448
+-- spread across the 3 scratch seeds
+k                 40     80
+cap_25_sd      0.024  0.006
+cap_25_range   0.046  0.011
+cap_100_sd     0.009  0.010
+cap_100_range  0.018  0.017
+cap_200_sd     0.008  0.002
+cap_200_range  0.014  0.004
+rise2_sd       0.017  0.005
+rise2_range    0.034  0.008
+-- spread across architectures (same 3 tasks) at matched nominal L0
+L0 40: n_arch 4  cap25 sd 0.022 range 0.045  cap100 sd 0.010 range 0.023  cap200 sd 0.030 range 0.063
+L0 80: n_arch 4  cap25 sd 0.028 range 0.065  cap100 sd 0.012 range 0.025  cap200 sd 0.012 range 0.025
+-- suite TopK cells vs the batch-8 run: max |diff| cap_25 0.019, cap_100 0.019 over 6 cells
+  topkscr_s0_k40_L12_16k {}
+  topkscr_s0_k80_L12_16k {}
+  topkscr_s1_k40_L12_16k {}
+  topkscr_s1_k80_L12_16k {}
+  topkscr_s2_k40_L12_16k {}
+  topkscr_s2_k80_L12_16k {}
+
+== REPLICATION (old run vs rerun): per cell x condition mean answer logit difference
+P78: 324 cell-conditions, median |diff| 0.0004, 99th pct 0.525, max 1.081 logits; corr 0.99966
+P79: 216 cell-conditions, median |diff| 0.0002, 99th pct 0.532, max 0.623 logits; corr 0.99937
+P80: 459 cell-conditions, median |diff| 0.0017, 99th pct 0.219, max 0.945 logits; corr 0.99992
+P81: 306 cell-conditions, median |diff| 0.0034, 99th pct 0.164, max 0.336 logits; corr 0.99993
+
+== ALONG-U GAIN vs capture at the natural step (reading 4: Spearman > 0.5): 30 cells
+all     n=30 stein_U +0.02  fd_0.25 +0.08  fd_0.5 +0.08  fd_1.0 +0.18  fd_2.0 +0.23  beta_proj -0.43
+gemma2  n=12 stein_U +0.12  fd_0.25 -0.20  fd_0.5 -0.14  fd_1.0 +0.29  fd_2.0 +0.44  beta_proj +0.24
+gemma3  n=18 stein_U -0.22  fd_0.25 -0.08  fd_0.5 -0.08  fd_1.0 +0.01  fd_2.0 +0.08  beta_proj -0.25
+at the SAME step size (fd_rho vs capture at p = rho), the reading as pre-declared:
+all     p=0.25 -0.05  p=0.5 -0.02  p=1 +0.18  p=2 +0.14
+gemma2  p=0.25 -0.41  p=0.5 -0.29  p=1 +0.29  p=2 +0.06
+gemma3  p=0.25 -0.05  p=0.5 -0.08  p=1 +0.01  p=2 +0.22

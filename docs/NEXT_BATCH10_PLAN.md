@@ -60,3 +60,10 @@ Any reading that fails is reported as failed. The trained vector uses the train 
 3. Met on the 2 responsive settings: input ridge 85%, scalar skip 98% of the true flips; pooled logit ratio of the dictionary alone 0.39 (< 0.85).
 Extra, not pre-declared: routed/direct logit-effect ratio at c=1 on ALL four tasks: dictionary alone 0.25-0.39, input ridge 0.55-0.72, scalar skip 0.66-0.86 (c=2: 0.27-0.50 / 0.57-0.81 / 0.70-0.96): the attenuation does not depend on the task responding.
 Paper: main text (steering sentence + open questions), appendix "Trained steering direction" + fig_steer_trained, ledger row 35.
+
+### Second data drop (results/b2-x14-server-run-b11-3; analysis/batch10/x16.py, outputs analysis/batch10/x16/)
+- **Reading 2 (natural tasks): failed.** country_capital: rise2 > 0 on both models (+0.47 [0.41, 0.54] Gemma 2, +0.58 [0.32, 0.92] Gemma 3), but U carries only 0.12 / 0.25 of the effect and no answer flips through it (weak test). number_agreement (U carries 1.00): rise2 +0.13 [-0.18, 0.32] (Gemma 2) and -0.29 [-0.51, -0.07] (Gemma 3, reversed). Not pre-declared: the lin/isot readouts over-correct on these tasks (quarter-step capture 0.94-1.55).
+- **Reading 4 (gain along U ranks capture): failed.** 30 cells, Spearman of fd_rho with capture at p = rho: -0.05 / -0.02 / +0.18 / +0.14; stein_U +0.02.
+- **Reading 6 (seed spread below architecture spread): failed at the quarter step for k = 40.** Seed SD across 3 from-scratch TopK seeds: cap_25 0.024 (k40), 0.006 (k80), cap_100 0.009-0.010; four architectures at matched L0: cap_25 SD 0.022 / 0.028, cap_100 0.010 / 0.012. Scratch TopK (0.74M tokens) sits 0.08-0.20 below the suite's TopK at the same k.
+- #7 (skip baseline, P85): pending. P85_s2 failed: the T_skip done markers came from the first node, the dictionaries did not.
+- Replication: P78-P81 ran twice (two commits, two nodes); per cell x condition median |diff| <= 0.004 logits, max 1.08, correlation >= 0.999.

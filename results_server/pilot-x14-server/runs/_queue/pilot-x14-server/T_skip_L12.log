@@ -1,0 +1,208 @@
+
+=== attempt 1 2026-12-20 23:48:21 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_dictionary.py --mode skipft --layer 12 --width 16k --name skipft_L12_16k --epochs 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<02:50,  1.68it/s]Loading weights:  44%|████▍     | 126/288 [00:00<00:00, 236.55it/s]Loading weights:  66%|██████▌   | 190/288 [00:01<00:00, 224.38it/s]Loading weights:  82%|████████▏ | 235/288 [00:01<00:00, 227.91it/s]Loading weights:  94%|█████████▍| 272/288 [00:01<00:00, 242.07it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 210.36it/s]
+2026-12-20 23:48:32,243 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-20 23:48:32,491 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-20 23:48:32,730 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-20 23:48:34,258 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-20 23:49:20,661 INFO skipft_L12_16k before: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.4901135030606896, 'ce_delta': 0.1162407876611725}
+/home2/prakhar2218/PRISM/scripts/train_dictionary.py:224: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
+2026-12-20 23:49:21,943 INFO skipft_L12_16k step 1/1500 loss 1.4582 kl 0.1314 mse 1.4582 (1s)
+2026-12-20 23:50:13,697 INFO skipft_L12_16k step 51/1500 loss 1.8302 kl 0.1288 mse 1.8302 (53s)
+2026-12-20 23:51:06,006 INFO skipft_L12_16k step 101/1500 loss 1.9056 kl 0.0801 mse 1.9056 (105s)
+2026-12-20 23:51:58,535 INFO skipft_L12_16k step 151/1500 loss 2.2470 kl 0.1850 mse 2.2470 (158s)
+2026-12-20 23:52:51,129 INFO skipft_L12_16k step 201/1500 loss 2.0106 kl 0.1159 mse 2.0106 (210s)
+2026-12-20 23:53:43,804 INFO skipft_L12_16k step 251/1500 loss 2.1835 kl 0.1186 mse 2.1835 (263s)
+2026-12-20 23:54:36,571 INFO skipft_L12_16k step 301/1500 loss 2.2262 kl 0.1133 mse 2.2262 (316s)
+2026-12-20 23:55:29,344 INFO skipft_L12_16k step 351/1500 loss 1.9739 kl 0.2148 mse 1.9739 (369s)
+2026-12-20 23:56:22,101 INFO skipft_L12_16k step 401/1500 loss 2.7871 kl 0.3732 mse 2.7871 (421s)
+2026-12-20 23:57:14,862 INFO skipft_L12_16k step 451/1500 loss 1.9828 kl 0.0910 mse 1.9828 (474s)
+2026-12-20 23:58:07,658 INFO skipft_L12_16k step 501/1500 loss 1.9867 kl 0.0813 mse 1.9867 (527s)
+2026-12-20 23:59:00,463 INFO skipft_L12_16k step 551/1500 loss 2.2323 kl 0.0954 mse 2.2323 (580s)
+2026-12-20 23:59:53,267 INFO skipft_L12_16k step 601/1500 loss 2.1504 kl 0.1330 mse 2.1504 (633s)
+2026-12-21 00:00:46,053 INFO skipft_L12_16k step 651/1500 loss 2.2459 kl 0.1223 mse 2.2459 (685s)
+2026-12-21 00:01:38,829 INFO skipft_L12_16k step 701/1500 loss 2.1840 kl 0.1567 mse 2.1840 (738s)
+2026-12-21 00:02:31,612 INFO skipft_L12_16k step 751/1500 loss 2.2454 kl 0.2064 mse 2.2454 (791s)
+2026-12-21 00:03:24,397 INFO skipft_L12_16k step 801/1500 loss 1.9586 kl 0.0856 mse 1.9586 (844s)
+2026-12-21 00:04:17,169 INFO skipft_L12_16k step 851/1500 loss 2.4743 kl 0.1258 mse 2.4743 (897s)
+2026-12-21 00:05:09,938 INFO skipft_L12_16k step 901/1500 loss 2.3720 kl 0.2391 mse 2.3720 (949s)
+2026-12-21 00:06:02,703 INFO skipft_L12_16k step 951/1500 loss 2.1114 kl 0.0707 mse 2.1114 (1002s)
+2026-12-21 00:06:55,472 INFO skipft_L12_16k step 1001/1500 loss 2.9580 kl 0.2331 mse 2.9580 (1055s)
+2026-12-21 00:07:48,231 INFO skipft_L12_16k step 1051/1500 loss 2.1481 kl 0.0974 mse 2.1481 (1108s)
+2026-12-21 00:08:41,006 INFO skipft_L12_16k step 1101/1500 loss 2.0134 kl 0.0718 mse 2.0134 (1160s)
+2026-12-21 00:09:33,804 INFO skipft_L12_16k step 1151/1500 loss 2.2036 kl 0.0700 mse 2.2036 (1213s)
+2026-12-21 00:10:26,576 INFO skipft_L12_16k step 1201/1500 loss 2.1237 kl 0.0802 mse 2.1237 (1266s)
+2026-12-21 00:11:19,346 INFO skipft_L12_16k step 1251/1500 loss 2.9373 kl 0.2128 mse 2.9373 (1319s)
+2026-12-21 00:12:12,129 INFO skipft_L12_16k step 1301/1500 loss 1.9664 kl 0.0671 mse 1.9664 (1371s)
+2026-12-21 00:13:04,908 INFO skipft_L12_16k step 1351/1500 loss 1.8957 kl 0.0539 mse 1.8957 (1424s)
+2026-12-21 00:13:57,700 INFO skipft_L12_16k step 1401/1500 loss 2.3182 kl 0.1949 mse 2.3182 (1477s)
+2026-12-21 00:14:50,464 INFO skipft_L12_16k step 1451/1500 loss 1.9495 kl 0.0843 mse 1.9495 (1530s)
+2026-12-21 00:15:42,199 INFO skipft_L12_16k step 1500/1500 loss 1.9328 kl 0.0583 mse 1.9328 (1582s)
+2026-12-21 00:16:03,765 INFO skipft_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.465324480010242, 'ce_delta': 0.09145176461072473}
+2026-12-21 00:16:05,362 INFO skipft_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/skipft_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-21 23:01:30 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_dictionary.py --mode skipft --layer 12 --width 16k --name skipft_L12_16k --epochs 1
+2026-12-21 23:01:43,796 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-21 23:01:44,067 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/config.json "HTTP/1.1 200 OK"
+2026-12-21 23:01:44,568 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors "HTTP/1.1 404 Not Found"
+2026-12-21 23:01:44,811 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-12-21 23:01:45,316 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/c5ebcd40d208330abc697524c919956e692655cf?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [03:09<06:18, 189.32s/it]Fetching 3 files:  67%|██████▋   | 2/3 [03:56<01:45, 105.50s/it]Fetching 3 files: 100%|██████████| 3/3 [04:01<00:00, 59.55s/it] Fetching 3 files: 100%|██████████| 3/3 [04:01<00:00, 80.34s/it]
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<03:50,  1.24it/s]Loading weights:  43%|████▎     | 125/288 [00:00<00:00, 187.83it/s]Loading weights:  68%|██████▊   | 197/288 [00:01<00:00, 202.71it/s]Loading weights:  86%|████████▌ | 247/288 [00:01<00:00, 208.70it/s]Loading weights:  99%|█████████▉| 286/288 [00:01<00:00, 146.12it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 147.72it/s]
+2026-12-21 23:05:49,180 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/generation_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:05:49,434 INFO HTTP Request: GET https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/generation_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:05:49,856 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-21 23:05:50,120 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:05:50,372 INFO HTTP Request: GET https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-12-21 23:05:50,633 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-21 23:05:50,877 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-21 23:05:51,142 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/xet-read-token/c5ebcd40d208330abc697524c919956e692655cf "HTTP/1.1 200 OK"
+2026-12-21 23:05:53,395 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-21 23:05:53,631 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-21 23:05:53,889 INFO HTTP Request: GET https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-21 23:05:54,133 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-21 23:05:55,597 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-21 23:06:16,321 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_12/width_16k/average_l0_82/params.npz "HTTP/1.1 302 Found"
+2026-12-21 23:06:16,707 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-21 23:07:21,941 INFO skipft_L12_16k before: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.4901135030606896, 'ce_delta': 0.1162407876611725}
+/home2/prakhar2218/PRISM/scripts/train_dictionary.py:224: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
+2026-12-21 23:07:23,162 INFO skipft_L12_16k step 1/1500 loss 1.4582 kl 0.1314 mse 1.4582 (1s)
+2026-12-21 23:08:18,480 INFO skipft_L12_16k step 51/1500 loss 1.8302 kl 0.1288 mse 1.8302 (57s)
+2026-12-21 23:09:14,710 INFO skipft_L12_16k step 101/1500 loss 1.9056 kl 0.0801 mse 1.9056 (113s)
+2026-12-21 23:10:11,011 INFO skipft_L12_16k step 151/1500 loss 2.2470 kl 0.1850 mse 2.2470 (169s)
+2026-12-21 23:11:07,317 INFO skipft_L12_16k step 201/1500 loss 2.0106 kl 0.1159 mse 2.0106 (225s)
+2026-12-21 23:12:03,611 INFO skipft_L12_16k step 251/1500 loss 2.1835 kl 0.1186 mse 2.1835 (282s)
+2026-12-21 23:12:59,962 INFO skipft_L12_16k step 301/1500 loss 2.2262 kl 0.1133 mse 2.2262 (338s)
+2026-12-21 23:13:56,329 INFO skipft_L12_16k step 351/1500 loss 1.9739 kl 0.2148 mse 1.9739 (394s)
+2026-12-21 23:14:52,665 INFO skipft_L12_16k step 401/1500 loss 2.7871 kl 0.3732 mse 2.7871 (451s)
+2026-12-21 23:15:49,040 INFO skipft_L12_16k step 451/1500 loss 1.9828 kl 0.0910 mse 1.9828 (507s)
+2026-12-21 23:16:45,408 INFO skipft_L12_16k step 501/1500 loss 1.9867 kl 0.0813 mse 1.9867 (563s)
+2026-12-21 23:17:41,834 INFO skipft_L12_16k step 551/1500 loss 2.2323 kl 0.0954 mse 2.2323 (620s)
+2026-12-21 23:18:38,226 INFO skipft_L12_16k step 601/1500 loss 2.1504 kl 0.1330 mse 2.1504 (676s)
+2026-12-21 23:19:34,656 INFO skipft_L12_16k step 651/1500 loss 2.2459 kl 0.1223 mse 2.2459 (733s)
+2026-12-21 23:20:31,018 INFO skipft_L12_16k step 701/1500 loss 2.1840 kl 0.1567 mse 2.1840 (789s)
+2026-12-21 23:21:27,397 INFO skipft_L12_16k step 751/1500 loss 2.2454 kl 0.2064 mse 2.2454 (845s)
+2026-12-21 23:22:23,812 INFO skipft_L12_16k step 801/1500 loss 1.9586 kl 0.0856 mse 1.9586 (902s)
+2026-12-21 23:23:20,152 INFO skipft_L12_16k step 851/1500 loss 2.4743 kl 0.1258 mse 2.4743 (958s)
+2026-12-21 23:24:16,517 INFO skipft_L12_16k step 901/1500 loss 2.3720 kl 0.2391 mse 2.3720 (1015s)
+2026-12-21 23:25:12,855 INFO skipft_L12_16k step 951/1500 loss 2.1114 kl 0.0707 mse 2.1114 (1071s)
+2026-12-21 23:26:09,209 INFO skipft_L12_16k step 1001/1500 loss 2.9580 kl 0.2331 mse 2.9580 (1127s)
+2026-12-21 23:27:05,544 INFO skipft_L12_16k step 1051/1500 loss 2.1481 kl 0.0974 mse 2.1481 (1184s)
+2026-12-21 23:28:01,963 INFO skipft_L12_16k step 1101/1500 loss 2.0134 kl 0.0718 mse 2.0134 (1240s)
+2026-12-21 23:28:58,284 INFO skipft_L12_16k step 1151/1500 loss 2.2036 kl 0.0700 mse 2.2036 (1296s)
+2026-12-21 23:29:54,595 INFO skipft_L12_16k step 1201/1500 loss 2.1237 kl 0.0802 mse 2.1237 (1353s)
+2026-12-21 23:30:50,951 INFO skipft_L12_16k step 1251/1500 loss 2.9373 kl 0.2128 mse 2.9373 (1409s)
+2026-12-21 23:31:47,384 INFO skipft_L12_16k step 1301/1500 loss 1.9664 kl 0.0671 mse 1.9664 (1465s)
+2026-12-21 23:32:43,741 INFO skipft_L12_16k step 1351/1500 loss 1.8957 kl 0.0539 mse 1.8957 (1522s)
+2026-12-21 23:33:40,169 INFO skipft_L12_16k step 1401/1500 loss 2.3182 kl 0.1949 mse 2.3182 (1578s)
+2026-12-21 23:34:36,591 INFO skipft_L12_16k step 1451/1500 loss 1.9495 kl 0.0843 mse 1.9495 (1635s)
+2026-12-21 23:35:31,886 INFO skipft_L12_16k step 1500/1500 loss 1.9328 kl 0.0583 mse 1.9328 (1690s)
+2026-12-21 23:35:55,012 INFO skipft_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.465324480010242, 'ce_delta': 0.09145176461072473}
+2026-12-21 23:35:56,447 INFO skipft_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/skipft_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-22 14:19:54 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_dictionary.py --mode skipft --layer 12 --width 16k --name skipft_L12_16k --epochs 1
+2026-12-22 14:20:07,255 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-22 14:20:07,499 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/config.json "HTTP/1.1 200 OK"
+2026-12-22 14:20:08,049 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors "HTTP/1.1 404 Not Found"
+2026-12-22 14:20:08,294 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-12-22 14:20:08,796 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/c5ebcd40d208330abc697524c919956e692655cf?recursive=true&expand=false "HTTP/1.1 200 OK"
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [02:55<05:51, 175.61s/it]Fetching 3 files:  67%|██████▋   | 2/3 [03:54<01:46, 106.86s/it]Fetching 3 files: 100%|██████████| 3/3 [03:57<00:00, 59.37s/it] Fetching 3 files: 100%|██████████| 3/3 [03:57<00:00, 79.07s/it]
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<03:22,  1.42it/s]Loading weights:  42%|████▏     | 121/288 [00:00<00:00, 201.59it/s]Loading weights:  66%|██████▌   | 189/288 [00:01<00:00, 215.69it/s]Loading weights:  82%|████████▏ | 237/288 [00:01<00:00, 208.50it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 199.75it/s]
+2026-12-22 14:24:09,640 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 14:24:09,894 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-22 14:24:10,135 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-22 14:24:12,695 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-22 14:24:12,936 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/special_tokens_map.json "HTTP/1.1 200 OK"
+2026-12-22 14:24:13,434 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-22 14:24:15,020 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 14:24:34,441 INFO HTTP Request: HEAD https://huggingface.co/google/gemma-scope-2b-pt-res/resolve/fd571b47c1c64851e9b1989792367b9babb4af63/layer_12/width_16k/average_l0_82/params.npz "HTTP/1.1 302 Found"
+2026-12-22 14:24:34,685 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-scope-2b-pt-res/xet-read-token/fd571b47c1c64851e9b1989792367b9babb4af63 "HTTP/1.1 200 OK"
+2026-12-22 14:25:09,837 INFO skipft_L12_16k before: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.4901135030606896, 'ce_delta': 0.1162407876611725}
+/home2/prakhar2218/PRISM/scripts/train_dictionary.py:224: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
+2026-12-22 14:25:10,989 INFO skipft_L12_16k step 1/1500 loss 1.4582 kl 0.1314 mse 1.4582 (1s)
+2026-12-22 14:26:01,371 INFO skipft_L12_16k step 51/1500 loss 1.8302 kl 0.1288 mse 1.8302 (52s)
+2026-12-22 14:26:54,061 INFO skipft_L12_16k step 101/1500 loss 1.9056 kl 0.0801 mse 1.9056 (104s)
+2026-12-22 14:27:49,241 INFO skipft_L12_16k step 151/1500 loss 2.2470 kl 0.1850 mse 2.2470 (159s)
+2026-12-22 14:28:46,014 INFO skipft_L12_16k step 201/1500 loss 2.0106 kl 0.1159 mse 2.0106 (216s)
+2026-12-22 14:29:42,627 INFO skipft_L12_16k step 251/1500 loss 2.1835 kl 0.1186 mse 2.1835 (273s)
+2026-12-22 14:30:38,741 INFO skipft_L12_16k step 301/1500 loss 2.2262 kl 0.1133 mse 2.2262 (329s)
+2026-12-22 14:31:34,585 INFO skipft_L12_16k step 351/1500 loss 1.9739 kl 0.2148 mse 1.9739 (385s)
+2026-12-22 14:32:29,324 INFO skipft_L12_16k step 401/1500 loss 2.7871 kl 0.3732 mse 2.7871 (439s)
+2026-12-22 14:33:24,044 INFO skipft_L12_16k step 451/1500 loss 1.9828 kl 0.0910 mse 1.9828 (494s)
+2026-12-22 14:34:18,781 INFO skipft_L12_16k step 501/1500 loss 1.9867 kl 0.0813 mse 1.9867 (549s)
+2026-12-22 14:35:14,277 INFO skipft_L12_16k step 551/1500 loss 2.2323 kl 0.0954 mse 2.2323 (604s)
+2026-12-22 14:36:08,963 INFO skipft_L12_16k step 601/1500 loss 2.1504 kl 0.1330 mse 2.1504 (659s)
+2026-12-22 14:37:04,409 INFO skipft_L12_16k step 651/1500 loss 2.2459 kl 0.1223 mse 2.2459 (715s)
+2026-12-22 14:37:59,066 INFO skipft_L12_16k step 701/1500 loss 2.1840 kl 0.1567 mse 2.1840 (769s)
+2026-12-22 14:38:53,596 INFO skipft_L12_16k step 751/1500 loss 2.2454 kl 0.2064 mse 2.2454 (824s)
+2026-12-22 14:39:48,473 INFO skipft_L12_16k step 801/1500 loss 1.9586 kl 0.0856 mse 1.9586 (879s)
+2026-12-22 14:40:43,327 INFO skipft_L12_16k step 851/1500 loss 2.4743 kl 0.1258 mse 2.4743 (933s)
+2026-12-22 14:41:38,683 INFO skipft_L12_16k step 901/1500 loss 2.3720 kl 0.2391 mse 2.3720 (989s)
+2026-12-22 14:42:34,085 INFO skipft_L12_16k step 951/1500 loss 2.1114 kl 0.0707 mse 2.1114 (1044s)
+2026-12-22 14:43:29,470 INFO skipft_L12_16k step 1001/1500 loss 2.9580 kl 0.2331 mse 2.9580 (1100s)
+2026-12-22 14:44:24,858 INFO skipft_L12_16k step 1051/1500 loss 2.1481 kl 0.0974 mse 2.1481 (1155s)
+2026-12-22 14:45:20,219 INFO skipft_L12_16k step 1101/1500 loss 2.0134 kl 0.0718 mse 2.0134 (1210s)
+2026-12-22 14:46:15,490 INFO skipft_L12_16k step 1151/1500 loss 2.2036 kl 0.0700 mse 2.2036 (1266s)
+2026-12-22 14:47:09,976 INFO skipft_L12_16k step 1201/1500 loss 2.1237 kl 0.0802 mse 2.1237 (1320s)
+2026-12-22 14:48:05,268 INFO skipft_L12_16k step 1251/1500 loss 2.9373 kl 0.2128 mse 2.9373 (1375s)
+2026-12-22 14:48:59,831 INFO skipft_L12_16k step 1301/1500 loss 1.9664 kl 0.0671 mse 1.9664 (1430s)
+2026-12-22 14:49:55,206 INFO skipft_L12_16k step 1351/1500 loss 1.8957 kl 0.0539 mse 1.8957 (1485s)
+2026-12-22 14:50:49,819 INFO skipft_L12_16k step 1401/1500 loss 2.3182 kl 0.1949 mse 2.3182 (1540s)
+2026-12-22 14:51:44,506 INFO skipft_L12_16k step 1451/1500 loss 1.9495 kl 0.0843 mse 1.9495 (1595s)
+2026-12-22 14:52:38,757 INFO skipft_L12_16k step 1500/1500 loss 1.9328 kl 0.0583 mse 1.9328 (1649s)
+2026-12-22 14:53:01,283 INFO skipft_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.465324480010242, 'ce_delta': 0.09145176461072473}
+2026-12-22 14:53:02,627 INFO skipft_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/skipft_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-23 07:24:57 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/train_dictionary.py --mode skipft --layer 12 --width 16k --name skipft_L12_16k --epochs 1
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:27,  3.27it/s]Loading weights:  46%|████▌     | 133/288 [00:00<00:00, 411.17it/s]Loading weights:  71%|███████   | 205/288 [00:00<00:00, 303.48it/s]Loading weights:  89%|████████▊ | 255/288 [00:01<00:00, 224.26it/s]Loading weights: 100%|██████████| 288/288 [00:01<00:00, 234.56it/s]
+2026-12-23 07:25:13,448 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-23 07:25:13,709 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-23 07:25:13,976 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-23 07:25:15,541 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-23 07:25:58,675 INFO skipft_L12_16k before: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.4901135030606896, 'ce_delta': 0.1162407876611725}
+/home2/prakhar2218/PRISM/scripts/train_dictionary.py:224: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  losses.append({"step": step, "loss": float(loss), "kl": float(kl), "mse": float(mse), "fvu": float(fvu), "reldiff": float(reld)})
+2026-12-23 07:25:59,899 INFO skipft_L12_16k step 1/1500 loss 1.4582 kl 0.1314 mse 1.4582 (1s)
+2026-12-23 07:26:53,177 INFO skipft_L12_16k step 51/1500 loss 1.8302 kl 0.1288 mse 1.8302 (55s)
+2026-12-23 07:27:48,781 INFO skipft_L12_16k step 101/1500 loss 1.9056 kl 0.0801 mse 1.9056 (110s)
+2026-12-23 07:28:46,252 INFO skipft_L12_16k step 151/1500 loss 2.2470 kl 0.1850 mse 2.2470 (168s)
+2026-12-23 07:29:44,393 INFO skipft_L12_16k step 201/1500 loss 2.0106 kl 0.1159 mse 2.0106 (226s)
+2026-12-23 07:30:42,799 INFO skipft_L12_16k step 251/1500 loss 2.1835 kl 0.1186 mse 2.1835 (284s)
+2026-12-23 07:31:40,905 INFO skipft_L12_16k step 301/1500 loss 2.2262 kl 0.1133 mse 2.2262 (342s)
+2026-12-23 07:32:38,963 INFO skipft_L12_16k step 351/1500 loss 1.9739 kl 0.2148 mse 1.9739 (400s)
+2026-12-23 07:33:37,199 INFO skipft_L12_16k step 401/1500 loss 2.7871 kl 0.3732 mse 2.7871 (459s)
+2026-12-23 07:34:35,250 INFO skipft_L12_16k step 451/1500 loss 1.9828 kl 0.0910 mse 1.9828 (517s)
+2026-12-23 07:35:33,108 INFO skipft_L12_16k step 501/1500 loss 1.9867 kl 0.0813 mse 1.9867 (574s)
+2026-12-23 07:36:31,134 INFO skipft_L12_16k step 551/1500 loss 2.2323 kl 0.0954 mse 2.2323 (632s)
+2026-12-23 07:37:29,026 INFO skipft_L12_16k step 601/1500 loss 2.1504 kl 0.1330 mse 2.1504 (690s)
+2026-12-23 07:38:26,942 INFO skipft_L12_16k step 651/1500 loss 2.2459 kl 0.1223 mse 2.2459 (748s)
+2026-12-23 07:39:24,927 INFO skipft_L12_16k step 701/1500 loss 2.1840 kl 0.1567 mse 2.1840 (806s)
+2026-12-23 07:40:22,842 INFO skipft_L12_16k step 751/1500 loss 2.2454 kl 0.2064 mse 2.2454 (864s)
+2026-12-23 07:41:20,870 INFO skipft_L12_16k step 801/1500 loss 1.9586 kl 0.0856 mse 1.9586 (922s)
+2026-12-23 07:42:18,821 INFO skipft_L12_16k step 851/1500 loss 2.4743 kl 0.1258 mse 2.4743 (980s)
+2026-12-23 07:43:16,593 INFO skipft_L12_16k step 901/1500 loss 2.3720 kl 0.2391 mse 2.3720 (1038s)
+2026-12-23 07:44:14,416 INFO skipft_L12_16k step 951/1500 loss 2.1114 kl 0.0707 mse 2.1114 (1096s)
+2026-12-23 07:45:12,497 INFO skipft_L12_16k step 1001/1500 loss 2.9580 kl 0.2331 mse 2.9580 (1154s)
+2026-12-23 07:46:10,435 INFO skipft_L12_16k step 1051/1500 loss 2.1481 kl 0.0974 mse 2.1481 (1212s)
+2026-12-23 07:47:08,293 INFO skipft_L12_16k step 1101/1500 loss 2.0134 kl 0.0718 mse 2.0134 (1270s)
+2026-12-23 07:48:06,113 INFO skipft_L12_16k step 1151/1500 loss 2.2036 kl 0.0700 mse 2.2036 (1327s)
+2026-12-23 07:49:03,662 INFO skipft_L12_16k step 1201/1500 loss 2.1237 kl 0.0802 mse 2.1237 (1385s)
+2026-12-23 07:50:01,085 INFO skipft_L12_16k step 1251/1500 loss 2.9373 kl 0.2128 mse 2.9373 (1442s)
+2026-12-23 07:50:58,326 INFO skipft_L12_16k step 1301/1500 loss 1.9664 kl 0.0671 mse 1.9664 (1500s)
+2026-12-23 07:51:55,181 INFO skipft_L12_16k step 1351/1500 loss 1.8957 kl 0.0539 mse 1.8957 (1557s)
+2026-12-23 07:52:52,168 INFO skipft_L12_16k step 1401/1500 loss 2.3182 kl 0.1949 mse 2.3182 (1613s)
+2026-12-23 07:53:48,805 INFO skipft_L12_16k step 1451/1500 loss 1.9495 kl 0.0843 mse 1.9495 (1670s)
+2026-12-23 07:54:44,116 INFO skipft_L12_16k step 1500/1500 loss 1.9328 kl 0.0583 mse 1.9328 (1725s)
+2026-12-23 07:55:06,884 INFO skipft_L12_16k after: {'ce_clean': 2.3738727153995174, 'ce_splice': 2.465324480010242, 'ce_delta': 0.09145176461072473}
+2026-12-23 07:55:08,262 INFO skipft_L12_16k -> /ssd_scratch/prakhar2218/prism/cache/trained_dicts/skipft_L12_16k
+Loaded pretrained model gemma-2-2b into HookedTransformer

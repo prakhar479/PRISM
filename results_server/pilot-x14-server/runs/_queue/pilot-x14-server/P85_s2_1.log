@@ -1,0 +1,42 @@
+
+=== attempt 1 2026-12-22 02:38:20 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P85.yaml --profile server --stage 2 --stage2-slice 1/4
+2026-12-22 02:38:45,017 INFO P85 -> /home2/prakhar2218/PRISM/runs/P85/7cab810c88aa (stage2_complete)
+
+=== attempt 1 2026-12-22 19:22:05 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P85.yaml --profile server --stage 2 --stage2-slice 1/4
+2026-12-22 19:22:26,332 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1342, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 584, in run_stage2
+    self._stage2_group(sid, jobs, est)
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 588, in _stage2_group
+    sae = self.get_sae(sid)
+          ^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 440, in get_sae
+    return Dct.load_trained(self.prof.root("cache_root"), sid, dtype_of(dt))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/dicts.py", line 856, in load_trained
+    raise FileNotFoundError(f"trained dictionary {did.name} is not complete in {d} (its training job must run first)")
+FileNotFoundError: trained dictionary skipft_L18_16k is not complete in /ssd_scratch/prakhar2218/prism/cache/trained_dicts/skipft_L18_16k (its training job must run first)
+2026-12-22 19:22:26,468 INFO P85 -> /home2/prakhar2218/PRISM/runs/P85/7c23fb5253c5 (failed)
+
+=== attempt 2 2026-12-22 19:22:27 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P85.yaml --profile server --stage 2 --stage2-slice 1/4
+2026-12-22 19:22:33,678 ERROR run failed
+Traceback (most recent call last):
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 1342, in main
+    {"1": R.run_stage1, "2": R.run_stage2, "3": R.run_stage3}[s]()
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 584, in run_stage2
+    self._stage2_group(sid, jobs, est)
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 588, in _stage2_group
+    sae = self.get_sae(sid)
+          ^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/run.py", line 440, in get_sae
+    return Dct.load_trained(self.prof.root("cache_root"), sid, dtype_of(dt))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home2/prakhar2218/PRISM/harness/dicts.py", line 856, in load_trained
+    raise FileNotFoundError(f"trained dictionary {did.name} is not complete in {d} (its training job must run first)")
+FileNotFoundError: trained dictionary skipft_L18_16k is not complete in /ssd_scratch/prakhar2218/prism/cache/trained_dicts/skipft_L18_16k (its training job must run first)
+2026-12-22 19:22:33,766 INFO P85 -> /home2/prakhar2218/PRISM/runs/P85/7c23fb5253c5 (failed)
+
+=== attempt 1 2026-12-23 07:55:47 slots=['1']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P85.yaml --profile server --stage 2 --stage2-slice 1/4
+2026-12-23 07:56:03,391 INFO P85 -> /home2/prakhar2218/PRISM/runs/P85/7c23fb5253c5 (stage2_complete)

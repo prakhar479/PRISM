@@ -1,0 +1,20 @@
+
+=== attempt 1 2026-12-22 02:38:46 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch10/P85.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-22 02:38:52,434 INFO PF: 6 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:02,  4.59it/s]Loading weights:  70%|██████▉   | 201/288 [00:00<00:00, 777.37it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 680.57it/s]
+2026-12-22 02:39:01,649 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 02:39:01,911 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-22 02:39:02,164 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-22 02:39:03,580 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 02:40:12,346 INFO L12_16k_l082: CE delta 0.1167, recovered(mean) 0.9855, FVU 0.2447, L0 84.5 (54s)
+2026-12-22 02:41:09,525 INFO L12_klft_L12_16k: CE delta 0.0852, recovered(mean) 0.9894, FVU 0.2435, L0 94.4 (57s)
+2026-12-22 02:42:07,141 INFO L12_skipft_L12_16k: CE delta 0.0920, recovered(mean) 0.9886, FVU 0.3295, L0 90.1 (57s)
+2026-12-22 02:43:07,798 INFO L18_16k_l074: CE delta 0.1716, recovered(mean) 0.9792, FVU 0.2021, L0 75.7 (60s)
+2026-12-22 02:44:09,116 INFO L18_klft_L18_16k: CE delta 0.1258, recovered(mean) 0.9847, FVU 0.2006, L0 83.8 (61s)
+2026-12-22 02:45:10,446 INFO L18_skipft_L18_16k: CE delta 0.1467, recovered(mean) 0.9822, FVU 0.2832, L0 76.0 (61s)
+2026-12-22 02:45:11,223 INFO PF ef9d1ce5f110 -> /home2/prakhar2218/PRISM/runs/PF/ef9d1ce5f110 (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-23 07:56:05 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch10/P85.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-23 07:56:11,993 INFO PF: 0 dictionaries to do, 6 done
+2026-12-23 07:56:12,426 INFO PF ef9d1ce5f110 -> /home2/prakhar2218/PRISM/runs/PF/ef9d1ce5f110 (complete)

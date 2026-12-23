@@ -1,0 +1,56 @@
+
+=== attempt 1 2026-12-23 02:47:53 slots=['3']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P84.yaml --profile server --stage 3 --worker P84_s3-3
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:56,  2.47it/s]Loading weights:  93%|█████████▎| 267/288 [00:00<00:00, 671.88it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 536.54it/s]
+2026-12-23 02:48:13,382 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-23 02:48:13,882 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-23 02:48:14,127 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-23 02:48:15,509 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-23 02:50:33,035 INFO add_chain_L12_topkscr_s0_k40_L12_16k unit 2/4 (8 conditions, 117.2s)
+2026-12-23 02:50:33,036 INFO cell add_chain_L12_topkscr_s0_k40_L12_16k done: process RSS 5.7 GiB, 1 bundles held
+2026-12-23 02:52:35,593 INFO people_cities_L12_topkscr_s0_k40_L12_16k__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 120.0s)
+2026-12-23 02:52:35,594 INFO cell people_cities_L12_topkscr_s0_k40_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-23 03:03:57,058 INFO entity_track_L12_topkscr_s0_k40_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 3/4 (8 conditions, 677.7s)
+2026-12-23 03:03:57,058 INFO cell entity_track_L12_topkscr_s0_k40_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.9 GiB, 1 bundles held
+2026-12-23 03:03:59,405 INFO cell add_chain_L12_topkscr_s1_k40_L12_16k done: process RSS 5.8 GiB, 1 bundles held
+2026-12-23 03:06:02,268 INFO people_cities_L12_topkscr_s1_k40_L12_16k__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 120.4s)
+2026-12-23 03:06:02,269 INFO cell people_cities_L12_topkscr_s1_k40_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.5 GiB, 1 bundles held
+2026-12-23 03:14:52,243 INFO entity_track_L12_topkscr_s1_k40_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/4 (6 conditions, 526.1s)
+2026-12-23 03:14:52,244 INFO cell entity_track_L12_topkscr_s1_k40_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.8 GiB, 1 bundles held
+2026-12-23 03:17:01,563 INFO add_chain_L12_topkscr_s2_k40_L12_16k unit 3/4 (8 conditions, 126.9s)
+2026-12-23 03:17:01,564 INFO cell add_chain_L12_topkscr_s2_k40_L12_16k done: process RSS 5.6 GiB, 1 bundles held
+2026-12-23 03:19:05,963 INFO people_cities_L12_topkscr_s2_k40_L12_16k__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 121.7s)
+2026-12-23 03:19:05,964 INFO cell people_cities_L12_topkscr_s2_k40_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.7 GiB, 1 bundles held
+2026-12-23 03:27:56,960 INFO entity_track_L12_topkscr_s2_k40_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/4 (6 conditions, 527.3s)
+2026-12-23 03:27:56,961 INFO cell entity_track_L12_topkscr_s2_k40_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.8 GiB, 1 bundles held
+2026-12-23 03:29:37,944 INFO add_chain_L12_topkscr_s0_k80_L12_16k unit 4/4 (6 conditions, 98.6s)
+2026-12-23 03:29:37,945 INFO cell add_chain_L12_topkscr_s0_k80_L12_16k done: process RSS 5.6 GiB, 1 bundles held
+2026-12-23 03:31:42,646 INFO people_cities_L12_topkscr_s0_k80_L12_16k__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 122.0s)
+2026-12-23 03:31:42,647 INFO cell people_cities_L12_topkscr_s0_k80_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.7 GiB, 1 bundles held
+2026-12-23 03:40:32,983 INFO entity_track_L12_topkscr_s0_k80_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/4 (6 conditions, 526.6s)
+2026-12-23 03:40:32,984 INFO cell entity_track_L12_topkscr_s0_k80_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.8 GiB, 1 bundles held
+2026-12-23 03:42:41,865 INFO add_chain_L12_topkscr_s1_k80_L12_16k unit 3/4 (8 conditions, 126.5s)
+2026-12-23 03:42:41,866 INFO cell add_chain_L12_topkscr_s1_k80_L12_16k done: process RSS 5.7 GiB, 1 bundles held
+2026-12-23 03:44:45,718 INFO people_cities_L12_topkscr_s1_k80_L12_16k__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 121.1s)
+2026-12-23 03:44:45,719 INFO cell people_cities_L12_topkscr_s1_k80_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.7 GiB, 1 bundles held
+2026-12-23 03:53:32,138 INFO entity_track_L12_topkscr_s1_k80_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/4 (6 conditions, 522.7s)
+2026-12-23 03:53:32,139 INFO cell entity_track_L12_topkscr_s1_k80_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.8 GiB, 1 bundles held
+2026-12-23 03:55:39,786 INFO add_chain_L12_topkscr_s2_k80_L12_16k unit 3/4 (8 conditions, 125.3s)
+2026-12-23 03:55:39,787 INFO cell add_chain_L12_topkscr_s2_k80_L12_16k done: process RSS 5.9 GiB, 1 bundles held
+2026-12-23 03:57:42,568 INFO people_cities_L12_topkscr_s2_k80_L12_16k__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 120.1s)
+2026-12-23 03:57:42,568 INFO cell people_cities_L12_topkscr_s2_k80_L12_16k__fit-pc_en__eval-pc_en done: process RSS 5.7 GiB, 1 bundles held
+2026-12-23 04:06:24,958 INFO entity_track_L12_topkscr_s2_k80_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/4 (6 conditions, 518.6s)
+2026-12-23 04:06:24,959 INFO cell entity_track_L12_topkscr_s2_k80_L12_16k__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.0 GiB, 1 bundles held
+2026-12-23 04:08:31,767 INFO add_chain_L12_sb_topk_16k_L12_l040 unit 3/4 (8 conditions, 124.4s)
+2026-12-23 04:08:31,768 INFO cell add_chain_L12_sb_topk_16k_L12_l040 done: process RSS 5.9 GiB, 1 bundles held
+2026-12-23 04:10:33,172 INFO people_cities_L12_sb_topk_16k_L12_l040__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 118.6s)
+2026-12-23 04:10:33,172 INFO cell people_cities_L12_sb_topk_16k_L12_l040__fit-pc_en__eval-pc_en done: process RSS 5.7 GiB, 1 bundles held
+2026-12-23 04:19:12,708 INFO entity_track_L12_sb_topk_16k_L12_l040__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/4 (6 conditions, 515.8s)
+2026-12-23 04:19:12,709 INFO cell entity_track_L12_sb_topk_16k_L12_l040__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 5.9 GiB, 1 bundles held
+2026-12-23 04:21:18,923 INFO add_chain_L12_sb_topk_16k_L12_l080 unit 3/4 (8 conditions, 123.8s)
+2026-12-23 04:21:18,924 INFO cell add_chain_L12_sb_topk_16k_L12_l080 done: process RSS 5.9 GiB, 1 bundles held
+2026-12-23 04:23:21,016 INFO people_cities_L12_sb_topk_16k_L12_l080__fit-pc_en__eval-pc_en unit 4/4 (6 conditions, 119.3s)
+2026-12-23 04:23:21,016 INFO cell people_cities_L12_sb_topk_16k_L12_l080__fit-pc_en__eval-pc_en done: process RSS 5.8 GiB, 1 bundles held
+2026-12-23 04:32:02,298 INFO entity_track_L12_sb_topk_16k_L12_l080__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest unit 4/4 (6 conditions, 517.7s)
+2026-12-23 04:32:02,299 INFO cell entity_track_L12_sb_topk_16k_L12_l080__fit-ot_placed_dest+ot_bin_dest+ot_drawer_dest__eval-ot_placed_dest+ot_bin_dest+ot_drawer_dest done: process RSS 6.0 GiB, 1 bundles held
+2026-12-23 04:32:02,391 INFO P84 -> /home2/prakhar2218/PRISM/runs/P84/307d0c1847a1 (worker_done)
+Loaded pretrained model gemma-2-2b into HookedTransformer

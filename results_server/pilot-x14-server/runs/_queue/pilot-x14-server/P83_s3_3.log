@@ -1,0 +1,116 @@
+
+=== attempt 1 2026-12-23 02:32:27 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python -m harness.run --config configs/batch10/P83.yaml --profile server --stage 3 --worker P83_s3-3
+2026-12-23 02:32:33,108 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for country_capital L9 on 300 train pairs
+2026-12-23 02:32:38,840 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-23 02:32:39,083 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/fcf18a2a879aab110ca39f8bffbccd5d49d8eb29?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-23 02:32:41,643 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 40/340 [00:00<00:00, 364.09it/s]Loading weights:  23%|██▎       | 77/340 [00:00<00:00, 332.74it/s]Loading weights:  34%|███▍      | 116/340 [00:00<00:00, 321.06it/s]Loading weights:  44%|████▍     | 149/340 [00:00<00:00, 300.85it/s]Loading weights:  54%|█████▎    | 182/340 [00:00<00:00, 302.12it/s]Loading weights:  63%|██████▎   | 213/340 [00:00<00:00, 288.28it/s]Loading weights:  75%|███████▌  | 255/340 [00:00<00:00, 307.20it/s]Loading weights:  84%|████████▍ | 286/340 [00:00<00:00, 302.72it/s]Loading weights:  95%|█████████▍| 322/340 [00:01<00:00, 287.46it/s]Loading weights: 100%|██████████| 340/340 [00:01<00:00, 313.76it/s]
+2026-12-23 02:32:48,922 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-23 02:32:49,902 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-23 02:32:50,161 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-23 02:32:52,919 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-pt "HTTP/1.1 200 OK"
+2026-12-23 02:34:05,100 INFO DAS v2 k=8 kl epoch 1/10: loss 6.5596
+2026-12-23 02:34:10,188 INFO DAS v2 k=8 kl epoch 2/10: loss 2.2768
+2026-12-23 02:34:15,279 INFO DAS v2 k=8 kl epoch 3/10: loss 1.5167
+2026-12-23 02:34:20,452 INFO DAS v2 k=8 kl epoch 4/10: loss 1.0367
+2026-12-23 02:34:25,597 INFO DAS v2 k=8 kl epoch 5/10: loss 0.9647
+2026-12-23 02:34:30,734 INFO DAS v2 k=8 kl epoch 6/10: loss 0.9502
+2026-12-23 02:34:35,885 INFO DAS v2 k=8 kl epoch 7/10: loss 0.9771
+2026-12-23 02:34:41,021 INFO DAS v2 k=8 kl epoch 8/10: loss 1.1767
+2026-12-23 02:34:46,174 INFO DAS v2 k=8 kl epoch 9/10: loss 1.0161
+2026-12-23 02:34:51,347 INFO DAS v2 k=8 kl epoch 10/10: loss 1.0555
+2026-12-23 02:35:20,435 INFO country_capital_L9_gs2_1b_all_L9_16k_small unit 4/4 (6 conditions, 6.9s)
+2026-12-23 02:35:20,436 INFO cell country_capital_L9_gs2_1b_all_L9_16k_small done: process RSS 6.2 GiB, 1 bundles held
+2026-12-23 02:35:30,353 INFO country_capital_L9_gs2_1b_all_L9_16k_small__lin unit 1/4 (8 conditions, 9.2s)
+2026-12-23 02:35:37,671 INFO country_capital_L9_gs2_1b_all_L9_16k_small__lin unit 4/4 (6 conditions, 7.3s)
+2026-12-23 02:35:37,672 INFO cell country_capital_L9_gs2_1b_all_L9_16k_small__lin done: process RSS 6.2 GiB, 1 bundles held
+2026-12-23 02:35:47,833 INFO country_capital_L9_gs2_1b_all_L9_16k_small__isot unit 3/4 (8 conditions, 9.7s)
+2026-12-23 02:35:47,833 INFO cell country_capital_L9_gs2_1b_all_L9_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:35:48,409 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for number_agreement L9 on 300 train pairs
+2026-12-23 02:36:34,289 INFO DAS v2 k=8 kl epoch 1/10: loss 0.1429
+2026-12-23 02:36:39,858 INFO DAS v2 k=8 kl epoch 2/10: loss 0.0014
+2026-12-23 02:36:45,337 INFO DAS v2 k=8 kl epoch 3/10: loss 0.0011
+2026-12-23 02:36:50,745 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0011
+2026-12-23 02:36:56,112 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0009
+2026-12-23 02:37:01,470 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0007
+2026-12-23 02:37:06,809 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0008
+2026-12-23 02:37:12,156 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0007
+2026-12-23 02:37:17,524 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0007
+2026-12-23 02:37:22,877 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0007
+2026-12-23 02:37:51,550 INFO number_agreement_L9_gs2_1b_all_L9_16k_small unit 1/4 (8 conditions, 9.4s)
+2026-12-23 02:37:51,551 INFO cell number_agreement_L9_gs2_1b_all_L9_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:38:02,099 INFO number_agreement_L9_gs2_1b_all_L9_16k_small__lin unit 3/4 (8 conditions, 9.8s)
+2026-12-23 02:38:02,099 INFO cell number_agreement_L9_gs2_1b_all_L9_16k_small__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:38:12,589 INFO number_agreement_L9_gs2_1b_all_L9_16k_small__isot unit 3/4 (8 conditions, 9.9s)
+2026-12-23 02:38:12,590 INFO cell number_agreement_L9_gs2_1b_all_L9_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:39:58,163 INFO country_capital_L13_gs2_1b_all_L13_16k_small unit 1/4 (8 conditions, 6.9s)
+2026-12-23 02:39:58,165 INFO cell country_capital_L13_gs2_1b_all_L13_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:40:05,734 INFO country_capital_L13_gs2_1b_all_L13_16k_small__lin unit 2/4 (8 conditions, 7.1s)
+2026-12-23 02:40:05,735 INFO cell country_capital_L13_gs2_1b_all_L13_16k_small__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:40:13,354 INFO country_capital_L13_gs2_1b_all_L13_16k_small__isot unit 2/4 (8 conditions, 7.1s)
+2026-12-23 02:40:13,355 INFO cell country_capital_L13_gs2_1b_all_L13_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:40:13,889 INFO DAS: training das8v2_kl_s1 (k=8, 10 epochs, lr 0.01, seed 1) for number_agreement L13 on 300 train pairs
+2026-12-23 02:40:55,062 INFO DAS v2 k=8 kl epoch 1/10: loss 0.1590
+2026-12-23 02:40:59,204 INFO DAS v2 k=8 kl epoch 2/10: loss 0.0025
+2026-12-23 02:41:03,360 INFO DAS v2 k=8 kl epoch 3/10: loss 0.0016
+2026-12-23 02:41:07,532 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0014
+2026-12-23 02:41:11,703 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0013
+2026-12-23 02:41:15,874 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0009
+2026-12-23 02:41:20,053 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0007
+2026-12-23 02:41:24,229 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0007
+2026-12-23 02:41:28,399 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0006
+2026-12-23 02:41:32,574 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0006
+2026-12-23 02:41:54,529 INFO number_agreement_L13_gs2_1b_all_L13_16k_small unit 3/4 (8 conditions, 7.7s)
+2026-12-23 02:41:54,529 INFO cell number_agreement_L13_gs2_1b_all_L13_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:42:01,179 INFO number_agreement_L13_gs2_1b_all_L13_16k_small__lin unit 4/4 (6 conditions, 5.9s)
+2026-12-23 02:42:01,179 INFO cell number_agreement_L13_gs2_1b_all_L13_16k_small__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:42:09,590 INFO number_agreement_L13_gs2_1b_all_L13_16k_small__isot unit 2/4 (8 conditions, 7.8s)
+2026-12-23 02:42:09,590 INFO cell number_agreement_L13_gs2_1b_all_L13_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:43:33,669 INFO country_capital_L17_gs2_1b_all_L17_16k_small unit 1/4 (8 conditions, 5.3s)
+2026-12-23 02:43:33,670 INFO cell country_capital_L17_gs2_1b_all_L17_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:43:39,680 INFO country_capital_L17_gs2_1b_all_L17_16k_small__lin unit 2/4 (8 conditions, 5.4s)
+2026-12-23 02:43:39,682 INFO cell country_capital_L17_gs2_1b_all_L17_16k_small__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:43:45,482 INFO country_capital_L17_gs2_1b_all_L17_16k_small__isot unit 1/4 (8 conditions, 5.2s)
+2026-12-23 02:43:45,484 INFO cell country_capital_L17_gs2_1b_all_L17_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:43:46,417 INFO DAS: training das8v2_kl_s0 (k=8, 10 epochs, lr 0.01, seed 0) for number_agreement L17 on 300 train pairs
+2026-12-23 02:44:23,347 INFO DAS v2 k=8 kl epoch 1/10: loss 0.1430
+2026-12-23 02:44:26,614 INFO DAS v2 k=8 kl epoch 2/10: loss 0.0030
+2026-12-23 02:44:29,877 INFO DAS v2 k=8 kl epoch 3/10: loss 0.0020
+2026-12-23 02:44:33,154 INFO DAS v2 k=8 kl epoch 4/10: loss 0.0012
+2026-12-23 02:44:36,432 INFO DAS v2 k=8 kl epoch 5/10: loss 0.0009
+2026-12-23 02:44:39,708 INFO DAS v2 k=8 kl epoch 6/10: loss 0.0008
+2026-12-23 02:44:42,982 INFO DAS v2 k=8 kl epoch 7/10: loss 0.0006
+2026-12-23 02:44:46,276 INFO DAS v2 k=8 kl epoch 8/10: loss 0.0006
+2026-12-23 02:44:49,576 INFO DAS v2 k=8 kl epoch 9/10: loss 0.0006
+2026-12-23 02:44:52,864 INFO DAS v2 k=8 kl epoch 10/10: loss 0.0006
+2026-12-23 02:45:07,909 INFO number_agreement_L17_gs2_1b_all_L17_16k_small unit 3/4 (8 conditions, 5.9s)
+2026-12-23 02:45:07,909 INFO cell number_agreement_L17_gs2_1b_all_L17_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:45:13,183 INFO number_agreement_L17_gs2_1b_all_L17_16k_small__lin unit 4/4 (6 conditions, 4.6s)
+2026-12-23 02:45:13,184 INFO cell number_agreement_L17_gs2_1b_all_L17_16k_small__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:45:19,605 INFO number_agreement_L17_gs2_1b_all_L17_16k_small__isot unit 2/4 (8 conditions, 5.8s)
+2026-12-23 02:45:19,606 INFO cell number_agreement_L17_gs2_1b_all_L17_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:45:20,033 INFO DAS: training das8v2_kl_s2 (k=8, 10 epochs, lr 0.01, seed 2) for country_capital L22 on 300 train pairs
+2026-12-23 02:45:51,441 INFO DAS v2 k=8 kl epoch 1/10: loss 6.9272
+2026-12-23 02:45:53,432 INFO DAS v2 k=8 kl epoch 2/10: loss 2.1571
+2026-12-23 02:45:55,432 INFO DAS v2 k=8 kl epoch 3/10: loss 1.4191
+2026-12-23 02:45:57,426 INFO DAS v2 k=8 kl epoch 4/10: loss 0.9208
+2026-12-23 02:45:59,424 INFO DAS v2 k=8 kl epoch 5/10: loss 0.6181
+2026-12-23 02:46:01,423 INFO DAS v2 k=8 kl epoch 6/10: loss 0.4481
+2026-12-23 02:46:03,430 INFO DAS v2 k=8 kl epoch 7/10: loss 0.3749
+2026-12-23 02:46:05,427 INFO DAS v2 k=8 kl epoch 8/10: loss 0.3219
+2026-12-23 02:46:07,423 INFO DAS v2 k=8 kl epoch 9/10: loss 0.2430
+2026-12-23 02:46:09,421 INFO DAS v2 k=8 kl epoch 10/10: loss 0.1719
+2026-12-23 02:46:28,429 INFO country_capital_L22_gs2_1b_all_L22_16k_small unit 3/4 (8 conditions, 4.3s)
+2026-12-23 02:46:28,429 INFO cell country_capital_L22_gs2_1b_all_L22_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:46:31,871 INFO country_capital_L22_gs2_1b_all_L22_16k_small__lin unit 4/4 (6 conditions, 2.8s)
+2026-12-23 02:46:31,872 INFO cell country_capital_L22_gs2_1b_all_L22_16k_small__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:46:35,853 INFO country_capital_L22_gs2_1b_all_L22_16k_small__isot unit 3/4 (8 conditions, 3.5s)
+2026-12-23 02:46:35,853 INFO cell country_capital_L22_gs2_1b_all_L22_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:47:41,817 INFO number_agreement_L22_gs2_1b_all_L22_16k_small unit 1/4 (8 conditions, 3.2s)
+2026-12-23 02:47:41,818 INFO cell number_agreement_L22_gs2_1b_all_L22_16k_small done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:47:45,768 INFO number_agreement_L22_gs2_1b_all_L22_16k_small__lin unit 2/4 (8 conditions, 3.3s)
+2026-12-23 02:47:45,768 INFO cell number_agreement_L22_gs2_1b_all_L22_16k_small__lin done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:47:49,819 INFO number_agreement_L22_gs2_1b_all_L22_16k_small__isot unit 3/4 (8 conditions, 3.4s)
+2026-12-23 02:47:49,820 INFO cell number_agreement_L22_gs2_1b_all_L22_16k_small__isot done: process RSS 6.3 GiB, 1 bundles held
+2026-12-23 02:47:49,914 INFO P83 -> /home2/prakhar2218/PRISM/runs/P83/bf422cfa7bae (worker_done)
+Loaded pretrained model gemma-3-1b-pt into HookedTransformer

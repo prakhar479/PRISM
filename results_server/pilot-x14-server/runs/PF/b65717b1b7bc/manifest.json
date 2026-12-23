@@ -1,0 +1,520 @@
+{
+ "exp_id": "PF",
+ "run_hash": "b65717b1b7bc",
+ "status": "complete",
+ "smoke": false,
+ "tiny": false,
+ "table": "fidelity.csv",
+ "config": {
+  "name": "dict_fidelity",
+  "identity": {
+   "exp": "PF",
+   "config": "P72",
+   "config_hash": "35074625f516",
+   "dicts": [
+    "L12_sb_batchtopk_4k_L12_l040",
+    "L12_sb_batchtopk_4k_L12_l080",
+    "L12_sb_batchtopk_65k_L12_l040",
+    "L12_sb_batchtopk_65k_L12_l080",
+    "L12_sb_gated_4k_L12_t2",
+    "L12_sb_gated_4k_L12_t3",
+    "L12_sb_gated_65k_L12_t2",
+    "L12_sb_gated_65k_L12_t3",
+    "L12_sb_jumprelu_4k_L12_l040",
+    "L12_sb_jumprelu_4k_L12_l080",
+    "L12_sb_jumprelu_65k_L12_l040",
+    "L12_sb_jumprelu_65k_L12_l080",
+    "L12_sb_matryoshka_4k_L12_l040",
+    "L12_sb_matryoshka_4k_L12_l080",
+    "L12_sb_matryoshka_65k_L12_l040",
+    "L12_sb_matryoshka_65k_L12_l080",
+    "L12_sb_p_anneal_4k_L12_l051",
+    "L12_sb_p_anneal_4k_L12_l080",
+    "L12_sb_p_anneal_65k_L12_t2",
+    "L12_sb_p_anneal_65k_L12_t3",
+    "L12_sb_standard_4k_L12_l045",
+    "L12_sb_standard_4k_L12_l083",
+    "L12_sb_standard_65k_L12_t2",
+    "L12_sb_standard_65k_L12_t3",
+    "L12_sb_topk_4k_L12_l040",
+    "L12_sb_topk_4k_L12_l080",
+    "L12_sb_topk_65k_L12_l040",
+    "L12_sb_topk_65k_L12_l080"
+   ],
+   "eval": "755b5b80a4fbf7d1",
+   "n_windows": null,
+   "extras": false,
+   "protocol": false,
+   "diff_pairs": 256,
+   "tiny": false
+  },
+  "source_config": "configs/batch9/P72.yaml"
+ },
+ "git": {
+  "commit": "8357300e39540de0b680ae3f2c5a353f0062f457",
+  "branch": "HEAD",
+  "tags": [
+   "run-b9-1"
+  ],
+  "dirty": false,
+  "dirty_files": []
+ },
+ "packages": {
+  "torch": "2.14.1+cu130",
+  "transformers": "5.19.0",
+  "transformer-lens": "3.9.0",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "pyarrow": "26.0.0",
+  "safetensors": "0.8.0",
+  "huggingface-hub": "2.2.0",
+  "scipy": "1.18.1"
+ },
+ "machine": {
+  "hostname": "gnode078",
+  "os": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+  "python": "3.12.16",
+  "device": "cuda:0",
+  "torch": "2.14.1+cu130",
+  "torch_cuda": "13.0",
+  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_total_gb": 10.57,
+  "gpu_free_gb": 5.42,
+  "capability": "7.5",
+  "cudnn": 92400,
+  "nvidia_driver": "580.178.04\n580.178.04\n580.178.04\n580.178.04"
+ },
+ "model": {
+  "name": "gemma-2-2b",
+  "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+  "dtype": "bfloat16",
+  "site": "resid_post",
+  "tiny_seed": 0,
+  "tiny_vocab": 0,
+  "tiny_layers": 4
+ },
+ "dicts": {
+  "L12_sb_standard_4k_L12_l045": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 45,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_standard_4k_L12_l045",
+   "arch": "dl_standard",
+   "files": [
+    "Standard_gemma-2-2b__0108/resid_post_layer_12/trainer_5/ae.pt",
+    "Standard_gemma-2-2b__0108/resid_post_layer_12/trainer_5/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_standard_4k_L12_l083": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 83,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_standard_4k_L12_l083",
+   "arch": "dl_standard",
+   "files": [
+    "Standard_gemma-2-2b__0108/resid_post_layer_12/trainer_4/ae.pt",
+    "Standard_gemma-2-2b__0108/resid_post_layer_12/trainer_4/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_topk_4k_L12_l040": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 40,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_topk_4k_L12_l040",
+   "arch": "dl_topk",
+   "files": [
+    "TopK_gemma-2-2b__0108/resid_post_layer_12/trainer_1/ae.pt",
+    "TopK_gemma-2-2b__0108/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_topk_4k_L12_l080": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 80,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_topk_4k_L12_l080",
+   "arch": "dl_topk",
+   "files": [
+    "TopK_gemma-2-2b__0108/resid_post_layer_12/trainer_2/ae.pt",
+    "TopK_gemma-2-2b__0108/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_batchtopk_4k_L12_l040": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 40,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_batchtopk_4k_L12_l040",
+   "arch": "dl_batchtopk",
+   "files": [
+    "BatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_1/ae.pt",
+    "BatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_batchtopk_4k_L12_l080": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 80,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_batchtopk_4k_L12_l080",
+   "arch": "dl_batchtopk",
+   "files": [
+    "BatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_2/ae.pt",
+    "BatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_jumprelu_4k_L12_l040": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 40,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_jumprelu_4k_L12_l040",
+   "arch": "dl_jumprelu",
+   "files": [
+    "JumpRelu_gemma-2-2b__0108/resid_post_layer_12/trainer_1/ae.pt",
+    "JumpRelu_gemma-2-2b__0108/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_jumprelu_4k_L12_l080": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 80,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_jumprelu_4k_L12_l080",
+   "arch": "dl_jumprelu",
+   "files": [
+    "JumpRelu_gemma-2-2b__0108/resid_post_layer_12/trainer_2/ae.pt",
+    "JumpRelu_gemma-2-2b__0108/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_gated_4k_L12_t2": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 0,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_gated_4k_L12_t2",
+   "arch": "dl_gated",
+   "files": [
+    "GatedSAE_gemma-2-2b__0108/resid_post_layer_12/trainer_2/ae.pt",
+    "GatedSAE_gemma-2-2b__0108/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_gated_4k_L12_t3": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 0,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_gated_4k_L12_t3",
+   "arch": "dl_gated",
+   "files": [
+    "GatedSAE_gemma-2-2b__0108/resid_post_layer_12/trainer_3/ae.pt",
+    "GatedSAE_gemma-2-2b__0108/resid_post_layer_12/trainer_3/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_matryoshka_4k_L12_l040": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 40,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_matryoshka_4k_L12_l040",
+   "arch": "dl_matryoshka",
+   "files": [
+    "MatryoshkaBatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_1/ae.pt",
+    "MatryoshkaBatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_matryoshka_4k_L12_l080": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 80,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_matryoshka_4k_L12_l080",
+   "arch": "dl_matryoshka",
+   "files": [
+    "MatryoshkaBatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_2/ae.pt",
+    "MatryoshkaBatchTopK_gemma-2-2b__0108/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_p_anneal_4k_L12_l051": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 51,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_p_anneal_4k_L12_l051",
+   "arch": "dl_p_anneal",
+   "files": [
+    "PAnneal_gemma-2-2b__0108/resid_post_layer_12/trainer_5/ae.pt",
+    "PAnneal_gemma-2-2b__0108/resid_post_layer_12/trainer_5/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_p_anneal_4k_L12_l080": {
+   "layer": 12,
+   "width": "4k",
+   "l0": 80,
+   "repo": "adamkarvonen/saebench_gemma-2-2b_width-2pow12_date-0108",
+   "revision": "b002828539c1b99e3f43f8307fc145a6aa9d393f",
+   "source": "registry",
+   "name": "sb_p_anneal_4k_L12_l080",
+   "arch": "dl_p_anneal",
+   "files": [
+    "PAnneal_gemma-2-2b__0108/resid_post_layer_12/trainer_4/ae.pt",
+    "PAnneal_gemma-2-2b__0108/resid_post_layer_12/trainer_4/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_standard_65k_L12_t2": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 0,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_standard_65k_L12_t2",
+   "arch": "dl_standard",
+   "files": [
+    "gemma-2-2b_standard_new_width-2pow16_date-0107/resid_post_layer_12/trainer_2/ae.pt",
+    "gemma-2-2b_standard_new_width-2pow16_date-0107/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_standard_65k_L12_t3": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 0,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_standard_65k_L12_t3",
+   "arch": "dl_standard",
+   "files": [
+    "gemma-2-2b_standard_new_width-2pow16_date-0107/resid_post_layer_12/trainer_3/ae.pt",
+    "gemma-2-2b_standard_new_width-2pow16_date-0107/resid_post_layer_12/trainer_3/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_topk_65k_L12_l040": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 40,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_topk_65k_L12_l040",
+   "arch": "dl_topk",
+   "files": [
+    "gemma-2-2b_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_1/ae.pt",
+    "gemma-2-2b_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_topk_65k_L12_l080": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 80,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_topk_65k_L12_l080",
+   "arch": "dl_topk",
+   "files": [
+    "gemma-2-2b_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_2/ae.pt",
+    "gemma-2-2b_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_batchtopk_65k_L12_l040": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 40,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_batchtopk_65k_L12_l040",
+   "arch": "dl_batchtopk",
+   "files": [
+    "gemma-2-2b_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_1/ae.pt",
+    "gemma-2-2b_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_batchtopk_65k_L12_l080": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 80,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_batchtopk_65k_L12_l080",
+   "arch": "dl_batchtopk",
+   "files": [
+    "gemma-2-2b_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_2/ae.pt",
+    "gemma-2-2b_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_jumprelu_65k_L12_l040": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 40,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_jumprelu_65k_L12_l040",
+   "arch": "dl_jumprelu",
+   "files": [
+    "gemma-2-2b_jump_relu_width-2pow16_date-0107/resid_post_layer_12/trainer_1/ae.pt",
+    "gemma-2-2b_jump_relu_width-2pow16_date-0107/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_jumprelu_65k_L12_l080": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 80,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_jumprelu_65k_L12_l080",
+   "arch": "dl_jumprelu",
+   "files": [
+    "gemma-2-2b_jump_relu_width-2pow16_date-0107/resid_post_layer_12/trainer_2/ae.pt",
+    "gemma-2-2b_jump_relu_width-2pow16_date-0107/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_gated_65k_L12_t2": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 0,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_gated_65k_L12_t2",
+   "arch": "dl_gated",
+   "files": [
+    "gemma-2-2b_gated_width-2pow16_date-0107/resid_post_layer_12/trainer_2/ae.pt",
+    "gemma-2-2b_gated_width-2pow16_date-0107/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_gated_65k_L12_t3": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 0,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_gated_65k_L12_t3",
+   "arch": "dl_gated",
+   "files": [
+    "gemma-2-2b_gated_width-2pow16_date-0107/resid_post_layer_12/trainer_3/ae.pt",
+    "gemma-2-2b_gated_width-2pow16_date-0107/resid_post_layer_12/trainer_3/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_matryoshka_65k_L12_l040": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 40,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_matryoshka_65k_L12_l040",
+   "arch": "dl_matryoshka",
+   "files": [
+    "gemma-2-2b_matryoshka_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_1/ae.pt",
+    "gemma-2-2b_matryoshka_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_1/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_matryoshka_65k_L12_l080": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 80,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_matryoshka_65k_L12_l080",
+   "arch": "dl_matryoshka",
+   "files": [
+    "gemma-2-2b_matryoshka_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_2/ae.pt",
+    "gemma-2-2b_matryoshka_batch_top_k_width-2pow16_date-0107/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_p_anneal_65k_L12_t2": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 0,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_p_anneal_65k_L12_t2",
+   "arch": "dl_p_anneal",
+   "files": [
+    "gemma-2-2b_p_anneal_width-2pow16_date-0107/resid_post_layer_12/trainer_2/ae.pt",
+    "gemma-2-2b_p_anneal_width-2pow16_date-0107/resid_post_layer_12/trainer_2/config.json"
+   ],
+   "addon": ""
+  },
+  "L12_sb_p_anneal_65k_L12_t3": {
+   "layer": 12,
+   "width": "65k",
+   "l0": 0,
+   "repo": "canrager/saebench_gemma-2-2b_width-2pow16_date-0107",
+   "revision": "3acb8a99076cfce446d0f74d89c635fab779deb8",
+   "source": "registry",
+   "name": "sb_p_anneal_65k_L12_t3",
+   "arch": "dl_p_anneal",
+   "files": [
+    "gemma-2-2b_p_anneal_width-2pow16_date-0107/resid_post_layer_12/trainer_3/ae.pt",
+    "gemma-2-2b_p_anneal_width-2pow16_date-0107/resid_post_layer_12/trainer_3/config.json"
+   ],
+   "addon": ""
+  }
+ },
+ "created": "2026-12-14T16:59:28+0530",
+ "wall_time_s": 1692.0
+}

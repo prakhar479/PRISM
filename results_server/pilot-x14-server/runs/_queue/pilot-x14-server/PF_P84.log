@@ -1,0 +1,22 @@
+
+=== attempt 1 2026-12-22 01:13:49 slots=['0']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch10/P84.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-22 01:13:54,987 INFO PF: 8 dictionaries to do, 0 done
+Loading weights:   0%|          | 0/288 [00:00<?, ?it/s]Loading weights:   0%|          | 1/288 [00:00<01:02,  4.58it/s]Loading weights:  70%|██████▉   | 201/288 [00:00<00:00, 765.29it/s]Loading weights: 100%|██████████| 288/288 [00:00<00:00, 659.08it/s]
+2026-12-22 01:14:02,025 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 01:14:02,273 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-22 01:14:02,516 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-22 01:14:03,854 INFO HTTP Request: GET https://huggingface.co/api/models/google/gemma-2-2b "HTTP/1.1 200 OK"
+2026-12-22 01:15:15,844 INFO L12_topkscr_s0_k40_L12_16k: CE delta 0.2638, recovered(mean) 0.9673, FVU 0.3187, L0 40.0 (55s)
+2026-12-22 01:16:13,384 INFO L12_topkscr_s1_k40_L12_16k: CE delta 0.2642, recovered(mean) 0.9672, FVU 0.3186, L0 40.0 (57s)
+2026-12-22 01:17:10,760 INFO L12_topkscr_s2_k40_L12_16k: CE delta 0.2644, recovered(mean) 0.9672, FVU 0.3193, L0 40.0 (57s)
+2026-12-22 01:18:08,548 INFO L12_topkscr_s0_k80_L12_16k: CE delta 0.1751, recovered(mean) 0.9783, FVU 0.2815, L0 80.0 (57s)
+2026-12-22 01:19:06,271 INFO L12_topkscr_s1_k80_L12_16k: CE delta 0.1688, recovered(mean) 0.9791, FVU 0.2815, L0 80.0 (57s)
+2026-12-22 01:20:03,720 INFO L12_topkscr_s2_k80_L12_16k: CE delta 0.1722, recovered(mean) 0.9787, FVU 0.2817, L0 80.0 (57s)
+2026-12-22 01:21:00,824 INFO L12_sb_topk_16k_L12_l040: CE delta 0.1828, recovered(mean) 0.9773, FVU 0.2741, L0 40.0 (56s)
+2026-12-22 01:21:57,897 INFO L12_sb_topk_16k_L12_l080: CE delta 0.1099, recovered(mean) 0.9864, FVU 0.2299, L0 80.0 (56s)
+2026-12-22 01:21:58,673 INFO PF a231412232f6 -> /home2/prakhar2218/PRISM/runs/PF/a231412232f6 (complete)
+Loaded pretrained model gemma-2-2b into HookedTransformer
+
+=== attempt 1 2026-12-22 19:22:59 slots=['2']: /home2/prakhar2218/PRISM/.venv-harness/bin/python scripts/run_dict_fidelity.py --config configs/batch10/P84.yaml --eval-set generic/pile10k_100x128.json --diff-pairs 256
+2026-12-22 19:23:05,551 INFO PF: 0 dictionaries to do, 8 done
+2026-12-22 19:23:06,001 INFO PF a231412232f6 -> /home2/prakhar2218/PRISM/runs/PF/a231412232f6 (complete)

@@ -64,8 +64,10 @@ other natural sentences. The split changes where a unit runs, not what it comput
 it passes. Each job analyses its own units; the numbers to quote come from `--combine` over both.
 
 ### Commands
+Results land in `gain_batch_out_<job>/` in the repo (allow about 5 GB); cached states go to scratch.
 ```bash
-git pull                                                                                  # on both servers
+git fetch && git checkout batch7-controls && git pull                                     # on both servers
+bash scripts/setup_server.sh                                                              # only where .venv-harness is missing
 JOB=A bash scripts/slurm_gain_batch.sbatch --check                                        # server A
 JOB=B bash scripts/slurm_gain_batch.sbatch --check                                        # server B
 sbatch --export=ALL,JOB=A --time=02:00:00 scripts/slurm_gain_batch.sbatch --smoke         # server A

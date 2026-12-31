@@ -45,24 +45,26 @@ ALL="$FIRST $EXTRA $SECOND"
 
 WORK=${PRISM_WORK:-/ssd_scratch/${USER:-$(id -un)}/prism}
 export HF_HOME=${HF_HOME:-$WORK/hf} CUDA_DEVICE_ORDER=PCI_BUS_ID TOKENIZERS_PARALLELISM=false
-OUT=${OUT:-$WORK/gain_batch_$JOB}
+OUT=${OUT:-$REPO/gain_batch_out_$JOB}          # results and logs: in the repo folder, which every node sees
+CACHE=${CACHE:-$WORK/gain_batch_cache_$JOB}    # cached hidden states: big, on scratch, rebuilt if missing
 [ -z "${HF_TOKEN:-}" ] && [ -r "$HOME/.hf_token" ] && export HF_TOKEN=$(<"$HOME/.hf_token")
 mkdir -p "$OUT" "$HF_HOME"
+[ -w "$(dirname "$CACHE")" ] || mkdir -p "$(dirname "$CACHE")" 2>/dev/null || CACHE=$OUT/cache
 analyse() { "$PY" analysis/gain_batch/table2.py "$1" || { echo "analysis failed; rerun: $PY analysis/gain_batch/table2.py $1"; return 1; }; }
 
 case "$MODE" in
   --check) if "$PY" -c "import pytest" 2>/dev/null; then "$PY" -m pytest tests/test_gain_batch.py -q -p no:cacheprovider || exit 1
            else echo "WARNING: no pytest in this environment; CPU tests skipped"; fi
-           exec "$PY" scripts/gain_batch.py check --out "$OUT" --presets $ALL ;;
-  --smoke) "$PY" scripts/gain_batch.py check --out "$OUT" --presets $ALL && "$PY" scripts/gain_batch.py run --out "$OUT" --smoke --presets $ALL
+           exec "$PY" scripts/gain_batch.py check --out "$OUT" --cache "$CACHE" --presets $ALL ;;
+  --smoke) "$PY" scripts/gain_batch.py check --out "$OUT" --presets $ALL && "$PY" scripts/gain_batch.py run --out "$OUT" --cache "$CACHE" --smoke --presets $ALL
            rc=$?; grep -h "unit done\|suffix check\|Error\|WARNING\|SKIPPED" "${OUT}_smoke"/logs/*.log
            analyse "${OUT}_smoke" >/dev/null && echo "analysis: ok" || rc=1
            "$PY" scripts/gain_batch.py project --out "${OUT}_smoke" --presets $ALL; exit $rc ;;
-  --gate)  "$PY" scripts/gain_batch.py gate --out "$OUT" ;;
+  --gate)  "$PY" scripts/gain_batch.py gate --out "$OUT" --cache "$CACHE" ;;
   --pack)  tar -czf "$HOME/gain_batch_$JOB.tar.gz" -C "$OUT" units logs || exit 1
-           echo "send $HOME/gain_batch_$JOB.tar.gz back (scratch may be wiped)"; du -h "$HOME/gain_batch_$JOB.tar.gz" ;;
-  run)     "$PY" scripts/gain_batch.py run --out "$OUT" --presets $FIRST $EXTRA; rc=$?; analyse "$OUT"
-           if [ -n "$SECOND" ]; then "$PY" scripts/gain_batch.py run --out "$OUT" --presets $SECOND || rc=1; analyse "$OUT"; fi
+           echo "send $HOME/gain_batch_$JOB.tar.gz back"; du -h "$HOME/gain_batch_$JOB.tar.gz" ;;
+  run)     "$PY" scripts/gain_batch.py run --out "$OUT" --cache "$CACHE" --presets $FIRST $EXTRA; rc=$?; analyse "$OUT"
+           if [ -n "$SECOND" ]; then "$PY" scripts/gain_batch.py run --out "$OUT" --cache "$CACHE" --presets $SECOND || rc=1; analyse "$OUT"; fi
            exit $rc ;;
   *) echo "usage: $0 [--check|--smoke|--gate|--pack|--combine A.tar.gz B.tar.gz]"; exit 2 ;;
 esac

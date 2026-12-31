@@ -38,6 +38,7 @@ def build():
 @pytest.fixture
 def tiny(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, "datasets", None)                     # no download; generic text is tested below
+    monkeypatch.setenv("GAIN_BATCH_NO_GENERIC", "1")
     rng = np.random.default_rng(0)
     w = rng.standard_normal((32, 128)).astype("float32") / 6
     np.savez(tmp_path / "sae.npz", W_enc=w, W_dec=w.T * 1.5, b_enc=np.zeros(128, "float32"), b_dec=np.zeros(32, "float32"), threshold=np.full(128, .1, "float32"))
@@ -62,7 +63,7 @@ def test_suffix_equals_full_model(tiny):
 
 
 def args(out, **kw):
-    base = dict(out=str(out), preset="tiny", presets=["tiny"], task="people_cities", layer=1, smoke=True, no_cpu=True, verify=True, n_train=20, n_test=8,
+    base = dict(out=str(out), cache=str(out / "cache"), preset="tiny", presets=["tiny"], task="people_cities", layer=1, smoke=True, no_cpu=True, verify=True, n_train=20, n_test=8,
                 epochs=1, seeds=2, rank=4, lr=1e-2, poll=.01, bs=4, das_bs=4, grad_bs=4, tasks=["people_cities", "ioi_control"], layers=[1, 2], only=None)
     return argparse.Namespace(**(base | kw))
 
@@ -210,3 +211,30 @@ def test_natural_unit(tiny):
     gb.prepare(a); gb.unit(a)
     cells = pd.read_csv(tiny / "nat" / "units" / "tiny__number_agreement__L1" / "cells.csv")
     assert {"cap_prob", "pca_cap", "pca_share", "pca_gain_w"} <= set(cells)
+
+
+def test_every_layer_moves_its_inputs_when_the_model_is_split():
+    m, tok = build()
+    R = gb.Model(m, tok, [torch.device("cpu"), torch.device("cpu")])
+    assert all(len(layer._forward_pre_hooks) == 1 for layer in R.base.layers)
+
+
+def test_suffix_keeps_mixed_layer_types():
+    """Gemma 3 uses different position embeddings for full and sliding layers, chosen by the layer's place in the list."""
+    conf = getattr(transformers, "Gemma3TextConfig", None)
+    if conf is None:
+        pytest.skip("no Gemma 3")
+    types = ["sliding_attention", "sliding_attention", "full_attention", "sliding_attention"]
+
+    def make():
+        torch.manual_seed(0)
+        cfg = conf(vocab_size=100, hidden_size=32, intermediate_size=64, num_hidden_layers=4, num_attention_heads=2, num_key_value_heads=1,
+                   head_dim=16, layer_types=types, sliding_window=512)
+        return transformers.Gemma3ForCausalLM(cfg).eval().requires_grad_(False)
+
+    ids = [[1, 5, 6, 7, 8, 11, 12]]; cpu = torch.device("cpu")
+    want, got = gb.Model(make(), Tok(), [cpu]).run(ids, grab=[0, 1])
+    for first, key in ((1, 0), (2, 1)):
+        suf = gb.Model(make(), Tok(), [cpu], first=first)
+        assert list(suf.base.config.layer_types) == types[first:]
+        assert torch.allclose(suf.run(ids, h=got[key].clone()), want, atol=1e-4)

@@ -16,6 +16,7 @@ PREDICTION (written before any run of this script; docs/GAIN_BATCH_PLAN.md): E_s
 direct response and gamma_w = <G, r_p> / <G, p u>, G the gradient averaged over t in {.1,.3,.5,.7,.9}.
 """
 import argparse
+import copy
 import fcntl
 import json
 import os
@@ -178,6 +179,12 @@ class Model:
         self.pad = tok.pad_token_id if tok.pad_token_id is not None else (tok.eos_token_id or 0)
         layers = list(self.base.layers)[first:]
         self.base.layers = torch.nn.ModuleList(layers)
+        if first:                                                           # Transformers reads layer types by list position
+            cfg = copy.deepcopy(self.base.config)
+            if getattr(cfg, "layer_types", None):
+                cfg.layer_types = list(cfg.layer_types)[first:]
+            cfg.num_hidden_layers = len(layers)
+            self.base.config = cfg
         self.dev = devices[0]; self.end = devices[-1]; self.h = None
         if len(devices) == 2:                                               # the last card also holds the head
             k = len(layers) - int(round(len(layers) * .44))
@@ -190,8 +197,8 @@ class Model:
         for d, ch in zip(devices, chunks):
             for i in ch:
                 layers[i].to(d)
-            if len(devices) > 1 and len(ch):
-                layers[ch[0]].register_forward_pre_hook(self._move(d), with_kwargs=True)
+                if len(devices) > 1:                                        # the loop hands every layer masks from the first card
+                    layers[i].register_forward_pre_hook(self._move(d), with_kwargs=True)
         for name, mod in self.base.named_children():
             if name != "layers" and not (first and name == "embed_tokens"):    # a suffix model never embeds
                 mod.to(self.end if name == "norm" else self.dev)
@@ -285,7 +292,7 @@ def natural_pairs(R, task, n_train, n_test, bs, allow_wrong=False):
 
 
 def prepare(a):
-    cfg = PRESETS[a.preset]; out = Path(a.out) / "cache" / a.preset
+    cfg = PRESETS[a.preset]; out = Path(a.cache) / a.preset
     out.mkdir(parents=True, exist_ok=True)
     todo = [t for t in a.tasks if not (out / f"{t}.pt").exists()]
     generic = out / "generic.pt"
@@ -335,14 +342,17 @@ def prepare(a):
                 if len(rows) == (8 if a.smoke else 64):
                     break
         except Exception as e:  # noqa: BLE001
-            log(f"  WARNING no generic text ({type(e).__name__}: {e}); generic FVU and CE columns will be empty")
+            if not os.environ.get("GAIN_BATCH_NO_GENERIC"):
+                sys.exit(f"no generic text ({type(e).__name__}: {e}); two baselines need it (GAIN_BATCH_NO_GENERIC=1 to go without)")
+            log("  WARNING no generic text; generic FVU and CE columns will be empty")
         hs = {L: [] for L in layers}
         for i in range(0, len(rows), a.grad_bs):
             with torch.no_grad():
                 _, h = R.run(rows[i:i + a.grad_bs], grab=layers)
             for L in layers:
                 hs[L].append(h[L])
-        torch.save(dict(ids=rows, H={L: torch.cat(v) if v else None for L, v in hs.items()}), generic)
+        torch.save(dict(ids=rows, H={L: torch.cat(v) if v else None for L, v in hs.items()}), out / "generic.tmp")
+        os.replace(out / "generic.tmp", generic)
 
 
 # ---------------------------------------------------------------- stage B: one unit
@@ -391,7 +401,7 @@ def unit(a):
     final = Path(a.out) / "units" / f"{a.preset}__{task}__L{L}"
     if (final / "done").exists():
         return
-    cache = Path(a.out) / "cache" / a.preset
+    cache = Path(a.cache) / a.preset
     pairs = torch.load(cache / f"{task}.pt", weights_only=False)
     if pairs is None:
         final.mkdir(parents=True, exist_ok=True); (final / "done").write_text("skipped"); return
@@ -403,7 +413,7 @@ def unit(a):
     dtype = getattr(torch, cfg["dtype"]) if dev.type == "cuda" else torch.float32
     t0 = time.time(); lock = None
     if a.preset == "gemma9":                                               # 18 GB of RAM while loading: one at a time
-        lock = open(Path(a.out) / "load9.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
+        lock = open(Path(a.cache) / "load9.lock", "w"); fcntl.flock(lock, fcntl.LOCK_EX)
     m, tok = load_model(a.preset, dtype)
     d = m.config.hidden_size
     full = Model(m, tok, [torch.device("cpu")]) if a.verify else None
@@ -419,9 +429,10 @@ def unit(a):
     with torch.no_grad():                                                   # suffix run must reproduce the full model
         got = run(pairs[:8]).cpu(); want = torch.stack([p["lb"] for p in pairs[:8]]).float()
         ab = torch.tensor([[p["a"], p["b"]] for p in pairs[:8]])
-        diff = ((got.gather(1, ab) - want.gather(1, ab)).diff(dim=1)).abs().max().item()
-        log(f"suffix check: largest logit-difference error {diff:.4f}" + (f"; full-model {(got[:2] - ref.cpu()).abs().max().item():.4f}" if ref is not None else ""))
-        if not diff < (.02 if dtype == torch.float32 else .5):
+        err = ((got.gather(1, ab) - want.gather(1, ab)).diff(dim=1)).abs()
+        mid, top = err.median().item(), err.max().item()
+        log(f"suffix check: logit-difference error median {mid:.4f}, largest {top:.4f}" + (f"; full-model {(got[:2] - ref.cpu()).abs().max().item():.4f}" if ref is not None else ""))
+        if not (top < .02 if dtype == torch.float32 else mid < .5 and top < 1.5):        # 16-bit logits are 0.125 - 0.25 apart
             sys.exit("suffix model does not reproduce the full model; stop")
     specs = {n: resolve_sae(s, L) for n, s in cfg["sae"].items()}
     saes = [load_sae(n, s, L, d, dev) for n, s in specs.items()]
@@ -613,7 +624,7 @@ def units(a):
 def child(a, what, extra, gpu_ids, name, threads):
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=",".join(gpu_ids), OMP_NUM_THREADS=str(threads), MKL_NUM_THREADS=str(threads),
                PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
-    cmd = [sys.executable, __file__, what, "--out", a.out, *extra] + (["--smoke"] if a.smoke else [])
+    cmd = [sys.executable, __file__, what, "--out", a.out, "--cache", a.cache, *extra] + (["--smoke"] if a.smoke else [])
     lf = open(Path(a.out) / "logs" / f"{name}.log", "a")
     return subprocess.Popen(cmd, env=env, stdout=lf, stderr=subprocess.STDOUT)
 
@@ -787,9 +798,10 @@ def check(a):
         except Exception as e:  # noqa: BLE001
             ok = False; log(f"  FAIL {pre}: {type(e).__name__}: {str(e)[:200]}")
     try:
-        import datasets  # noqa: F401
-    except ImportError:
-        log("  WARNING package `datasets` is missing: the generic-text columns will be empty")
+        from datasets import load_dataset
+        log(f"  ok generic text: {len(load_dataset('NeelNanda/pile-10k', split='train'))} passages")
+    except Exception as e:  # noqa: BLE001
+        ok = False; log(f"  FAIL generic text: {type(e).__name__}: {str(e)[:200]}")
     return 0 if ok else 1
 
 
@@ -797,7 +809,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=["run", "prepare", "unit", "check", "merge", "gate", "project"])
     ap.add_argument("--only", nargs="+", help="units as preset:task:layer"); ap.add_argument("--old", default="results_all")
-    ap.add_argument("--out", default="gain_batch_out"); ap.add_argument("--presets", nargs="+", default=MAIN)
+    ap.add_argument("--out", default="gain_batch_out"); ap.add_argument("--cache", help="cached hidden states (big; default OUT/cache)"); ap.add_argument("--presets", nargs="+", default=MAIN)
     ap.add_argument("--preset"); ap.add_argument("--task"); ap.add_argument("--layer", type=int)
     ap.add_argument("--smoke", action="store_true"); ap.add_argument("--no-cpu", action="store_true"); ap.add_argument("--verify", action="store_true")
     ap.add_argument("--n-train", type=int); ap.add_argument("--n-test", type=int); ap.add_argument("--epochs", type=int); ap.add_argument("--seeds", type=int)
@@ -810,6 +822,9 @@ def main(argv=None):
     a.out = str(Path(a.out).resolve())
     if a.smoke and not a.out.endswith("_smoke"):
         a.out += "_smoke"                                                   # never mix smoke caches with real ones
+    a.cache = str(Path(a.cache).resolve()) if a.cache else str(Path(a.out) / "cache")
+    if a.smoke and a.cache != str(Path(a.out) / "cache") and not a.cache.endswith("_smoke"):
+        a.cache += "_smoke"
     if a.what in ("prepare", "unit"):
         cfg = PRESETS[a.preset]
         if a.preset == "gemma9":

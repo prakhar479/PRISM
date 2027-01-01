@@ -53,3 +53,18 @@ added to its output.
 `second_sweep_rerun/heldout.csv`: `capture` observed, `rule` predicted by the effective step, `weighted` the
 effect-weighted gain, `heldout_miss` and `halves_differ` from splitting the test pairs in two; `small_*` uses gains from
 small steps; `full_*` and `top<k>_*` repeat the comparison for the whole difference and for the `k` most relevant latents.
+
+## extended_sweep/
+`set` is the group of settings: `gemma2`, `gemma3`, `qwen` (the reruns), `gemma9`, `suite`, `natural`; "three models" is
+the first three together. `_sp` / `_de` SAEs on 9B are the sparser / denser ones.
+
+* `cells.csv`, `steps.csv`: as above, plus `fvu_diff` (FVU of the difference `x_A - x_B`), `fvu_U` (the same inside `U`),
+  `fvu_generic` and `ce_delta_generic` (FVU and loss increase on generic text), `gain_start` (gain from the gradient at the
+  start of the path), `cap_prob` (capture of the change in answer probability), `cap_top<k>` / `cap_fix<k>` (only `k`
+  latents, chosen with / without gradients), `pca_*` (the untrained subspace: top principal components of the differences).
+* `settings.csv`: one row per setting with `obs` (observed capture), `rule`, `rule_plain`, `rule_start` and every predictor.
+* `errors.csv`: mean absolute error in points of each predictor, with a 95% bootstrap interval over (model, task, layer).
+  "(fitted)" predictors are lines fitted leaving out one (model, task, layer) at a time. The suite has only five such
+  groups, so read its intervals with care.
+* `paired.csv`, `robustness.csv` (probability; untrained subspace), `latents.csv`, `per_pair.csv`, `heldout.csv`,
+  `transfer_9b.csv` (lines fitted on the small models, applied to 9B), `reproduction.csv` (against `second_sweep/`).

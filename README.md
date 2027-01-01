@@ -16,6 +16,9 @@ results/                  one row per setting (model, task, layer, SAE); columns
   second_sweep/           160 settings at 13 step sizes
   second_sweep_rerun/     the same 160 settings run again, with held-out analysis and per-pair values
   linear_map.csv          30 settings with and without a linear map added to the reconstruction
+  gain_first_sweep.csv    plain gain against capture, 48 settings
+  sae_in_loop.csv         30 settings with the reconstruction spliced into the run
+  map_controls.csv        what the linear map must take as input to help
   sae_fidelity.csv        reconstruction error of the one-suite SAEs on generic text
   saes.csv                the released file behind every SAE name (148 public SAEs)
 ```
@@ -29,6 +32,9 @@ results/                  one row per setting (model, task, layer, SAE); columns
 | Predicting capture from gains | `second_sweep/cells.csv`, `second_sweep/steps.csv` | `gain`, `gain_effect_weighted`, `direct`, `capture` |
 | Flipped answers | any sweep | `flip_true_*` (direct), `flip_feat_*` (through the SAE) |
 | Linear map added to the reconstruction | `linear_map.csv` | `linear_map`, `cap_100` |
+| Gain and error in the first sweep | `gain_first_sweep.csv` | `capture`, `gamma_U` (the paper's 40 matching settings are all but Gemma 3 object tracking) |
+| SAE in the loop | `sae_in_loop.csv` | `patch`, `splice`, `whole_splice` |
+| Linear-map controls | `map_controls.csv` | `map_input`, `cap_100_alone`, `cap_100_with_map` |
 | Held-out check | `second_sweep_rerun/heldout.csv` | `capture`, `rule`, `heldout_miss` |
 
 ## Check the headline numbers

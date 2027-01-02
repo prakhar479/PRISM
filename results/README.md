@@ -41,7 +41,8 @@ flipped; `d<t>` and `n<t>` = derivatives of the effect at a fraction `t` of the 
 `sae_fidelity.csv`: `fvu`, `l0_real`, `ce_delta` (loss increase when the reconstruction is spliced in) on generic text.
 
 `gain_first_sweep.csv`: `gamma_U` / `gamma_whole` = gain of the SAE along `U` / on the whole difference; `cos_U`,
-`length_U` = cosine and length ratio of the reconstructed and true differences along `U`.
+`length_U` = cosine, and squared ratio of the lengths, of the reconstructed and true differences along `U`
+(so `gamma_U = cos_U * sqrt(length_U)`).
 
 `sae_in_loop.csv`: `patch` = capture; `splice` = capture when the whole residual is first replaced by its
 reconstruction; `whole_splice` = the same for the full difference; `true_effect` = the direct effect in logits;

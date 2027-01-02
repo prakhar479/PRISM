@@ -10,7 +10,9 @@ of it can be recovered.
 ## Layout
 ```
 code/                     implementation of the method
+analysis/check_paper.py   recomputes the numbers in the paper from results/ and compares them with the printed values
 PREDICTIONS.md            what we expected from the extended sweep, and what happened
+docs/EXTENDED_SWEEP_PLAN.md   the plan of the extended sweep, written before its runs
 results/                  one row per setting (model, task, layer, SAE); columns in results/README.md
   layer_sweep.csv         252 settings at the natural step
   step_sweep.csv          254 settings at several step sizes (224 use public SAEs: column public_sae)
@@ -40,35 +42,23 @@ results/                  one row per setting (model, task, layer, SAE); columns
 | SAE in the loop | `sae_in_loop.csv` | `patch`, `splice`, `whole_splice` |
 | Linear-map controls | `map_controls.csv` | `map_input`, `cap_100_alone`, `cap_100_with_map` |
 | Held-out check | `second_sweep_rerun/heldout.csv` | `capture`, `rule`, `heldout_miss` |
+| Distinct settings; cases at or above 100% | all sweeps, `saes.csv` | `cap_100`; `repo`, `file`, `saebench_arch` |
+| Direction and length of the change | `gain_first_sweep.csv` | `cos_U`, `length_U` (squared ratio) |
+| Weak subspaces | `extended_sweep/settings.csv` | `das_val`, `share_U` |
+| Error with fewer step sizes | `second_sweep/cells.csv`, `extended_sweep/cells.csv` | `effect_U_*`, `gain_effect_weighted` |
+| Spread over subspace fits; fewer gradients | `second_sweep_rerun/per_pair/` | `seed`, `n0.5`, `d0.5` |
+| Latents that were silent before the patch | `second_sweep/steps.csv` | `new_latent_share` |
+| Errors by task; FVU on task tokens and generic text | `extended_sweep/settings.csv` | `gain_effect_weighted`, `rule`, `obs`; `fvu_task`, `fvu_generic` |
 
-## Check the headline numbers
-Needs only `pandas`, `numpy`, `scipy`. Run from the repository root.
-```python
-import numpy as np, pandas as pd
-from scipy.interpolate import PchipInterpolator
-
-layer = pd.read_csv("results/layer_sweep.csv")
-step = pd.read_csv("results/step_sweep.csv").query("public_sae")
-cells = pd.read_csv("results/second_sweep/cells.csv")
-steps = pd.read_csv("results/second_sweep/steps.csv")
-for name, t in [("layer sweep", layer), ("step sweep", step), ("second sweep", cells)]:
-    print(f"{name}: capture below 100% in {(t.cap_100 < 1).sum()} of {len(t)} settings")
-
-# Effective-step rule: the SAE-routed effect at the natural step equals the direct effect at step gamma
-curves = {k: g.sort_values("p") for k, g in steps.groupby(["model", "task", "layer", "sae"])}
-miss = []
-for r in cells.itertuples():
-    g = curves[r.model, r.task, r.layer, r.sae]
-    direct = PchipInterpolator(np.r_[0, g.p], np.r_[0, g.direct])
-    miss.append(abs(direct(r.gain_effect_weighted) / direct(1) - r.cap_100))
-cells["miss"] = miss
-print("mean error of the rule, in points:", (100 * cells.groupby("model").miss.mean()).round(1).to_dict(), round(100 * cells.miss.mean(), 1))
-
-# Extended sweep: error of the rule and of two baselines, by set of settings
-errors = pd.read_csv("results/extended_sweep/errors.csv")
-shown = errors[errors.predictor.isin(["rule", "gain_effect_weighted", "fvu_U (fitted)"])]
-print(shown.pivot(index="set", columns="predictor", values="mae").round(1))
+## Check the numbers
+Needs only `pandas`, `numpy` and `scipy`, and takes a few seconds on a CPU.
+```bash
+python analysis/check_paper.py
 ```
+Each line shows a recomputed value, the value in the paper and `OK` or `DIFF`. The script covers the counts and layer
+profiles, all predictors of capture, held-out pairs, flips, recovery with a larger step, and the additional analyses of
+the appendix. `--table` prints the table of errors by task. Not covered: bootstrap intervals, whole states and sets of
+latents (stored in `extended_sweep/latents.csv`), and the tests on the first step sweep.
 
 ## Run one setting
 One GPU. Downloads the model and SAE from the Hugging Face Hub (Gemma models require accepting their licence).
@@ -93,3 +83,12 @@ Gemma 2 within 1.6 points and Qwen3 within 0.3 points on average. The layer and 
 including its own prompt generators (also for the running-sum task), which is not part of this release.
 Per-pair files of the extended sweep are left out because of their size.
 SAEs trained or fine-tuned for the study are listed in `results/saes.csv` but their weights are not included.
+
+## Correction
+In an earlier version of `extended_sweep/errors.csv`, `robustness.csv`, `paired.csv` and `latents.csv`, the rows for the
+natural sentences grouped settings by task and layer number without the model, so that the same layer number in two
+models was left out of a fit, or resampled, together. The grouping is now by model, task and layer, as everywhere else.
+This changes the fitted lines for natural sentences by at most 0.2 points for capture and 1.0 points for sets of
+latents. The effective step has nothing fitted, so its errors are unchanged. In `latents.csv`, the intervals of `rule`
+and `gain_effect_weighted` for natural sentences still use the old grouping, because their errors per setting are not
+stored.
